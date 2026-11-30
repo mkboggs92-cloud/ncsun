@@ -3,109 +3,109 @@
   "ok": true,
   "at": "2026-11-30 06:17",
   "note": "",
-  "age_h": 1.0,
+  "age_h": 2.8,
   "stale": false
  },
- "updated": "2026-11-30 07:16",
+ "updated": "2026-11-30 09:03",
  "train": {
   "ok": true,
   "at": "2026-11-30 06:34",
   "note": "",
-  "age_h": 0.7,
+  "age_h": 2.5,
   "stale": false
  },
  "predict": {
   "ok": true,
-  "at": "2026-11-30 07:12",
+  "at": "2026-11-30 09:01",
   "note": "",
-  "age_h": 0.1,
+  "age_h": 0.0,
   "stale": false
  },
  "lock": {
   "ok": true,
-  "at": "2026-11-30 07:13",
+  "at": "2026-11-30 09:01",
   "note": "",
-  "age_h": 0.1,
+  "age_h": 0.0,
   "stale": false
  },
  "grade_export": {
   "ok": true,
-  "at": "2026-11-29 17:11",
+  "at": "2026-11-30 07:16",
   "note": "",
-  "age_h": 14.1,
+  "age_h": 1.8,
   "stale": true
  },
  "results": {
   "ok": false,
-  "at": "2026-11-29 17:02",
+  "at": "2026-11-30 09:00",
   "note": "RuntimeError: failed to fetch http://ufcstats.com/statistics/events/completed?page=all",
-  "age_h": 14.2,
-  "stale": true
+  "age_h": 0.1,
+  "stale": false
  },
  "props_train": {
   "ok": true,
   "at": "2026-11-30 06:58",
   "note": "",
-  "age_h": 0.3,
+  "age_h": 2.1,
   "stale": false
  },
  "grade": {
   "ok": true,
-  "at": "2026-11-30 07:14",
+  "at": "2026-11-30 09:01",
   "note": "",
   "age_h": 0.0,
   "stale": false
  },
  "health": {
   "ok": false,
-  "at": "2026-11-30 07:16",
-  "note": "ufcstats_card_fresh: upcoming.csv is 94 h old (predict fell back to it); prop_runs_fresh: prop_runs.csv.gz last written 214 h ago (card in 5 days)"
+  "at": "2026-11-30 09:03",
+  "note": "ufcstats_card_fresh: upcoming.csv is 96 h old (predict fell back to it); prop_runs_fresh: prop_runs.csv.gz last written 216 h ago (card in 5 days)"
  },
  "publish": {
-  "ok": false,
-  "at": "2026-11-29 17:11",
-  "note": "RuntimeError: git pull failed: fatal: unable to access 'https://github.com/mkboggs92-cloud/ncsun.git/': Could not resolve host: github.com\n",
-  "age_h": 14.1,
+  "ok": true,
+  "at": "2026-11-30 07:16",
+  "note": "",
+  "age_h": 1.8,
   "stale": true
  },
  "regime": {
   "ok": true,
-  "at": "2026-11-29 17:02",
+  "at": "2026-11-30 09:00",
   "note": "",
-  "age_h": 14.2,
-  "stale": true
+  "age_h": 0.1,
+  "stale": false
  },
  "pickcheck": {
   "ok": true,
-  "at": "2026-11-30 07:13",
+  "at": "2026-11-30 09:01",
   "note": "$2.28 of $20 this month",
-  "age_h": 0.1,
+  "age_h": 0.0,
   "stale": false
  },
  "props_v2": {
   "ok": true,
   "at": "2026-11-30 06:58",
   "note": "",
-  "age_h": 0.3,
+  "age_h": 2.1,
   "stale": false
  },
  "reports": {
   "ok": true,
-  "at": "2026-11-30 07:12",
+  "at": "2026-11-30 09:01",
   "note": "",
-  "age_h": 0.1,
+  "age_h": 0.0,
   "stale": false
  },
  "closeline_fit": {
   "ok": true,
   "at": "2026-11-30 06:59",
   "note": "4895 openers 2021-2026 (shadow only)",
-  "age_h": 0.3,
+  "age_h": 2.1,
   "stale": false
  },
  "closeline_shadow": {
   "ok": true,
-  "at": "2026-11-30 07:14",
+  "at": "2026-11-30 09:01",
   "note": "80 quotes scored, 0 C3>=2%, 5 production; C3 picks 6 (4 graded), CLV-units vs production -0.07 (shadow only)",
   "age_h": 0.0,
   "stale": false
@@ -114,7 +114,7 @@
   "ok": true,
   "at": "2026-11-28 20:01",
   "note": "dk_splits 0 rows, bfo_prices 162 rows, oddsapi 118 rows",
-  "age_h": 35.3,
+  "age_h": 37.0,
   "stale": false
  }
 }
