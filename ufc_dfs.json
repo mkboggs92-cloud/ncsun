@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30 09:01",
+ "updated": "2026-11-30 17:46",
  "scoring": "DraftKings MMA classic",
  "rules": [
   [
@@ -62,9 +62,44 @@
    "event": "UFC Fight Night: Adesanya vs. Magomedov",
    "date": "2026-12-05",
    "cap": 50000,
-   "salaries": "pending",
-   "lineups": [],
-   "lock_utc": null,
+   "salaries": "live",
+   "lineups": [
+    {
+     "rank": 1,
+     "label": "Best lineup",
+     "ids": [
+      "0e6bc8d1d6c0ad90",
+      "849c5d9979df5357",
+      "93f9c19ae41d2a97",
+      "b1de86d835638319",
+      "65adf3856c4d9256",
+      "06734ca9d88dec3a"
+     ],
+     "salary": 50000,
+     "proj": 417.3,
+     "p10": 291.3,
+     "p90": 543.3,
+     "note": "Highest projected total under the $50,000 cap, at most one fighter per fight."
+    },
+    {
+     "rank": 2,
+     "label": "Second lineup",
+     "ids": [
+      "0e6bc8d1d6c0ad90",
+      "849c5d9979df5357",
+      "9384e71bca6c409d",
+      "b1de86d835638319",
+      "06734ca9d88dec3a",
+      "02f484417a6fa69d"
+     ],
+     "salary": 50000,
+     "proj": 413.9,
+     "p10": 286.3,
+     "p90": 541.5,
+     "note": "Best projected total that differs from the first lineup by at least 2 fighters."
+    }
+   ],
+   "lock_utc": "2026-12-05 15:20",
    "pool": [
     {
      "id": "1338e2c7480bdf9e",
@@ -91,6 +126,10 @@
      "pts_loss": 26.3,
      "ml": -166,
      "debut": false,
+     "salary": 8600.0,
+     "dk_id": "45162934",
+     "dk_name": "Israel Adesanya",
+     "value": 8.14,
      "in": []
     },
     {
@@ -118,7 +157,14 @@
      "pts_loss": 36.4,
      "ml": 140,
      "debut": false,
-     "in": []
+     "salary": 7600.0,
+     "dk_id": "45162933",
+     "dk_name": "Shara Magomedov",
+     "value": 8.63,
+     "in": [
+      1,
+      2
+     ]
     },
     {
      "id": "442c9011034ae1fd",
@@ -145,6 +191,10 @@
      "pts_loss": 18.3,
      "ml": -162,
      "debut": false,
+     "salary": null,
+     "dk_id": null,
+     "dk_name": null,
+     "value": null,
      "in": []
     },
     {
@@ -172,6 +222,10 @@
      "pts_loss": 27.0,
      "ml": 136,
      "debut": false,
+     "salary": null,
+     "dk_id": null,
+     "dk_name": null,
+     "value": null,
      "in": []
     },
     {
@@ -182,23 +236,27 @@
      "date": "2026-12-05",
      "event": "UFC Fight Night: Adesanya vs. Magomedov",
      "rounds": 3,
-     "proj": 47.0,
-     "p10": 3.6,
-     "p90": 106.2,
-     "p_win": 0.371,
-     "p_ko": 0.195,
-     "p_sub": 0.056,
-     "p_dec": 0.12,
-     "p_r1": 0.144,
+     "proj": 48.6,
+     "p10": 3.8,
+     "p90": 106.7,
+     "p_win": 0.392,
+     "p_ko": 0.205,
+     "p_sub": 0.059,
+     "p_dec": 0.127,
+     "p_r1": 0.152,
      "mins": 8.1,
-     "sig": 27.2,
-     "td": 0.83,
+     "sig": 27.3,
+     "td": 0.84,
      "ctrl": 1.8,
      "kd": 0.29,
      "pts_win": 96.8,
      "pts_loss": 17.6,
-     "ml": 154,
+     "ml": 150,
      "debut": false,
+     "salary": 7500.0,
+     "dk_id": "45162937",
+     "dk_name": "Levan Chokheli",
+     "value": 6.48,
      "in": []
     },
     {
@@ -209,23 +267,27 @@
      "date": "2026-12-05",
      "event": "UFC Fight Night: Adesanya vs. Magomedov",
      "rounds": 3,
-     "proj": 67.9,
-     "p10": 6.1,
-     "p90": 112.4,
-     "p_win": 0.629,
-     "p_ko": 0.392,
-     "p_sub": 0.083,
-     "p_dec": 0.153,
-     "p_r1": 0.273,
+     "proj": 66.3,
+     "p10": 5.6,
+     "p90": 111.9,
+     "p_win": 0.608,
+     "p_ko": 0.38,
+     "p_sub": 0.08,
+     "p_dec": 0.149,
+     "p_r1": 0.264,
      "mins": 8.1,
-     "sig": 27.0,
-     "td": 0.83,
+     "sig": 27.1,
+     "td": 0.84,
      "ctrl": 1.7,
      "kd": 0.25,
      "pts_win": 97.1,
      "pts_loss": 18.5,
-     "ml": -185,
+     "ml": -180,
      "debut": false,
+     "salary": 8700.0,
+     "dk_id": "45162938",
+     "dk_name": "Islam Dulatov",
+     "value": 7.62,
      "in": []
     },
     {
@@ -253,7 +315,14 @@
      "pts_loss": 23.5,
      "ml": -130,
      "debut": false,
-     "in": []
+     "salary": 8400.0,
+     "dk_id": "45162956",
+     "dk_name": "Luke Riley",
+     "value": 8.07,
+     "in": [
+      1,
+      2
+     ]
     },
     {
      "id": "f2f140ce7532e327",
@@ -280,6 +349,10 @@
      "pts_loss": 26.3,
      "ml": 110,
      "debut": false,
+     "salary": 7800.0,
+     "dk_id": "45162955",
+     "dk_name": "Gabriel Santos",
+     "value": 7.01,
      "in": []
     },
     {
@@ -307,7 +380,14 @@
      "pts_loss": 28.9,
      "ml": -130,
      "debut": false,
-     "in": []
+     "salary": 8300.0,
+     "dk_id": "45162958",
+     "dk_name": "Mateusz Rebecki",
+     "value": 8.82,
+     "in": [
+      1,
+      2
+     ]
     },
     {
      "id": "48a9a128784d53d1",
@@ -334,6 +414,10 @@
      "pts_loss": 22.5,
      "ml": 110,
      "debut": false,
+     "salary": 7900.0,
+     "dk_id": "45162957",
+     "dk_name": "Elves Brener",
+     "value": 6.49,
      "in": []
     },
     {
@@ -361,6 +445,10 @@
      "pts_loss": 19.5,
      "ml": 114,
      "debut": false,
+     "salary": 7800.0,
+     "dk_id": "45162944",
+     "dk_name": "Bruno Silva",
+     "value": 6.58,
      "in": []
     },
     {
@@ -388,7 +476,13 @@
      "pts_loss": 25.1,
      "ml": -135,
      "debut": false,
-     "in": []
+     "salary": 8400.0,
+     "dk_id": "45162943",
+     "dk_name": "Jafel Filho",
+     "value": 7.88,
+     "in": [
+      1
+     ]
     },
     {
      "id": "480779d7f9a424d3",
@@ -415,6 +509,10 @@
      "pts_loss": 20.1,
      "ml": 260,
      "debut": true,
+     "salary": 7100.0,
+     "dk_id": "45162940",
+     "dk_name": "Mairon Santos",
+     "value": 5.96,
      "in": []
     },
     {
@@ -442,6 +540,10 @@
      "pts_loss": 20.8,
      "ml": -325,
      "debut": true,
+     "salary": 9100.0,
+     "dk_id": "45162939",
+     "dk_name": "Akbar Abdullaev",
+     "value": 7.31,
      "in": []
     },
     {
@@ -452,14 +554,14 @@
      "date": "2026-12-05",
      "event": "UFC Fight Night: Adesanya vs. Magomedov",
      "rounds": 3,
-     "proj": 72.2,
-     "p10": 15.4,
-     "p90": 115.0,
-     "p_win": 0.658,
-     "p_ko": 0.173,
-     "p_sub": 0.136,
-     "p_dec": 0.35,
-     "p_r1": 0.139,
+     "proj": 73.4,
+     "p10": 16.5,
+     "p90": 115.3,
+     "p_win": 0.676,
+     "p_ko": 0.178,
+     "p_sub": 0.139,
+     "p_dec": 0.359,
+     "p_r1": 0.143,
      "mins": 11.1,
      "sig": 40.7,
      "td": 1.35,
@@ -467,9 +569,16 @@
      "kd": 0.29,
      "pts_win": 95.6,
      "pts_loss": 27.1,
-     "ml": -172,
+     "ml": -188,
      "debut": false,
-     "in": []
+     "salary": 8800.0,
+     "dk_id": "45162954",
+     "dk_name": "Abdul Hussein",
+     "value": 8.34,
+     "in": [
+      1,
+      2
+     ]
     },
     {
      "id": "ec3bd30378d63dd1",
@@ -479,23 +588,27 @@
      "date": "2026-12-05",
      "event": "UFC Fight Night: Adesanya vs. Magomedov",
      "rounds": 3,
-     "proj": 45.8,
-     "p10": 6.9,
-     "p90": 99.9,
-     "p_win": 0.342,
-     "p_ko": 0.12,
-     "p_sub": 0.032,
-     "p_dec": 0.19,
-     "p_r1": 0.068,
+     "proj": 44.6,
+     "p10": 6.6,
+     "p90": 98.7,
+     "p_win": 0.324,
+     "p_ko": 0.113,
+     "p_sub": 0.03,
+     "p_dec": 0.18,
+     "p_r1": 0.065,
      "mins": 11.1,
-     "sig": 42.2,
-     "td": 1.04,
+     "sig": 42.1,
+     "td": 1.03,
      "ctrl": 2.0,
      "kd": 0.2,
      "pts_win": 90.2,
      "pts_loss": 22.8,
-     "ml": 134,
+     "ml": 146,
      "debut": false,
+     "salary": 7400.0,
+     "dk_id": "45162953",
+     "dk_name": "Hecher Sosa",
+     "value": 6.03,
      "in": []
     },
     {
@@ -523,6 +636,10 @@
      "pts_loss": 21.8,
      "ml": -185,
      "debut": false,
+     "salary": 8900.0,
+     "dk_id": "45162942",
+     "dk_name": "Magomed Tuchalov",
+     "value": 8.0,
      "in": []
     },
     {
@@ -550,6 +667,10 @@
      "pts_loss": 22.8,
      "ml": 154,
      "debut": false,
+     "salary": 7300.0,
+     "dk_id": "45162941",
+     "dk_name": "Ion Cutelaba",
+     "value": 6.16,
      "in": []
     },
     {
@@ -577,7 +698,13 @@
      "pts_loss": 18.4,
      "ml": -135,
      "debut": true,
-     "in": []
+     "salary": 8300.0,
+     "dk_id": "45162946",
+     "dk_name": "Uran Satybaldiev",
+     "value": 7.34,
+     "in": [
+      2
+     ]
     },
     {
      "id": "057a241e4ba90c4d",
@@ -604,6 +731,10 @@
      "pts_loss": 18.4,
      "ml": 114,
      "debut": true,
+     "salary": 7900.0,
+     "dk_id": "45162945",
+     "dk_name": "Ivan Gnizditskiy",
+     "value": 6.57,
      "in": []
     },
     {
@@ -631,7 +762,13 @@
      "pts_loss": 23.1,
      "ml": -184,
      "debut": false,
-     "in": []
+     "salary": 8600.0,
+     "dk_id": "45162948",
+     "dk_name": "Marco Tulio",
+     "value": 8.49,
+     "in": [
+      2
+     ]
     },
     {
      "id": "285ae0b4a68221f4",
@@ -658,6 +795,10 @@
      "pts_loss": 26.0,
      "ml": 142,
      "debut": false,
+     "salary": 7600.0,
+     "dk_id": "45162947",
+     "dk_name": "JunYong Park",
+     "value": 6.55,
      "in": []
     },
     {
@@ -685,7 +826,13 @@
      "pts_loss": 25.6,
      "ml": -140,
      "debut": false,
-     "in": []
+     "salary": 8500.0,
+     "dk_id": "45162950",
+     "dk_name": "Pavel Andrusca",
+     "value": 8.36,
+     "in": [
+      1
+     ]
     },
     {
      "id": "2bbdbc925f4323ac",
@@ -712,6 +859,10 @@
      "pts_loss": 19.9,
      "ml": 110,
      "debut": false,
+     "salary": 7700.0,
+     "dk_id": "45162949",
+     "dk_name": "Mahammadali Osmanli",
+     "value": 5.77,
      "in": []
     },
     {
@@ -739,6 +890,10 @@
      "pts_loss": 18.5,
      "ml": 118,
      "debut": true,
+     "salary": 7700.0,
+     "dk_id": "45162951",
+     "dk_name": "Modestino Rodrigues",
+     "value": 6.99,
      "in": []
     },
     {
@@ -766,6 +921,10 @@
      "pts_loss": 18.7,
      "ml": -150,
      "debut": true,
+     "salary": 8500.0,
+     "dk_id": "45162952",
+     "dk_name": "Matthieu Duclos",
+     "value": 7.06,
      "in": []
     },
     {
@@ -793,6 +952,10 @@
      "pts_loss": 14.4,
      "ml": 260,
      "debut": false,
+     "salary": null,
+     "dk_id": null,
+     "dk_name": null,
+     "value": null,
      "in": []
     },
     {
@@ -820,6 +983,10 @@
      "pts_loss": 24.2,
      "ml": -360,
      "debut": false,
+     "salary": null,
+     "dk_id": null,
+     "dk_name": null,
+     "value": null,
      "in": []
     }
    ]
