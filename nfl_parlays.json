@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29 20:05",
+ "updated": "2026-11-30 06:53",
  "season": 2026,
  "week": 12,
  "this_week": [
@@ -1796,7 +1796,8 @@
      "dec": 2.21,
      "ph": 0.4638,
      "gm": "LV @ CLE",
-     "card": true
+     "card": true,
+     "act": 1.0
     },
     {
      "pid": "00-0040122",
@@ -1809,7 +1810,8 @@
      "bk": "draftkings",
      "dec": 1.91,
      "ph": 0.5263,
-     "gm": "LV @ CLE"
+     "gm": "LV @ CLE",
+     "act": 66.0
     },
     {
      "pid": "00-0039066",
@@ -1822,7 +1824,8 @@
      "bk": "draftkings",
      "dec": 1.91,
      "ph": 0.5156,
-     "gm": "LV @ CLE"
+     "gm": "LV @ CLE",
+     "act": 73.0
     }
    ],
    "price": null,
@@ -1839,7 +1842,10 @@
    "qualifies": true,
    "posted": "2026-11-29 18:56",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 LV @ CLE: Jack Bech U2.5 rec (card pick) + Ashton Jeanty U30.5 yds + Michael Mayer U27.5 yds \u00b7 Needs +590 before a 33% boost, +524 before 50%. DK est. +643."
   },
   {
@@ -1865,7 +1871,8 @@
      "bk": "williamhill_us",
      "dec": 1.69,
      "ph": 0.5919,
-     "gm": "LV @ CLE"
+     "gm": "LV @ CLE",
+     "act": 5.0
     },
     {
      "pid": "00-0041547",
@@ -1878,7 +1885,8 @@
      "bk": "williamhill_us",
      "dec": 1.88,
      "ph": 0.5273,
-     "gm": "LV @ CLE"
+     "gm": "LV @ CLE",
+     "act": 62.0
     },
     {
      "pid": "00-0040162",
@@ -1891,7 +1899,8 @@
      "bk": "williamhill_us",
      "dec": 1.64,
      "ph": 0.5855,
-     "gm": "LV @ CLE"
+     "gm": "LV @ CLE",
+     "act": 3.0
     },
     {
      "pid": "00-0040162",
@@ -1904,7 +1913,8 @@
      "bk": "williamhill_us",
      "dec": 1.85,
      "ph": 0.5196,
-     "gm": "LV @ CLE"
+     "gm": "LV @ CLE",
+     "act": 20.0
     }
    ],
    "price": null,
@@ -1920,7 +1930,11 @@
    "ev50": 0.2466,
    "posted": "2026-11-29 18:56",
    "stake": 0.0,
-   "result": null,
+   "result": "W",
+   "u1": 3.319,
+   "price_graded": 4.319,
+   "u33": 4.414,
+   "u50": 4.979,
    "txt": "Caesars same-game \u00b7 LV @ CLE: KC Concepcion O3.5 rec + O43.5 yds; Dylan Sampson O2.5 rec + O19.5 yds \u00b7 Needs +303 before a 33% boost, +300 before 50%. Caesars est. +332."
   }
  ],
@@ -6651,6 +6665,170 @@
    "u33": -1.0,
    "u50": -1.0,
    "txt": "Caesars same-game \u00b7 SEA @ SF: Deebo Samuel Sr. O2.5 rec + O21.5 yds; Keenan Allen O2.5 rec + O26.5 yds \u00b7 Needs +352 before a 33% boost, +312 before 50%. Caesars est. +405."
+  },
+  {
+   "season": 2026,
+   "week": 12,
+   "window": "2026_w12_20261130T0120Z",
+   "kind": "sgp",
+   "game_id": "2026_12_LV_CLE",
+   "book": "draftkings",
+   "fill": 2,
+   "day": false,
+   "gm": "LV @ CLE",
+   "legs": [
+    {
+     "pid": "00-0040729",
+     "pk": "Jack Bech",
+     "team": "LV",
+     "game_id": "2026_12_LV_CLE",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 2.5,
+     "bk": "draftkings",
+     "dec": 2.21,
+     "ph": 0.4638,
+     "gm": "LV @ CLE",
+     "card": true,
+     "act": 1.0
+    },
+    {
+     "pid": "00-0040122",
+     "pk": "Ashton Jeanty",
+     "team": "LV",
+     "game_id": "2026_12_LV_CLE",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 30.5,
+     "bk": "draftkings",
+     "dec": 1.91,
+     "ph": 0.5263,
+     "gm": "LV @ CLE",
+     "act": 66.0
+    },
+    {
+     "pid": "00-0039066",
+     "pk": "Michael Mayer",
+     "team": "LV",
+     "game_id": "2026_12_LV_CLE",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 27.5,
+     "bk": "draftkings",
+     "dec": 1.91,
+     "ph": 0.5156,
+     "gm": "LV @ CLE",
+     "act": 73.0
+    }
+   ],
+   "price": null,
+   "est_price": 7.431,
+   "p_joint": 0.1186,
+   "p_indep": 0.1259,
+   "fair": 8.432,
+   "min0": 8.854,
+   "min33": 6.905,
+   "min50": 6.236,
+   "ev0": -0.1188,
+   "ev33": 0.1329,
+   "ev50": 0.2626,
+   "qualifies": true,
+   "posted": "2026-11-29 18:56",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 LV @ CLE: Jack Bech U2.5 rec (card pick) + Ashton Jeanty U30.5 yds + Michael Mayer U27.5 yds \u00b7 Needs +590 before a 33% boost, +524 before 50%. DK est. +643."
+  },
+  {
+   "season": 2026,
+   "week": 12,
+   "window": "2026_w12_20261130T0120Z",
+   "kind": "czr",
+   "game_id": "2026_12_LV_CLE",
+   "book": "williamhill_us",
+   "day": false,
+   "gm": "LV @ CLE",
+   "qualifies": true,
+   "line_src": "DK",
+   "legs": [
+    {
+     "pid": "00-0041547",
+     "pk": "KC Concepcion",
+     "team": "CLE",
+     "game_id": "2026_12_LV_CLE",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 3.5,
+     "bk": "williamhill_us",
+     "dec": 1.69,
+     "ph": 0.5919,
+     "gm": "LV @ CLE",
+     "act": 5.0
+    },
+    {
+     "pid": "00-0041547",
+     "pk": "KC Concepcion",
+     "team": "CLE",
+     "game_id": "2026_12_LV_CLE",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 43.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.5273,
+     "gm": "LV @ CLE",
+     "act": 62.0
+    },
+    {
+     "pid": "00-0040162",
+     "pk": "Dylan Sampson",
+     "team": "CLE",
+     "game_id": "2026_12_LV_CLE",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 1.64,
+     "ph": 0.5855,
+     "gm": "LV @ CLE",
+     "act": 3.0
+    },
+    {
+     "pid": "00-0040162",
+     "pk": "Dylan Sampson",
+     "team": "CLE",
+     "game_id": "2026_12_LV_CLE",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 19.5,
+     "bk": "williamhill_us",
+     "dec": 1.85,
+     "ph": 0.5196,
+     "gm": "LV @ CLE",
+     "act": 20.0
+    }
+   ],
+   "price": null,
+   "est_price": 4.319,
+   "p_joint": 0.2085,
+   "p_indep": 0.0949,
+   "fair": 4.795,
+   "min0": 5.035,
+   "min33": 4.034,
+   "min50": 3.69,
+   "ev0": -0.0994,
+   "ev33": 0.129,
+   "ev50": 0.2466,
+   "posted": "2026-11-29 18:56",
+   "stake": 0.0,
+   "result": "W",
+   "u1": 3.319,
+   "price_graded": 4.319,
+   "u33": 4.414,
+   "u50": 4.979,
+   "txt": "Caesars same-game \u00b7 LV @ CLE: KC Concepcion O3.5 rec + O43.5 yds; Dylan Sampson O2.5 rec + O19.5 yds \u00b7 Needs +303 before a 33% boost, +300 before 50%. Caesars est. +332."
   }
  ],
  "record": {
@@ -6663,20 +6841,20 @@
    "u50": 8.42
   },
   "sgp": {
-   "n": 28,
+   "n": 29,
    "w": 6,
-   "l": 22,
-   "u1": 11.37,
-   "u33": 22.38,
-   "u50": 28.05
+   "l": 23,
+   "u1": 10.37,
+   "u33": 21.38,
+   "u50": 27.05
   },
   "czr": {
-   "n": 27,
-   "w": 0,
+   "n": 28,
+   "w": 1,
    "l": 27,
-   "u1": -27.0,
-   "u33": -27.0,
-   "u50": -27.0
+   "u1": -23.68,
+   "u33": -22.59,
+   "u50": -22.02
   }
  },
  "note": "Optional. Bet only with a 33% or 50% profit boost, at the stated price or better BEFORE the boost. DK same-game: three unders in one game. Caesars same-game: receptions over + yards over on two players, the one combination Caesars under-prices; the lines shown are DraftKings' (a higher Caesars line: skip). Different games: three unders at one book. At another book the same legs, lines and minimum apply. Not part of the card or its record. Results are 1u each at estimated prices unless the real price was recorded."
