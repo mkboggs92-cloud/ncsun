@@ -165,9 +165,9 @@
       </ul></div>
       <div class="panel flat prose"><h3>What to expect</h3><ul>
         <li>Mostly unders. The market prices college totals high, most of all early in the season and in the cold.</li>
-        <li>Moneylines are mostly home teams, often underdogs. About one pick in twenty is a run line.</li>
+        <li>Moneylines are mostly home teams, often underdogs. About one pick in thirty is a run line.</li>
         <li>About one betting day in four loses. The backtest's worst stretch was 5 units.</li>
-        <li>The backtest made 27% a bet. That is a replay, tuned on the seasons it was tested on; plan on something nearer 12% to 18% live, and less if you miss the first price.</li>
+        <li>The backtest made 26% a bet. That is a replay, tuned on the seasons it was tested on; plan on something nearer 12% to 18% live, and less if you miss the first price.</li>
         <li>First-posted lines carry low limits and move. The price you get matters more than anything else on this page.</li>
       </ul></div>
     </div>`,
