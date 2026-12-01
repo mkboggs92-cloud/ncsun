@@ -57,7 +57,7 @@
     const full = `${g.name} · ${dow(r.d)}${r.t ? " " + timeTxt(r.t) + " ET" : ""}${g.dh ? " · " + g.dhTxt : ""}`;
     if (where !== "today") r.ev = full;
     if (where === "record") return r;
-    r.detail = `${r.ev} · ${isTot(x) ? "total runs" : "moneyline"}`;
+    r.detail = `${r.ev} · ${isTot(x) ? "total runs" : x.mk === "Run line" ? "run line" : "moneyline"}`;
     if (r.r && r.act && /^\d+-\d+$/.test(r.act)) { const [a, h] = r.act.split("-"); r.act = `${g.away} ${a}, ${g.home} ${h}` }
     if (!r.r) r.limit = limitTxt(x);
     return r;
@@ -95,7 +95,7 @@
     recordHead: { kicker: "Simulated backtest · 2025 and 2026 · not a live record", label: "2025-2026",
       lede: "The live loop replayed on two seasons of odds history: the first price that clears the bar at DraftKings, FanDuel or Caesars, one bet a game, eight a day at most. Nobody placed these bets. Expect live results below it; the panel underneath says why and by how much." },
     dims: {
-      tier: { n: "Bet type", f: r => r.tier || "–", order: ["Under", "Over", "Home ML", "Away ML"] },
+      tier: { n: "Bet type", f: r => r.tier || "–", order: ["Under", "Over", "Home ML", "Away ML", "Home run line fav", "Home run line dog", "Away run line fav", "Away run line dog"] },
       gp: { n: "Season stage", f: gp, order: ["Games 1-2", "Games 3-9", "Games 10-24", "Games 25+", "–"] },
       edge: { n: "Model EV when posted", f: r => r.e == null ? "–" : r.e < 20 ? "16-20%" : r.e < 25 ? "20-25%" : "25%+", order: ["16-20%", "20-25%", "25%+", "–"] },
       dow: { n: "Day of week", f: r => { const k = dow(r.d); return k === "Fri" || k === "Sat" || k === "Sun" ? k : k ? "Midweek" : "–" }, order: ["Fri", "Sat", "Sun", "Midweek", "–"] },
@@ -120,7 +120,7 @@
         if (f.o != null) c.push(["Still a bet to", am(f.o), isTot(x) ? `at ${r.pick}` : "worst price to take"]);
         if (isTot(x) && f.line != null && f.line !== lineOf(x)) c.push(["Worst line", `${sideWord(x)} ${f.line}`, `at ${am(r.o)} or better`]);
         if (isTot(x) && (x.mt != null || (x.why && x.why[0]))) c.push(["Model total", x.mt != null ? Number(x.mt).toFixed(1) : String(x.why[0].v).split(" ")[0], `runs · line ${lineOf(x)}`]);
-        if (r.p) c.push([isTot(x) ? `${sideWord(x)} chance` : "Win chance", pct0(r.p), r.m != null ? `needs ${pct0(r.m)}` : ""]);
+        if (r.p) c.push([isTot(x) ? `${sideWord(x)} chance` : x.mk === "Run line" ? "Cover chance" : "Win chance", pct0(r.p), r.m != null ? `needs ${pct0(r.m)}` : ""]);
         if (r.evp != null) c.push(["Model EV", `+${Math.round(r.evp)}%`, "bar is 16%", "pos"]);
         return c },
       details: r => { const x = r.raw, s = x.sp, h = [];
@@ -154,20 +154,20 @@
       <div class="panel stop"><h3>Who's pitching</h3><p>A rotation model picks the likely starter (right two times in three, more on weekends) and the game is priced across the three most likely arms. A news check looks for the announced starter before each bet.</p></div>
       <div class="panel stop"><h3>The bullpen</h3><p>How good the relievers are, how many outs they've thrown in the last three days, and whether the two best arms are used up. Sunday and midweek games lean on the pen far more than Friday.</p></div>
       <div class="panel stop"><h3>The setting</h3><p>Park, temperature and wind at first pitch, travel, the game's slot in the series, and the run rule, which now ends one game in seven early. The market barely prices cold weather.</p></div>
-      <div class="panel stop"><h3>The card</h3><p>The game is simulated 4,000 times. A pick posts only when its expected value clears 16% at the first price that qualifies. One bet a game, a total or a moneyline, never both. Eight a day at most.</p></div>
+      <div class="panel stop"><h3>The card</h3><p>The game is simulated 4,000 times. A pick posts only when its expected value clears 16% at the first price that qualifies (20% for a run line). One bet a game: a total, a moneyline or a run line, never two. Eight a day at most.</p></div>
     </div>
     <div class="grid2">
       <div class="panel flat prose"><h3>What it doesn't bet</h3><ul>
         <li>Neutral-site games and the postseason (conference tournaments onward).</li>
-        <li>Moneylines longer than +250.</li>
+        <li>Moneylines and run lines longer than +250.</li>
         <li>A second bet on a game it already has. A doubleheader is two games.</li>
         <li>Any book other than DraftKings, FanDuel and Caesars.</li>
       </ul></div>
       <div class="panel flat prose"><h3>What to expect</h3><ul>
         <li>Mostly unders. The market prices college totals high, most of all early in the season and in the cold.</li>
-        <li>Moneylines are mostly home teams, often underdogs.</li>
-        <li>About one betting day in four loses. The backtest's worst stretch was 10 units.</li>
-        <li>The backtest made 22% a bet. That is a replay, tuned on the seasons it was tested on; plan on something nearer 12% to 18% live, and less if you miss the first price.</li>
+        <li>Moneylines are mostly home teams, often underdogs. About one pick in ten is a run line, usually a home favourite at -1.5 or a dog getting 3.5 or more.</li>
+        <li>About one betting day in four loses. The backtest's worst stretch was 7 units.</li>
+        <li>The backtest made 24% a bet. That is a replay, tuned on the seasons it was tested on; plan on something nearer 12% to 18% live, and less if you miss the first price.</li>
         <li>First-posted lines carry low limits and move. The price you get matters more than anything else on this page.</li>
       </ul></div>
     </div>`,
