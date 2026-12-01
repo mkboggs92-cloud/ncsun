@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30 19:31",
+ "updated": "2026-12-01 06:36",
  "season": 2026,
  "week": 12,
  "this_week": [
@@ -1325,7 +1325,8 @@
      "bk": "draftkings",
      "dec": 1.93,
      "ph": 0.5165,
-     "gm": "NE @ LAC"
+     "gm": "NE @ LAC",
+     "act": 0.0
     },
     {
      "pid": "00-0033090",
@@ -1338,7 +1339,8 @@
      "bk": "draftkings",
      "dec": 1.86,
      "ph": 0.5269,
-     "gm": "NE @ LAC"
+     "gm": "NE @ LAC",
+     "act": 38.0
     }
    ],
    "price": null,
@@ -1355,7 +1357,10 @@
    "qualifies": true,
    "posted": "2026-11-29 14:37",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 NE @ LAC: Rhamondre Stevenson U2.5 rec (card pick) + Efton Chism III U13.5 yds + Hunter Henry U26.5 yds \u00b7 Needs +467 before a 33% boost, +414 before 50%. DK est. +502."
   },
   {
@@ -1960,7 +1965,8 @@
      "dec": 1.89,
      "ph": 0.5548,
      "gm": "CAR @ TB",
-     "card": true
+     "card": true,
+     "act": 5.0
     },
     {
      "pid": "00-0040124",
@@ -1973,7 +1979,8 @@
      "bk": "draftkings",
      "dec": 2.06,
      "ph": 0.4966,
-     "gm": "CAR @ TB"
+     "gm": "CAR @ TB",
+     "act": 6.0
     },
     {
      "pid": "00-0039491",
@@ -1986,7 +1993,8 @@
      "bk": "draftkings",
      "dec": 2.06,
      "ph": 0.501,
-     "gm": "CAR @ TB"
+     "gm": "CAR @ TB",
+     "act": 6.0
     }
    ],
    "price": null,
@@ -2003,7 +2011,10 @@
    "qualifies": true,
    "posted": "2026-11-30 19:31",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 CAR @ TB: Tommy Tremble U21.5 yds (card pick) + Tetairoa McMillan U4.5 rec + Jalen Coker U3.5 rec \u00b7 Needs +532 before a 33% boost, +471 before 50%. DK est. +639."
   },
   {
@@ -2029,7 +2040,8 @@
      "bk": "williamhill_us",
      "dec": 1.76,
      "ph": 0.5925,
-     "gm": "CAR @ TB"
+     "gm": "CAR @ TB",
+     "act": 5.0
     },
     {
      "pid": "00-0033921",
@@ -2042,7 +2054,8 @@
      "bk": "williamhill_us",
      "dec": 1.88,
      "ph": 0.5474,
-     "gm": "CAR @ TB"
+     "gm": "CAR @ TB",
+     "act": 39.0
     },
     {
      "pid": "00-0038129",
@@ -2055,7 +2068,8 @@
      "bk": "williamhill_us",
      "dec": 1.84,
      "ph": 0.5761,
-     "gm": "CAR @ TB"
+     "gm": "CAR @ TB",
+     "act": 5.0
     },
     {
      "pid": "00-0038129",
@@ -2068,7 +2082,8 @@
      "bk": "williamhill_us",
      "dec": 1.87,
      "ph": 0.5507,
-     "gm": "CAR @ TB"
+     "gm": "CAR @ TB",
+     "act": 60.0
     }
    ],
    "price": null,
@@ -2084,7 +2099,11 @@
    "ev50": 0.5795,
    "posted": "2026-11-30 19:31",
    "stake": 0.0,
-   "result": null,
+   "result": "W",
+   "u1": 4.1,
+   "price_graded": 5.1,
+   "u33": 5.453,
+   "u50": 6.15,
    "txt": "Caesars same-game \u00b7 CAR @ TB: Chris Godwin Jr. O2.5 rec + O24.5 yds; Cade Otton O2.5 rec + O23.5 yds \u00b7 Needs +300 before the boost (the boost minimum). Caesars est. +410."
   }
  ],
@@ -6405,6 +6424,81 @@
    "season": 2026,
    "week": 12,
    "window": "2026_w12_20261129T2105Z",
+   "kind": "sgp",
+   "game_id": "2026_12_NE_LAC",
+   "book": "draftkings",
+   "fill": 2,
+   "day": true,
+   "gm": "NE @ LAC",
+   "legs": [
+    {
+     "pid": "00-0036875",
+     "pk": "Rhamondre Stevenson",
+     "team": "NE",
+     "game_id": "2026_12_NE_LAC",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 2.5,
+     "bk": "draftkings",
+     "dec": 1.82,
+     "ph": 0.5682,
+     "gm": "NE @ LAC",
+     "card": true,
+     "act": 4.0
+    },
+    {
+     "pid": "00-0040563",
+     "pk": "Efton Chism III",
+     "team": "NE",
+     "game_id": "2026_12_NE_LAC",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 13.5,
+     "bk": "draftkings",
+     "dec": 1.93,
+     "ph": 0.5165,
+     "gm": "NE @ LAC",
+     "act": 0.0
+    },
+    {
+     "pid": "00-0033090",
+     "pk": "Hunter Henry",
+     "team": "NE",
+     "game_id": "2026_12_NE_LAC",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 26.5,
+     "bk": "draftkings",
+     "dec": 1.86,
+     "ph": 0.5269,
+     "gm": "NE @ LAC",
+     "act": 38.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.022,
+   "p_joint": 0.1457,
+   "p_indep": 0.1546,
+   "fair": 6.863,
+   "min0": 7.207,
+   "min33": 5.667,
+   "min50": 5.138,
+   "ev0": -0.1226,
+   "ev33": 0.1188,
+   "ev50": 0.2432,
+   "qualifies": true,
+   "posted": "2026-11-29 14:37",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 NE @ LAC: Rhamondre Stevenson U2.5 rec (card pick) + Efton Chism III U13.5 yds + Hunter Henry U26.5 yds \u00b7 Needs +467 before a 33% boost, +414 before 50%. DK est. +502."
+  },
+  {
+   "season": 2026,
+   "week": 12,
+   "window": "2026_w12_20261129T2105Z",
    "kind": "czr",
    "game_id": "2026_12_NE_LAC",
    "book": "williamhill_us",
@@ -6979,6 +7073,170 @@
    "u33": 4.414,
    "u50": 4.979,
    "txt": "Caesars same-game \u00b7 LV @ CLE: KC Concepcion O3.5 rec + O43.5 yds; Dylan Sampson O2.5 rec + O19.5 yds \u00b7 Needs +303 before a 33% boost, +300 before 50%. Caesars est. +332."
+  },
+  {
+   "season": 2026,
+   "week": 12,
+   "window": "2026_w12_20261201T0115Z",
+   "kind": "sgp",
+   "game_id": "2026_12_CAR_TB",
+   "book": "draftkings",
+   "fill": 0,
+   "day": false,
+   "gm": "CAR @ TB",
+   "legs": [
+    {
+     "pid": "00-0037005",
+     "pk": "Tommy Tremble",
+     "team": "CAR",
+     "game_id": "2026_12_CAR_TB",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 21.5,
+     "bk": "draftkings",
+     "dec": 1.89,
+     "ph": 0.5548,
+     "gm": "CAR @ TB",
+     "card": true,
+     "act": 5.0
+    },
+    {
+     "pid": "00-0040124",
+     "pk": "Tetairoa McMillan",
+     "team": "CAR",
+     "game_id": "2026_12_CAR_TB",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 4.5,
+     "bk": "draftkings",
+     "dec": 2.06,
+     "ph": 0.4966,
+     "gm": "CAR @ TB",
+     "act": 6.0
+    },
+    {
+     "pid": "00-0039491",
+     "pk": "Jalen Coker",
+     "team": "CAR",
+     "game_id": "2026_12_CAR_TB",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 3.5,
+     "bk": "draftkings",
+     "dec": 2.06,
+     "ph": 0.501,
+     "gm": "CAR @ TB",
+     "act": 6.0
+    }
+   ],
+   "price": null,
+   "est_price": 7.392,
+   "p_joint": 0.1301,
+   "p_indep": 0.138,
+   "fair": 7.687,
+   "min0": 8.072,
+   "min33": 6.317,
+   "min50": 5.714,
+   "ev0": -0.0384,
+   "ev33": 0.236,
+   "ev50": 0.3774,
+   "qualifies": true,
+   "posted": "2026-11-30 19:31",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 CAR @ TB: Tommy Tremble U21.5 yds (card pick) + Tetairoa McMillan U4.5 rec + Jalen Coker U3.5 rec \u00b7 Needs +532 before a 33% boost, +471 before 50%. DK est. +639."
+  },
+  {
+   "season": 2026,
+   "week": 12,
+   "window": "2026_w12_20261201T0115Z",
+   "kind": "czr",
+   "game_id": "2026_12_CAR_TB",
+   "book": "williamhill_us",
+   "day": false,
+   "gm": "CAR @ TB",
+   "qualifies": true,
+   "line_src": "DK",
+   "legs": [
+    {
+     "pid": "00-0033921",
+     "pk": "Chris Godwin Jr.",
+     "team": "TB",
+     "game_id": "2026_12_CAR_TB",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 1.76,
+     "ph": 0.5925,
+     "gm": "CAR @ TB",
+     "act": 5.0
+    },
+    {
+     "pid": "00-0033921",
+     "pk": "Chris Godwin Jr.",
+     "team": "TB",
+     "game_id": "2026_12_CAR_TB",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 24.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.5474,
+     "gm": "CAR @ TB",
+     "act": 39.0
+    },
+    {
+     "pid": "00-0038129",
+     "pk": "Cade Otton",
+     "team": "TB",
+     "game_id": "2026_12_CAR_TB",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 1.84,
+     "ph": 0.5761,
+     "gm": "CAR @ TB",
+     "act": 5.0
+    },
+    {
+     "pid": "00-0038129",
+     "pk": "Cade Otton",
+     "team": "TB",
+     "game_id": "2026_12_CAR_TB",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 23.5,
+     "bk": "williamhill_us",
+     "dec": 1.87,
+     "ph": 0.5507,
+     "gm": "CAR @ TB",
+     "act": 60.0
+    }
+   ],
+   "price": null,
+   "est_price": 5.1,
+   "p_joint": 0.2209,
+   "p_indep": 0.1029,
+   "fair": 4.527,
+   "min0": 4.754,
+   "min33": 3.822,
+   "min50": 3.502,
+   "ev0": 0.1266,
+   "ev33": 0.4255,
+   "ev50": 0.5795,
+   "posted": "2026-11-30 19:31",
+   "stake": 0.0,
+   "result": "W",
+   "u1": 4.1,
+   "price_graded": 5.1,
+   "u33": 5.453,
+   "u50": 6.15,
+   "txt": "Caesars same-game \u00b7 CAR @ TB: Chris Godwin Jr. O2.5 rec + O24.5 yds; Cade Otton O2.5 rec + O23.5 yds \u00b7 Needs +300 before the boost (the boost minimum). Caesars est. +410."
   }
  ],
  "record": {
@@ -6991,20 +7249,20 @@
    "u50": 8.42
   },
   "sgp": {
-   "n": 29,
+   "n": 31,
    "w": 6,
-   "l": 23,
-   "u1": 10.37,
-   "u33": 21.38,
-   "u50": 27.05
+   "l": 25,
+   "u1": 8.37,
+   "u33": 19.38,
+   "u50": 25.05
   },
   "czr": {
-   "n": 28,
-   "w": 1,
+   "n": 29,
+   "w": 2,
    "l": 27,
-   "u1": -23.68,
-   "u33": -22.59,
-   "u50": -22.02
+   "u1": -19.58,
+   "u33": -17.13,
+   "u50": -15.87
   }
  },
  "note": "Optional. Bet only with a 33% or 50% profit boost, at the stated price or better BEFORE the boost. DK same-game: three unders in one game. Caesars same-game: receptions over + yards over on two players, the one combination Caesars under-prices; the lines shown are DraftKings' (a higher Caesars line: skip). Different games: three unders at one book. At another book the same legs, lines and minimum apply. Not part of the card or its record. Results are 1u each at estimated prices unless the real price was recorded."
