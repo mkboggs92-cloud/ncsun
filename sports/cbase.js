@@ -153,8 +153,8 @@
       <div class="panel stop"><h3>Luck-free ratings</h3><p>Every team's offense and pitching, adjusted for opponents and rebuilt each morning. Runs are rated on what a team's hits, walks and strikeouts should have produced, so a lucky inning barely moves it.</p></div>
       <div class="panel stop"><h3>Who's pitching</h3><p>A rotation model picks the likely starter (right two times in three, more on weekends) and the game is priced across the three most likely arms. A news check looks for the announced starter before each bet.</p></div>
       <div class="panel stop"><h3>The bullpen</h3><p>How good the relievers are, how many outs they've thrown in the last three days, and whether the two best arms are used up. Sunday and midweek games lean on the pen far more than Friday.</p></div>
-      <div class="panel stop"><h3>The setting</h3><p>Park, temperature and wind at first pitch, travel, the game's slot in the series, and the run rule, which now ends one game in seven early. The market barely prices cold weather.</p></div>
-      <div class="panel stop"><h3>The card</h3><p>The game is simulated 4,000 times. A pick posts only when its expected value clears 16% at the first price that qualifies (20% for a run line). One bet a game: a total, a moneyline or a run line, never two. Eight a day at most.</p></div>
+      <div class="panel stop"><h3>The setting</h3><p>Park, temperature and wind at first pitch, with each park's own wind profile (blowing in or out), travel, the game's slot in the series, and the run rule, which now ends one game in seven early. The market barely prices cold weather.</p></div>
+      <div class="panel stop"><h3>The card</h3><p>The game is simulated 4,000 times. A pick posts only when its expected value clears 16% at the first price that qualifies (25% for a run line). One bet a game: a total, a moneyline or a run line, never two. Eight a day at most.</p></div>
     </div>
     <div class="grid2">
       <div class="panel flat prose"><h3>What it doesn't bet</h3><ul>
@@ -165,9 +165,9 @@
       </ul></div>
       <div class="panel flat prose"><h3>What to expect</h3><ul>
         <li>Mostly unders. The market prices college totals high, most of all early in the season and in the cold.</li>
-        <li>Moneylines are mostly home teams, often underdogs. About one pick in ten is a run line, usually a home favourite at -1.5 or a dog getting 3.5 or more.</li>
-        <li>About one betting day in four loses. The backtest's worst stretch was 7 units.</li>
-        <li>The backtest made 24% a bet. That is a replay, tuned on the seasons it was tested on; plan on something nearer 12% to 18% live, and less if you miss the first price.</li>
+        <li>Moneylines are mostly home teams, often underdogs. About one pick in twenty is a run line.</li>
+        <li>About one betting day in four loses. The backtest's worst stretch was 5 units.</li>
+        <li>The backtest made 27% a bet. That is a replay, tuned on the seasons it was tested on; plan on something nearer 12% to 18% live, and less if you miss the first price.</li>
         <li>First-posted lines carry low limits and move. The price you get matters more than anything else on this page.</li>
       </ul></div>
     </div>`,
