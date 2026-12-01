@@ -591,7 +591,8 @@
     ufc: ["UFC", "Moneylines from the fight model.", "A week or two before each card, as lines open; checked at 9 AM and 5 PM ET."],
     nfl: ["NFL props", "Receiving props (receptions and yards).", "About 80 minutes before each kickoff, just after inactives. Time-sensitive: prop lines move fast."],
     cfb: ["College football", "Our hand-picked sides and totals. Not a model.", "During the week, when we've settled the card."],
-    mlb: ["MLB", "Moneylines and totals.", "Daily in season, from 2027."] };
+    mlb: ["MLB", "Moneylines and totals.", "Daily in season, from 2027."],
+    cbase: ["College baseball", "Totals and moneylines from the inning-by-inning model.", "As lines post on game days, 10 AM to 7:30 PM ET, mid-February to late May. First-posted lines move: bet them when they arrive."] };
   let getDrawn = false;
   function drawGet() {
     if (getDrawn) return; getDrawn = true;
