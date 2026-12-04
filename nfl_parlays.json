@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 18:53",
+ "updated": "2026-12-04 06:41",
  "season": 2026,
  "week": 13,
  "this_week": [
@@ -26,7 +26,8 @@
      "dec": 1.75,
      "ph": 0.6105,
      "gm": "KC @ LA",
-     "card": true
+     "card": true,
+     "act": 8.0
     },
     {
      "pid": "00-0040890",
@@ -39,7 +40,8 @@
      "bk": "draftkings",
      "dec": 1.88,
      "ph": 0.5496,
-     "gm": "KC @ LA"
+     "gm": "KC @ LA",
+     "act": 15.0
     },
     {
      "pid": "00-0041510",
@@ -52,7 +54,8 @@
      "bk": "draftkings",
      "dec": 2.67,
      "ph": 0.3747,
-     "gm": "KC @ LA"
+     "gm": "KC @ LA",
+     "act": 1.0
     }
    ],
    "price": null,
@@ -69,7 +72,10 @@
    "qualifies": true,
    "posted": "2026-12-03 18:53",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 KC @ LA: Josh Downs U3.5 rec (card pick) + Cyrus Allen U12.5 yds + Max Klare U0.5 rec \u00b7 Needs +540 before a 33% boost, +479 before 50%. DK est. +710."
   },
   {
@@ -95,7 +101,8 @@
      "bk": "williamhill_us",
      "dec": 1.62,
      "ph": 0.6092,
-     "gm": "KC @ LA"
+     "gm": "KC @ LA",
+     "act": 3.0
     },
     {
      "pid": "00-0039894",
@@ -108,7 +115,8 @@
      "bk": "williamhill_us",
      "dec": 1.9,
      "ph": 0.5357,
-     "gm": "KC @ LA"
+     "gm": "KC @ LA",
+     "act": 55.0
     },
     {
      "pid": "00-0036244",
@@ -121,7 +129,8 @@
      "bk": "williamhill_us",
      "dec": 1.76,
      "ph": 0.5632,
-     "gm": "KC @ LA"
+     "gm": "KC @ LA",
+     "act": 4.0
     },
     {
      "pid": "00-0036244",
@@ -134,7 +143,8 @@
      "bk": "williamhill_us",
      "dec": 1.93,
      "ph": 0.5128,
-     "gm": "KC @ LA"
+     "gm": "KC @ LA",
+     "act": 29.0
     }
    ],
    "price": null,
@@ -150,7 +160,11 @@
    "ev50": 0.3558,
    "posted": "2026-12-03 18:53",
    "stake": 0.0,
-   "result": null,
+   "result": "W",
+   "u1": 3.684,
+   "price_graded": 4.684,
+   "u33": 4.9,
+   "u50": 5.526,
    "txt": "Caesars same-game \u00b7 KC @ LA: Xavier Worthy O1.5 rec + O17.5 yds; Colby Parkinson O2.5 rec + O20.5 yds \u00b7 Needs +305 before a 33% boost, +300 before 50%. Caesars est. +368."
   }
  ],
@@ -5284,6 +5298,170 @@
    "u33": 5.453,
    "u50": 6.15,
    "txt": "Caesars same-game \u00b7 CAR @ TB: Chris Godwin Jr. O2.5 rec + O24.5 yds; Cade Otton O2.5 rec + O23.5 yds \u00b7 Needs +300 before the boost (the boost minimum). Caesars est. +410."
+  },
+  {
+   "season": 2026,
+   "week": 13,
+   "window": "2026_w13_20261204T0115Z",
+   "kind": "sgp",
+   "game_id": "2026_13_KC_LA",
+   "book": "draftkings",
+   "fill": 0,
+   "day": false,
+   "gm": "KC @ LA",
+   "legs": [
+    {
+     "pid": "00-0038997",
+     "pk": "Josh Downs",
+     "team": "KC",
+     "game_id": "2026_13_KC_LA",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 3.5,
+     "bk": "draftkings",
+     "dec": 1.75,
+     "ph": 0.6105,
+     "gm": "KC @ LA",
+     "card": true,
+     "act": 8.0
+    },
+    {
+     "pid": "00-0040890",
+     "pk": "Cyrus Allen",
+     "team": "KC",
+     "game_id": "2026_13_KC_LA",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 12.5,
+     "bk": "draftkings",
+     "dec": 1.88,
+     "ph": 0.5496,
+     "gm": "KC @ LA",
+     "act": 15.0
+    },
+    {
+     "pid": "00-0041510",
+     "pk": "Max Klare",
+     "team": "LA",
+     "game_id": "2026_13_KC_LA",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 0.5,
+     "bk": "draftkings",
+     "dec": 2.67,
+     "ph": 0.3747,
+     "gm": "KC @ LA",
+     "act": 1.0
+    }
+   ],
+   "price": null,
+   "est_price": 8.096,
+   "p_joint": 0.1283,
+   "p_indep": 0.1257,
+   "fair": 7.793,
+   "min0": 8.183,
+   "min33": 6.4,
+   "min50": 5.788,
+   "ev0": 0.0389,
+   "ev33": 0.3394,
+   "ev50": 0.4942,
+   "qualifies": true,
+   "posted": "2026-12-03 18:53",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 KC @ LA: Josh Downs U3.5 rec (card pick) + Cyrus Allen U12.5 yds + Max Klare U0.5 rec \u00b7 Needs +540 before a 33% boost, +479 before 50%. DK est. +710."
+  },
+  {
+   "season": 2026,
+   "week": 13,
+   "window": "2026_w13_20261204T0115Z",
+   "kind": "czr",
+   "game_id": "2026_13_KC_LA",
+   "book": "williamhill_us",
+   "day": false,
+   "gm": "KC @ LA",
+   "qualifies": true,
+   "line_src": "DK",
+   "legs": [
+    {
+     "pid": "00-0039894",
+     "pk": "Xavier Worthy",
+     "team": "KC",
+     "game_id": "2026_13_KC_LA",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 1.5,
+     "bk": "williamhill_us",
+     "dec": 1.62,
+     "ph": 0.6092,
+     "gm": "KC @ LA",
+     "act": 3.0
+    },
+    {
+     "pid": "00-0039894",
+     "pk": "Xavier Worthy",
+     "team": "KC",
+     "game_id": "2026_13_KC_LA",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 17.5,
+     "bk": "williamhill_us",
+     "dec": 1.9,
+     "ph": 0.5357,
+     "gm": "KC @ LA",
+     "act": 55.0
+    },
+    {
+     "pid": "00-0036244",
+     "pk": "Colby Parkinson",
+     "team": "LA",
+     "game_id": "2026_13_KC_LA",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 1.76,
+     "ph": 0.5632,
+     "gm": "KC @ LA",
+     "act": 4.0
+    },
+    {
+     "pid": "00-0036244",
+     "pk": "Colby Parkinson",
+     "team": "LA",
+     "game_id": "2026_13_KC_LA",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 20.5,
+     "bk": "williamhill_us",
+     "dec": 1.93,
+     "ph": 0.5128,
+     "gm": "KC @ LA",
+     "act": 29.0
+    }
+   ],
+   "price": null,
+   "est_price": 4.684,
+   "p_joint": 0.2078,
+   "p_indep": 0.0943,
+   "fair": 4.813,
+   "min0": 5.054,
+   "min33": 4.048,
+   "min50": 3.703,
+   "ev0": -0.0269,
+   "ev33": 0.2257,
+   "ev50": 0.3558,
+   "posted": "2026-12-03 18:53",
+   "stake": 0.0,
+   "result": "W",
+   "u1": 3.684,
+   "price_graded": 4.684,
+   "u33": 4.9,
+   "u50": 5.526,
+   "txt": "Caesars same-game \u00b7 KC @ LA: Xavier Worthy O1.5 rec + O17.5 yds; Colby Parkinson O2.5 rec + O20.5 yds \u00b7 Needs +305 before a 33% boost, +300 before 50%. Caesars est. +368."
   }
  ],
  "record": {
@@ -5296,20 +5474,20 @@
    "u50": 8.42
   },
   "sgp": {
-   "n": 31,
+   "n": 32,
    "w": 6,
-   "l": 25,
-   "u1": 8.37,
-   "u33": 19.38,
-   "u50": 25.05
+   "l": 26,
+   "u1": 7.37,
+   "u33": 18.38,
+   "u50": 24.05
   },
   "czr": {
-   "n": 29,
-   "w": 2,
+   "n": 30,
+   "w": 3,
    "l": 27,
-   "u1": -19.58,
-   "u33": -17.13,
-   "u50": -15.87
+   "u1": -15.9,
+   "u33": -12.23,
+   "u50": -10.34
   }
  },
  "note": "Optional. Bet only with a 33% or 50% profit boost, at the stated price or better BEFORE the boost. DK same-game: three unders in one game. Caesars same-game: receptions over + yards over on two players, the one combination Caesars under-prices; the lines shown are DraftKings' (a higher Caesars line: skip). Different games: three unders at one book. At another book the same legs, lines and minimum apply. Not part of the card or its record. Results are 1u each at estimated prices unless the real price was recorded."
