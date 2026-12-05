@@ -3,41 +3,41 @@
   "ok": true,
   "at": "2026-11-30 06:17",
   "note": "",
-  "age_h": 122.7,
+  "age_h": 128.1,
   "stale": false
  },
- "updated": "2026-12-05 09:01",
+ "updated": "2026-12-05 14:24",
  "train": {
   "ok": true,
   "at": "2026-11-30 06:34",
   "note": "",
-  "age_h": 122.5,
+  "age_h": 127.8,
   "stale": false
  },
  "predict": {
   "ok": true,
-  "at": "2026-12-05 09:00",
+  "at": "2026-12-05 14:23",
   "note": "",
   "age_h": 0.0,
   "stale": false
  },
  "lock": {
   "ok": true,
-  "at": "2026-12-05 09:00",
+  "at": "2026-12-05 14:23",
   "note": "",
   "age_h": 0.0,
   "stale": false
  },
  "grade_export": {
   "ok": true,
-  "at": "2026-12-04 17:01",
+  "at": "2026-12-05 09:01",
   "note": "",
-  "age_h": 16.0,
+  "age_h": 5.4,
   "stale": true
  },
  "results": {
   "ok": false,
-  "at": "2026-12-05 09:00",
+  "at": "2026-12-05 14:22",
   "note": "RuntimeError: failed to fetch http://ufcstats.com/statistics/events/completed?page=all",
   "age_h": 0.0,
   "stale": false
@@ -46,39 +46,39 @@
   "ok": true,
   "at": "2026-11-30 06:58",
   "note": "",
-  "age_h": 122.1,
+  "age_h": 127.4,
   "stale": false
  },
  "grade": {
   "ok": true,
-  "at": "2026-12-05 09:01",
+  "at": "2026-12-05 14:23",
   "note": "",
   "age_h": 0.0,
   "stale": false
  },
  "health": {
   "ok": false,
-  "at": "2026-12-05 09:01",
-  "note": "ufcstats_card_fresh: upcoming.csv is 216 h old (predict fell back to it); card_match: 79% of BFO fights on the UFCStats card; names_matched: 2 unmatched fighters; sherdog_records: 3 card fighter(s) without a Sherdog record: ['Anvarbek Daniyalbekov', 'Chris Ewert', 'Mahammadali Osmanli']"
+  "at": "2026-12-05 14:24",
+  "note": "ufcstats_card_fresh: upcoming.csv is 221 h old (predict fell back to it); card_match: 79% of BFO fights on the UFCStats card; names_matched: 2 unmatched fighters; sherdog_records: 3 card fighter(s) without a Sherdog record: ['Anvarbek Daniyalbekov', 'Chris Ewert', 'Mahammadali Osmanli']"
  },
  "publish": {
   "ok": true,
-  "at": "2026-12-04 17:01",
+  "at": "2026-12-05 09:01",
   "note": "",
-  "age_h": 16.0,
+  "age_h": 5.4,
   "stale": true
  },
  "regime": {
   "ok": true,
-  "at": "2026-12-05 09:00",
+  "at": "2026-12-05 14:22",
   "note": "",
   "age_h": 0.0,
   "stale": false
  },
  "pickcheck": {
   "ok": true,
-  "at": "2026-12-05 09:00",
-  "note": "$0.44 of $20 this month",
+  "at": "2026-12-05 14:23",
+  "note": "$0.64 of $20 this month",
   "age_h": 0.0,
   "stale": false
  },
@@ -86,12 +86,12 @@
   "ok": true,
   "at": "2026-11-30 06:58",
   "note": "",
-  "age_h": 122.1,
+  "age_h": 127.4,
   "stale": false
  },
  "reports": {
   "ok": true,
-  "at": "2026-12-05 09:00",
+  "at": "2026-12-05 14:23",
   "note": "",
   "age_h": 0.0,
   "stale": false
@@ -100,21 +100,21 @@
   "ok": true,
   "at": "2026-11-30 06:59",
   "note": "4895 openers 2021-2026 (shadow only)",
-  "age_h": 122.0,
+  "age_h": 127.4,
   "stale": false
  },
  "closeline_shadow": {
   "ok": true,
-  "at": "2026-12-05 09:01",
-  "note": "96 quotes scored, 0 C3>=2%, 0 production; C3 picks 7 (4 graded), CLV-units vs production -0.07 (shadow only)",
+  "at": "2026-12-05 14:23",
+  "note": "106 quotes scored, 0 C3>=2%, 2 production; C3 picks 7 (4 graded), CLV-units vs production -0.07 (shadow only)",
   "age_h": 0.0,
   "stale": false
  },
  "snapshot": {
   "ok": true,
-  "at": "2026-12-05 07:00",
-  "note": "dk_splits 28 rows, bfo_prices 2888 rows, oddsapi 80 rows",
-  "age_h": 2.0,
+  "at": "2026-12-05 13:00",
+  "note": "dk_splits 12 rows, bfo_prices 2902 rows, oddsapi 108 rows",
+  "age_h": 1.4,
   "stale": false
  }
 }
