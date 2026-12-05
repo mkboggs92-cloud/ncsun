@@ -13,6 +13,10 @@
   const ML_CAP = 2;         // moneylines per event (live.py cap_for("ML")); props are paper only since 2026-11-09
   // worst price that still qualifies: moneylines need EV p*d - 1 >= 5% (rule since Oct 19); props a 5-pt edge
   const minPrice = (p, bar = 0.05, ml = true) => ml ? fair(p / 1.05) : fair(p - bar);   // American odds
+  // region tier (Dec 5): the rule is model prob >= the book's de-vigged price, so the worst price still a bet is about the
+  // model's fair price less a typical moneyline margin (~4.5%)
+  const isRegion = r => r && r.ang === "region";
+  const worstOf = r => !r.p ? null : isRegion(r) ? fair(Math.min(0.985, r.p * 1.045)) : minPrice(r.p, barOf(r), !isProp(r));
   const MON = U.MON;
   const LIGHT = ["flyweight", "bantamweight", "featherweight", "women's strawweight", "women's flyweight", "women's bantamweight", "women's featherweight"];
   const pts = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
@@ -25,16 +29,16 @@
   let sideOf = new Map();   // "date|fighter" -> that fighter's side on the card (prices at the three books)
   function booksNow(r) {
     const side = sideOf.get(r.d + "|" + r.pk); if (!side || isProp(r)) return null;
-    const worst = r.p ? minPrice(r.p, barOf(r), !isProp(r)) : null, wd = toDec(worst);
+    const worst = worstOf(r), wd = toDec(worst);
     const cells = BK3.map(([k, f]) => { const o = side[f]; const ok = o != null && (wd == null || toDec(o) >= wd - 1e-9); return { k, o, ok } });
     const live = cells.filter(c => c.o != null), good = live.filter(c => c.ok).sort((a, b) => toDec(b.o) - toDec(a.o));
     return { cells, best: good[0] || null, gone: live.length > 0 && !good.length, worst };
   }
   function toRec(r, paper) {
-    const t = tierOf(r), worst = r.p ? minPrice(r.p, barOf(r), !isProp(r)) : null, bn = paper || r.r ? null : booksNow(r);
+    const t = tierOf(r), worst = worstOf(r), bn = paper || r.r ? null : booksNow(r);
     const gone = !!(bn && bn.gone);
     let extra = ""; if (bn && bn.best && bn.best.k !== r.bk && toDec(bn.best.o) > toDec(r.o) + 1e-9) extra = `Best now <b>${esc(BOOK[bn.best.k])} ${am(bn.best.o)}</b>`;
-    return { d: r.d, ev: r.ev || "UFC", pick: r.lab || r.pk, detail: `${isProp(r) ? esc(r.op) : "vs " + esc(r.op)}${r.div ? " · " + esc(cap(r.div)) : ""}`, mk: MK[r.mk || "ML"] || r.mk, tier: TIER[t] || t,
+    return { d: r.d, ev: r.ev || "UFC", pick: r.lab || r.pk, detail: `${isProp(r) ? esc(r.op) : "vs " + esc(r.op)}${r.div ? " · " + esc(cap(r.div)) : ""}`, mk: MK[r.mk || "ML"] || r.mk, tier: isRegion(r) ? "Moneyline · region rule" : (TIER[t] || t),
       o: r.o, bk: BOOK[r.bk] || r.bk, stake: r.su || 1, p: r.p, m: r.m, e: r.e, r: r.r || null, pl: r.r ? (r.u || 0) : null, act: r.mth ? `${r.mth}${r.rnd ? " R" + r.rnd : ""}` : null, clv: isProp(r) ? null : r.clv ?? null,   // CLV on moneylines only (prop CLV starts ~-10% from the vig)
       posted: r.posted || null, paper: !!paper, id: paper ? ["ufc", "paper", r.d, r.lab || r.pk, r.mk, r.bk].join("|") : undefined, limit: gone ? `Price moved past ${am(bn.worst)} everywhere · pick stands at ${am(r.o)}` : worst != null ? `Take ${am(worst)} or better` : null, limitGone: gone, worst, extra, raw: r, cl: closeOf(r) };
   }
@@ -173,7 +177,7 @@
   const isGraded = r => r.r === "W" || r.r === "L";
   const bydate = (a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0;
   // paper prop tiers (Nov 9 audit #3: the rule's one prop per fight is logged as PAPER_<tier>; debut fights get _DEBUT)
-  const TT = { PAPER_GTD: "Goes the distance", PAPER_DEC_A: "Decision · KO fade", PAPER_DEC_B: "Decision" };
+  const TT = { PAPER_GTD: "Goes the distance", PAPER_DEC_A: "Decision · KO fade", PAPER_DEC_B: "Decision", PAPER_REG_DEC: "Decision · region angle" };
   const ttOf = t => { t = String(t || ""); const d = t.endsWith("_DEBUT"), b = d ? t.slice(0, -6) : t; return TT[b] ? TT[b] + (d ? " · debut" : "") : null };
   const paperTier = r => (r.tier && String(r.tier).startsWith("PAPER_") && r.tier !== "PAPER" ? r.tier : r.mk === "GTD" ? "PAPER_GTD" : tierOf(r));
   // status pill in the engine's .tag style: g = fine / too early, a = review, r = pause (or "rule fires"), n = collecting
@@ -360,7 +364,7 @@
     kicker: "UFC · moneylines and props", h1: "Fight <em>night</em>",
     lede: "Moneylines only, 1 unit each; props are tracked on paper (not bet) since Nov 9. Take the listed price or better, the same half-day it posts. Posted picks stand and are graded at the price they locked.",
     defaultTime: "18:00", durationH: 7, seasonLabel: "2026",
-    groupings: ["event", "tier", "book"], defaultGroup: "event", groupName: "By card", tierOrder: ["Moneyline", "Decision · KO fade", "Decision", "Goes the distance"],
+    groupings: ["event", "tier", "book"], defaultGroup: "event", groupName: "By card", tierOrder: ["Moneyline", "Moneyline · region rule", "Decision · KO fade", "Decision", "Goes the distance"],
     minN: 50, defaultDim: "tier", searchHint: "Search a fighter",
     clv: { fmt: c => c == null ? "–" : (c > 0 ? "+" : "") + (c * 100).toFixed(1) + "%", label: "moneylines, avg vs close", title: "Average fair closing probability times price taken, minus 1" },
     car: '<circle cx="-12" cy="-19" r="5.5" fill="#F4DDB8" stroke="var(--ink)" stroke-width="1.6"/><path d="M-17 -21 Q-12 -24 -7 -21" fill="none" stroke="var(--coral)" stroke-width="1.6"/>',
@@ -373,7 +377,7 @@
       extra: `<div id="ufc-btsum-slot"></div><div class="panel flat prose" style="margin-top:12px"><h3>What to expect live</h3><p>This backtest is not an expectation. Every qualifying moneyline (330 bets before the 2-per-card cap) returned +21.8%, but measured against the closing line the same bets were worth about <b>+2.6%</b>: they won 76% of the time where the close said 66%, about 4 standard errors of luck. Most of the units came from 88 bets priced +100 or longer, and about half from a red-corner term in the model's calibration. Honest expectation: <b>about +3% to +5% per moneyline bet</b>. Props showed no edge live (every prop with a closing line got a worse price than the close), so they are paper only until a paper tier beats its book's close (CLV of 0 or better) and the closing line's outcome log loss over 250 graded picks. At about 75 moneylines a year, even a real 3% edge loses money in roughly 35-40% of seasons, so judge the live record by closing-line value, not units.</p></div>` },
     dims: {
       mk: { n: "Market", f: r => MK[r.mk || "ML"] || r.mk, order: ["Moneyline", "Wins by decision", "Goes the distance", "Over 2.5 rounds"] },
-      tier: { n: "Bet type", f: r => TIER[tierOf(r)] || tierOf(r), order: ["Moneyline", "Decision · KO fade", "Decision", "Goes the distance"] },
+      tier: { n: "Bet type", f: r => isRegion(r) ? "Moneyline · region rule" : (TIER[tierOf(r)] || tierOf(r)), order: ["Moneyline", "Moneyline · region rule", "Decision · KO fade", "Decision", "Goes the distance"] },
       season: { n: "Season", f: r => r.d.slice(0, 4) },
       side: { n: "Favorite / dog", f: r => r.dec < 2 ? "Favorite" : "Underdog", order: ["Favorite", "Underdog"] },
       price: { n: "Price", f: r => r.o <= -300 ? "-300 or shorter" : r.o <= -200 ? "-299 to -200" : r.o <= -140 ? "-199 to -140" : r.o < 100 ? "-139 to -101" : r.o <= 150 ? "+100 to +150" : r.o <= 400 ? "+151 to +400" : "+401 or longer", order: ["-300 or shorter", "-299 to -200", "-199 to -140", "-139 to -101", "+100 to +150", "+151 to +400", "+401 or longer"] },
@@ -390,7 +394,7 @@
     },
     filters: ["tier", "season", "side", "price", "edge", "gender", "weight", "rounds", "exp", "ending", "book"],
     badge: r => r.paper ? `<span class="tbadge paper">Paper · ${esc(r.tier)}</span>` : `<span class="tbadge ${BADGE[tierOf(r.raw)] || ""}">${esc(r.tier)}</span>`,
-    cells: r => [["Bet at", am(r.o), r.bk], ["Fair", r.p ? am(fair(r.p)) : "–", r.p ? pct0(r.p) + " to win" : "not priced"], ["Edge", r.e != null ? (r.e > 0 ? "+" : "") + r.e.toFixed(1) : "–", r.e != null && r.raw.dec ? `pts over ${pct0(1 / r.raw.dec)}` : "", (r.e || 0) > 0 ? "pos" : ""], ["Market", r.m != null ? am(fair(r.m)) : "–", r.m != null ? pct0(r.m) + " fair" : "no fair line"], ["Worst price", r.worst != null ? am(r.worst) : "–", "still a bet"]],
+    cells: r => [["Bet at", am(r.o), r.bk], ["Fair", r.p ? am(fair(r.p)) : "–", r.p ? pct0(r.p) + " to win" : "not priced"], ["Edge", r.e != null ? (r.e > 0 ? "+" : "") + r.e.toFixed(1) : "–", r.e != null && isRegion(r.raw) ? "pts over the book's fair price" : r.e != null && r.raw.dec ? `pts over ${pct0(1 / r.raw.dec)}` : "", (r.e || 0) > 0 ? "pos" : ""], ["Market", r.m != null ? am(fair(r.m)) : "–", r.m != null ? pct0(r.m) + " fair" : "no fair line"], ["Worst price", r.worst != null ? am(r.worst) : "–", "still a bet"]],
     details: r => { const bn = r.r || r.paper ? null : booksNow(r.raw); let h = r.raw.pub ? `<p class="pubsplit">${pubTxt(r.raw.pub, true)}</p>` : "";
       if (bn) h += `<div class="booksnow"><span class="subh">Prices at the last run</span><div class="bk3">${bn.cells.map(c => `<div class="${c.o == null ? "" : c.ok ? "ok" : "past"}${BOOK[c.k] === r.bk ? " mine" : ""}"><small>${esc(BOOK[c.k])}</small><b>${am(c.o)}</b><span>${c.o == null ? "no line" : c.ok ? "still a bet" : "past worst"}${BOOK[c.k] === r.bk ? " · posted here" : ""}</span></div>`).join("")}</div></div>`;
       return h },
@@ -459,7 +463,7 @@
       <div class="panel stop"><h3>Ratings</h3><p>Our own Bradley-Terry rating, solved over the whole web of who beat whom and refit monthly, plus FightMatrix's three rating systems and division rank going into each fight. Taking FightMatrix, the graph rating and the Sherdog records out together cuts the moneyline backtest from 330 bets and +72 units to 232 bets and +13. Measured against the closing line, though, none of them adds anything the close doesn't already know.</p></div>
       <div class="panel stop"><h3>Two models</h3><p>A win model (LightGBM plus logistic regression on about 85 inputs, calibrated on earlier years) and a prop model that reads how each fighter wins and loses: KO, submission and decision rates over his whole career, how fast, how recently, durability, striking, age and reach. Every fight is fed both ways, so the corner never matters. Only the win model's picks are staked.</p></div>
       <div class="panel stop"><h3>Market blend</h3><p>Neither model is bet raw. Each is blended with the book's own price, with weights fit on earlier years for that book and how long the line has been up. The model earns weight only where it beats the market on its own.</p></div>
-      <div class="panel stop"><h3>The card</h3><p>Moneylines need at least 5% expected value at +400 or shorter (10% if first qualifying inside 72 hours), with two or more books pricing the fight and no debutants. At most 2 moneylines per event, 1 unit each. Props are paper only since Nov 9: every prop with a closing line got a worse price than the close.</p></div>
+      <div class="panel stop"><h3>The card</h3><p>Moneylines need at least 5% expected value at +400 or shorter (10% if first qualifying inside 72 hours), with two or more books pricing the fight and no debutants. At most 2 moneylines per event, 1 unit each. A second way in since Dec 5 (region rule): a fighter from a former-Soviet country against an opponent who is not, priced as a 60%+ favourite, when the model rates him at least as high as the book's fair price, more than 72 hours out; same books, caps and experience rule, tracked separately. Props are paper only since Nov 9: every prop with a closing line got a worse price than the close.</p></div>
       <div class="panel stop"><h3>Posted picks stand</h3><p>Picks lock the first time they qualify, at FanDuel, DraftKings or Caesars, whichever pays best. Once posted they are graded at that price even if the line or the model moves. Only a cancelled fight or a replacement opponent withdraws one.</p></div>
     </div>
     <div class="grid2">
@@ -519,7 +523,7 @@
       <div class="panel eq"><h3>07 · Decision rule and card</h3>
         ${M(`<msub><mtext>bet</mtext><mtext>ML</mtext></msub><mo>⇔</mo><mi>p</mi><mi>d</mi><mo>−</mo><mn>1</mn><mo>≥</mo><mn>.05</mn><mo>,</mo><mspace width=".4em"/><mi>d</mi><mo>≤</mo><mn>5</mn>`)}
         ${M(`<msub><mtext>paper</mtext><mtext>prop</mtext></msub><mo>⇔</mo><mi>p</mi><mo>−</mo><mfrac><mn>1</mn><mi>d</mi></mfrac><mo>≥</mo><mn>.05</mn><mo>,</mo><mspace width=".4em"/><mi>d</mi><mo>≤</mo><mn>11</mn>`)}
-        <p class="note">Moneylines need expected value p·d − 1 of at least 5% (10% if a pick first qualifies inside 72 hours), d ≤ 5 (+400), at least two books pricing the fight, and no debutants; at most 2 moneylines per event, 1 unit each. Props need a 5-point edge over the price at d ≤ 11 (+1000), one per fight (goes the distance first, then the best EV), and are paper only since Nov 9: a prop type is staked again only after at least 250 graded paper picks show same-book CLV ≥ 0 and outcome log loss no worse than the closing fair line. Picks lock the first time they qualify and stand; earlier locks count toward the caps.</p></div>
+        <p class="note">Moneylines need expected value p·d − 1 of at least 5% (10% if a pick first qualifies inside 72 hours), d ≤ 5 (+400), at least two books pricing the fight, and no debutants; at most 2 moneylines per event, 1 unit each. Region rule (Dec 5): a former-Soviet-country fighter vs an opponent who is not, book fair price ≥ 60%, model probability ≥ the book's fair price, more than 72 hours out; it qualifies without the 5% bar and is labelled on the pick. Props need a 5-point edge over the price at d ≤ 11 (+1000), one per fight (goes the distance first, then the best EV), and are paper only since Nov 9: a prop type is staked again only after at least 250 graded paper picks show same-book CLV ≥ 0 and outcome log loss no worse than the closing fair line. Picks lock the first time they qualify and stand; earlier locks count toward the caps.</p></div>
 
       <div class="panel eq"><h3>08 · Staking, grading and CLV</h3>
         <p>Profit per unit at decimal price <i>d</i>, and closing-line value with the de-vigged closing probability <i>c</i>:</p>
