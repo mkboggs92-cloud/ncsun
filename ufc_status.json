@@ -6,7 +6,7 @@
   "age_h": 146.4,
   "stale": false
  },
- "updated": "2026-12-06 08:38",
+ "updated": "2026-12-06 08:41",
  "train": {
   "ok": true,
   "at": "2026-11-30 06:34",
@@ -18,21 +18,21 @@
   "ok": true,
   "at": "2026-12-06 08:37",
   "note": "",
-  "age_h": 0.0,
-  "stale": false
+  "age_h": 0.1,
+  "stale": true
  },
  "lock": {
   "ok": true,
   "at": "2026-12-06 08:37",
   "note": "",
-  "age_h": 0.0,
-  "stale": false
+  "age_h": 0.1,
+  "stale": true
  },
  "grade_export": {
   "ok": true,
-  "at": "2026-12-05 17:07",
+  "at": "2026-12-06 08:38",
   "note": "",
-  "age_h": 15.5,
+  "age_h": 0.1,
   "stale": true
  },
  "results": {
@@ -40,7 +40,7 @@
   "at": "2026-12-06 08:34",
   "note": "",
   "age_h": 0.1,
-  "stale": false
+  "stale": true
  },
  "props_train": {
   "ok": true,
@@ -51,36 +51,36 @@
  },
  "grade": {
   "ok": true,
-  "at": "2026-12-06 08:38",
+  "at": "2026-12-06 08:40",
   "note": "",
   "age_h": 0.0,
   "stale": false
  },
  "health": {
-  "ok": false,
-  "at": "2026-12-06 08:38",
-  "note": "win_inputs_missing: NaN rate live - train > 20 pts: ['d_fm_elo', 'd_fm_emod', 'd_fm_glicko']"
+  "ok": true,
+  "at": "2026-12-06 08:41",
+  "note": ""
  },
  "publish": {
   "ok": true,
-  "at": "2026-12-05 17:07",
+  "at": "2026-12-06 08:38",
   "note": "",
-  "age_h": 15.5,
+  "age_h": 0.1,
   "stale": true
  },
  "regime": {
   "ok": true,
   "at": "2026-12-06 08:36",
   "note": "",
-  "age_h": 0.0,
-  "stale": false
+  "age_h": 0.1,
+  "stale": true
  },
  "pickcheck": {
   "ok": true,
   "at": "2026-12-06 08:37",
   "note": "$0.64 of $20 this month",
-  "age_h": 0.0,
-  "stale": false
+  "age_h": 0.1,
+  "stale": true
  },
  "props_v2": {
   "ok": true,
@@ -93,8 +93,8 @@
   "ok": true,
   "at": "2026-12-06 08:37",
   "note": "",
-  "age_h": 0.0,
-  "stale": false
+  "age_h": 0.1,
+  "stale": true
  },
  "closeline_fit": {
   "ok": true,
@@ -107,14 +107,14 @@
   "ok": true,
   "at": "2026-12-06 08:37",
   "note": "56 quotes scored, 0 C3>=2%, 3 production; C3 picks 7 (7 graded), CLV-units vs production +0.10 (shadow only)",
-  "age_h": 0.0,
-  "stale": false
+  "age_h": 0.1,
+  "stale": true
  },
  "snapshot": {
   "ok": true,
   "at": "2026-12-05 20:00",
   "note": "dk_splits 0 rows, bfo_prices 2914 rows, oddsapi 81 rows",
-  "age_h": 12.6,
+  "age_h": 12.7,
   "stale": false
  }
 }
