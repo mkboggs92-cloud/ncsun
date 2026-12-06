@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 08:37",
+ "updated": "2026-12-06 09:00",
  "scoring": "DraftKings MMA classic",
  "rules": [
   [
@@ -197,7 +197,7 @@
      "kd": 0.22,
      "pts_win": 89.8,
      "pts_loss": 26.6,
-     "ml": -205,
+     "ml": -230,
      "debut": false,
      "in": []
     },
@@ -224,7 +224,7 @@
      "kd": 0.19,
      "pts_win": 81.9,
      "pts_loss": 20.8,
-     "ml": 170,
+     "ml": 190,
      "debut": false,
      "in": []
     },
