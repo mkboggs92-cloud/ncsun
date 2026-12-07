@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 11:41",
+ "updated": "2026-12-07 14:26",
  "season": 2026,
  "week": 13,
  "this_week": [
@@ -662,7 +662,8 @@
      "dec": 1.87,
      "ph": 0.5657,
      "gm": "PHI @ ARI",
-     "card": true
+     "card": true,
+     "act": 0.0
     },
     {
      "pid": "00-0034844",
@@ -675,7 +676,8 @@
      "bk": "draftkings",
      "dec": 1.87,
      "ph": 0.5611,
-     "gm": "PHI @ ARI"
+     "gm": "PHI @ ARI",
+     "act": 8.0
     },
     {
      "pid": "00-0036912",
@@ -688,7 +690,8 @@
      "bk": "draftkings",
      "dec": 1.91,
      "ph": 0.5454,
-     "gm": "PHI @ ARI"
+     "gm": "PHI @ ARI",
+     "act": 60.0
     }
    ],
    "price": null,
@@ -705,7 +708,10 @@
    "qualifies": true,
    "posted": "2026-12-06 14:42",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 PHI @ ARI: Elijah Moore U7.5 yds (card pick) + Saquon Barkley U5.5 yds + DeVonta Smith U72.5 yds \u00b7 Needs +409 before a 33% boost, +362 before 50%. DK est. +516."
   },
   {
@@ -7133,6 +7139,81 @@
    "week": 13,
    "window": "2026_w13_20261206T2105Z",
    "kind": "sgp",
+   "game_id": "2026_13_PHI_ARI",
+   "book": "draftkings",
+   "fill": 0,
+   "day": true,
+   "gm": "PHI @ ARI",
+   "legs": [
+    {
+     "pid": "00-0036980",
+     "pk": "Elijah Moore",
+     "team": "PHI",
+     "game_id": "2026_13_PHI_ARI",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 7.5,
+     "bk": "draftkings",
+     "dec": 1.87,
+     "ph": 0.5657,
+     "gm": "PHI @ ARI",
+     "card": true,
+     "act": 0.0
+    },
+    {
+     "pid": "00-0034844",
+     "pk": "Saquon Barkley",
+     "team": "PHI",
+     "game_id": "2026_13_PHI_ARI",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 5.5,
+     "bk": "draftkings",
+     "dec": 1.87,
+     "ph": 0.5611,
+     "gm": "PHI @ ARI",
+     "act": 8.0
+    },
+    {
+     "pid": "00-0036912",
+     "pk": "DeVonta Smith",
+     "team": "PHI",
+     "game_id": "2026_13_PHI_ARI",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 72.5,
+     "bk": "draftkings",
+     "dec": 1.91,
+     "ph": 0.5454,
+     "gm": "PHI @ ARI",
+     "act": 60.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.156,
+   "p_joint": 0.1631,
+   "p_indep": 0.1731,
+   "fair": 6.13,
+   "min0": 6.436,
+   "min33": 5.087,
+   "min50": 4.624,
+   "ev0": 0.0043,
+   "ev33": 0.2818,
+   "ev50": 0.4248,
+   "qualifies": true,
+   "posted": "2026-12-06 14:42",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 PHI @ ARI: Elijah Moore U7.5 yds (card pick) + Saquon Barkley U5.5 yds + DeVonta Smith U72.5 yds \u00b7 Needs +409 before a 33% boost, +362 before 50%. DK est. +516."
+  },
+  {
+   "season": 2026,
+   "week": 13,
+   "window": "2026_w13_20261206T2105Z",
+   "kind": "sgp",
    "game_id": "2026_13_MIA_DEN",
    "book": "draftkings",
    "fill": 2,
@@ -7791,12 +7872,12 @@
    "u50": 7.42
   },
   "sgp": {
-   "n": 39,
+   "n": 40,
    "w": 7,
-   "l": 32,
-   "u1": 6.65,
-   "u33": 19.41,
-   "u50": 25.98
+   "l": 33,
+   "u1": 5.65,
+   "u33": 18.41,
+   "u50": 24.98
   },
   "czr": {
    "n": 36,
