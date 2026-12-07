@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 18:53",
+ "updated": "2026-12-06 20:30",
  "season": 2026,
  "week": 13,
  "this_week": [
@@ -731,7 +731,8 @@
      "dec": 2.05,
      "ph": 0.5293,
      "gm": "MIA @ DEN",
-     "card": true
+     "card": true,
+     "act": 2.0
     },
     {
      "pid": "00-0037252",
@@ -744,7 +745,8 @@
      "bk": "draftkings",
      "dec": 1.61,
      "ph": 0.6321,
-     "gm": "MIA @ DEN"
+     "gm": "MIA @ DEN",
+     "act": 2.0
     },
     {
      "pid": "00-0041523",
@@ -757,7 +759,8 @@
      "bk": "draftkings",
      "dec": 1.74,
      "ph": 0.5875,
-     "gm": "MIA @ DEN"
+     "gm": "MIA @ DEN",
+     "act": 4.0
     }
    ],
    "price": null,
@@ -774,7 +777,10 @@
    "qualifies": true,
    "posted": "2026-12-06 14:42",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 MIA @ DEN: Ollie Gordon II U2.5 rec (card pick) + Greg Dulcich U3.5 rec + Caleb Douglas U3.5 rec \u00b7 Needs +351 before a 33% boost, +311 before 50%. DK est. +429."
   },
   {
@@ -800,7 +806,8 @@
      "bk": "williamhill_us",
      "dec": 1.85,
      "ph": 0.5681,
-     "gm": "MIA @ DEN"
+     "gm": "MIA @ DEN",
+     "act": 1.0
     },
     {
      "pid": "00-0041496",
@@ -813,7 +820,8 @@
      "bk": "williamhill_us",
      "dec": 1.86,
      "ph": 0.5366,
-     "gm": "MIA @ DEN"
+     "gm": "MIA @ DEN",
+     "act": 3.0
     },
     {
      "pid": "00-0040134",
@@ -826,7 +834,8 @@
      "bk": "williamhill_us",
      "dec": 2.18,
      "ph": 0.4618,
-     "gm": "MIA @ DEN"
+     "gm": "MIA @ DEN",
+     "act": 8.0
     },
     {
      "pid": "00-0040134",
@@ -839,7 +848,8 @@
      "bk": "williamhill_us",
      "dec": 1.86,
      "ph": 0.5267,
-     "gm": "MIA @ DEN"
+     "gm": "MIA @ DEN",
+     "act": 115.0
     }
    ],
    "price": null,
@@ -855,7 +865,10 @@
    "ev50": 0.5926,
    "posted": "2026-12-06 14:42",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "Caesars same-game \u00b7 MIA @ DEN: Jonah Coleman O2.5 rec + O16.5 yds; Pat Bryant O2.5 rec + O24.5 yds \u00b7 Needs +365 before a 33% boost, +324 before 50%. Caesars est. +525."
   },
   {
@@ -881,7 +894,8 @@
      "bk": "williamhill_us",
      "dec": 2.04,
      "ph": 0.4965,
-     "gm": "PHI @ ARI"
+     "gm": "PHI @ ARI",
+     "act": 3.0
     },
     {
      "pid": "00-0037744",
@@ -894,7 +908,8 @@
      "bk": "williamhill_us",
      "dec": 1.9,
      "ph": 0.5467,
-     "gm": "PHI @ ARI"
+     "gm": "PHI @ ARI",
+     "act": 64.0
     },
     {
      "pid": "00-0041368",
@@ -907,7 +922,8 @@
      "bk": "williamhill_us",
      "dec": 1.9,
      "ph": 0.5249,
-     "gm": "PHI @ ARI"
+     "gm": "PHI @ ARI",
+     "act": 10.0
     },
     {
      "pid": "00-0041368",
@@ -920,7 +936,8 @@
      "bk": "williamhill_us",
      "dec": 1.88,
      "ph": 0.5163,
-     "gm": "PHI @ ARI"
+     "gm": "PHI @ ARI",
+     "act": 114.0
     }
    ],
    "price": null,
@@ -936,7 +953,10 @@
    "ev50": 0.5769,
    "posted": "2026-12-06 14:42",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "Caesars same-game \u00b7 PHI @ ARI: Trey McBride O6.5 rec + O53.5 yds; Harrison Wallace III O2.5 rec + O23.5 yds \u00b7 Needs +366 before a 33% boost, +324 before 50%. Caesars est. +520."
   },
   {
@@ -962,7 +982,8 @@
      "dec": 2.16,
      "ph": 0.4929,
      "gm": "CAR @ MIN",
-     "card": true
+     "card": true,
+     "act": 13.0
     },
     {
      "pid": "00-0037005",
@@ -975,7 +996,8 @@
      "bk": "draftkings",
      "dec": 1.86,
      "ph": 0.5511,
-     "gm": "CAR @ MIN"
+     "gm": "CAR @ MIN",
+     "act": 40.0
     },
     {
      "pid": "00-0039491",
@@ -988,7 +1010,8 @@
      "bk": "draftkings",
      "dec": 1.91,
      "ph": 0.5345,
-     "gm": "CAR @ MIN"
+     "gm": "CAR @ MIN",
+     "act": 10.0
     }
    ],
    "price": null,
@@ -1005,7 +1028,10 @@
    "qualifies": true,
    "posted": "2026-12-06 15:00",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 CAR @ MIN: Justin Jefferson U6.5 rec (card pick) + Tommy Tremble U18.5 yds + Jalen Coker U48.5 yds \u00b7 Needs +457 before a 33% boost, +406 before 50%. DK est. +607."
   },
   {
@@ -1031,7 +1057,8 @@
      "dec": 1.88,
      "ph": 0.5537,
      "gm": "BUF @ NE",
-     "card": true
+     "card": true,
+     "act": 35.0
     },
     {
      "pid": "00-0038933",
@@ -1044,7 +1071,8 @@
      "bk": "draftkings",
      "dec": 1.9,
      "ph": 0.5505,
-     "gm": "BUF @ NE"
+     "gm": "BUF @ NE",
+     "act": 41.0
     },
     {
      "pid": "00-0036875",
@@ -1057,7 +1085,8 @@
      "bk": "draftkings",
      "dec": 1.77,
      "ph": 0.5709,
-     "gm": "BUF @ NE"
+     "gm": "BUF @ NE",
+     "act": 4.0
     }
    ],
    "price": null,
@@ -1074,7 +1103,10 @@
    "qualifies": true,
    "posted": "2026-12-06 15:00",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 BUF @ NE: DJ Moore U57.5 yds (card pick) + Dalton Kincaid U39.5 yds + Rhamondre Stevenson U3.5 rec \u00b7 Needs +369 before a 33% boost, +327 before 50%. DK est. +483."
   },
   {
@@ -1100,7 +1132,8 @@
      "bk": "williamhill_us",
      "dec": 1.68,
      "ph": 0.559,
-     "gm": "BUF @ NE"
+     "gm": "BUF @ NE",
+     "act": 5.0
     },
     {
      "pid": "00-0033555",
@@ -1113,7 +1146,8 @@
      "bk": "williamhill_us",
      "dec": 1.92,
      "ph": 0.5432,
-     "gm": "BUF @ NE"
+     "gm": "BUF @ NE",
+     "act": 42.0
     },
     {
      "pid": "00-0041395",
@@ -1126,7 +1160,8 @@
      "bk": "williamhill_us",
      "dec": 2.35,
      "ph": 0.4246,
-     "gm": "BUF @ NE"
+     "gm": "BUF @ NE",
+     "act": 2.0
     },
     {
      "pid": "00-0041395",
@@ -1139,7 +1174,8 @@
      "bk": "williamhill_us",
      "dec": 1.92,
      "ph": 0.5162,
-     "gm": "BUF @ NE"
+     "gm": "BUF @ NE",
+     "act": 61.0
     }
    ],
    "price": null,
@@ -1155,7 +1191,10 @@
    "ev50": 0.5492,
    "posted": "2026-12-06 15:00",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "Caesars same-game \u00b7 BUF @ NE: Mack Hollins O2.5 rec + O27.5 yds; Eli Raridon O2.5 rec + O20.5 yds \u00b7 Needs +398 before a 33% boost, +353 before 50%. Caesars est. +552."
   },
   {
@@ -7075,6 +7114,495 @@
    "u33": -1.0,
    "u50": -1.0,
    "txt": "Caesars same-game \u00b7 SF @ NYG: Malik Nabers O5.5 rec + O62.5 yds; Malachi Fields O3.5 rec + O45.5 yds \u00b7 Needs +455 before a 33% boost, +403 before 50%. Caesars est. +675."
+  },
+  {
+   "season": 2026,
+   "week": 13,
+   "window": "2026_w13_20261206T2105Z",
+   "kind": "sgp",
+   "game_id": "2026_13_MIA_DEN",
+   "book": "draftkings",
+   "fill": 2,
+   "day": true,
+   "gm": "MIA @ DEN",
+   "legs": [
+    {
+     "pid": "00-0040198",
+     "pk": "Ollie Gordon II",
+     "team": "MIA",
+     "game_id": "2026_13_MIA_DEN",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 2.5,
+     "bk": "draftkings",
+     "dec": 2.05,
+     "ph": 0.5293,
+     "gm": "MIA @ DEN",
+     "card": true,
+     "act": 2.0
+    },
+    {
+     "pid": "00-0037252",
+     "pk": "Greg Dulcich",
+     "team": "MIA",
+     "game_id": "2026_13_MIA_DEN",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 3.5,
+     "bk": "draftkings",
+     "dec": 1.61,
+     "ph": 0.6321,
+     "gm": "MIA @ DEN",
+     "act": 2.0
+    },
+    {
+     "pid": "00-0041523",
+     "pk": "Caleb Douglas",
+     "team": "MIA",
+     "game_id": "2026_13_MIA_DEN",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 3.5,
+     "bk": "draftkings",
+     "dec": 1.74,
+     "ph": 0.5875,
+     "gm": "MIA @ DEN",
+     "act": 4.0
+    }
+   ],
+   "price": null,
+   "est_price": 5.293,
+   "p_joint": 0.1852,
+   "p_indep": 0.1966,
+   "fair": 5.399,
+   "min0": 5.669,
+   "min33": 4.51,
+   "min50": 4.112,
+   "ev0": -0.0195,
+   "ev33": 0.2429,
+   "ev50": 0.3781,
+   "qualifies": true,
+   "posted": "2026-12-06 14:42",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 MIA @ DEN: Ollie Gordon II U2.5 rec (card pick) + Greg Dulcich U3.5 rec + Caleb Douglas U3.5 rec \u00b7 Needs +351 before a 33% boost, +311 before 50%. DK est. +429."
+  },
+  {
+   "season": 2026,
+   "week": 13,
+   "window": "2026_w13_20261206T2105Z",
+   "kind": "czr",
+   "game_id": "2026_13_MIA_DEN",
+   "book": "williamhill_us",
+   "day": true,
+   "gm": "MIA @ DEN",
+   "qualifies": true,
+   "line_src": "DK",
+   "legs": [
+    {
+     "pid": "00-0041496",
+     "pk": "Jonah Coleman",
+     "team": "DEN",
+     "game_id": "2026_13_MIA_DEN",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 1.85,
+     "ph": 0.5681,
+     "gm": "MIA @ DEN",
+     "act": 1.0
+    },
+    {
+     "pid": "00-0041496",
+     "pk": "Jonah Coleman",
+     "team": "DEN",
+     "game_id": "2026_13_MIA_DEN",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 16.5,
+     "bk": "williamhill_us",
+     "dec": 1.86,
+     "ph": 0.5366,
+     "gm": "MIA @ DEN",
+     "act": 3.0
+    },
+    {
+     "pid": "00-0040134",
+     "pk": "Pat Bryant",
+     "team": "DEN",
+     "game_id": "2026_13_MIA_DEN",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 2.18,
+     "ph": 0.4618,
+     "gm": "MIA @ DEN",
+     "act": 8.0
+    },
+    {
+     "pid": "00-0040134",
+     "pk": "Pat Bryant",
+     "team": "DEN",
+     "game_id": "2026_13_MIA_DEN",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 24.5,
+     "bk": "williamhill_us",
+     "dec": 1.86,
+     "ph": 0.5267,
+     "gm": "MIA @ DEN",
+     "act": 115.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.251,
+   "p_joint": 0.1794,
+   "p_indep": 0.0742,
+   "fair": 5.573,
+   "min0": 5.852,
+   "min33": 4.648,
+   "min50": 4.235,
+   "ev0": 0.1215,
+   "ev33": 0.4324,
+   "ev50": 0.5926,
+   "posted": "2026-12-06 14:42",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "Caesars same-game \u00b7 MIA @ DEN: Jonah Coleman O2.5 rec + O16.5 yds; Pat Bryant O2.5 rec + O24.5 yds \u00b7 Needs +365 before a 33% boost, +324 before 50%. Caesars est. +525."
+  },
+  {
+   "season": 2026,
+   "week": 13,
+   "window": "2026_w13_20261206T2105Z",
+   "kind": "czr",
+   "game_id": "2026_13_PHI_ARI",
+   "book": "williamhill_us",
+   "day": true,
+   "gm": "PHI @ ARI",
+   "qualifies": true,
+   "line_src": "DK",
+   "legs": [
+    {
+     "pid": "00-0037744",
+     "pk": "Trey McBride",
+     "team": "ARI",
+     "game_id": "2026_13_PHI_ARI",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 6.5,
+     "bk": "williamhill_us",
+     "dec": 2.04,
+     "ph": 0.4965,
+     "gm": "PHI @ ARI",
+     "act": 3.0
+    },
+    {
+     "pid": "00-0037744",
+     "pk": "Trey McBride",
+     "team": "ARI",
+     "game_id": "2026_13_PHI_ARI",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 53.5,
+     "bk": "williamhill_us",
+     "dec": 1.9,
+     "ph": 0.5467,
+     "gm": "PHI @ ARI",
+     "act": 64.0
+    },
+    {
+     "pid": "00-0041368",
+     "pk": "Harrison Wallace III",
+     "team": "ARI",
+     "game_id": "2026_13_PHI_ARI",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 1.9,
+     "ph": 0.5249,
+     "gm": "PHI @ ARI",
+     "act": 10.0
+    },
+    {
+     "pid": "00-0041368",
+     "pk": "Harrison Wallace III",
+     "team": "ARI",
+     "game_id": "2026_13_PHI_ARI",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 23.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.5163,
+     "gm": "PHI @ ARI",
+     "act": 114.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.203,
+   "p_joint": 0.1791,
+   "p_indep": 0.0736,
+   "fair": 5.583,
+   "min0": 5.862,
+   "min33": 4.656,
+   "min50": 4.241,
+   "ev0": 0.111,
+   "ev33": 0.4185,
+   "ev50": 0.5769,
+   "posted": "2026-12-06 14:42",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "Caesars same-game \u00b7 PHI @ ARI: Trey McBride O6.5 rec + O53.5 yds; Harrison Wallace III O2.5 rec + O23.5 yds \u00b7 Needs +366 before a 33% boost, +324 before 50%. Caesars est. +520."
+  },
+  {
+   "season": 2026,
+   "week": 13,
+   "window": "2026_w13_20261206T2125Z",
+   "kind": "sgp",
+   "game_id": "2026_13_CAR_MIN",
+   "book": "draftkings",
+   "fill": 2,
+   "day": true,
+   "gm": "CAR @ MIN",
+   "legs": [
+    {
+     "pid": "00-0036322",
+     "pk": "Justin Jefferson",
+     "team": "MIN",
+     "game_id": "2026_13_CAR_MIN",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 6.5,
+     "bk": "draftkings",
+     "dec": 2.16,
+     "ph": 0.4929,
+     "gm": "CAR @ MIN",
+     "card": true,
+     "act": 13.0
+    },
+    {
+     "pid": "00-0037005",
+     "pk": "Tommy Tremble",
+     "team": "CAR",
+     "game_id": "2026_13_CAR_MIN",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 18.5,
+     "bk": "draftkings",
+     "dec": 1.86,
+     "ph": 0.5511,
+     "gm": "CAR @ MIN",
+     "act": 40.0
+    },
+    {
+     "pid": "00-0039491",
+     "pk": "Jalen Coker",
+     "team": "CAR",
+     "game_id": "2026_13_CAR_MIN",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 48.5,
+     "bk": "draftkings",
+     "dec": 1.91,
+     "ph": 0.5345,
+     "gm": "CAR @ MIN",
+     "act": 10.0
+    }
+   ],
+   "price": null,
+   "est_price": 7.073,
+   "p_joint": 0.1482,
+   "p_indep": 0.1452,
+   "fair": 6.746,
+   "min0": 7.083,
+   "min33": 5.574,
+   "min50": 5.055,
+   "ev0": 0.0484,
+   "ev33": 0.3455,
+   "ev50": 0.4985,
+   "qualifies": true,
+   "posted": "2026-12-06 15:00",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 CAR @ MIN: Justin Jefferson U6.5 rec (card pick) + Tommy Tremble U18.5 yds + Jalen Coker U48.5 yds \u00b7 Needs +457 before a 33% boost, +406 before 50%. DK est. +607."
+  },
+  {
+   "season": 2026,
+   "week": 13,
+   "window": "2026_w13_20261206T2125Z",
+   "kind": "sgp",
+   "game_id": "2026_13_BUF_NE",
+   "book": "draftkings",
+   "fill": 1,
+   "day": true,
+   "gm": "BUF @ NE",
+   "legs": [
+    {
+     "pid": "00-0034827",
+     "pk": "DJ Moore",
+     "team": "BUF",
+     "game_id": "2026_13_BUF_NE",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 57.5,
+     "bk": "draftkings",
+     "dec": 1.88,
+     "ph": 0.5537,
+     "gm": "BUF @ NE",
+     "card": true,
+     "act": 35.0
+    },
+    {
+     "pid": "00-0038933",
+     "pk": "Dalton Kincaid",
+     "team": "BUF",
+     "game_id": "2026_13_BUF_NE",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 39.5,
+     "bk": "draftkings",
+     "dec": 1.9,
+     "ph": 0.5505,
+     "gm": "BUF @ NE",
+     "act": 41.0
+    },
+    {
+     "pid": "00-0036875",
+     "pk": "Rhamondre Stevenson",
+     "team": "NE",
+     "game_id": "2026_13_BUF_NE",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 3.5,
+     "bk": "draftkings",
+     "dec": 1.77,
+     "ph": 0.5709,
+     "gm": "BUF @ NE",
+     "act": 4.0
+    }
+   ],
+   "price": null,
+   "est_price": 5.827,
+   "p_joint": 0.1776,
+   "p_indep": 0.174,
+   "fair": 5.63,
+   "min0": 5.911,
+   "min33": 4.693,
+   "min50": 4.274,
+   "ev0": 0.0351,
+   "ev33": 0.318,
+   "ev50": 0.4638,
+   "qualifies": true,
+   "posted": "2026-12-06 15:00",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 BUF @ NE: DJ Moore U57.5 yds (card pick) + Dalton Kincaid U39.5 yds + Rhamondre Stevenson U3.5 rec \u00b7 Needs +369 before a 33% boost, +327 before 50%. DK est. +483."
+  },
+  {
+   "season": 2026,
+   "week": 13,
+   "window": "2026_w13_20261206T2125Z",
+   "kind": "czr",
+   "game_id": "2026_13_BUF_NE",
+   "book": "williamhill_us",
+   "day": true,
+   "gm": "BUF @ NE",
+   "qualifies": true,
+   "line_src": "DK",
+   "legs": [
+    {
+     "pid": "00-0033555",
+     "pk": "Mack Hollins",
+     "team": "NE",
+     "game_id": "2026_13_BUF_NE",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 1.68,
+     "ph": 0.559,
+     "gm": "BUF @ NE",
+     "act": 5.0
+    },
+    {
+     "pid": "00-0033555",
+     "pk": "Mack Hollins",
+     "team": "NE",
+     "game_id": "2026_13_BUF_NE",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 27.5,
+     "bk": "williamhill_us",
+     "dec": 1.92,
+     "ph": 0.5432,
+     "gm": "BUF @ NE",
+     "act": 42.0
+    },
+    {
+     "pid": "00-0041395",
+     "pk": "Eli Raridon",
+     "team": "NE",
+     "game_id": "2026_13_BUF_NE",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 2.35,
+     "ph": 0.4246,
+     "gm": "BUF @ NE",
+     "act": 2.0
+    },
+    {
+     "pid": "00-0041395",
+     "pk": "Eli Raridon",
+     "team": "NE",
+     "game_id": "2026_13_BUF_NE",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 20.5,
+     "bk": "williamhill_us",
+     "dec": 1.92,
+     "ph": 0.5162,
+     "gm": "BUF @ NE",
+     "act": 61.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.52,
+   "p_joint": 0.1669,
+   "p_indep": 0.0666,
+   "fair": 5.99,
+   "min0": 6.29,
+   "min33": 4.977,
+   "min50": 4.527,
+   "ev0": 0.0884,
+   "ev33": 0.3925,
+   "ev50": 0.5492,
+   "posted": "2026-12-06 15:00",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "Caesars same-game \u00b7 BUF @ NE: Mack Hollins O2.5 rec + O27.5 yds; Eli Raridon O2.5 rec + O20.5 yds \u00b7 Needs +398 before a 33% boost, +353 before 50%. Caesars est. +552."
   }
  ],
  "record": {
@@ -7087,20 +7615,20 @@
    "u50": 7.42
   },
   "sgp": {
-   "n": 35,
+   "n": 38,
    "w": 7,
-   "l": 28,
-   "u1": 10.65,
-   "u33": 23.41,
-   "u50": 29.98
+   "l": 31,
+   "u1": 7.65,
+   "u33": 20.41,
+   "u50": 26.98
   },
   "czr": {
-   "n": 32,
+   "n": 35,
    "w": 3,
-   "l": 29,
-   "u1": -17.9,
-   "u33": -14.23,
-   "u50": -12.34
+   "l": 32,
+   "u1": -20.9,
+   "u33": -17.23,
+   "u50": -15.34
   }
  },
  "note": "Optional. Bet only with a 33% or 50% profit boost, at the stated price or better BEFORE the boost. DK same-game: three unders in one game. Caesars same-game: receptions over + yards over on two players, the one combination Caesars under-prices; the lines shown are DraftKings' (a higher Caesars line: skip). Different games: three unders at one book. At another book the same legs, lines and minimum apply. Not part of the card or its record. Results are 1u each at estimated prices unless the real price was recorded."
