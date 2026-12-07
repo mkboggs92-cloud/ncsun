@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 20:30",
+ "updated": "2026-12-07 06:36",
  "season": 2026,
  "week": 13,
  "this_week": [
@@ -1220,7 +1220,8 @@
      "dec": 1.85,
      "ph": 0.5643,
      "gm": "HOU @ PIT",
-     "card": true
+     "card": true,
+     "act": 4.0
     },
     {
      "pid": "00-0035685",
@@ -1233,7 +1234,8 @@
      "bk": "draftkings",
      "dec": 2.01,
      "ph": 0.5183,
-     "gm": "HOU @ PIT"
+     "gm": "HOU @ PIT",
+     "act": 4.0
     },
     {
      "pid": "00-0038618",
@@ -1246,7 +1248,8 @@
      "bk": "draftkings",
      "dec": 1.89,
      "ph": 0.5453,
-     "gm": "HOU @ PIT"
+     "gm": "HOU @ PIT",
+     "act": 4.0
     }
    ],
    "price": null,
@@ -1263,7 +1266,10 @@
    "qualifies": true,
    "posted": "2026-12-06 18:53",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 HOU @ PIT: Tank Dell U2.5 rec (card pick) + David Montgomery U1.5 rec + Xavier Hutchinson U2.5 rec \u00b7 Needs +450 before a 33% boost, +399 before 50%. DK est. +548."
   },
   {
@@ -1289,7 +1295,8 @@
      "bk": "williamhill_us",
      "dec": 1.83,
      "ph": 0.5472,
-     "gm": "HOU @ PIT"
+     "gm": "HOU @ PIT",
+     "act": 1.0
     },
     {
      "pid": "00-0041489",
@@ -1302,7 +1309,8 @@
      "bk": "williamhill_us",
      "dec": 1.88,
      "ph": 0.5435,
-     "gm": "HOU @ PIT"
+     "gm": "HOU @ PIT",
+     "act": 7.0
     },
     {
      "pid": "00-0036894",
@@ -1315,7 +1323,8 @@
      "bk": "williamhill_us",
      "dec": 1.61,
      "ph": 0.6133,
-     "gm": "HOU @ PIT"
+     "gm": "HOU @ PIT",
+     "act": 4.0
     },
     {
      "pid": "00-0036894",
@@ -1328,7 +1337,8 @@
      "bk": "williamhill_us",
      "dec": 1.88,
      "ph": 0.5215,
-     "gm": "HOU @ PIT"
+     "gm": "HOU @ PIT",
+     "act": 28.0
     }
    ],
    "price": null,
@@ -1344,7 +1354,10 @@
    "ev50": 0.357,
    "posted": "2026-12-06 18:53",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "Caesars same-game \u00b7 HOU @ PIT: Germie Bernard O2.5 rec + O22.5 yds; Pat Freiermuth O1.5 rec + O15.5 yds \u00b7 Needs +303 before a 33% boost, +300 before 50%. Caesars est. +366."
   }
  ],
@@ -7603,6 +7616,169 @@
    "u33": -1.0,
    "u50": -1.0,
    "txt": "Caesars same-game \u00b7 BUF @ NE: Mack Hollins O2.5 rec + O27.5 yds; Eli Raridon O2.5 rec + O20.5 yds \u00b7 Needs +398 before a 33% boost, +353 before 50%. Caesars est. +552."
+  },
+  {
+   "season": 2026,
+   "week": 13,
+   "window": "2026_w13_20261207T0120Z",
+   "kind": "sgp",
+   "game_id": "2026_13_HOU_PIT",
+   "book": "draftkings",
+   "fill": 0,
+   "day": false,
+   "gm": "HOU @ PIT",
+   "legs": [
+    {
+     "pid": "00-0038977",
+     "pk": "Tank Dell",
+     "team": "HOU",
+     "game_id": "2026_13_HOU_PIT",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 2.5,
+     "bk": "draftkings",
+     "dec": 1.85,
+     "ph": 0.5643,
+     "gm": "HOU @ PIT",
+     "card": true,
+     "act": 4.0
+    },
+    {
+     "pid": "00-0035685",
+     "pk": "David Montgomery",
+     "team": "HOU",
+     "game_id": "2026_13_HOU_PIT",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 1.5,
+     "bk": "draftkings",
+     "dec": 2.01,
+     "ph": 0.5183,
+     "gm": "HOU @ PIT",
+     "act": 4.0
+    },
+    {
+     "pid": "00-0038618",
+     "pk": "Xavier Hutchinson",
+     "team": "HOU",
+     "game_id": "2026_13_HOU_PIT",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 2.5,
+     "bk": "draftkings",
+     "dec": 1.89,
+     "ph": 0.5453,
+     "gm": "HOU @ PIT",
+     "act": 4.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.478,
+   "p_joint": 0.1503,
+   "p_indep": 0.1595,
+   "fair": 6.655,
+   "min0": 6.987,
+   "min33": 5.502,
+   "min50": 4.992,
+   "ev0": -0.0266,
+   "ev33": 0.245,
+   "ev50": 0.385,
+   "qualifies": true,
+   "posted": "2026-12-06 18:53",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 HOU @ PIT: Tank Dell U2.5 rec (card pick) + David Montgomery U1.5 rec + Xavier Hutchinson U2.5 rec \u00b7 Needs +450 before a 33% boost, +399 before 50%. DK est. +548."
+  },
+  {
+   "season": 2026,
+   "week": 13,
+   "window": "2026_w13_20261207T0120Z",
+   "kind": "czr",
+   "game_id": "2026_13_HOU_PIT",
+   "book": "williamhill_us",
+   "day": false,
+   "gm": "HOU @ PIT",
+   "qualifies": true,
+   "line_src": "DK",
+   "legs": [
+    {
+     "pid": "00-0041489",
+     "pk": "Germie Bernard",
+     "team": "PIT",
+     "game_id": "2026_13_HOU_PIT",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 1.83,
+     "ph": 0.5472,
+     "gm": "HOU @ PIT",
+     "act": 1.0
+    },
+    {
+     "pid": "00-0041489",
+     "pk": "Germie Bernard",
+     "team": "PIT",
+     "game_id": "2026_13_HOU_PIT",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 22.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.5435,
+     "gm": "HOU @ PIT",
+     "act": 7.0
+    },
+    {
+     "pid": "00-0036894",
+     "pk": "Pat Freiermuth",
+     "team": "PIT",
+     "game_id": "2026_13_HOU_PIT",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 1.5,
+     "bk": "williamhill_us",
+     "dec": 1.61,
+     "ph": 0.6133,
+     "gm": "HOU @ PIT",
+     "act": 4.0
+    },
+    {
+     "pid": "00-0036894",
+     "pk": "Pat Freiermuth",
+     "team": "PIT",
+     "game_id": "2026_13_HOU_PIT",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 15.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.5215,
+     "gm": "HOU @ PIT",
+     "act": 28.0
+    }
+   ],
+   "price": null,
+   "est_price": 4.665,
+   "p_joint": 0.2088,
+   "p_indep": 0.0951,
+   "fair": 4.788,
+   "min0": 5.028,
+   "min33": 4.028,
+   "min50": 3.685,
+   "ev0": -0.0257,
+   "ev33": 0.2269,
+   "ev50": 0.357,
+   "posted": "2026-12-06 18:53",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "Caesars same-game \u00b7 HOU @ PIT: Germie Bernard O2.5 rec + O22.5 yds; Pat Freiermuth O1.5 rec + O15.5 yds \u00b7 Needs +303 before a 33% boost, +300 before 50%. Caesars est. +366."
   }
  ],
  "record": {
@@ -7615,20 +7791,20 @@
    "u50": 7.42
   },
   "sgp": {
-   "n": 38,
+   "n": 39,
    "w": 7,
-   "l": 31,
-   "u1": 7.65,
-   "u33": 20.41,
-   "u50": 26.98
+   "l": 32,
+   "u1": 6.65,
+   "u33": 19.41,
+   "u50": 25.98
   },
   "czr": {
-   "n": 35,
+   "n": 36,
    "w": 3,
-   "l": 32,
-   "u1": -20.9,
-   "u33": -17.23,
-   "u50": -15.34
+   "l": 33,
+   "u1": -21.9,
+   "u33": -18.23,
+   "u50": -16.34
   }
  },
  "note": "Optional. Bet only with a 33% or 50% profit boost, at the stated price or better BEFORE the boost. DK same-game: three unders in one game. Caesars same-game: receptions over + yards over on two players, the one combination Caesars under-prices; the lines shown are DraftKings' (a higher Caesars line: skip). Different games: three unders at one book. At another book the same legs, lines and minimum apply. Not part of the card or its record. Results are 1u each at estimated prices unless the real price was recorded."
