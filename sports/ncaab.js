@@ -77,7 +77,7 @@
       const [today, live, paper] = await Promise.all([load("ncaab_today.json"), load("ncaab_live.json"), load("ncaab_paper.json")]);
       const T = today || { picks: [] }; fixT(T.picks); fixT(live || []);
       const P = (paper || []).map(r => toRec(r, true)), openPaper = P.filter(r => !r.r && r.d >= (T.date || etToday()));
-      const picks = (T.picks || []).map(r => toRec(r)), lv = (live || []).filter(r => r.r === "W" || r.r === "L" || r.r === "P").map(toRec);
+      const picks = (T.picks || []).map(r => toRec(r)), lv = (live || []).filter(r => r.r === "W" || r.r === "L" || r.r === "P").map(r => toRec(r));   // [Dec 10] .map(toRec) passed the row index as "paper": every graded pick but the first was hidden from Home
       const date = T.date || null, posted = T.posted ? `${date} ${to24(T.posted) || "05:20"}` : null;
       const nT = picks.filter(r => r.mk === "Total").length, isToday = date === etToday();
       const meta = {
@@ -106,7 +106,7 @@
         + (op.length ? `<div class="slip">${op.map(r => NCSUN.betCard(r)).join("")}</div>` : `<p class="note">No paper picks today.</p>`)
         + (recent.length ? `<h3 style="margin-top:16px">Recently graded</h3><div class="slip">${recent.map(r => NCSUN.betCard(r)).join("")}</div>` : "") + `</div></details>`;
     },
-    async loadRecord() { const bt = fixT(await load("ncaab_backtest.json") || []); return bt.map(toRec) },
+    async loadRecord() { const bt = fixT(await load("ncaab_backtest.json") || []); return bt.map(r => toRec(r)) },
     how: `<div><div class="kicker">The theory</div><h1>Fade the <em>luck</em>. Trust the <em>model</em>.</h1>
       <p class="lede">Shooting in small samples is mostly noise, but lines are built partly from results. When a team's shot-making runs far ahead of what its shots should produce, it gets overrated, and the model bets against it. Totals are bet as model plays, which come from a venue rule, and as a small totals-model allotment.</p></div>
     <div class="ridemap">
