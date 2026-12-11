@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10 18:48",
+ "updated": "2026-12-11 06:36",
  "season": 2026,
  "week": 14,
  "this_week": [
@@ -26,7 +26,8 @@
      "dec": 1.88,
      "ph": 0.5586,
      "gm": "MIN @ NE",
-     "card": true
+     "card": true,
+     "act": 60.0
     },
     {
      "pid": "00-0040215",
@@ -95,7 +96,8 @@
      "bk": "williamhill_us",
      "dec": 1.81,
      "ph": 0.5412,
-     "gm": "MIN @ NE"
+     "gm": "MIN @ NE",
+     "act": 3.0
     },
     {
      "pid": "00-0038621",
@@ -108,7 +110,8 @@
      "bk": "williamhill_us",
      "dec": 1.89,
      "ph": 0.5367,
-     "gm": "MIN @ NE"
+     "gm": "MIN @ NE",
+     "act": 51.0
     },
     {
      "pid": "00-0033090",
@@ -121,7 +124,8 @@
      "bk": "williamhill_us",
      "dec": 1.78,
      "ph": 0.5494,
-     "gm": "MIN @ NE"
+     "gm": "MIN @ NE",
+     "act": 3.0
     },
     {
      "pid": "00-0033090",
@@ -134,7 +138,8 @@
      "bk": "williamhill_us",
      "dec": 1.86,
      "ph": 0.5288,
-     "gm": "MIN @ NE"
+     "gm": "MIN @ NE",
+     "act": 43.0
     }
    ],
    "price": null,
@@ -150,7 +155,11 @@
    "ev50": 0.3914,
    "posted": "2026-12-10 18:48",
    "stake": 0.0,
-   "result": null,
+   "result": "W",
+   "u1": 4.074,
+   "price_graded": 5.074,
+   "u33": 5.418,
+   "u50": 6.111,
    "txt": "Caesars same-game \u00b7 MIN @ NE: DeMario Douglas O2.5 rec + O24.5 yds; Hunter Henry O2.5 rec + O22.5 yds \u00b7 Needs +328 before a 33% boost, +300 before 50%. Caesars est. +407."
   }
  ],
@@ -6811,6 +6820,95 @@
    "u33": -1.0,
    "u50": -1.0,
    "txt": "Caesars same-game \u00b7 DAL @ SEA: Cooper Kupp O2.5 rec + O26.5 yds; AJ Barner O2.5 rec + O25.5 yds \u00b7 Needs +330 before a 33% boost, +300 before 50%. Caesars est. +407."
+  },
+  {
+   "season": 2026,
+   "week": 14,
+   "window": "2026_w14_20261211T0115Z",
+   "kind": "czr",
+   "game_id": "2026_14_MIN_NE",
+   "book": "williamhill_us",
+   "day": false,
+   "gm": "MIN @ NE",
+   "qualifies": true,
+   "line_src": "DK",
+   "legs": [
+    {
+     "pid": "00-0038621",
+     "pk": "DeMario Douglas",
+     "team": "NE",
+     "game_id": "2026_14_MIN_NE",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 1.81,
+     "ph": 0.5412,
+     "gm": "MIN @ NE",
+     "act": 3.0
+    },
+    {
+     "pid": "00-0038621",
+     "pk": "DeMario Douglas",
+     "team": "NE",
+     "game_id": "2026_14_MIN_NE",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 24.5,
+     "bk": "williamhill_us",
+     "dec": 1.89,
+     "ph": 0.5367,
+     "gm": "MIN @ NE",
+     "act": 51.0
+    },
+    {
+     "pid": "00-0033090",
+     "pk": "Hunter Henry",
+     "team": "NE",
+     "game_id": "2026_14_MIN_NE",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 1.78,
+     "ph": 0.5494,
+     "gm": "MIN @ NE",
+     "act": 3.0
+    },
+    {
+     "pid": "00-0033090",
+     "pk": "Hunter Henry",
+     "team": "NE",
+     "game_id": "2026_14_MIN_NE",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 22.5,
+     "bk": "williamhill_us",
+     "dec": 1.86,
+     "ph": 0.5288,
+     "gm": "MIN @ NE",
+     "act": 43.0
+    }
+   ],
+   "price": null,
+   "est_price": 5.074,
+   "p_joint": 0.1957,
+   "p_indep": 0.0844,
+   "fair": 5.111,
+   "min0": 5.366,
+   "min33": 4.283,
+   "min50": 3.911,
+   "ev0": -0.0072,
+   "ev33": 0.2559,
+   "ev50": 0.3914,
+   "posted": "2026-12-10 18:48",
+   "stake": 0.0,
+   "result": "W",
+   "u1": 4.074,
+   "price_graded": 5.074,
+   "u33": 5.418,
+   "u50": 6.111,
+   "txt": "Caesars same-game \u00b7 MIN @ NE: DeMario Douglas O2.5 rec + O24.5 yds; Hunter Henry O2.5 rec + O22.5 yds \u00b7 Needs +328 before a 33% boost, +300 before 50%. Caesars est. +407."
   }
  ],
  "record": {
@@ -6831,12 +6929,12 @@
    "u50": 30.24
   },
   "czr": {
-   "n": 37,
-   "w": 3,
+   "n": 38,
+   "w": 4,
    "l": 34,
-   "u1": -22.9,
-   "u33": -19.23,
-   "u50": -17.34
+   "u1": -18.82,
+   "u33": -13.81,
+   "u50": -11.23
   }
  },
  "note": "Optional. Bet only with a 33% or 50% profit boost, at the stated price or better BEFORE the boost. DK same-game: three unders in one game. Caesars same-game: receptions over + yards over on two players, the one combination Caesars under-prices; the lines shown are DraftKings' (a higher Caesars line: skip). Different games: three unders at one book. At another book the same legs, lines and minimum apply. Not part of the card or its record. Results are 1u each at estimated prices unless the real price was recorded."
