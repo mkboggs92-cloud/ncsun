@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 06:36",
+ "updated": "2026-12-12 06:36",
  "season": 2026,
  "week": 14,
  "this_week": [
@@ -40,7 +40,8 @@
      "bk": "draftkings",
      "dec": 1.87,
      "ph": 0.5546,
-     "gm": "MIN @ NE"
+     "gm": "MIN @ NE",
+     "act": 0.0
     },
     {
      "pid": "00-0037525",
@@ -53,7 +54,8 @@
      "bk": "draftkings",
      "dec": 2.44,
      "ph": 0.4402,
-     "gm": "MIN @ NE"
+     "gm": "MIN @ NE",
+     "act": 1.0
     }
    ],
    "price": null,
@@ -70,7 +72,10 @@
    "qualifies": true,
    "posted": "2026-12-10 18:48",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 MIN @ NE: Jordan Addison U41.5 yds (card pick) + Gavin Bartholomew U4.5 yds + Jordan Mason U0.5 rec \u00b7 Needs +539 before a 33% boost, +478 before 50%. DK est. +691."
   },
   {
@@ -6825,6 +6830,81 @@
    "season": 2026,
    "week": 14,
    "window": "2026_w14_20261211T0115Z",
+   "kind": "sgp",
+   "game_id": "2026_14_MIN_NE",
+   "book": "draftkings",
+   "fill": 0,
+   "day": false,
+   "gm": "MIN @ NE",
+   "legs": [
+    {
+     "pid": "00-0038994",
+     "pk": "Jordan Addison",
+     "team": "MIN",
+     "game_id": "2026_14_MIN_NE",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 41.5,
+     "bk": "draftkings",
+     "dec": 1.88,
+     "ph": 0.5586,
+     "gm": "MIN @ NE",
+     "card": true,
+     "act": 60.0
+    },
+    {
+     "pid": "00-0040215",
+     "pk": "Gavin Bartholomew",
+     "team": "MIN",
+     "game_id": "2026_14_MIN_NE",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 4.5,
+     "bk": "draftkings",
+     "dec": 1.87,
+     "ph": 0.5546,
+     "gm": "MIN @ NE",
+     "act": 0.0
+    },
+    {
+     "pid": "00-0037525",
+     "pk": "Jordan Mason",
+     "team": "MIN",
+     "game_id": "2026_14_MIN_NE",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 0.5,
+     "bk": "draftkings",
+     "dec": 2.44,
+     "ph": 0.4402,
+     "gm": "MIN @ NE",
+     "act": 1.0
+    }
+   ],
+   "price": null,
+   "est_price": 7.906,
+   "p_joint": 0.1285,
+   "p_indep": 0.1364,
+   "fair": 7.781,
+   "min0": 8.17,
+   "min33": 6.391,
+   "min50": 5.78,
+   "ev0": 0.016,
+   "ev33": 0.3089,
+   "ev50": 0.4598,
+   "qualifies": true,
+   "posted": "2026-12-10 18:48",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 MIN @ NE: Jordan Addison U41.5 yds (card pick) + Gavin Bartholomew U4.5 yds + Jordan Mason U0.5 rec \u00b7 Needs +539 before a 33% boost, +478 before 50%. DK est. +691."
+  },
+  {
+   "season": 2026,
+   "week": 14,
+   "window": "2026_w14_20261211T0115Z",
    "kind": "czr",
    "game_id": "2026_14_MIN_NE",
    "book": "williamhill_us",
@@ -6921,12 +7001,12 @@
    "u50": 7.42
   },
   "sgp": {
-   "n": 41,
+   "n": 42,
    "w": 8,
-   "l": 33,
-   "u1": 9.16,
-   "u33": 23.07,
-   "u50": 30.24
+   "l": 34,
+   "u1": 8.16,
+   "u33": 22.07,
+   "u50": 29.24
   },
   "czr": {
    "n": 38,
