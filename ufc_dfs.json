@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 09:01",
+ "updated": "2026-12-12 17:01",
  "scoring": "DraftKings MMA classic",
  "rules": [
   [
@@ -927,7 +927,8 @@
      "value": 6.32,
      "in": []
     }
-   ]
+   ],
+   "locked": true
   },
   {
    "event": "UFC Fight Night: Bonfim vs. Brady",
