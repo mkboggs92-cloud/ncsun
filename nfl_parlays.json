@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13 11:44",
+ "updated": "2026-12-13 14:37",
  "season": 2026,
  "week": 14,
  "this_week": [
@@ -598,6 +598,87 @@
    "stake": 0.0,
    "result": null,
    "txt": "Caesars same-game \u00b7 IND @ PHI: Makai Lemon O3.5 rec + O36.5 yds; DeVonta Smith O5.5 rec + O67.5 yds \u00b7 Needs +409 before a 33% boost, +362 before 50%. Caesars est. +574."
+  },
+  {
+   "season": 2026,
+   "week": 14,
+   "window": "2026_w14_20261213T2105Z",
+   "kind": "czr",
+   "game_id": "2026_14_LAC_LV",
+   "book": "williamhill_us",
+   "day": true,
+   "gm": "LAC @ LV",
+   "qualifies": true,
+   "line_src": "DK and FD",
+   "legs": [
+    {
+     "pid": "00-0040729",
+     "pk": "Jack Bech",
+     "team": "LV",
+     "game_id": "2026_14_LAC_LV",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 1.5,
+     "bk": "williamhill_us",
+     "dec": 1.89,
+     "ph": 0.5289,
+     "gm": "LAC @ LV"
+    },
+    {
+     "pid": "00-0040729",
+     "pk": "Jack Bech",
+     "team": "LV",
+     "game_id": "2026_14_LAC_LV",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 12.5,
+     "bk": "williamhill_us",
+     "dec": 1.86,
+     "ph": 0.5429,
+     "gm": "LAC @ LV"
+    },
+    {
+     "pid": "00-0038544",
+     "pk": "Quentin Johnston",
+     "team": "LAC",
+     "game_id": "2026_14_LAC_LV",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 1.5,
+     "bk": "williamhill_us",
+     "dec": 1.65,
+     "ph": 0.5935,
+     "gm": "LAC @ LV"
+    },
+    {
+     "pid": "00-0038544",
+     "pk": "Quentin Johnston",
+     "team": "LAC",
+     "game_id": "2026_14_LAC_LV",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 22.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.5366,
+     "gm": "LAC @ LV"
+    }
+   ],
+   "price": null,
+   "est_price": 4.885,
+   "p_joint": 0.205,
+   "p_indep": 0.0915,
+   "fair": 4.878,
+   "min0": 5.122,
+   "min33": 4.099,
+   "min50": 3.748,
+   "ev0": 0.0016,
+   "ev33": 0.2644,
+   "ev50": 0.3998,
+   "posted": "2026-12-13 14:37",
+   "stake": 0.0,
+   "result": null,
+   "txt": "Caesars same-game \u00b7 LAC @ LV: Jack Bech O1.5 rec + O12.5 yds; Quentin Johnston O1.5 rec + O22.5 yds \u00b7 Needs +310 before a 33% boost, +300 before 50%. Caesars est. +388."
   }
  ],
  "history": [
