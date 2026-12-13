@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12 17:01",
+ "updated": "2026-12-13 09:08",
  "scoring": "DraftKings MMA classic",
  "rules": [
   [
@@ -58,6 +58,70 @@
   "Lineups: the 6 fighters with the highest projected total under the $50,000 cap, never both fighters from one fight. The second lineup is the best one that changes at least 2 fighters."
  ],
  "slates": [
+  {
+   "event": "UFC Fight Night: Bonfim vs. Brady",
+   "date": "2027-01-23",
+   "cap": 50000,
+   "salaries": "pending",
+   "lineups": [],
+   "lock_utc": null,
+   "pool": [
+    {
+     "id": "01641ba5df0c69b0",
+     "name": "Gabriel Bonfim",
+     "opp": "Sean Brady",
+     "fight": "Gabriel Bonfim vs Sean Brady",
+     "date": "2027-01-23",
+     "event": "UFC Fight Night: Bonfim vs. Brady",
+     "rounds": 5,
+     "proj": 68.8,
+     "p10": 14.4,
+     "p90": 113.5,
+     "p_win": 0.593,
+     "p_ko": 0.301,
+     "p_sub": 0.067,
+     "p_dec": 0.225,
+     "p_r1": 0.106,
+     "mins": 17.4,
+     "sig": 57.6,
+     "td": 1.45,
+     "ctrl": 2.1,
+     "kd": 0.3,
+     "pts_win": 96.4,
+     "pts_loss": 28.7,
+     "ml": -155,
+     "debut": false,
+     "in": []
+    },
+    {
+     "id": "45f7cb591c3ab00b",
+     "name": "Sean Brady",
+     "opp": "Gabriel Bonfim",
+     "fight": "Gabriel Bonfim vs Sean Brady",
+     "date": "2027-01-23",
+     "event": "UFC Fight Night: Bonfim vs. Brady",
+     "rounds": 5,
+     "proj": 78.2,
+     "p10": 11.6,
+     "p90": 147.5,
+     "p_win": 0.407,
+     "p_ko": 0.082,
+     "p_sub": 0.085,
+     "p_dec": 0.24,
+     "p_r1": 0.048,
+     "mins": 17.4,
+     "sig": 63.3,
+     "td": 2.31,
+     "ctrl": 4.8,
+     "kd": 0.18,
+     "pts_win": 128.3,
+     "pts_loss": 43.8,
+     "ml": 130,
+     "debut": false,
+     "in": []
+    }
+   ]
+  },
   {
    "event": "UFC 335: Oliveira vs. Lopes",
    "date": "2026-12-12",
@@ -929,70 +993,6 @@
     }
    ],
    "locked": true
-  },
-  {
-   "event": "UFC Fight Night: Bonfim vs. Brady",
-   "date": "2027-01-23",
-   "cap": 50000,
-   "salaries": "pending",
-   "lineups": [],
-   "lock_utc": null,
-   "pool": [
-    {
-     "id": "01641ba5df0c69b0",
-     "name": "Gabriel Bonfim",
-     "opp": "Sean Brady",
-     "fight": "Gabriel Bonfim vs Sean Brady",
-     "date": "2027-01-23",
-     "event": "UFC Fight Night: Bonfim vs. Brady",
-     "rounds": 5,
-     "proj": 68.8,
-     "p10": 14.4,
-     "p90": 113.5,
-     "p_win": 0.593,
-     "p_ko": 0.301,
-     "p_sub": 0.067,
-     "p_dec": 0.225,
-     "p_r1": 0.106,
-     "mins": 17.4,
-     "sig": 57.6,
-     "td": 1.45,
-     "ctrl": 2.1,
-     "kd": 0.3,
-     "pts_win": 96.4,
-     "pts_loss": 28.7,
-     "ml": -155,
-     "debut": false,
-     "in": []
-    },
-    {
-     "id": "45f7cb591c3ab00b",
-     "name": "Sean Brady",
-     "opp": "Gabriel Bonfim",
-     "fight": "Gabriel Bonfim vs Sean Brady",
-     "date": "2027-01-23",
-     "event": "UFC Fight Night: Bonfim vs. Brady",
-     "rounds": 5,
-     "proj": 78.2,
-     "p10": 11.6,
-     "p90": 147.5,
-     "p_win": 0.407,
-     "p_ko": 0.082,
-     "p_sub": 0.085,
-     "p_dec": 0.24,
-     "p_r1": 0.048,
-     "mins": 17.4,
-     "sig": 63.3,
-     "td": 2.31,
-     "ctrl": 4.8,
-     "kd": 0.18,
-     "pts_win": 128.3,
-     "pts_loss": 43.8,
-     "ml": 130,
-     "debut": false,
-     "in": []
-    }
-   ]
   }
  ]
 }
