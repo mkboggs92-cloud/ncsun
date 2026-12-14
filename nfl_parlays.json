@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13 18:51",
+ "updated": "2026-12-13 20:31",
  "season": 2026,
  "week": 14,
  "this_week": [
@@ -662,7 +662,8 @@
      "bk": "williamhill_us",
      "dec": 1.89,
      "ph": 0.5289,
-     "gm": "LAC @ LV"
+     "gm": "LAC @ LV",
+     "act": 2.0
     },
     {
      "pid": "00-0040729",
@@ -675,7 +676,8 @@
      "bk": "williamhill_us",
      "dec": 1.86,
      "ph": 0.5429,
-     "gm": "LAC @ LV"
+     "gm": "LAC @ LV",
+     "act": 54.0
     },
     {
      "pid": "00-0038544",
@@ -688,7 +690,8 @@
      "bk": "williamhill_us",
      "dec": 1.65,
      "ph": 0.5935,
-     "gm": "LAC @ LV"
+     "gm": "LAC @ LV",
+     "act": 5.0
     },
     {
      "pid": "00-0038544",
@@ -701,7 +704,8 @@
      "bk": "williamhill_us",
      "dec": 1.88,
      "ph": 0.5366,
-     "gm": "LAC @ LV"
+     "gm": "LAC @ LV",
+     "act": 136.0
     }
    ],
    "price": null,
@@ -717,7 +721,11 @@
    "ev50": 0.3998,
    "posted": "2026-12-13 14:37",
    "stake": 0.0,
-   "result": null,
+   "result": "W",
+   "u1": 3.885,
+   "price_graded": 4.885,
+   "u33": 5.167,
+   "u50": 5.827,
    "txt": "Caesars same-game \u00b7 LAC @ LV: Jack Bech O1.5 rec + O12.5 yds; Quentin Johnston O1.5 rec + O22.5 yds \u00b7 Needs +310 before a 33% boost, +300 before 50%. Caesars est. +388."
   },
   {
@@ -743,7 +751,8 @@
      "dec": 1.87,
      "ph": 0.5669,
      "gm": "NYG @ SEA",
-     "card": true
+     "card": true,
+     "act": 66.0
     },
     {
      "pid": "00-0039337",
@@ -756,7 +765,8 @@
      "bk": "draftkings",
      "dec": 1.79,
      "ph": 0.597,
-     "gm": "NYG @ SEA"
+     "gm": "NYG @ SEA",
+     "act": 7.0
     },
     {
      "pid": "00-0039165",
@@ -769,7 +779,8 @@
      "bk": "draftkings",
      "dec": 1.65,
      "ph": 0.6128,
-     "gm": "NYG @ SEA"
+     "gm": "NYG @ SEA",
+     "act": 2.0
     }
    ],
    "price": null,
@@ -786,7 +797,10 @@
    "qualifies": true,
    "posted": "2026-12-13 15:08",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 NYG @ SEA: Isaiah Likely U46.5 yds (card pick) + Malik Nabers U5.5 rec + Zach Charbonnet U2.5 rec \u00b7 Needs +300 before the boost (the boost minimum). DK est. +409."
   },
   {
@@ -812,7 +826,8 @@
      "dec": 1.88,
      "ph": 0.5727,
      "gm": "LA @ SF",
-     "card": true
+     "card": true,
+     "act": 47.0
     },
     {
      "pid": "00-0041510",
@@ -825,7 +840,8 @@
      "bk": "draftkings",
      "dec": 1.62,
      "ph": 0.6531,
-     "gm": "LA @ SF"
+     "gm": "LA @ SF",
+     "act": 1.0
     },
     {
      "pid": "00-0041399",
@@ -838,7 +854,8 @@
      "bk": "draftkings",
      "dec": 2.27,
      "ph": 0.472,
-     "gm": "LA @ SF"
+     "gm": "LA @ SF",
+     "act": 1.0
     }
    ],
    "price": null,
@@ -855,7 +872,10 @@
    "qualifies": true,
    "posted": "2026-12-13 15:08",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 LA @ SF: Konata Mumpfield U51.5 yds (card pick) + Max Klare U1.5 rec + CJ Daniels U0.5 rec \u00b7 Needs +399 before a 33% boost, +354 before 50%. DK est. +537."
   },
   {
@@ -881,7 +901,8 @@
      "bk": "williamhill_us",
      "dec": 1.76,
      "ph": 0.5623,
-     "gm": "NYG @ SEA"
+     "gm": "NYG @ SEA",
+     "act": 1.0
     },
     {
      "pid": "00-0039793",
@@ -894,7 +915,8 @@
      "bk": "williamhill_us",
      "dec": 1.88,
      "ph": 0.5371,
-     "gm": "NYG @ SEA"
+     "gm": "NYG @ SEA",
+     "act": 10.0
     },
     {
      "pid": "00-0037545",
@@ -907,7 +929,8 @@
      "bk": "williamhill_us",
      "dec": 1.67,
      "ph": 0.5639,
-     "gm": "NYG @ SEA"
+     "gm": "NYG @ SEA",
+     "act": 2.0
     },
     {
      "pid": "00-0037545",
@@ -920,7 +943,8 @@
      "bk": "williamhill_us",
      "dec": 1.92,
      "ph": 0.5022,
-     "gm": "NYG @ SEA"
+     "gm": "NYG @ SEA",
+     "act": 17.0
     }
    ],
    "price": null,
@@ -936,7 +960,10 @@
    "ev50": 0.3014,
    "posted": "2026-12-13 15:08",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "Caesars same-game \u00b7 NYG @ SEA: AJ Barner O2.5 rec + O22.5 yds; Rashid Shaheed O1.5 rec + O19.5 yds \u00b7 Needs +327 before a 33% boost, +300 before 50%. Caesars est. +375."
   },
   {
@@ -962,7 +989,8 @@
      "bk": "williamhill_us",
      "dec": 1.66,
      "ph": 0.5803,
-     "gm": "LA @ SF"
+     "gm": "LA @ SF",
+     "act": 3.0
     },
     {
      "pid": "00-0033288",
@@ -975,7 +1003,8 @@
      "bk": "williamhill_us",
      "dec": 1.89,
      "ph": 0.5178,
-     "gm": "LA @ SF"
+     "gm": "LA @ SF",
+     "act": 20.0
     },
     {
      "pid": "00-0030279",
@@ -988,7 +1017,8 @@
      "bk": "williamhill_us",
      "dec": 1.65,
      "ph": 0.5889,
-     "gm": "LA @ SF"
+     "gm": "LA @ SF",
+     "act": 3.0
     },
     {
      "pid": "00-0030279",
@@ -1001,7 +1031,8 @@
      "bk": "williamhill_us",
      "dec": 1.87,
      "ph": 0.5216,
-     "gm": "LA @ SF"
+     "gm": "LA @ SF",
+     "act": 29.0
     }
    ],
    "price": null,
@@ -1017,7 +1048,10 @@
    "ev50": 0.2304,
    "posted": "2026-12-13 15:08",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "Caesars same-game \u00b7 LA @ SF: George Kittle O3.5 rec + O49.5 yds; Keenan Allen O2.5 rec + O30.5 yds \u00b7 Needs +310 before a 33% boost, +300 before 50%. Caesars est. +334."
   },
   {
@@ -8464,6 +8498,421 @@
    "u33": -1.0,
    "u50": -1.0,
    "txt": "Caesars same-game \u00b7 IND @ PHI: Makai Lemon O3.5 rec + O36.5 yds; DeVonta Smith O5.5 rec + O67.5 yds \u00b7 Needs +409 before a 33% boost, +362 before 50%. Caesars est. +574."
+  },
+  {
+   "season": 2026,
+   "week": 14,
+   "window": "2026_w14_20261213T2105Z",
+   "kind": "czr",
+   "game_id": "2026_14_LAC_LV",
+   "book": "williamhill_us",
+   "day": true,
+   "gm": "LAC @ LV",
+   "qualifies": true,
+   "line_src": "DK and FD",
+   "legs": [
+    {
+     "pid": "00-0040729",
+     "pk": "Jack Bech",
+     "team": "LV",
+     "game_id": "2026_14_LAC_LV",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 1.5,
+     "bk": "williamhill_us",
+     "dec": 1.89,
+     "ph": 0.5289,
+     "gm": "LAC @ LV",
+     "act": 2.0
+    },
+    {
+     "pid": "00-0040729",
+     "pk": "Jack Bech",
+     "team": "LV",
+     "game_id": "2026_14_LAC_LV",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 12.5,
+     "bk": "williamhill_us",
+     "dec": 1.86,
+     "ph": 0.5429,
+     "gm": "LAC @ LV",
+     "act": 54.0
+    },
+    {
+     "pid": "00-0038544",
+     "pk": "Quentin Johnston",
+     "team": "LAC",
+     "game_id": "2026_14_LAC_LV",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 1.5,
+     "bk": "williamhill_us",
+     "dec": 1.65,
+     "ph": 0.5935,
+     "gm": "LAC @ LV",
+     "act": 5.0
+    },
+    {
+     "pid": "00-0038544",
+     "pk": "Quentin Johnston",
+     "team": "LAC",
+     "game_id": "2026_14_LAC_LV",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 22.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.5366,
+     "gm": "LAC @ LV",
+     "act": 136.0
+    }
+   ],
+   "price": null,
+   "est_price": 4.885,
+   "p_joint": 0.205,
+   "p_indep": 0.0915,
+   "fair": 4.878,
+   "min0": 5.122,
+   "min33": 4.099,
+   "min50": 3.748,
+   "ev0": 0.0016,
+   "ev33": 0.2644,
+   "ev50": 0.3998,
+   "posted": "2026-12-13 14:37",
+   "stake": 0.0,
+   "result": "W",
+   "u1": 3.885,
+   "price_graded": 4.885,
+   "u33": 5.167,
+   "u50": 5.827,
+   "txt": "Caesars same-game \u00b7 LAC @ LV: Jack Bech O1.5 rec + O12.5 yds; Quentin Johnston O1.5 rec + O22.5 yds \u00b7 Needs +310 before a 33% boost, +300 before 50%. Caesars est. +388."
+  },
+  {
+   "season": 2026,
+   "week": 14,
+   "window": "2026_w14_20261213T2125Z",
+   "kind": "sgp",
+   "game_id": "2026_14_NYG_SEA",
+   "book": "draftkings",
+   "fill": 1,
+   "day": true,
+   "gm": "NYG @ SEA",
+   "legs": [
+    {
+     "pid": "00-0037838",
+     "pk": "Isaiah Likely",
+     "team": "NYG",
+     "game_id": "2026_14_NYG_SEA",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 46.5,
+     "bk": "draftkings",
+     "dec": 1.87,
+     "ph": 0.5669,
+     "gm": "NYG @ SEA",
+     "card": true,
+     "act": 66.0
+    },
+    {
+     "pid": "00-0039337",
+     "pk": "Malik Nabers",
+     "team": "NYG",
+     "game_id": "2026_14_NYG_SEA",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 5.5,
+     "bk": "draftkings",
+     "dec": 1.79,
+     "ph": 0.597,
+     "gm": "NYG @ SEA",
+     "act": 7.0
+    },
+    {
+     "pid": "00-0039165",
+     "pk": "Zach Charbonnet",
+     "team": "SEA",
+     "game_id": "2026_14_NYG_SEA",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 2.5,
+     "bk": "draftkings",
+     "dec": 1.65,
+     "ph": 0.6128,
+     "gm": "NYG @ SEA",
+     "act": 2.0
+    }
+   ],
+   "price": null,
+   "est_price": 5.09,
+   "p_joint": 0.2117,
+   "p_indep": 0.2074,
+   "fair": 4.724,
+   "min0": 4.96,
+   "min33": 3.977,
+   "min50": 3.64,
+   "ev0": 0.0777,
+   "ev33": 0.3634,
+   "ev50": 0.5106,
+   "qualifies": true,
+   "posted": "2026-12-13 15:08",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 NYG @ SEA: Isaiah Likely U46.5 yds (card pick) + Malik Nabers U5.5 rec + Zach Charbonnet U2.5 rec \u00b7 Needs +300 before the boost (the boost minimum). DK est. +409."
+  },
+  {
+   "season": 2026,
+   "week": 14,
+   "window": "2026_w14_20261213T2125Z",
+   "kind": "sgp",
+   "game_id": "2026_14_LA_SF",
+   "book": "draftkings",
+   "fill": 0,
+   "day": true,
+   "gm": "LA @ SF",
+   "legs": [
+    {
+     "pid": "00-0040590",
+     "pk": "Konata Mumpfield",
+     "team": "LA",
+     "game_id": "2026_14_LA_SF",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 51.5,
+     "bk": "draftkings",
+     "dec": 1.88,
+     "ph": 0.5727,
+     "gm": "LA @ SF",
+     "card": true,
+     "act": 47.0
+    },
+    {
+     "pid": "00-0041510",
+     "pk": "Max Klare",
+     "team": "LA",
+     "game_id": "2026_14_LA_SF",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 1.5,
+     "bk": "draftkings",
+     "dec": 1.62,
+     "ph": 0.6531,
+     "gm": "LA @ SF",
+     "act": 1.0
+    },
+    {
+     "pid": "00-0041399",
+     "pk": "CJ Daniels",
+     "team": "LA",
+     "game_id": "2026_14_LA_SF",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 0.5,
+     "bk": "draftkings",
+     "dec": 2.27,
+     "ph": 0.472,
+     "gm": "LA @ SF",
+     "act": 1.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.372,
+   "p_joint": 0.1664,
+   "p_indep": 0.1765,
+   "fair": 6.011,
+   "min0": 6.311,
+   "min33": 4.994,
+   "min50": 4.541,
+   "ev0": 0.0601,
+   "ev33": 0.355,
+   "ev50": 0.5069,
+   "qualifies": true,
+   "posted": "2026-12-13 15:08",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 LA @ SF: Konata Mumpfield U51.5 yds (card pick) + Max Klare U1.5 rec + CJ Daniels U0.5 rec \u00b7 Needs +399 before a 33% boost, +354 before 50%. DK est. +537."
+  },
+  {
+   "season": 2026,
+   "week": 14,
+   "window": "2026_w14_20261213T2125Z",
+   "kind": "czr",
+   "game_id": "2026_14_NYG_SEA",
+   "book": "williamhill_us",
+   "day": true,
+   "gm": "NYG @ SEA",
+   "qualifies": true,
+   "line_src": "DK",
+   "legs": [
+    {
+     "pid": "00-0039793",
+     "pk": "AJ Barner",
+     "team": "SEA",
+     "game_id": "2026_14_NYG_SEA",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 1.76,
+     "ph": 0.5623,
+     "gm": "NYG @ SEA",
+     "act": 1.0
+    },
+    {
+     "pid": "00-0039793",
+     "pk": "AJ Barner",
+     "team": "SEA",
+     "game_id": "2026_14_NYG_SEA",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 22.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.5371,
+     "gm": "NYG @ SEA",
+     "act": 10.0
+    },
+    {
+     "pid": "00-0037545",
+     "pk": "Rashid Shaheed",
+     "team": "SEA",
+     "game_id": "2026_14_NYG_SEA",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 1.5,
+     "bk": "williamhill_us",
+     "dec": 1.67,
+     "ph": 0.5639,
+     "gm": "NYG @ SEA",
+     "act": 2.0
+    },
+    {
+     "pid": "00-0037545",
+     "pk": "Rashid Shaheed",
+     "team": "SEA",
+     "game_id": "2026_14_NYG_SEA",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 19.5,
+     "bk": "williamhill_us",
+     "dec": 1.92,
+     "ph": 0.5022,
+     "gm": "NYG @ SEA",
+     "act": 17.0
+    }
+   ],
+   "price": null,
+   "est_price": 4.753,
+   "p_joint": 0.1963,
+   "p_indep": 0.0855,
+   "fair": 5.094,
+   "min0": 5.349,
+   "min33": 4.27,
+   "min50": 3.899,
+   "ev0": -0.067,
+   "ev33": 0.1761,
+   "ev50": 0.3014,
+   "posted": "2026-12-13 15:08",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "Caesars same-game \u00b7 NYG @ SEA: AJ Barner O2.5 rec + O22.5 yds; Rashid Shaheed O1.5 rec + O19.5 yds \u00b7 Needs +327 before a 33% boost, +300 before 50%. Caesars est. +375."
+  },
+  {
+   "season": 2026,
+   "week": 14,
+   "window": "2026_w14_20261213T2125Z",
+   "kind": "czr",
+   "game_id": "2026_14_LA_SF",
+   "book": "williamhill_us",
+   "day": true,
+   "gm": "LA @ SF",
+   "qualifies": true,
+   "line_src": "DK",
+   "legs": [
+    {
+     "pid": "00-0033288",
+     "pk": "George Kittle",
+     "team": "SF",
+     "game_id": "2026_14_LA_SF",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 3.5,
+     "bk": "williamhill_us",
+     "dec": 1.66,
+     "ph": 0.5803,
+     "gm": "LA @ SF",
+     "act": 3.0
+    },
+    {
+     "pid": "00-0033288",
+     "pk": "George Kittle",
+     "team": "SF",
+     "game_id": "2026_14_LA_SF",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 49.5,
+     "bk": "williamhill_us",
+     "dec": 1.89,
+     "ph": 0.5178,
+     "gm": "LA @ SF",
+     "act": 20.0
+    },
+    {
+     "pid": "00-0030279",
+     "pk": "Keenan Allen",
+     "team": "SF",
+     "game_id": "2026_14_LA_SF",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 1.65,
+     "ph": 0.5889,
+     "gm": "LA @ SF",
+     "act": 3.0
+    },
+    {
+     "pid": "00-0030279",
+     "pk": "Keenan Allen",
+     "team": "SF",
+     "game_id": "2026_14_LA_SF",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 30.5,
+     "bk": "williamhill_us",
+     "dec": 1.87,
+     "ph": 0.5216,
+     "gm": "LA @ SF",
+     "act": 29.0
+    }
+   ],
+   "price": null,
+   "est_price": 4.337,
+   "p_joint": 0.2049,
+   "p_indep": 0.0923,
+   "fair": 4.881,
+   "min0": 5.125,
+   "min33": 4.101,
+   "min50": 3.75,
+   "ev0": -0.1114,
+   "ev33": 0.1142,
+   "ev50": 0.2304,
+   "posted": "2026-12-13 15:08",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "Caesars same-game \u00b7 LA @ SF: George Kittle O3.5 rec + O49.5 yds; Keenan Allen O2.5 rec + O30.5 yds \u00b7 Needs +310 before a 33% boost, +300 before 50%. Caesars est. +334."
   }
  ],
  "record": {
@@ -8476,20 +8925,20 @@
    "u50": 6.42
   },
   "sgp": {
-   "n": 45,
+   "n": 47,
    "w": 9,
-   "l": 36,
-   "u1": 10.05,
-   "u33": 25.25,
-   "u50": 33.08
+   "l": 38,
+   "u1": 8.05,
+   "u33": 23.25,
+   "u50": 31.08
   },
   "czr": {
-   "n": 40,
-   "w": 5,
-   "l": 35,
-   "u1": -14.32,
-   "u33": -7.5,
-   "u50": -3.98
+   "n": 43,
+   "w": 6,
+   "l": 37,
+   "u1": -12.44,
+   "u33": -4.33,
+   "u50": -0.15
   }
  },
  "note": "Optional. Bet only with a 33% or 50% profit boost, at the stated price or better BEFORE the boost. DK same-game: three unders in one game. Caesars same-game: receptions over + yards over on two players, the one combination Caesars under-prices; the lines shown are DraftKings' (a higher Caesars line: skip). Different games: three unders at one book. At another book the same legs, lines and minimum apply. Not part of the card or its record. Results are 1u each at estimated prices unless the real price was recorded."
