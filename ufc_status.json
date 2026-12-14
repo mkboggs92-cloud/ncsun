@@ -1,111 +1,111 @@
 {
  "update": {
   "ok": true,
-  "at": "2026-12-07 06:11",
+  "at": "2026-12-14 06:13",
   "note": "",
-  "age_h": 154.9,
+  "age_h": 0.2,
   "stale": false
  },
- "updated": "2026-12-13 17:05",
+ "updated": "2026-12-14 06:27",
  "train": {
   "ok": true,
-  "at": "2026-12-07 06:18",
+  "at": "2026-12-14 06:20",
   "note": "",
-  "age_h": 154.8,
+  "age_h": 0.1,
   "stale": false
  },
  "predict": {
   "ok": true,
-  "at": "2026-12-13 17:05",
+  "at": "2026-12-14 06:26",
   "note": "",
   "age_h": 0.0,
   "stale": false
  },
  "lock": {
   "ok": true,
-  "at": "2026-12-13 17:05",
+  "at": "2026-12-14 06:26",
   "note": "",
   "age_h": 0.0,
   "stale": false
  },
  "grade_export": {
   "ok": true,
-  "at": "2026-12-13 09:09",
+  "at": "2026-12-13 17:05",
   "note": "",
-  "age_h": 7.9,
+  "age_h": 13.4,
   "stale": true
  },
  "results": {
   "ok": true,
   "at": "2026-12-13 17:04",
   "note": "",
-  "age_h": 0.0,
-  "stale": false
+  "age_h": 13.4,
+  "stale": true
  },
  "props_train": {
   "ok": true,
-  "at": "2026-12-07 06:22",
+  "at": "2026-12-14 06:24",
   "note": "",
-  "age_h": 154.7,
+  "age_h": 0.1,
   "stale": false
  },
  "grade": {
   "ok": true,
-  "at": "2026-12-13 17:05",
+  "at": "2026-12-14 06:26",
   "note": "",
   "age_h": 0.0,
   "stale": false
  },
  "health": {
-  "ok": false,
-  "at": "2026-12-13 17:05",
-  "note": "prop_runs_fresh: prop_runs.csv.gz last written 24 h ago (card in 0 days)"
+  "ok": true,
+  "at": "2026-12-14 06:27",
+  "note": ""
  },
  "publish": {
   "ok": true,
-  "at": "2026-12-13 09:09",
+  "at": "2026-12-13 17:05",
   "note": "",
-  "age_h": 7.9,
+  "age_h": 13.4,
   "stale": true
  },
  "regime": {
   "ok": true,
   "at": "2026-12-13 17:04",
   "note": "",
-  "age_h": 0.0,
-  "stale": false
+  "age_h": 13.4,
+  "stale": true
  },
  "pickcheck": {
   "ok": true,
-  "at": "2026-12-13 17:05",
+  "at": "2026-12-14 06:26",
   "note": "$1.85 of $20 this month",
   "age_h": 0.0,
   "stale": false
  },
  "props_v2": {
   "ok": true,
-  "at": "2026-12-07 06:22",
+  "at": "2026-12-14 06:25",
   "note": "",
-  "age_h": 154.7,
+  "age_h": 0.0,
   "stale": false
  },
  "reports": {
   "ok": true,
-  "at": "2026-12-13 17:05",
+  "at": "2026-12-14 06:26",
   "note": "",
   "age_h": 0.0,
   "stale": false
  },
  "closeline_fit": {
   "ok": true,
-  "at": "2026-12-07 06:23",
-  "note": "4909 openers 2021-2026 (shadow only)",
-  "age_h": 154.7,
+  "at": "2026-12-14 06:25",
+  "note": "4921 openers 2021-2026 (shadow only)",
+  "age_h": 0.0,
   "stale": false
  },
  "closeline_shadow": {
   "ok": true,
-  "at": "2026-12-13 17:05",
+  "at": "2026-12-14 06:26",
   "note": "4 quotes scored, 0 C3>=2%, 0 production; C3 picks 8 (8 graded), CLV-units vs production +0.26 (shadow only)",
   "age_h": 0.0,
   "stale": false
@@ -114,7 +114,7 @@
   "ok": true,
   "at": "2026-12-12 20:00",
   "note": "dk_splits 14 rows, bfo_prices 2774 rows, oddsapi 77 rows",
-  "age_h": 21.1,
+  "age_h": 34.5,
   "stale": false
  }
 }
