@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 18:48",
+ "updated": "2026-12-18 06:36",
  "season": 2026,
  "week": 15,
  "this_week": [
@@ -26,7 +26,8 @@
      "dec": 1.89,
      "ph": 0.5483,
      "gm": "SF @ LAC",
-     "card": true
+     "card": true,
+     "act": 106.0
     },
     {
      "pid": "00-0035719",
@@ -39,7 +40,8 @@
      "bk": "draftkings",
      "dec": 1.85,
      "ph": 0.5576,
-     "gm": "SF @ LAC"
+     "gm": "SF @ LAC",
+     "act": 4.0
     },
     {
      "pid": "00-0033288",
@@ -52,7 +54,8 @@
      "bk": "draftkings",
      "dec": 1.91,
      "ph": 0.5452,
-     "gm": "SF @ LAC"
+     "gm": "SF @ LAC",
+     "act": 38.0
     }
    ],
    "price": null,
@@ -69,7 +72,10 @@
    "qualifies": true,
    "posted": "2026-12-17 18:48",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 SF @ LAC: Mike Evans U52.5 yds (card pick) + Deebo Samuel Sr. U3.5 rec + George Kittle U57.5 yds \u00b7 Needs +427 before a 33% boost, +379 before 50%. DK est. +516."
   }
  ],
@@ -8108,6 +8114,81 @@
    "u33": -1.0,
    "u50": -1.0,
    "txt": "Caesars same-game \u00b7 PIT @ JAX: Brian Thomas Jr. O1.5 rec + O15.5 yds; Germie Bernard O2.5 rec + O19.5 yds \u00b7 Needs +392 before a 33% boost, +348 before 50%. Caesars est. +579."
+  },
+  {
+   "season": 2026,
+   "week": 15,
+   "window": "2026_w15_20261218T0115Z",
+   "kind": "sgp",
+   "game_id": "2026_15_SF_LAC",
+   "book": "draftkings",
+   "fill": 0,
+   "day": false,
+   "gm": "SF @ LAC",
+   "legs": [
+    {
+     "pid": "00-0031408",
+     "pk": "Mike Evans",
+     "team": "SF",
+     "game_id": "2026_15_SF_LAC",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 52.5,
+     "bk": "draftkings",
+     "dec": 1.89,
+     "ph": 0.5483,
+     "gm": "SF @ LAC",
+     "card": true,
+     "act": 106.0
+    },
+    {
+     "pid": "00-0035719",
+     "pk": "Deebo Samuel Sr.",
+     "team": "SF",
+     "game_id": "2026_15_SF_LAC",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 3.5,
+     "bk": "draftkings",
+     "dec": 1.85,
+     "ph": 0.5576,
+     "gm": "SF @ LAC",
+     "act": 4.0
+    },
+    {
+     "pid": "00-0033288",
+     "pk": "George Kittle",
+     "team": "SF",
+     "game_id": "2026_15_SF_LAC",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 57.5,
+     "bk": "draftkings",
+     "dec": 1.91,
+     "ph": 0.5452,
+     "gm": "SF @ LAC",
+     "act": 38.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.155,
+   "p_joint": 0.1571,
+   "p_indep": 0.1667,
+   "fair": 6.366,
+   "min0": 6.684,
+   "min33": 5.274,
+   "min50": 4.789,
+   "ev0": -0.033,
+   "ev33": 0.2342,
+   "ev50": 0.3719,
+   "qualifies": true,
+   "posted": "2026-12-17 18:48",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 SF @ LAC: Mike Evans U52.5 yds (card pick) + Deebo Samuel Sr. U3.5 rec + George Kittle U57.5 yds \u00b7 Needs +427 before a 33% boost, +379 before 50%. DK est. +516."
   }
  ],
  "record": {
@@ -8120,12 +8201,12 @@
    "u50": 6.42
   },
   "sgp": {
-   "n": 49,
+   "n": 50,
    "w": 9,
-   "l": 40,
-   "u1": 6.05,
-   "u33": 21.25,
-   "u50": 29.08
+   "l": 41,
+   "u1": 5.05,
+   "u33": 20.25,
+   "u50": 28.08
   },
   "czr": {
    "n": 45,
