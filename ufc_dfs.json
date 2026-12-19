@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 17:00",
+ "updated": "2026-12-19 09:00",
  "scoring": "DraftKings MMA classic",
  "rules": [
   [
@@ -74,11 +74,11 @@
      "date": "2027-01-16",
      "event": "UFC Fight Night: Rodriguez vs. Garcia",
      "rounds": 5,
-     "proj": 60.4,
+     "proj": 60.3,
      "p10": 5.4,
      "p90": 117.0,
      "p_win": 0.442,
-     "p_ko": 0.245,
+     "p_ko": 0.244,
      "p_sub": 0.058,
      "p_dec": 0.14,
      "p_r1": 0.116,
@@ -153,7 +153,7 @@
      "kd": 0.3,
      "pts_win": 96.4,
      "pts_loss": 28.4,
-     "ml": -155,
+     "ml": -148,
      "debut": false,
      "in": []
     },
@@ -180,7 +180,7 @@
      "kd": 0.18,
      "pts_win": 127.9,
      "pts_loss": 44.0,
-     "ml": 130,
+     "ml": 124,
      "debut": false,
      "in": []
     }
