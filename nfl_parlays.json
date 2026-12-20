@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19 18:58",
+ "updated": "2026-12-20 06:36",
  "season": 2026,
  "week": 15,
  "this_week": [
@@ -101,7 +101,8 @@
      "dec": 1.93,
      "ph": 0.5349,
      "gm": "SEA @ PHI",
-     "card": true
+     "card": true,
+     "act": 37.0
     },
     {
      "pid": "00-0036980",
@@ -114,7 +115,8 @@
      "bk": "draftkings",
      "dec": 1.86,
      "ph": 0.5542,
-     "gm": "SEA @ PHI"
+     "gm": "SEA @ PHI",
+     "act": 22.0
     },
     {
      "pid": "00-0038543",
@@ -127,7 +129,8 @@
      "bk": "draftkings",
      "dec": 2.14,
      "ph": 0.4876,
-     "gm": "SEA @ PHI"
+     "gm": "SEA @ PHI",
+     "act": 5.0
     }
    ],
    "price": null,
@@ -144,7 +147,10 @@
    "qualifies": true,
    "posted": "2026-12-19 15:36",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 SEA @ PHI: Emanuel Wilson U2.5 yds (card pick) + Elijah Moore U11.5 yds + Jaxon Smith-Njigba U6.5 rec \u00b7 Needs +460 before a 33% boost, +408 before 50%. DK est. +608."
   },
   {
@@ -170,7 +176,8 @@
      "bk": "williamhill_us",
      "dec": 2.16,
      "ph": 0.4603,
-     "gm": "SEA @ PHI"
+     "gm": "SEA @ PHI",
+     "act": 4.0
     },
     {
      "pid": "00-0040867",
@@ -183,7 +190,8 @@
      "bk": "williamhill_us",
      "dec": 1.88,
      "ph": 0.5475,
-     "gm": "SEA @ PHI"
+     "gm": "SEA @ PHI",
+     "act": 64.0
     },
     {
      "pid": "00-0033908",
@@ -196,7 +204,8 @@
      "bk": "williamhill_us",
      "dec": 1.78,
      "ph": 0.5428,
-     "gm": "SEA @ PHI"
+     "gm": "SEA @ PHI",
+     "act": 6.0
     },
     {
      "pid": "00-0033908",
@@ -209,7 +218,8 @@
      "bk": "williamhill_us",
      "dec": 1.88,
      "ph": 0.5196,
-     "gm": "SEA @ PHI"
+     "gm": "SEA @ PHI",
+     "act": 46.0
     }
    ],
    "price": null,
@@ -225,7 +235,11 @@
    "ev50": 0.5022,
    "posted": "2026-12-19 15:36",
    "stake": 0.0,
-   "result": null,
+   "result": "W",
+   "u1": 5.088,
+   "price_graded": 6.088,
+   "u33": 6.767,
+   "u50": 7.632,
    "txt": "Caesars same-game \u00b7 SEA @ PHI: Makai Lemon O3.5 rec + O26.5 yds; Cooper Kupp O1.5 rec + O15.5 yds \u00b7 Needs +378 before a 33% boost, +336 before 50%. Caesars est. +509."
   },
   {
@@ -251,7 +265,8 @@
      "dec": 1.62,
      "ph": 0.6434,
      "gm": "CHI @ BUF",
-     "card": true
+     "card": true,
+     "act": 3.0
     },
     {
      "pid": "00-0034827",
@@ -264,7 +279,8 @@
      "bk": "draftkings",
      "dec": 1.88,
      "ph": 0.5512,
-     "gm": "CHI @ BUF"
+     "gm": "CHI @ BUF",
+     "act": 113.0
     },
     {
      "pid": "00-0036275",
@@ -277,7 +293,8 @@
      "bk": "draftkings",
      "dec": 1.92,
      "ph": 0.5379,
-     "gm": "CHI @ BUF"
+     "gm": "CHI @ BUF",
+     "act": 40.0
     }
    ],
    "price": null,
@@ -294,7 +311,10 @@
    "qualifies": true,
    "posted": "2026-12-19 18:58",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 CHI @ BUF: Kalif Raymond U3.5 rec (card pick) + DJ Moore U63.5 yds + D'Andre Swift U17.5 yds \u00b7 Needs +330 before a 33% boost, +300 before 50%. DK est. +439."
   },
   {
@@ -320,7 +340,8 @@
      "bk": "williamhill_us",
      "dec": 1.98,
      "ph": 0.5305,
-     "gm": "CHI @ BUF"
+     "gm": "CHI @ BUF",
+     "act": 3.0
     },
     {
      "pid": "00-0039901",
@@ -333,7 +354,8 @@
      "bk": "williamhill_us",
      "dec": 1.89,
      "ph": 0.5407,
-     "gm": "CHI @ BUF"
+     "gm": "CHI @ BUF",
+     "act": 23.0
     },
     {
      "pid": "00-0037261",
@@ -346,7 +368,8 @@
      "bk": "williamhill_us",
      "dec": 2.01,
      "ph": 0.5168,
-     "gm": "CHI @ BUF"
+     "gm": "CHI @ BUF",
+     "act": 5.0
     },
     {
      "pid": "00-0037261",
@@ -359,7 +382,8 @@
      "bk": "williamhill_us",
      "dec": 1.89,
      "ph": 0.5086,
-     "gm": "CHI @ BUF"
+     "gm": "CHI @ BUF",
+     "act": 130.0
     }
    ],
    "price": null,
@@ -375,7 +399,11 @@
    "ev50": 0.6518,
    "posted": "2026-12-19 18:58",
    "stake": 0.0,
-   "result": null,
+   "result": "W",
+   "u1": 5.369,
+   "price_graded": 6.369,
+   "u33": 7.141,
+   "u50": 8.053,
    "txt": "Caesars same-game \u00b7 CHI @ BUF: Keon Coleman O1.5 rec + O18.5 yds; Khalil Shakir O4.5 rec + O56.5 yds \u00b7 Needs +358 before a 33% boost, +317 before 50%. Caesars est. +537."
   }
  ],
@@ -8489,6 +8517,334 @@
    "u33": -1.0,
    "u50": -1.0,
    "txt": "DK same-game \u00b7 SF @ LAC: Mike Evans U52.5 yds (card pick) + Deebo Samuel Sr. U3.5 rec + George Kittle U57.5 yds \u00b7 Needs +427 before a 33% boost, +379 before 50%. DK est. +516."
+  },
+  {
+   "season": 2026,
+   "week": 15,
+   "window": "2026_w15_20261219T2200Z",
+   "kind": "sgp",
+   "game_id": "2026_15_SEA_PHI",
+   "book": "draftkings",
+   "fill": 0,
+   "day": false,
+   "gm": "SEA @ PHI",
+   "legs": [
+    {
+     "pid": "00-0038797",
+     "pk": "Emanuel Wilson",
+     "team": "SEA",
+     "game_id": "2026_15_SEA_PHI",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 2.5,
+     "bk": "draftkings",
+     "dec": 1.93,
+     "ph": 0.5349,
+     "gm": "SEA @ PHI",
+     "card": true,
+     "act": 37.0
+    },
+    {
+     "pid": "00-0036980",
+     "pk": "Elijah Moore",
+     "team": "PHI",
+     "game_id": "2026_15_SEA_PHI",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 11.5,
+     "bk": "draftkings",
+     "dec": 1.86,
+     "ph": 0.5542,
+     "gm": "SEA @ PHI",
+     "act": 22.0
+    },
+    {
+     "pid": "00-0038543",
+     "pk": "Jaxon Smith-Njigba",
+     "team": "SEA",
+     "game_id": "2026_15_SEA_PHI",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 6.5,
+     "bk": "draftkings",
+     "dec": 2.14,
+     "ph": 0.4876,
+     "gm": "SEA @ PHI",
+     "act": 5.0
+    }
+   ],
+   "price": null,
+   "est_price": 7.08,
+   "p_joint": 0.1475,
+   "p_indep": 0.1445,
+   "fair": 6.778,
+   "min0": 7.117,
+   "min33": 5.599,
+   "min50": 5.078,
+   "ev0": 0.0447,
+   "ev33": 0.3407,
+   "ev50": 0.4933,
+   "qualifies": true,
+   "posted": "2026-12-19 15:36",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 SEA @ PHI: Emanuel Wilson U2.5 yds (card pick) + Elijah Moore U11.5 yds + Jaxon Smith-Njigba U6.5 rec \u00b7 Needs +460 before a 33% boost, +408 before 50%. DK est. +608."
+  },
+  {
+   "season": 2026,
+   "week": 15,
+   "window": "2026_w15_20261219T2200Z",
+   "kind": "czr",
+   "game_id": "2026_15_SEA_PHI",
+   "book": "williamhill_us",
+   "day": false,
+   "gm": "SEA @ PHI",
+   "qualifies": true,
+   "line_src": "DK",
+   "legs": [
+    {
+     "pid": "00-0040867",
+     "pk": "Makai Lemon",
+     "team": "PHI",
+     "game_id": "2026_15_SEA_PHI",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 3.5,
+     "bk": "williamhill_us",
+     "dec": 2.16,
+     "ph": 0.4603,
+     "gm": "SEA @ PHI",
+     "act": 4.0
+    },
+    {
+     "pid": "00-0040867",
+     "pk": "Makai Lemon",
+     "team": "PHI",
+     "game_id": "2026_15_SEA_PHI",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 26.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.5475,
+     "gm": "SEA @ PHI",
+     "act": 64.0
+    },
+    {
+     "pid": "00-0033908",
+     "pk": "Cooper Kupp",
+     "team": "SEA",
+     "game_id": "2026_15_SEA_PHI",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 1.5,
+     "bk": "williamhill_us",
+     "dec": 1.78,
+     "ph": 0.5428,
+     "gm": "SEA @ PHI",
+     "act": 6.0
+    },
+    {
+     "pid": "00-0033908",
+     "pk": "Cooper Kupp",
+     "team": "SEA",
+     "game_id": "2026_15_SEA_PHI",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 15.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.5196,
+     "gm": "SEA @ PHI",
+     "act": 46.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.088,
+   "p_joint": 0.174,
+   "p_indep": 0.0711,
+   "fair": 5.746,
+   "min0": 6.033,
+   "min33": 4.784,
+   "min50": 4.356,
+   "ev0": 0.0595,
+   "ev33": 0.3517,
+   "ev50": 0.5022,
+   "posted": "2026-12-19 15:36",
+   "stake": 0.0,
+   "result": "W",
+   "u1": 5.088,
+   "price_graded": 6.088,
+   "u33": 6.767,
+   "u50": 7.632,
+   "txt": "Caesars same-game \u00b7 SEA @ PHI: Makai Lemon O3.5 rec + O26.5 yds; Cooper Kupp O1.5 rec + O15.5 yds \u00b7 Needs +378 before a 33% boost, +336 before 50%. Caesars est. +509."
+  },
+  {
+   "season": 2026,
+   "week": 15,
+   "window": "2026_w15_20261220T0120Z",
+   "kind": "sgp",
+   "game_id": "2026_15_CHI_BUF",
+   "book": "draftkings",
+   "fill": 0,
+   "day": false,
+   "gm": "CHI @ BUF",
+   "legs": [
+    {
+     "pid": "00-0032464",
+     "pk": "Kalif Raymond",
+     "team": "CHI",
+     "game_id": "2026_15_CHI_BUF",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 3.5,
+     "bk": "draftkings",
+     "dec": 1.62,
+     "ph": 0.6434,
+     "gm": "CHI @ BUF",
+     "card": true,
+     "act": 3.0
+    },
+    {
+     "pid": "00-0034827",
+     "pk": "DJ Moore",
+     "team": "BUF",
+     "game_id": "2026_15_CHI_BUF",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 63.5,
+     "bk": "draftkings",
+     "dec": 1.88,
+     "ph": 0.5512,
+     "gm": "CHI @ BUF",
+     "act": 113.0
+    },
+    {
+     "pid": "00-0036275",
+     "pk": "D'Andre Swift",
+     "team": "CHI",
+     "game_id": "2026_15_CHI_BUF",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 17.5,
+     "bk": "draftkings",
+     "dec": 1.92,
+     "ph": 0.5379,
+     "gm": "CHI @ BUF",
+     "act": 40.0
+    }
+   ],
+   "price": null,
+   "est_price": 5.39,
+   "p_joint": 0.1947,
+   "p_indep": 0.1907,
+   "fair": 5.136,
+   "min0": 5.392,
+   "min33": 4.303,
+   "min50": 3.928,
+   "ev0": 0.0494,
+   "ev33": 0.3315,
+   "ev50": 0.4768,
+   "qualifies": true,
+   "posted": "2026-12-19 18:58",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 CHI @ BUF: Kalif Raymond U3.5 rec (card pick) + DJ Moore U63.5 yds + D'Andre Swift U17.5 yds \u00b7 Needs +330 before a 33% boost, +300 before 50%. DK est. +439."
+  },
+  {
+   "season": 2026,
+   "week": 15,
+   "window": "2026_w15_20261220T0120Z",
+   "kind": "czr",
+   "game_id": "2026_15_CHI_BUF",
+   "book": "williamhill_us",
+   "day": false,
+   "gm": "CHI @ BUF",
+   "qualifies": true,
+   "line_src": "DK",
+   "legs": [
+    {
+     "pid": "00-0039901",
+     "pk": "Keon Coleman",
+     "team": "BUF",
+     "game_id": "2026_15_CHI_BUF",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 1.5,
+     "bk": "williamhill_us",
+     "dec": 1.98,
+     "ph": 0.5305,
+     "gm": "CHI @ BUF",
+     "act": 3.0
+    },
+    {
+     "pid": "00-0039901",
+     "pk": "Keon Coleman",
+     "team": "BUF",
+     "game_id": "2026_15_CHI_BUF",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 18.5,
+     "bk": "williamhill_us",
+     "dec": 1.89,
+     "ph": 0.5407,
+     "gm": "CHI @ BUF",
+     "act": 23.0
+    },
+    {
+     "pid": "00-0037261",
+     "pk": "Khalil Shakir",
+     "team": "BUF",
+     "game_id": "2026_15_CHI_BUF",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 4.5,
+     "bk": "williamhill_us",
+     "dec": 2.01,
+     "ph": 0.5168,
+     "gm": "CHI @ BUF",
+     "act": 5.0
+    },
+    {
+     "pid": "00-0037261",
+     "pk": "Khalil Shakir",
+     "team": "BUF",
+     "game_id": "2026_15_CHI_BUF",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 56.5,
+     "bk": "williamhill_us",
+     "dec": 1.89,
+     "ph": 0.5086,
+     "gm": "CHI @ BUF",
+     "act": 130.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.369,
+   "p_joint": 0.1825,
+   "p_indep": 0.0754,
+   "fair": 5.481,
+   "min0": 5.755,
+   "min33": 4.575,
+   "min50": 4.17,
+   "ev0": 0.162,
+   "ev33": 0.4853,
+   "ev50": 0.6518,
+   "posted": "2026-12-19 18:58",
+   "stake": 0.0,
+   "result": "W",
+   "u1": 5.369,
+   "price_graded": 6.369,
+   "u33": 7.141,
+   "u50": 8.053,
+   "txt": "Caesars same-game \u00b7 CHI @ BUF: Keon Coleman O1.5 rec + O18.5 yds; Khalil Shakir O4.5 rec + O56.5 yds \u00b7 Needs +358 before a 33% boost, +317 before 50%. Caesars est. +537."
   }
  ],
  "record": {
@@ -8501,20 +8857,20 @@
    "u50": 6.42
   },
   "sgp": {
-   "n": 50,
+   "n": 52,
    "w": 9,
-   "l": 41,
-   "u1": 5.05,
-   "u33": 20.25,
-   "u50": 28.08
+   "l": 43,
+   "u1": 3.05,
+   "u33": 18.25,
+   "u50": 26.08
   },
   "czr": {
-   "n": 45,
-   "w": 7,
+   "n": 47,
+   "w": 9,
    "l": 38,
-   "u1": -8.48,
-   "u33": 1.26,
-   "u50": 6.28
+   "u1": 1.97,
+   "u33": 15.17,
+   "u50": 21.96
   }
  },
  "note": "Optional. Bet only with a 33% or 50% profit boost, at the stated price or better BEFORE the boost. DK same-game: three unders in one game. Caesars same-game: receptions over + yards over on two players, the one combination Caesars under-prices; the lines shown are DraftKings' (a higher Caesars line: skip). Different games: three unders at one book. At another book the same legs, lines and minimum apply. Not part of the card or its record. Results are 1u each at estimated prices unless the real price was recorded."
