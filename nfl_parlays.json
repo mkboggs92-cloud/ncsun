@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 20:31",
+ "updated": "2026-12-21 06:36",
  "season": 2026,
  "week": 15,
  "this_week": [
@@ -1382,7 +1382,8 @@
      "bk": "draftkings",
      "dec": 1.9,
      "ph": 0.5227,
-     "gm": "DET @ MIN"
+     "gm": "DET @ MIN",
+     "act": 20.0
     },
     {
      "pid": "00-0036963",
@@ -1395,7 +1396,8 @@
      "bk": "draftkings",
      "dec": 1.74,
      "ph": 0.5624,
-     "gm": "DET @ MIN"
+     "gm": "DET @ MIN",
+     "act": 3.0
     },
     {
      "pid": "00-0038994",
@@ -1408,7 +1410,8 @@
      "bk": "draftkings",
      "dec": 1.91,
      "ph": 0.5113,
-     "gm": "DET @ MIN"
+     "gm": "DET @ MIN",
+     "act": 91.0
     }
    ],
    "price": null,
@@ -1425,7 +1428,10 @@
    "qualifies": true,
    "posted": "2026-12-20 18:52",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 DET @ MIN: Ben Yurosek U6.5 yds + Amon-Ra St. Brown U7.5 rec + Jordan Addison U45.5 yds \u00b7 Needs +439 before a 33% boost, +389 before 50%. DK est. +482."
   },
   {
@@ -1451,7 +1457,8 @@
      "bk": "williamhill_us",
      "dec": 1.85,
      "ph": 0.5215,
-     "gm": "DET @ MIN"
+     "gm": "DET @ MIN",
+     "act": 6.0
     },
     {
      "pid": "00-0037240",
@@ -1464,7 +1471,8 @@
      "bk": "williamhill_us",
      "dec": 1.9,
      "ph": 0.5383,
-     "gm": "DET @ MIN"
+     "gm": "DET @ MIN",
+     "act": 78.0
     },
     {
      "pid": "00-0039065",
@@ -1477,7 +1485,8 @@
      "bk": "williamhill_us",
      "dec": 1.83,
      "ph": 0.5101,
-     "gm": "DET @ MIN"
+     "gm": "DET @ MIN",
+     "act": 5.0
     },
     {
      "pid": "00-0039065",
@@ -1490,7 +1499,8 @@
      "bk": "williamhill_us",
      "dec": 1.9,
      "ph": 0.4895,
-     "gm": "DET @ MIN"
+     "gm": "DET @ MIN",
+     "act": 13.0
     }
    ],
    "price": null,
@@ -1506,7 +1516,10 @@
    "ev50": 0.3439,
    "posted": "2026-12-20 18:52",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "Caesars same-game \u00b7 DET @ MIN: Jameson Williams O3.5 rec + O48.5 yds; Sam LaPorta O3.5 rec + O38.5 yds \u00b7 Needs +378 before a 33% boost, +335 before 50%. Caesars est. +447."
   }
  ],
@@ -10832,6 +10845,168 @@
    "u33": -1.0,
    "u50": -1.0,
    "txt": "Caesars same-game \u00b7 DAL @ LA: Tutu Atwell O1.5 rec + O19.5 yds; Kyren Williams O2.5 rec + O17.5 yds \u00b7 Needs +393 before a 33% boost, +349 before 50%. Caesars est. +530."
+  },
+  {
+   "season": 2026,
+   "week": 15,
+   "window": "2026_w15_20261221T0120Z",
+   "kind": "sgp",
+   "game_id": "2026_15_DET_MIN",
+   "book": "draftkings",
+   "fill": 3,
+   "day": false,
+   "gm": "DET @ MIN",
+   "legs": [
+    {
+     "pid": "00-0040509",
+     "pk": "Ben Yurosek",
+     "team": "MIN",
+     "game_id": "2026_15_DET_MIN",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 6.5,
+     "bk": "draftkings",
+     "dec": 1.9,
+     "ph": 0.5227,
+     "gm": "DET @ MIN",
+     "act": 20.0
+    },
+    {
+     "pid": "00-0036963",
+     "pk": "Amon-Ra St. Brown",
+     "team": "DET",
+     "game_id": "2026_15_DET_MIN",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 7.5,
+     "bk": "draftkings",
+     "dec": 1.74,
+     "ph": 0.5624,
+     "gm": "DET @ MIN",
+     "act": 3.0
+    },
+    {
+     "pid": "00-0038994",
+     "pk": "Jordan Addison",
+     "team": "MIN",
+     "game_id": "2026_15_DET_MIN",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 45.5,
+     "bk": "draftkings",
+     "dec": 1.91,
+     "ph": 0.5113,
+     "gm": "DET @ MIN",
+     "act": 91.0
+    }
+   ],
+   "price": null,
+   "est_price": 5.82,
+   "p_joint": 0.1535,
+   "p_indep": 0.1503,
+   "fair": 6.517,
+   "min0": 6.843,
+   "min33": 5.393,
+   "min50": 4.895,
+   "ev0": -0.1069,
+   "ev33": 0.1371,
+   "ev50": 0.2629,
+   "qualifies": true,
+   "posted": "2026-12-20 18:52",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 DET @ MIN: Ben Yurosek U6.5 yds + Amon-Ra St. Brown U7.5 rec + Jordan Addison U45.5 yds \u00b7 Needs +439 before a 33% boost, +389 before 50%. DK est. +482."
+  },
+  {
+   "season": 2026,
+   "week": 15,
+   "window": "2026_w15_20261221T0120Z",
+   "kind": "czr",
+   "game_id": "2026_15_DET_MIN",
+   "book": "williamhill_us",
+   "day": false,
+   "gm": "DET @ MIN",
+   "qualifies": true,
+   "line_src": "DK",
+   "legs": [
+    {
+     "pid": "00-0037240",
+     "pk": "Jameson Williams",
+     "team": "DET",
+     "game_id": "2026_15_DET_MIN",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 3.5,
+     "bk": "williamhill_us",
+     "dec": 1.85,
+     "ph": 0.5215,
+     "gm": "DET @ MIN",
+     "act": 6.0
+    },
+    {
+     "pid": "00-0037240",
+     "pk": "Jameson Williams",
+     "team": "DET",
+     "game_id": "2026_15_DET_MIN",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 48.5,
+     "bk": "williamhill_us",
+     "dec": 1.9,
+     "ph": 0.5383,
+     "gm": "DET @ MIN",
+     "act": 78.0
+    },
+    {
+     "pid": "00-0039065",
+     "pk": "Sam LaPorta",
+     "team": "DET",
+     "game_id": "2026_15_DET_MIN",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 3.5,
+     "bk": "williamhill_us",
+     "dec": 1.83,
+     "ph": 0.5101,
+     "gm": "DET @ MIN",
+     "act": 5.0
+    },
+    {
+     "pid": "00-0039065",
+     "pk": "Sam LaPorta",
+     "team": "DET",
+     "game_id": "2026_15_DET_MIN",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 38.5,
+     "bk": "williamhill_us",
+     "dec": 1.9,
+     "ph": 0.4895,
+     "gm": "DET @ MIN",
+     "act": 13.0
+    }
+   ],
+   "price": null,
+   "est_price": 5.475,
+   "p_joint": 0.1742,
+   "p_indep": 0.0701,
+   "fair": 5.739,
+   "min0": 6.026,
+   "min33": 4.779,
+   "min50": 4.351,
+   "ev0": -0.046,
+   "ev33": 0.2113,
+   "ev50": 0.3439,
+   "posted": "2026-12-20 18:52",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "Caesars same-game \u00b7 DET @ MIN: Jameson Williams O3.5 rec + O48.5 yds; Sam LaPorta O3.5 rec + O38.5 yds \u00b7 Needs +378 before a 33% boost, +335 before 50%. Caesars est. +447."
   }
  ],
  "record": {
@@ -10844,20 +11019,20 @@
    "u50": 14.56
   },
   "sgp": {
-   "n": 57,
+   "n": 58,
    "w": 10,
-   "l": 47,
-   "u1": 5.04,
-   "u33": 22.22,
-   "u50": 31.07
+   "l": 48,
+   "u1": 4.04,
+   "u33": 21.22,
+   "u50": 30.07
   },
   "czr": {
-   "n": 52,
+   "n": 53,
    "w": 9,
-   "l": 43,
-   "u1": -3.03,
-   "u33": 10.17,
-   "u50": 16.96
+   "l": 44,
+   "u1": -4.03,
+   "u33": 9.17,
+   "u50": 15.96
   }
  },
  "note": "Optional. Bet only with a 33% or 50% profit boost, at the stated price or better BEFORE the boost. DK same-game: three unders in one game. Caesars same-game: receptions over + yards over on two players, the one combination Caesars under-prices; the lines shown are DraftKings' (a higher Caesars line: skip). Different games: three unders at one book. At another book the same legs, lines and minimum apply. Not part of the card or its record. Results are 1u each at estimated prices unless the real price was recorded."
