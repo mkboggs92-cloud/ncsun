@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 18:52",
+ "updated": "2026-12-20 20:31",
  "season": 2026,
  "week": 15,
  "this_week": [
@@ -896,7 +896,8 @@
      "bk": "draftkings",
      "dec": 1.92,
      "ph": 0.5551,
-     "gm": "NYJ @ ARI"
+     "gm": "NYJ @ ARI",
+     "act": 9.0
     },
     {
      "pid": "00-0036646",
@@ -909,7 +910,8 @@
      "bk": "draftkings",
      "dec": 1.55,
      "ph": 0.6677,
-     "gm": "NYJ @ ARI"
+     "gm": "NYJ @ ARI",
+     "act": 2.0
     },
     {
      "pid": "00-0039794",
@@ -922,7 +924,8 @@
      "bk": "draftkings",
      "dec": 1.78,
      "ph": 0.5546,
-     "gm": "NYJ @ ARI"
+     "gm": "NYJ @ ARI",
+     "act": 3.0
     }
    ],
    "price": null,
@@ -939,7 +942,10 @@
    "qualifies": true,
    "posted": "2026-12-20 14:43",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 NYJ @ ARI: Breece Hall U20.5 yds + Simi Fehoko U2.5 rec + Braelon Allen U1.5 rec \u00b7 Needs +301 before a 33% boost, +300 before 50%. DK est. +388."
   },
   {
@@ -965,7 +971,8 @@
      "bk": "williamhill_us",
      "dec": 1.66,
      "ph": 0.595,
-     "gm": "NYJ @ ARI"
+     "gm": "NYJ @ ARI",
+     "act": 5.0
     },
     {
      "pid": "00-0041368",
@@ -978,7 +985,8 @@
      "bk": "williamhill_us",
      "dec": 1.89,
      "ph": 0.502,
-     "gm": "NYJ @ ARI"
+     "gm": "NYJ @ ARI",
+     "act": 84.0
     },
     {
      "pid": "00-0037744",
@@ -991,7 +999,8 @@
      "bk": "williamhill_us",
      "dec": 1.91,
      "ph": 0.4984,
-     "gm": "NYJ @ ARI"
+     "gm": "NYJ @ ARI",
+     "act": 6.0
     },
     {
      "pid": "00-0037744",
@@ -1004,7 +1013,8 @@
      "bk": "williamhill_us",
      "dec": 1.88,
      "ph": 0.5167,
-     "gm": "NYJ @ ARI"
+     "gm": "NYJ @ ARI",
+     "act": 71.0
     }
    ],
    "price": null,
@@ -1020,7 +1030,10 @@
    "ev50": 0.2922,
    "posted": "2026-12-20 14:43",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "Caesars same-game \u00b7 NYJ @ ARI: Harrison Wallace III O3.5 rec + O46.5 yds; Trey McBride O6.5 rec + O61.5 yds \u00b7 Needs +357 before a 33% boost, +316 before 50%. Caesars est. +405."
   },
   {
@@ -1045,7 +1058,8 @@
      "bk": "draftkings",
      "dec": 1.9,
      "ph": 0.5485,
-     "gm": "DAL @ LA"
+     "gm": "DAL @ LA",
+     "act": 21.0
     },
     {
      "pid": "00-0039738",
@@ -1058,7 +1072,8 @@
      "bk": "draftkings",
      "dec": 2.18,
      "ph": 0.4796,
-     "gm": "DAL @ LA"
+     "gm": "DAL @ LA",
+     "act": 2.0
     },
     {
      "pid": "00-0041510",
@@ -1071,7 +1086,8 @@
      "bk": "draftkings",
      "dec": 2.73,
      "ph": 0.3949,
-     "gm": "DAL @ LA"
+     "gm": "DAL @ LA",
+     "act": 2.0
     }
    ],
    "price": null,
@@ -1088,7 +1104,10 @@
    "qualifies": true,
    "posted": "2026-12-20 15:08",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 DAL @ LA: CeeDee Lamb U91.5 yds + Blake Corum U1.5 rec + Max Klare U0.5 rec \u00b7 Needs +669 before a 33% boost, +593 before 50%. DK est. +942."
   },
   {
@@ -1113,7 +1132,8 @@
      "bk": "draftkings",
      "dec": 1.88,
      "ph": 0.5547,
-     "gm": "DEN @ LV"
+     "gm": "DEN @ LV",
+     "act": 53.0
     },
     {
      "pid": "00-0033881",
@@ -1126,7 +1146,8 @@
      "bk": "draftkings",
      "dec": 1.88,
      "ph": 0.5444,
-     "gm": "DEN @ LV"
+     "gm": "DEN @ LV",
+     "act": 30.0
     },
     {
      "pid": "00-0040730",
@@ -1139,7 +1160,8 @@
      "bk": "draftkings",
      "dec": 2.01,
      "ph": 0.5116,
-     "gm": "DEN @ LV"
+     "gm": "DEN @ LV",
+     "act": 6.0
     }
    ],
    "price": null,
@@ -1156,7 +1178,10 @@
    "qualifies": true,
    "posted": "2026-12-20 15:08",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 DEN @ LV: Adam Trautman U8.5 yds + Evan Engram U21.5 yds + RJ Harvey U3.5 rec \u00b7 Needs +467 before a 33% boost, +414 before 50%. DK est. +555."
   },
   {
@@ -1182,7 +1207,8 @@
      "bk": "williamhill_us",
      "dec": 2.03,
      "ph": 0.5053,
-     "gm": "DEN @ LV"
+     "gm": "DEN @ LV",
+     "act": 2.0
     },
     {
      "pid": "00-0038563",
@@ -1195,7 +1221,8 @@
      "bk": "williamhill_us",
      "dec": 1.88,
      "ph": 0.5485,
-     "gm": "DEN @ LV"
+     "gm": "DEN @ LV",
+     "act": 10.0
     },
     {
      "pid": "00-0039066",
@@ -1208,7 +1235,8 @@
      "bk": "williamhill_us",
      "dec": 1.78,
      "ph": 0.5688,
-     "gm": "DEN @ LV"
+     "gm": "DEN @ LV",
+     "act": 2.0
     },
     {
      "pid": "00-0039066",
@@ -1221,7 +1249,8 @@
      "bk": "williamhill_us",
      "dec": 1.88,
      "ph": 0.5487,
-     "gm": "DEN @ LV"
+     "gm": "DEN @ LV",
+     "act": 18.0
     }
    ],
    "price": null,
@@ -1237,7 +1266,10 @@
    "ev50": 0.6025,
    "posted": "2026-12-20 15:08",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "Caesars same-game \u00b7 DEN @ LV: Tre Tucker O2.5 rec + O31.5 yds; Michael Mayer O2.5 rec + O22.5 yds \u00b7 Needs +323 before a 33% boost, +300 before 50%. Caesars est. +472."
   },
   {
@@ -1263,7 +1295,8 @@
      "bk": "williamhill_us",
      "dec": 2.05,
      "ph": 0.484,
-     "gm": "DAL @ LA"
+     "gm": "DAL @ LA",
+     "act": 0.0
     },
     {
      "pid": "00-0036849",
@@ -1276,7 +1309,8 @@
      "bk": "williamhill_us",
      "dec": 1.93,
      "ph": 0.5262,
-     "gm": "DAL @ LA"
+     "gm": "DAL @ LA",
+     "act": 0.0
     },
     {
      "pid": "00-0037840",
@@ -1289,7 +1323,8 @@
      "bk": "williamhill_us",
      "dec": 1.91,
      "ph": 0.5057,
-     "gm": "DAL @ LA"
+     "gm": "DAL @ LA",
+     "act": 3.0
     },
     {
      "pid": "00-0037840",
@@ -1302,7 +1337,8 @@
      "bk": "williamhill_us",
      "dec": 1.86,
      "ph": 0.5169,
-     "gm": "DAL @ LA"
+     "gm": "DAL @ LA",
+     "act": 15.0
     }
    ],
    "price": null,
@@ -1318,7 +1354,10 @@
    "ev50": 0.5072,
    "posted": "2026-12-20 15:08",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "Caesars same-game \u00b7 DAL @ LA: Tutu Atwell O1.5 rec + O19.5 yds; Kyren Williams O2.5 rec + O17.5 yds \u00b7 Needs +393 before a 33% boost, +349 before 50%. Caesars est. +530."
   },
   {
@@ -10307,6 +10346,492 @@
    "u33": -1.0,
    "u50": -1.0,
    "txt": "Caesars same-game \u00b7 NO @ TB: Cade Otton O3.5 rec + O31.5 yds; Emeka Egbuka O4.5 rec + O44.5 yds \u00b7 Needs +400 before a 33% boost, +354 before 50%. Caesars est. +653."
+  },
+  {
+   "season": 2026,
+   "week": 15,
+   "window": "2026_w15_20261220T2105Z",
+   "kind": "sgp",
+   "game_id": "2026_15_NYJ_ARI",
+   "book": "draftkings",
+   "fill": 1,
+   "day": true,
+   "gm": "NYJ @ ARI",
+   "legs": [
+    {
+     "pid": "00-0038120",
+     "pk": "Breece Hall",
+     "team": "NYJ",
+     "game_id": "2026_15_NYJ_ARI",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 20.5,
+     "bk": "draftkings",
+     "dec": 1.92,
+     "ph": 0.5551,
+     "gm": "NYJ @ ARI",
+     "act": 9.0
+    },
+    {
+     "pid": "00-0036646",
+     "pk": "Simi Fehoko",
+     "team": "ARI",
+     "game_id": "2026_15_NYJ_ARI",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 2.5,
+     "bk": "draftkings",
+     "dec": 1.55,
+     "ph": 0.6677,
+     "gm": "NYJ @ ARI",
+     "act": 2.0
+    },
+    {
+     "pid": "00-0039794",
+     "pk": "Braelon Allen",
+     "team": "NYJ",
+     "game_id": "2026_15_NYJ_ARI",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 1.5,
+     "bk": "draftkings",
+     "dec": 1.78,
+     "ph": 0.5546,
+     "gm": "NYJ @ ARI",
+     "act": 3.0
+    }
+   ],
+   "price": null,
+   "est_price": 4.882,
+   "p_joint": 0.2098,
+   "p_indep": 0.2055,
+   "fair": 4.766,
+   "min0": 5.004,
+   "min33": 4.011,
+   "min50": 3.669,
+   "ev0": 0.0244,
+   "ev33": 0.2933,
+   "ev50": 0.4317,
+   "qualifies": true,
+   "posted": "2026-12-20 14:43",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 NYJ @ ARI: Breece Hall U20.5 yds + Simi Fehoko U2.5 rec + Braelon Allen U1.5 rec \u00b7 Needs +301 before a 33% boost, +300 before 50%. DK est. +388."
+  },
+  {
+   "season": 2026,
+   "week": 15,
+   "window": "2026_w15_20261220T2105Z",
+   "kind": "czr",
+   "game_id": "2026_15_NYJ_ARI",
+   "book": "williamhill_us",
+   "day": true,
+   "gm": "NYJ @ ARI",
+   "qualifies": true,
+   "line_src": "DK",
+   "legs": [
+    {
+     "pid": "00-0041368",
+     "pk": "Harrison Wallace III",
+     "team": "ARI",
+     "game_id": "2026_15_NYJ_ARI",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 3.5,
+     "bk": "williamhill_us",
+     "dec": 1.66,
+     "ph": 0.595,
+     "gm": "NYJ @ ARI",
+     "act": 5.0
+    },
+    {
+     "pid": "00-0041368",
+     "pk": "Harrison Wallace III",
+     "team": "ARI",
+     "game_id": "2026_15_NYJ_ARI",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 46.5,
+     "bk": "williamhill_us",
+     "dec": 1.89,
+     "ph": 0.502,
+     "gm": "NYJ @ ARI",
+     "act": 84.0
+    },
+    {
+     "pid": "00-0037744",
+     "pk": "Trey McBride",
+     "team": "ARI",
+     "game_id": "2026_15_NYJ_ARI",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 6.5,
+     "bk": "williamhill_us",
+     "dec": 1.91,
+     "ph": 0.4984,
+     "gm": "NYJ @ ARI",
+     "act": 6.0
+    },
+    {
+     "pid": "00-0037744",
+     "pk": "Trey McBride",
+     "team": "ARI",
+     "game_id": "2026_15_NYJ_ARI",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 61.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.5167,
+     "gm": "NYJ @ ARI",
+     "act": 71.0
+    }
+   ],
+   "price": null,
+   "est_price": 5.047,
+   "p_joint": 0.1828,
+   "p_indep": 0.0769,
+   "fair": 5.472,
+   "min0": 5.745,
+   "min33": 4.568,
+   "min50": 4.163,
+   "ev0": -0.0776,
+   "ev33": 0.1665,
+   "ev50": 0.2922,
+   "posted": "2026-12-20 14:43",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "Caesars same-game \u00b7 NYJ @ ARI: Harrison Wallace III O3.5 rec + O46.5 yds; Trey McBride O6.5 rec + O61.5 yds \u00b7 Needs +357 before a 33% boost, +316 before 50%. Caesars est. +405."
+  },
+  {
+   "season": 2026,
+   "week": 15,
+   "window": "2026_w15_20261220T2125Z",
+   "kind": "sgp",
+   "game_id": "2026_15_DAL_LA",
+   "book": "draftkings",
+   "fill": 0,
+   "day": true,
+   "gm": "DAL @ LA",
+   "legs": [
+    {
+     "pid": "00-0036358",
+     "pk": "CeeDee Lamb",
+     "team": "DAL",
+     "game_id": "2026_15_DAL_LA",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 91.5,
+     "bk": "draftkings",
+     "dec": 1.9,
+     "ph": 0.5485,
+     "gm": "DAL @ LA",
+     "act": 21.0
+    },
+    {
+     "pid": "00-0039738",
+     "pk": "Blake Corum",
+     "team": "LA",
+     "game_id": "2026_15_DAL_LA",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 1.5,
+     "bk": "draftkings",
+     "dec": 2.18,
+     "ph": 0.4796,
+     "gm": "DAL @ LA",
+     "act": 2.0
+    },
+    {
+     "pid": "00-0041510",
+     "pk": "Max Klare",
+     "team": "LA",
+     "game_id": "2026_15_DAL_LA",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 0.5,
+     "bk": "draftkings",
+     "dec": 2.73,
+     "ph": 0.3949,
+     "gm": "DAL @ LA",
+     "act": 2.0
+    }
+   ],
+   "price": null,
+   "est_price": 10.422,
+   "p_joint": 0.1061,
+   "p_indep": 0.1039,
+   "fair": 9.429,
+   "min0": 9.9,
+   "min33": 7.692,
+   "min50": 6.934,
+   "ev0": 0.1053,
+   "ev33": 0.4351,
+   "ev50": 0.605,
+   "qualifies": true,
+   "posted": "2026-12-20 15:08",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 DAL @ LA: CeeDee Lamb U91.5 yds + Blake Corum U1.5 rec + Max Klare U0.5 rec \u00b7 Needs +669 before a 33% boost, +593 before 50%. DK est. +942."
+  },
+  {
+   "season": 2026,
+   "week": 15,
+   "window": "2026_w15_20261220T2125Z",
+   "kind": "sgp",
+   "game_id": "2026_15_DEN_LV",
+   "book": "draftkings",
+   "fill": 1,
+   "day": true,
+   "gm": "DEN @ LV",
+   "legs": [
+    {
+     "pid": "00-0036422",
+     "pk": "Adam Trautman",
+     "team": "DEN",
+     "game_id": "2026_15_DEN_LV",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 8.5,
+     "bk": "draftkings",
+     "dec": 1.88,
+     "ph": 0.5547,
+     "gm": "DEN @ LV",
+     "act": 53.0
+    },
+    {
+     "pid": "00-0033881",
+     "pk": "Evan Engram",
+     "team": "DEN",
+     "game_id": "2026_15_DEN_LV",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 21.5,
+     "bk": "draftkings",
+     "dec": 1.88,
+     "ph": 0.5444,
+     "gm": "DEN @ LV",
+     "act": 30.0
+    },
+    {
+     "pid": "00-0040730",
+     "pk": "RJ Harvey",
+     "team": "DEN",
+     "game_id": "2026_15_DEN_LV",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 3.5,
+     "bk": "draftkings",
+     "dec": 2.01,
+     "ph": 0.5116,
+     "gm": "DEN @ LV",
+     "act": 6.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.548,
+   "p_joint": 0.1456,
+   "p_indep": 0.1545,
+   "fair": 6.868,
+   "min0": 7.211,
+   "min33": 5.67,
+   "min50": 5.141,
+   "ev0": -0.0466,
+   "ev33": 0.22,
+   "ev50": 0.3573,
+   "qualifies": true,
+   "posted": "2026-12-20 15:08",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 DEN @ LV: Adam Trautman U8.5 yds + Evan Engram U21.5 yds + RJ Harvey U3.5 rec \u00b7 Needs +467 before a 33% boost, +414 before 50%. DK est. +555."
+  },
+  {
+   "season": 2026,
+   "week": 15,
+   "window": "2026_w15_20261220T2125Z",
+   "kind": "czr",
+   "game_id": "2026_15_DEN_LV",
+   "book": "williamhill_us",
+   "day": true,
+   "gm": "DEN @ LV",
+   "qualifies": true,
+   "line_src": "DK and FD",
+   "legs": [
+    {
+     "pid": "00-0038563",
+     "pk": "Tre Tucker",
+     "team": "LV",
+     "game_id": "2026_15_DEN_LV",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 2.03,
+     "ph": 0.5053,
+     "gm": "DEN @ LV",
+     "act": 2.0
+    },
+    {
+     "pid": "00-0038563",
+     "pk": "Tre Tucker",
+     "team": "LV",
+     "game_id": "2026_15_DEN_LV",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 31.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.5485,
+     "gm": "DEN @ LV",
+     "act": 10.0
+    },
+    {
+     "pid": "00-0039066",
+     "pk": "Michael Mayer",
+     "team": "LV",
+     "game_id": "2026_15_DEN_LV",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 1.78,
+     "ph": 0.5688,
+     "gm": "DEN @ LV",
+     "act": 2.0
+    },
+    {
+     "pid": "00-0039066",
+     "pk": "Michael Mayer",
+     "team": "LV",
+     "game_id": "2026_15_DEN_LV",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 22.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.5487,
+     "gm": "DEN @ LV",
+     "act": 18.0
+    }
+   ],
+   "price": null,
+   "est_price": 5.721,
+   "p_joint": 0.1983,
+   "p_indep": 0.0865,
+   "fair": 5.043,
+   "min0": 5.296,
+   "min33": 4.23,
+   "min50": 3.864,
+   "ev0": 0.1344,
+   "ev33": 0.4434,
+   "ev50": 0.6025,
+   "posted": "2026-12-20 15:08",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "Caesars same-game \u00b7 DEN @ LV: Tre Tucker O2.5 rec + O31.5 yds; Michael Mayer O2.5 rec + O22.5 yds \u00b7 Needs +323 before a 33% boost, +300 before 50%. Caesars est. +472."
+  },
+  {
+   "season": 2026,
+   "week": 15,
+   "window": "2026_w15_20261220T2125Z",
+   "kind": "czr",
+   "game_id": "2026_15_DAL_LA",
+   "book": "williamhill_us",
+   "day": true,
+   "gm": "DAL @ LA",
+   "qualifies": true,
+   "line_src": "DK",
+   "legs": [
+    {
+     "pid": "00-0036849",
+     "pk": "Tutu Atwell",
+     "team": "LA",
+     "game_id": "2026_15_DAL_LA",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 1.5,
+     "bk": "williamhill_us",
+     "dec": 2.05,
+     "ph": 0.484,
+     "gm": "DAL @ LA",
+     "act": 0.0
+    },
+    {
+     "pid": "00-0036849",
+     "pk": "Tutu Atwell",
+     "team": "LA",
+     "game_id": "2026_15_DAL_LA",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 19.5,
+     "bk": "williamhill_us",
+     "dec": 1.93,
+     "ph": 0.5262,
+     "gm": "DAL @ LA",
+     "act": 0.0
+    },
+    {
+     "pid": "00-0037840",
+     "pk": "Kyren Williams",
+     "team": "LA",
+     "game_id": "2026_15_DAL_LA",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 1.91,
+     "ph": 0.5057,
+     "gm": "DAL @ LA",
+     "act": 3.0
+    },
+    {
+     "pid": "00-0037840",
+     "pk": "Kyren Williams",
+     "team": "LA",
+     "game_id": "2026_15_DAL_LA",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 17.5,
+     "bk": "williamhill_us",
+     "dec": 1.86,
+     "ph": 0.5169,
+     "gm": "DAL @ LA",
+     "act": 15.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.297,
+   "p_joint": 0.1685,
+   "p_indep": 0.0666,
+   "fair": 5.935,
+   "min0": 6.232,
+   "min33": 4.934,
+   "min50": 4.488,
+   "ev0": 0.061,
+   "ev33": 0.3555,
+   "ev50": 0.5072,
+   "posted": "2026-12-20 15:08",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "Caesars same-game \u00b7 DAL @ LA: Tutu Atwell O1.5 rec + O19.5 yds; Kyren Williams O2.5 rec + O17.5 yds \u00b7 Needs +393 before a 33% boost, +349 before 50%. Caesars est. +530."
   }
  ],
  "record": {
@@ -10319,20 +10844,20 @@
    "u50": 14.56
   },
   "sgp": {
-   "n": 54,
+   "n": 57,
    "w": 10,
-   "l": 44,
-   "u1": 8.04,
-   "u33": 25.22,
-   "u50": 34.07
+   "l": 47,
+   "u1": 5.04,
+   "u33": 22.22,
+   "u50": 31.07
   },
   "czr": {
-   "n": 49,
+   "n": 52,
    "w": 9,
-   "l": 40,
-   "u1": -0.03,
-   "u33": 13.17,
-   "u50": 19.96
+   "l": 43,
+   "u1": -3.03,
+   "u33": 10.17,
+   "u50": 16.96
   }
  },
  "note": "Optional. Bet only with a 33% or 50% profit boost, at the stated price or better BEFORE the boost. DK same-game: three unders in one game. Caesars same-game: receptions over + yards over on two players, the one combination Caesars under-prices; the lines shown are DraftKings' (a higher Caesars line: skip). Different games: three unders at one book. At another book the same legs, lines and minimum apply. Not part of the card or its record. Results are 1u each at estimated prices unless the real price was recorded."
