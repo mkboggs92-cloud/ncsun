@@ -7,12 +7,12 @@
   const TIER = { ML: "Moneyline", DEC_A: "Decision · KO fade", DEC_B: "Decision", A_DEC: "Decision", B_DEC: "Decision", GTD: "Goes the distance", "O4.5": "Over 4.5 rounds", A_SUB: "Submission", B_SUB: "Submission" };
   const BADGE = { ML: "ml", DEC_A: "fade", DEC_B: "dec", A_DEC: "dec", B_DEC: "dec", GTD: "gtd" };
   const tierOf = r => r.tier || ((r.mk || "ML") === "ML" ? "ML" : r.mk);
-  const barOf = r => (tierOf(r) === "ML" ? 0.05 : 0.05);        // ML: EV >= 5%; props (paper): 5-pt edge (Nov 9)
+  const barOf = r => (tierOf(r) === "ML" ? 0.07 : 0.05);        // ML: EV >= 7% (5% until Dec 22 2026); props (paper): 5-pt edge (Nov 9)
   const isProp = r => (r.mk || "ML") !== "ML";
   const isWithdrawn = r => r.mth === "superseded";
   const ML_CAP = 2;         // moneylines per event (live.py cap_for("ML")); props are paper only since 2026-11-09
-  // worst price that still qualifies: moneylines need EV p*d - 1 >= 5% (rule since Oct 19); props a 5-pt edge
-  const minPrice = (p, bar = 0.05, ml = true) => ml ? fair(p / 1.05) : fair(p - bar);   // American odds
+  // worst price that still qualifies: moneylines need EV p*d - 1 >= 7% (since Dec 22 2026, was 5%); props a 5-pt edge
+  const minPrice = (p, bar = 0.07, ml = true) => ml ? fair(p / (1 + bar)) : fair(p - bar);   // American odds
   const MON = U.MON;
   const LIGHT = ["flyweight", "bantamweight", "featherweight", "women's strawweight", "women's flyweight", "women's bantamweight", "women's featherweight"];
   const pts = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
@@ -246,10 +246,9 @@
     const byT = new Map(); pp.filter(isProp).forEach(r => { const t = ttOf(paperTier(r)) || TIER[paperTier(r)] || MK[r.mk] || r.mk; const k = /submission/i.test(t) ? "Submission" : t; if (!byT.has(k)) byT.set(k, []); byT.get(k).push(r) });
     const sb = s => s ? `${clvTxt(s.m)} (n = ${s.n})` : "–";
     const T = [];
-    { const ok = N >= 40, fire = ok && L && L.n >= 15 && L.m < 0;
-      T.push(["Moneyline EV buckets", `${N} of 40 graded moneylines`, `posted EV under 7%: same-book CLV ${sb(L)} · 7%+: ${sb(Hh)}`,
-        !ok ? pill("n", "Collecting") : fire ? pill("r", "Raise bar to 7%") : pill("g", "Keep 5% bar"),
-        "At 40 graded moneylines, split by posted EV (5-7% vs over 7%). Raise the bar to 7% only if the 5-7% bucket's same-book CLV is below 0 with at least 15 bets."]) }
+    T.push(["Moneyline EV buckets", `${N} graded moneylines (check was due at 40)`, `posted EV under 7%: same-book CLV ${sb(L)} · 7%+: ${sb(Hh)}`,
+      pill("n", "Closed: bar is 7%"),
+      "Closed early, on Dec 22 2026 with 19 of 40 graded: the bar went from 5% to 7% because a replay of the live process with the new model (2023 to Nov 2026) gave bets at 5-7% EV a CLV of -0.1% over 239 bets. The original rule was to wait for 40 graded moneylines and raise it only if the 5-7% bucket's same-book CLV was below 0 with at least 15 bets."]);
     { const n = CP ? CP.n : 0, ok = n >= 20, fire = ok && CP.m >= 0.015;
       T.push(["Moneyline cap 2 → 3", `${n} of 20 capped paper moneylines with a close`, `consensus CLV ${sb(CP)}`,
         !ok ? pill("n", "Collecting") : fire ? pill("r", "Lift cap to 3") : pill("g", "Keep cap at 2"),
@@ -270,7 +269,7 @@
     return `<div class="panel flat" id="ufc-prereg" style="display:grid;gap:10px">${head2("Pre-registered checks", "rules written down before the results · progress from the published files")}
       <div class="tbl"><table style="min-width:720px"><thead><tr><th class="l">Check</th><th class="l">Progress</th><th class="l">Now</th><th class="l">Status</th><th class="l">Rule</th></tr></thead><tbody>
       ${T.map(([nm, prog, now, s, rule]) => `<tr><td class="l"><b>${esc(nm)}</b></td><td class="l" ${WRAP}>${prog}</td><td class="l" ${WRAP}><span class="note">${now}</span></td><td class="l">${s}</td><td class="l" ${WRAP}><span class="note">${esc(rule)}</span></td></tr>`).join("")}</tbody></table></div>
-      <p class="note">Posted EV is model chance × posted decimal price − 1 (picks posted before the 5% EV rule fall in the under-7% bucket). Same-book CLV is the close at the book the pick was posted at. Nothing here changes automatically: when a check fires, the rule change is made by hand with a new rule version.</p></div>`;
+      <p class="note">Posted EV is model chance × posted decimal price − 1 (no new moneyline is posted under 7% since Dec 22 2026). Same-book CLV is the close at the book the pick was posted at. Nothing here changes automatically: when a check fires, the rule change is made by hand with a new rule version.</p></div>`;
   }
 
   // Shadow test: closing-line model (ML review 2026-11-10; closeline.py -> ufc_shadow.json). It never posts or stakes a bet.
@@ -453,13 +452,13 @@
     },
     extras: { dfs: { label: "DFS", kicker: "DraftKings · UFC classic", h1: "DFS <em>lineups</em>", lede: "The two best 6-fighter lineups under the salary cap, built from the same fight model as the bets. Below them, every fighter on the slate, sortable.", draw: el => { el.innerHTML = '<p class="note">Loading the slate…</p>'; load("ufc_dfs.json").then(dd => dfsView(el, dd)) } } },
     how: `<div><div class="kicker">The theory</div><h1>Beat the <em>opener</em>. Judge by the <em>close</em>.</h1>
-      <p class="lede">UFC moneylines are softest when a book first hangs them and get sharper as money comes in, so the model prices fights against opening lines and bets a moneyline only when its expected value is at least 5%. Everything else, props included, is logged on paper and graded like a bet, but not staked. The test of the whole thing is whether posted prices beat the closing line.</p></div>
+      <p class="lede">UFC moneylines are softest when a book first hangs them and get sharper as money comes in, so the model prices fights against opening lines and bets a moneyline only when its expected value is at least 7%. Everything else, props included, is logged on paper and graded like a bet, but not staked. The test of the whole thing is whether posted prices beat the closing line.</p></div>
     <div class="ridemap">
       <div class="panel stop"><h3>Every fight, every fighter</h3><p>Round-by-round UFCStats box scores since 1994, each fighter's full pro record from Sherdog (regional shows included), and FightMatrix's pre-fight ratings and rankings: 57,000 bouts across 24,000 fighters. Everything is built from fights before the one being priced.</p></div>
       <div class="panel stop"><h3>Ratings</h3><p>Our own Bradley-Terry rating, solved over the whole web of who beat whom and refit monthly, plus FightMatrix's three rating systems and division rank going into each fight. Taking FightMatrix, the graph rating and the Sherdog records out together cuts the moneyline backtest from 330 bets and +72 units to 232 bets and +13. Measured against the closing line, though, none of them adds anything the close doesn't already know.</p></div>
       <div class="panel stop"><h3>Two models</h3><p>A win model (LightGBM plus logistic regression on about 85 inputs, calibrated on earlier years) and a prop model that reads how each fighter wins and loses: KO, submission and decision rates over his whole career, how fast, how recently, durability, striking, age and reach. Every fight is fed both ways, so the corner never matters. Only the win model's picks are staked.</p></div>
       <div class="panel stop"><h3>Market blend</h3><p>Neither model is bet raw. Each is blended with the book's own price, with weights fit on earlier years for that book and how long the line has been up. The model earns weight only where it beats the market on its own.</p></div>
-      <div class="panel stop"><h3>The card</h3><p>Moneylines need at least 5% expected value at +400 or shorter (10% if first qualifying inside 72 hours), with two or more books pricing the fight and no debutants. At most 2 moneylines per event, 1 unit each. Props are paper only since Nov 9: every prop with a closing line got a worse price than the close.</p></div>
+      <div class="panel stop"><h3>The card</h3><p>Moneylines need at least 7% expected value at +400 or shorter (10% if first qualifying inside 72 hours; the bar was 5% until Dec 22 2026), with two or more books pricing the fight and at least two UFC fights for both fighters. At most 2 moneylines per event, 1 unit each. Props are paper only since Nov 9: every prop with a closing line got a worse price than the close.</p></div>
       <div class="panel stop"><h3>Posted picks stand</h3><p>Picks lock the first time they qualify, at FanDuel, DraftKings or Caesars, whichever pays best. Once posted they are graded at that price even if the line or the model moves. Only a cancelled fight or a replacement opponent withdraws one.</p></div>
     </div>
     <div class="grid2">
@@ -517,9 +516,9 @@
         <p class="note">In the 2021-26 backtest at closing prices, decision picks with a KO fade returned about +50 to +60% and those without +9 to +20%: the market seemed to hand too much of the win to the knockout. It did not hold up at prices that could actually be bet, so since Oct 19 every prop type needs the same 5-point edge, and since Nov 9 all props are paper only. The fade is still recorded on every paper decision pick (KO fade vs plain decision) so the paper record can test it again.</p></div>
 
       <div class="panel eq"><h3>07 · Decision rule and card</h3>
-        ${M(`<msub><mtext>bet</mtext><mtext>ML</mtext></msub><mo>⇔</mo><mi>p</mi><mi>d</mi><mo>−</mo><mn>1</mn><mo>≥</mo><mn>.05</mn><mo>,</mo><mspace width=".4em"/><mi>d</mi><mo>≤</mo><mn>5</mn>`)}
+        ${M(`<msub><mtext>bet</mtext><mtext>ML</mtext></msub><mo>⇔</mo><mi>p</mi><mi>d</mi><mo>−</mo><mn>1</mn><mo>≥</mo><mn>.07</mn><mo>,</mo><mspace width=".4em"/><mi>d</mi><mo>≤</mo><mn>5</mn>`)}
         ${M(`<msub><mtext>paper</mtext><mtext>prop</mtext></msub><mo>⇔</mo><mi>p</mi><mo>−</mo><mfrac><mn>1</mn><mi>d</mi></mfrac><mo>≥</mo><mn>.05</mn><mo>,</mo><mspace width=".4em"/><mi>d</mi><mo>≤</mo><mn>11</mn>`)}
-        <p class="note">Moneylines need expected value p·d − 1 of at least 5% (10% if a pick first qualifies inside 72 hours), d ≤ 5 (+400), at least two books pricing the fight, and no debutants; at most 2 moneylines per event, 1 unit each. Props need a 5-point edge over the price at d ≤ 11 (+1000), one per fight (goes the distance first, then the best EV), and are paper only since Nov 9: a prop type is staked again only after at least 250 graded paper picks show same-book CLV ≥ 0 and outcome log loss no worse than the closing fair line. Picks lock the first time they qualify and stand; earlier locks count toward the caps.</p></div>
+        <p class="note">Moneylines need expected value p·d − 1 of at least 7% (10% if a pick first qualifies inside 72 hours), d ≤ 5 (+400), at least two books pricing the fight, and at least two UFC fights for both fighters; at most 2 moneylines per event, 1 unit each. Props need a 5-point edge over the price at d ≤ 11 (+1000), one per fight (goes the distance first, then the best EV), and are paper only since Nov 9: a prop type is staked again only after at least 250 graded paper picks show same-book CLV ≥ 0 and outcome log loss no worse than the closing fair line. Picks lock the first time they qualify and stand; earlier locks count toward the caps.</p></div>
 
       <div class="panel eq"><h3>08 · Staking, grading and CLV</h3>
         <p>Profit per unit at decimal price <i>d</i>, and closing-line value with the de-vigged closing probability <i>c</i>:</p>

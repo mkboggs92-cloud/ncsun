@@ -6,7 +6,7 @@
   "age_h": 34.8,
   "stale": false
  },
- "updated": "2026-12-22 17:03",
+ "updated": "2026-12-22 18:49",
  "train": {
   "ok": true,
   "at": "2026-12-21 06:21",
@@ -30,17 +30,13 @@
  },
  "grade_export": {
   "ok": true,
-  "at": "2026-12-22 15:24",
-  "note": "",
-  "age_h": 1.7,
-  "stale": true
+  "at": "2026-12-22 17:03",
+  "note": ""
  },
  "results": {
   "ok": true,
-  "at": "2026-12-22 17:00",
-  "note": "",
-  "age_h": 0.1,
-  "stale": false
+  "at": "2026-12-22 18:49",
+  "note": ""
  },
  "props_train": {
   "ok": true,
@@ -63,17 +59,13 @@
  },
  "publish": {
   "ok": true,
-  "at": "2026-12-22 15:24",
-  "note": "",
-  "age_h": 1.7,
-  "stale": true
+  "at": "2026-12-22 17:03",
+  "note": ""
  },
  "regime": {
   "ok": true,
-  "at": "2026-12-22 17:00",
-  "note": "",
-  "age_h": 0.1,
-  "stale": false
+  "at": "2026-12-22 18:49",
+  "note": ""
  },
  "pickcheck": {
   "ok": true,
