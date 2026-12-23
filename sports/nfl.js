@@ -280,10 +280,10 @@
         <li>Overs on receptions and yards, and overs on sacks.</li>
         <li>Lines with only one side posted.</li>
         <li>Any price from before the inactives are known.</li>
-        <li>A second bet in the same game.</li></ul></div>
+        <li>A third bet in the same game, or two on the same player.</li></ul></div>
       <div class="panel flat prose"><h3>Boost slips</h3><p>A same-game parlay is only worth it with a profit boost, because the book's fee eats the edge otherwise. Each kickoff shows at most one slip for DraftKings and one for Caesars, with the smallest price to take. They are tracked on paper and never count in the record.</p></div>
     </div>
-    <div class="panel flat prose"><h3>What to expect</h3><p>About eleven bets a week. The backtest made 20% a bet; plan on about half of that at best. Losing weeks are normal: more than one in four even in the backtest, and a month below .500 can happen with a real edge.</p></div>`,
+    <div class="panel flat prose"><h3>What to expect</h3><p>About fifteen bets a week. The backtest made 19% a bet; plan on about half of that at best. Losing weeks are normal: one in five even in the backtest, and a month below .500 can happen with a real edge.</p></div>`,
     hood: `<div><div class="kicker">Under the hood</div><h1>The <em>engine</em> room</h1>
       <p class="lede">The equations behind the list. Every input uses only games finished before the one being priced, and every backtest week was scored by a model that had never seen it.</p></div>
     <div class="hood">
