@@ -373,13 +373,14 @@
   // Props since Nov 9: logged and graded at 1 unit, never bet. A kind comes back only after >= 250 graded picks show same-book CLV >= 0 AND outcome
   // log loss no worse than the closing fair line (props.py PROP_REENTRY_*).
   function propTile(paper) {
-    const all = (paper || []).filter(r => !isWithdrawn(r) && (isProp(r) || isV2(r))).sort(bydate).reverse(), g = all.filter(isGraded), w = g.filter(r => r.r === "W").length, u = g.reduce((a, r) => a + (r.u || 0), 0);
+    const one = new Set(), bare = r => String(r.lab || r.pk).replace(/ \[v2.*?\]/, "");       // two prop models can log the same prop: count it once
+    const all = (paper || []).filter(r => !isWithdrawn(r) && (isProp(r) || isV2(r))).sort((x, y) => isV2(x) - isV2(y)).filter(r => { const k = [r.d, bare(r), r.op].join("|"); return one.has(k) ? false : one.add(k) }).sort(bydate).reverse(), g = all.filter(isGraded), w = g.filter(r => r.r === "W").length, u = g.reduce((a, r) => a + (r.u || 0), 0);
     if (!all.length) return "";
     const by = new Map(); g.forEach(r => { const k = propKind(r); by.set(k, (by.get(k) || []).concat(r)) });
     return labTile("props", "Props on paper", g.length ? `${w}-${g.length - w}` : "None yet", g.length ? `${fmtU(u)} if they had been bet` : "nothing graded yet",
       lead("Props were bet until Nov 9 and got worse prices than the close, so now they are only logged. A kind of prop comes back after 250 graded picks, and only if it beats its own book's closing price and predicts results at least as well as the close.")
       + `<div class="tbl"><table><thead><tr><th class="l">Kind</th><th>W-L</th><th>Units</th><th>Vs same book's close</th></tr></thead><tbody>${[...by.entries()].sort((a, b) => b[1].length - a[1].length).map(([k, v]) => { const c = mse(v.map(r => r.cb)), x = v.filter(r => r.r === "W").length, y = v.reduce((a, r) => a + (r.u || 0), 0); return `<tr><td class="l"><b>${esc(k)}</b></td><td class="mono">${x}-${v.length - x}</td><td class="${sgn(y)}">${fmtU(y)}</td><td class="mono">${c ? clvTxt(c.m) : "–"}</td></tr>` }).join("")}</tbody></table></div>`
-      + small(all.slice(0, 15).map(r => smRow(r, String(r.lab || r.pk).replace(/ \[v2.*?\]/, ""), esc(r.op), r.r ? fmtU(r.u || 0) : "–", sgn(r.u || 0))).join(""), "Result"), sgn(u));
+      + small(all.slice(0, 15).map(r => smRow(r, bare(r), esc(r.op), r.r ? fmtU(r.u || 0) : "–", sgn(r.u || 0))).join(""), "Result"), sgn(u));
   }
 
   // Mark's own bets (output/my_bets.csv): the price actually taken next to the posted one. Only when something is logged.
@@ -426,7 +427,7 @@
       <div class="panel stop"><h3>One number per fighter</h3><p>How the market priced past fights, how each round went and how good the opponents were, rolled into one strength rating. Old fights fade, and a win grows in value when that opponent keeps winning.</p></div>
       <div class="panel stop"><h3>Two models, averaged</h3><p>Boosted trees and a logistic regression read ${M.inputs || "about 90"} inputs: strength, age, reach, striking, grappling, layoffs and more. They learn from how one-sided ${M.fights ? n0(M.fights) : "8,000"} past fights were, not only from who got the decision.</p></div>
       <div class="panel stop"><h3>The market gets a vote</h3><p>The model's chance is blended with the book's own price. The weights come from earlier years: the model counts most on a fresh line and less as the fight gets close.</p></div>
-      <div class="panel stop"><h3>The pick</h3><p>When a price pays ${barPct()} over fair and the card has room, it posts. Take the listed price or better the same half-day. Opening prices don't last.</p></div>
+      <div class="panel stop"><h3>The pick</h3><p>When a price pays ${barPct()} over fair and the card has room, it posts. The pick says how far the price can drop before you skip it. Bet early: opening prices don't last.</p></div>
       <div class="panel stop"><h3>Picks stand</h3><p>Every pick is graded at its posted price, whatever the line does next. Only a cancelled fight or a new opponent takes one down.</p></div>
     </div>
     <div class="grid2">
