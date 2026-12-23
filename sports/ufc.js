@@ -119,6 +119,18 @@
 #ufc .panel.prose{align-content:start}
 #ufc .hood{display:block;columns:2 440px;column-gap:22px} #ufc .hood>.eq{break-inside:avoid;margin:0 5px 22px 0}
 #ufc [data-live],#ufc [data-rec],#ufc-dfs-body{margin-top:18px}
+/* red corner red, blue corner blue */
+#ufc .pv .ma{color:var(--coral-ink)} #ufc .pv .mb{color:var(--cobalt)} #ufc .pbar i.a{background:var(--coral)} #ufc .pbar i.b{background:var(--cobalt)} #ufc .side.a.pick .nm{color:var(--coral-ink)} #ufc .side.b.pick .nm{color:var(--cobalt)}
+#ufc .tape{grid-column:1/-1;min-width:0;text-align:center}
+#ufc .tape>summary{list-style:none;cursor:pointer;display:inline-block;font:800 11px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);padding:8px 12px;border-radius:999px}
+#ufc .tape>summary::-webkit-details-marker{display:none} #ufc .tape>summary::after{content:"+";margin-left:7px;font-size:14px;line-height:0} #ufc .tape[open]>summary::after{content:"−"}
+@media (hover:hover){#ufc .tape>summary:hover{color:var(--ink);background:var(--panel2)}}
+#ufc .tp{max-width:620px;margin:6px auto 8px;border:2px solid var(--line);border-radius:12px;padding:4px 14px;background:var(--panel)}
+#ufc .tp>div{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:0 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)} #ufc .tp>div:first-child{border-top:0}
+#ufc .tp small{font:700 10.5px/1.25 var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);text-align:center}
+#ufc .tp .l{text-align:right} #ufc .tp .r{text-align:left} #ufc .tp .l,#ufc .tp .r{font-size:14px;font-variant-numeric:tabular-nums}
+#ufc .tp .l.up{color:var(--coral-ink);font-weight:800} #ufc .tp .r.up{color:var(--cobalt);font-weight:800}
+#ufc .tp5{display:inline-flex;gap:3px} #ufc .tp5 i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:800 10px/1 var(--body);font-style:normal;color:#fff;background:#5B6690} #ufc .tp5 i.W{background:#0F7A45} #ufc .tp5 i.L{background:#C8283F}
 #ufc .lede{text-wrap:pretty} #ufc .slip-ev{margin-bottom:8px}
 #ufc .fold .prose{padding:0;min-width:0;align-content:start} #ufc .rules td.mono{white-space:nowrap} #ufc .fold .grid2{gap:14px 34px}
 #ufc .pool-ctl :is(input[type=search],select){min-height:42px;box-sizing:border-box}
@@ -132,6 +144,7 @@
  #ufc [data-lg] :is(th,td){padding-inline:6px} #ufc .bands{min-width:0!important} #ufc .bands :is(th,td){padding-inline:5px} #ufc .bands th{white-space:normal;font-size:10px;letter-spacing:.06em} #ufc .bands :is(th,td):is(:nth-child(3),:nth-child(6)){display:none}
  #ufc .nextup{grid-template-columns:92px minmax(0,1fr);box-shadow:3px 3px 0 var(--ink)} #ufc .nu-stub{padding:14px 6px} #ufc .nu-stub b{font-size:40px} #ufc .nu-stub small{font-size:9.5px;letter-spacing:.1em}
  #ufc .nu-main,#ufc .nu-near{padding:14px} #ufc .slots{grid-template-columns:1fr;gap:8px} #ufc .slot{padding:8px 10px;grid-template-columns:52px minmax(0,1fr);align-items:baseline} #ufc .slot b{font-size:14px} #ufc .slot .mono{grid-column:2}
+ #ufc .tp{padding:2px 8px} #ufc .tp>div{grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);gap:0 8px} #ufc .tp small{font-size:9.5px;letter-spacing:.04em} #ufc .tp .l,#ufc .tp .r{font-size:13px} #ufc .tp5{gap:2px} #ufc .tp5 i{width:17px;height:17px;font-size:9px}
  #ufc .labgrid{gap:10px} #ufc .labt>summary{min-height:0} #ufc .labt table:not(.log) :is(th,td){padding-inline:5px;font-size:12.5px} #ufc .labt table:not(.log) th{font-size:9.5px;letter-spacing:.05em;white-space:normal} #ufc .labt .tbl{background:none}
  #ufc-lab-close :is(th,td):nth-child(4){display:none}
  #ufc .labt table.log td:nth-child(5){display:block;margin-left:auto} #ufc .labt .rv{min-width:0;margin-left:6px}
@@ -171,6 +184,16 @@
 
   // ---------------------------------------------------------------- fight rows (full card)
   const BLOCK = { debut: "Debut · no pick", few: "Under two UFC fights · no pick", books: "One book so far · no pick", name: "Name not matched · no pick" };
+  // tale of the tape (ufc_today.json fights[].tape, written by tape.py): closed until tapped, the better number in that corner's color
+  const ftin = v => v ? `${Math.floor(v / 12)}'${v % 12}"` : "–", ago = d => d == null ? "–" : d < 60 ? `${d} days` : d < 730 ? `${Math.round(d / 30.44)} months` : `${(d / 365.25).toFixed(1)} years`;
+  const pips = l => (l || []).map(([r, how, opp, d]) => `<i class="${esc(r)}" title="${esc(`${{ W: "Beat", L: "Lost to", D: "Drew with" }[r] || "No contest with"} ${opp}${how ? " by " + ({ KO: "knockout", Sub: "submission", Dec: "decision" }[how] || how) : ""}, ${dateTxt(d).replace(/^\w+, /, "")} ${d.slice(0, 4)}`)}">${r === "NC" ? "–" : esc(r)}</i>`).join("");
+  function tape(f) {
+    const T = f.tape; if (!T || !T.a || !T.b) return ""; const A = T.a, B = T.b, n1 = v => v == null ? "–" : v.toFixed(1);
+    const row = (k, a, b, better = 0) => a === "–" && b === "–" ? "" : `<div><span class="l${better > 0 ? " up" : ""}">${a}</span><small>${k}</small><span class="r${better < 0 ? " up" : ""}">${b}</span></div>`;
+    const cmp = (x, y, sign = 1) => x == null || y == null ? 0 : sign * Math.sign(x - y), wins = x => x.fin ? `${x.fin[0]} KO · ${x.fin[1]} sub · ${x.fin[2]} dec` : "–", l5 = x => x.l5 && x.l5.length ? `<span class="tp5">${pips(x.l5)}</span>` : "UFC debut";
+    return `<details class="tape"><summary>Tale of the tape</summary><div class="tp">${row("UFC record", A.rec || "–", B.rec || "–")}${row("Last five", l5(A), l5(B))}${row("Wins by", wins(A), wins(B))}${row("Age", A.age ?? "–", B.age ?? "–", cmp(A.age, B.age, -1))}${row("Height", ftin(A.ht), ftin(B.ht))}${row("Reach", A.rch ? A.rch + '"' : "–", B.rch ? B.rch + '"' : "–", cmp(A.rch, B.rch))}${row("Stance", esc(A.st || "–"), esc(B.st || "–"))}${row("Strikes landed / min", n1(A.sl), n1(B.sl), cmp(A.sl, B.sl))}${row("Strikes taken / min", n1(A.sa), n1(B.sa), cmp(A.sa, B.sa, -1))}${row("Takedowns / 15 min", n1(A.td), n1(B.td), cmp(A.td, B.td))}${row("Time off", ago(A.off), ago(B.off))}</div></details>`;
+  }
+
   function fightRow(f, picks) {
     const pa = f.a.p ?? 0.5, pb = 1 - pa, mk = f.a.mkt, bets = f.bets || [], hasPick = !!(f.a.pick || f.b.pick || bets.length);
     const propPicks = bets.length ? `<small>${bets.map(b => `<span class="badge">Pick · ${esc(TIER[b.tier] || MK[b.mk] || b.mk)} ${am(b.o)}</span>`).join(" ")}</small>` : "";
@@ -181,11 +204,11 @@
     const meth = f.pgtd != null ? `<span class="meth"><span>Distance <b>${pct0(f.pgtd)}</b></span>${f.pdec_a != null ? `<span>${esc(short(f.a.n))} dec <b>${pct0(f.pdec_a)}</b></span>` : ""}${f.pdec_b != null ? `<span>${esc(short(f.b.n))} dec <b>${pct0(f.pdec_b)}</b></span>` : ""}</span>`
       : f.ko != null ? `<span class="meth"><span>KO <b>${pct0(f.ko)}</b></span><span>Sub <b>${pct0(f.sub)}</b></span><span>Dec <b>${pct0(f.dec)}</b></span></span>` : "";
     const lean = (f.why_a && f.why_a.length) || (f.why_b && f.why_b.length) ? `<div class="lean">
-      <div><i class="dot" style="background:var(--cobalt)"></i><b>${esc(short(f.a.n))}</b><span>${(f.why_a || []).map(x => esc(x.label)).join(" · ") || "–"}</span></div>
-      <div><i class="dot" style="background:var(--coral)"></i><b>${esc(short(f.b.n))}</b><span>${(f.why_b || []).map(x => esc(x.label)).join(" · ") || "–"}</span></div></div>` : "";
+      <div><i class="dot" style="background:var(--coral)"></i><b>${esc(short(f.a.n))}</b><span>${(f.why_a || []).map(x => esc(x.label)).join(" · ") || "–"}</span></div>
+      <div><i class="dot" style="background:var(--cobalt)"></i><b>${esc(short(f.b.n))}</b><span>${(f.why_b || []).map(x => esc(x.label)).join(" · ") || "–"}</span></div></div>` : "";
     return `<div class="fight${hasPick ? " has-pick" : ""}">${side(f.a, "a")}<div class="mid"><span class="pv"><span class="ma">${pct0(pa)}</span><span class="mb">${pct0(pb)}</span></span>
       <span class="pbar" role="img" aria-label="${esc(f.a.n)} ${pct0(pa)}, ${esc(f.b.n)} ${pct0(pb)}${mk != null ? `; market ${pct0(mk)}` : ""}"><i class="a" style="width:calc(${(pa * 100).toFixed(1)}% - 1px)"></i><i class="b" style="flex:1"></i>${mk != null ? `<span class="mk" style="left:${(mk * 100).toFixed(1)}%" title="Market ${pct0(mk)}"></span>` : ""}</span>
-      <small>${esc(tags)}</small>${propPicks}${meth}${f.watch ? `<small><span class="badge watch">Prop watch</span></small><span class="meth">${esc(f.watch)}</span>` : ""}</div>${side(f.b, "b")}${lean}</div>`;
+      <small>${esc(tags)}</small>${propPicks}${meth}${f.watch ? `<small><span class="badge watch">Prop watch</span></small><span class="meth">${esc(f.watch)}</span>` : ""}</div>${side(f.b, "b")}${lean}${tape(f)}</div>`;
   }
 
   // ---------------------------------------------------------------- DFS (DraftKings classic)
@@ -582,7 +605,7 @@
       const m = d.meta, picks = d.today.filter(r => !r.paper && !r.r); let html = nextCard(m.events, picks);
       html += m.events.length ? `<div class="sec-h"><h2>Full card</h2><span class="note">Every fight with a line: prices, the model's chance, how it might end</span></div>` + m.events.map((e, i) => { const np = picks.filter(p => p.d === e.d).length;
         return `<details class="more"${i === 0 ? " open" : ""}><summary>${esc(evShort(e.ev))}<span>${esc(dateTxt(e.d))} · ${e.fights.length} fight${e.fights.length === 1 ? "" : "s"} with a line${np ? ` · ${np} pick${np > 1 ? "s" : ""}` : ""}</span></summary><div class="inner"><div class="fightcard">${e.fights.map(f => fightRow(f, picks)).join("")}</div></div></details>` }).join("")
-        + `<div class="legend"><span><i style="background:var(--cobalt)"></i>Red corner</span><span><i style="background:var(--coral)"></i>Blue corner</span><span><span class="tick"></span>The market's chance</span><span>Bars blend the model with the market. "Fair" is the break-even price.</span></div>`
+        + `<div class="legend"><span><i style="background:var(--coral)"></i>Red corner</span><span><i style="background:var(--cobalt)"></i>Blue corner</span><span><span class="tick"></span>The market's chance</span><span>Bars blend the model with the market. "Fair" is the break-even price.</span></div>`
         : `<div class="banner" style="margin-top:16px"><b>Quiet</b><span>No UFC lines are posted for the next 45 days yet.</span></div>`;
       html += `<div id="ufc-teaser"></div>`;
       el.innerHTML = html;
