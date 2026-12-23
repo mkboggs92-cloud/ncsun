@@ -108,7 +108,7 @@
       const ex = st !== "posted" || ms == null ? "" : `<span class="cbi${ms < 36e5 ? " soon" : ""}">in ${until(ms)}</span>${isNew ? '<span class="cbi soon">New</span>' : ""}`;
       if (ex !== r.count) { r.count = ex; changed = true } });
     const open = d.today.filter(r => r.status === "posted").sort(byStart), started = d.today.filter(r => !r.r && r.status !== "posted").length, m = d.meta;
-    m.summary = d.today.length ? [open.length ? `next first pitch ${timeTxt(open[0].t)} ET` : "every game has started", started && open.length ? `${started} started` : ""].filter(Boolean).join(" · ") : "";
+    m.summary = d.today.length ? [m.paused ? "new picks are paused" : "", open.length ? `next first pitch ${timeTxt(open[0].t)} ET` : "every game has started", started && open.length ? `${started} started` : ""].filter(Boolean).join(" · ") : "";
     return changed;
   }
   function emptyTxt(updated) {
@@ -181,7 +181,7 @@
         <li><b>Take the book, the line and the price shown,</b> 1 unit each. A better number at any of DraftKings, FanDuel or Caesars is fine too.</li>
         <li><b>Check the number in the pill.</b> "Good down to 12" means the under is still a bet at 12 or higher for about the posted price. "Good to +190" is the shortest price worth taking on a team. Past that, skip it.</li>
         <li><b>Bet when it posts.</b> Limits are low and lines move. Most of a day's picks are up by 2 PM ET, because books hang the evening games around noon. Once a game starts the pick is closed.</li>
-        ${RULE.star ? `<li><b>A star marks the biggest edges,</b> ${RULE.star}% or more, about ${Math.max(1, Math.round(RULE.star_n / RULE.days))} a day. In the backtest they made ${RULE.star_roi}% a bet and the rest ${RULE.rest_roi}%. If you want fewer bets, start with those.</li>` : ""}
+        ${RULE.star ? `<li><b>A star marks the biggest edges,</b> ${RULE.star}% or more, ${RULE.star_n / RULE.days < 2.5 ? "one or two" : "about " + Math.round(RULE.star_n / RULE.days)} a day. In the backtest they made ${RULE.star_roi}% a bet and the rest ${RULE.rest_roi}%. If you want fewer bets, start with those.</li>` : ""}
         <li><b>A doubleheader is two games.</b> "DH game 2" is a bet on the second game only.</li>
       </ul></div>
     <div><div class="kicker">The theory</div><h1>Three hundred teams. <em>One</em> lazy number.</h1>
@@ -223,7 +223,7 @@
         <div class="mbox"><math display="block"><mtext>EV</mtext><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mtext>push</mtext></msub><mo>)</mo><mo>(</mo><mi>q</mi><mi>b</mi><mo>−</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo>)</mo><mo>)</mo></math></div>
         <p class="note">A pick needs ${RULE.bar}% or more; that number is what the site calls the edge. DraftKings voids a total when the run rule ends a game before it is decided, so the chance of that comes off an under there and is added to an over.</p></div>
       <div class="panel eq"><h3>06 · Honesty checks</h3>
-        <p>Every input is rebuilt from data available before the game and compared with the backtest's value. The backtest uses predicted starters, not the ones who actually pitched, and replays the live loop on real odds history. An independent audit fixed sportsbook grading and odds matched to the wrong day. Checked against the raw odds snapshots, 99% of the replay's prices were still on the board when it took them. The bar and the daily limit were chosen with 2025-26 in view, so live results should come in lower.</p></div>
+        <p>Every input is rebuilt from data available before the game and compared with the backtest's value. The backtest uses predicted starters, not the ones who actually pitched, and replays the live loop on real odds history. An independent audit fixed sportsbook grading and odds matched to the wrong day. Checked against the raw odds snapshots, 99% of the replay's prices were still on the board when it took them. A stripped-down version that only knows final scores, the park and the weather made nearly as much per bet in the same replay, so the edge doesn't hang on one fancy input. The bar and the daily limit were chosen with 2025-26 in view, so live results should come in lower.</p></div>
     </div>`,
 
   });
@@ -238,7 +238,8 @@
     d.today.forEach(r => { r.hours = 3.5; shape(r, "today") }); d.live.forEach(r => shape(r, "live"));
     const rank = r => r.r ? 3 : BUCKET[statusOf(r)][1];
     d.today.sort((a, b) => rank(a) - rank(b) || byStart(a, b));
-    const e = emptyTxt(today && today.updated); d.meta.empty = (today && today.empty) || e.empty; d.meta.more = e.more; d.meta.emptyHead = e.head || "No bets yet";
+    const e = emptyTxt(today && today.updated); const pz = !OFF && today && today.paused && String(today.updated).slice(0, 10) === etToday() ? today.paused : "";          // something is wrong on our side: say so
+    d.meta.empty = pz ? `${pz} It is tried again every 30 minutes.` : e.empty; d.meta.more = e.more; d.meta.emptyHead = pz ? "New picks are paused" : e.head || "No bets yet"; d.meta.paused = pz;
     d.meta.check = today && today.check; d.meta.copyTitle = "today's card"; d.meta.updated = today && today.updated; d.meta.kicker = `${dateTxt(etToday())} · college baseball`;
     // between seasons: a real day from the backtest, so the tab shows what a card looks like (a middling day on purpose)
     if (OFF && !d.today.length) (window.requestIdleCallback || (f => setTimeout(f, 600)))(() => NCSUN.record(sp).then(bt => { const ex = bt.filter(r => r.d === "2026-05-16").sort(byStart).map(r => Object.assign({}, r, { status: "graded", ev: r.g.name, detail: `<span class="cbm">${esc(r.g.name)}</span>${gauge(r.raw)}` })); if (!ex.length) return;
