@@ -21,11 +21,14 @@
   const actTxt = R => R.act == null ? null : R.mk === "td" ? (R.act > 0 ? "scored" : "no TD") : R.mk === "sack" ? (R.act === 1 ? "1 sack" : `${R.act || "no"} sacks`) : `${R.act} ${R.mk === "yds" ? "yds" : R.mk === "rec" ? (R.act === 1 ? "catch" : "catches") : R.act === 1 ? "tackle" : "tackles"}`;
   let D = {};                    // what load() read, for the page
 
+  // what the book closed at next to what we took, in the fields the other sports use ("got -114, closed -122"); a moved line shows the two lines instead
+  const closeOf = r => { const c = r.cl; if (!c) return null; const same = c.o != null; return { got: same ? am(r.o) : String(r.ln), closed: same ? am(c.o) : String(c.ln), diff: r.clv ? (r.clv > 0 ? "+" : "−") + Math.abs(100 * r.clv).toFixed(1) + "%" : "" } };
+
   // ---------------------------------------------------------------- one row -> the record app.js uses (home, record, backtest)
   function toRec(r) {
     const dec = decOf(r), worst = chance(r) && !r.paper ? minPrice(chance(r), dec) : null;
     return { d: r.d, t: r.kick || null, season: String(r.ses), ev: r.gm, pick: r.mk === "td" ? `${r.pk} anytime TD (paper)` : `${r.pk} ${r.sd} ${r.ln} ${SHORT[r.mk]}`, detail: [r.pos, r.tm].filter(Boolean).join(", "),
-      mk: MKT[r.mk] || r.mk, tier: MKT[r.mk] || r.mk, o: r.o, bk: BOOK[r.bk] || r.bk, stake: r.su ?? 1, p: r.p, m: r.m, e: null, r: r.r || null, pl: r.r ? (r.u || 0) : null, act: actTxt(r), clv: r.clv ?? null,
+      mk: MKT[r.mk] || r.mk, tier: MKT[r.mk] || r.mk, o: r.o, bk: BOOK[r.bk] || r.bk, stake: r.su ?? 1, p: r.p, m: r.m, e: null, r: r.r || null, pl: r.r ? (r.u || 0) : null, act: actTxt(r), clv: r.clv ?? null, cl: closeOf(r),
       posted: r.locked || null, limit: worst != null ? `Take ${odds(worst)} or better` : null, worst, ord: r.slate === "Primetime" ? 1 : 0, raw: r };
   }
   // the reasons behind a bet, in words and bars
@@ -37,6 +40,10 @@
     else if (R.mk === "tkl") line = c.mu != null ? `We project ${n1(c.mu)} tackles + assists${c.sh ? ` on ${pct0(c.sh)} of the snaps` : ""}${c.mm != null ? `. The line is priced for about ${n1(c.mm)}` : ""}.` : "";
     else if (c.mu != null) line = `We project ${n1(c.mu)} ${R.mk === "rec" ? "catches" : "yards"}${c.mm != null ? `. The line is priced for about ${n1(c.mm)}` : ""}.`;
     const notes = [line].filter(Boolean);
+    const fl = c.fl || [], old = fl.find(x => x.k === "age"), rep = fl.some(x => x.k === "listed");      // the two facts in the price
+    if (old && rep) notes.push(`He is ${old.n} and on the injury report. Lines run high for both.`);
+    else if (old) notes.push(`He is ${old.n}. Lines run high for receivers 30 and older.`);
+    else if (rep) notes.push("He is on the injury report. Lines run high for players who are, even when they play.");
     if (R.note) notes.push(`News: ${R.note}`);
     if ((c.fl || []).some(x => x.k === "missed" || x.k === "exit")) notes.push("Coming off an injury: check that he is active and not limited.");
     return notes.length || items.length ? { head: "Why", notes, items } : null;
@@ -194,8 +201,8 @@
 
   // ---------------------------------------------------------------- the record page: by kind of bet, boost slips, the earlier weeks
   function famTable(rows) {
-    const F = ["Receiving", "Tackles", "Sacks"].map(f => [f, tally(rows.filter(r => FAM(r.raw) === f))]).filter(x => x[1].n), t = tally(rows), row = ([f, s], c) => `<tr class="${c || ""}"><td class="l"><b>${f}</b></td><td class="mono">${s.w}-${s.l}</td><td class="${sgn(s.u)}">${u2(s.u)}</td><td class="${sgn(s.u)}">${s.k ? (s.u >= 0 ? "+" : "−") + Math.abs(100 * s.u / s.k).toFixed(0) + "%" : "–"}</td></tr>`;
-    return `<div class="panel nf-fam"><div class="lab-head"><h2>By kind of bet</h2><span class="note">since Week ${(D.T.record_from || {}).week || 1}, at the posted price and stake</span></div><div class="tbl"><table><thead><tr><th class="l">Bet</th><th>W-L</th><th>Units</th><th>Return</th></tr></thead><tbody>${F.map(x => row(x)).join("")}${F.length > 1 ? row(["All", t], "tot") : ""}</tbody></table></div></div>`;
+    const cv = NCSUN.clvStats ? NCSUN.clvStats(rows) : null, F = ["Receiving", "Tackles", "Sacks"].map(f => [f, tally(rows.filter(r => FAM(r.raw) === f))]).filter(x => x[1].n), t = tally(rows), row = ([f, s], c) => `<tr class="${c || ""}"><td class="l"><b>${f}</b></td><td class="mono">${s.w}-${s.l}</td><td class="${sgn(s.u)}">${u2(s.u)}</td><td class="${sgn(s.u)}">${s.k ? (s.u >= 0 ? "+" : "−") + Math.abs(100 * s.u / s.k).toFixed(0) + "%" : "–"}</td></tr>`;
+    return `<div class="panel nf-fam"><div class="lab-head"><h2>By kind of bet</h2><span class="note">since Week ${(D.T.record_from || {}).week || 1}, at the posted price and stake</span></div><div class="tbl"><table><thead><tr><th class="l">Bet</th><th>W-L</th><th>Units</th><th>Return</th></tr></thead><tbody>${F.map(x => row(x)).join("")}${F.length > 1 ? row(["All", t], "tot") : ""}</tbody></table></div>${cv && cv.n ? `<p class="note" style="margin:10px 0 0">By kickoff the price had moved our way on ${cv.beat} bets, against us on ${cv.worse}, and not at all on ${cv.tied}.</p>` : ""}</div>`;
   }
   function weeksHTML(rows) {
     const g = new Map(); rows.forEach(r => { const k = r.season + "|" + String(r.raw.wk).padStart(2, "0"); if (!g.has(k)) g.set(k, []); g.get(k).push(r) });
@@ -213,7 +220,7 @@
     id: "nfl", icon: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9.5" ry="6" transform="rotate(-35 12 12)"/><path d="M9 15l6-6M10 11.5l1.3 1.3M12.2 9.3l1.3 1.3M7.2 13.2l1.3 1.3"/></svg>', name: "NFL props", short: "NFL", tag: "NFL",
     kicker: "NFL props", h1: "Under <em>the</em> lights", lede: "Receiving, tackles and sacks props. One bet a game at most.",
     durationH: 3.5, seasonLabel: "2026", groupings: ["event"], defaultGroup: "event", groupName: "By game", minN: 30, defaultDim: "mk", searchHint: "Search a player or team",
-    clv: { fmt: c => c == null ? "–" : (c > 0 ? "+" : "") + (c * 100).toFixed(1) + "%", label: "EV at the closing price", title: "Fair closing chance times the price taken, minus 1 (receiving bets only)" },
+    clvFront: true, clv: { fmt: c => c == null ? "–" : (c > 0 ? "+" : c < 0 ? "−" : "") + Math.abs(c * 100).toFixed(1) + "%", label: "our price against the closing one", title: "How much better the price we took was than the same book's price at kickoff" },
     car: '<ellipse cx="-12" cy="-19" rx="6.5" ry="4.6" fill="#6B3A1F" stroke="var(--ink)" stroke-width="1.6"/>',
     labels: { card: "This week", live: "2026 live", record: "Backtest" },
     liveKicker: "Real bets since Week 10 of 2026", liveLede: "Every bet posted here, graded at the book, price and stake it had when it posted. Receiving bets from Week 10, tackles and sacks from Week 16. Nothing from the backtest is mixed in.",
@@ -221,7 +228,7 @@
     liveEmpty: "The record starts with the first posted bet and grows every week.",
     recordHead: { kicker: "Backtest · 2023 to 2026 Week 14", label: "2023-2026",
       lede: "What today's rule would have bet: one bet a game, at least 5% value, five a kickoff at most, half a unit each, at prices that were really posted. Simulated, not a live record.",
-      extra: `<div class="panel flat prose" style="margin-top:14px"><h3>How much to believe</h3><p>Plan on about half of this return. The receiving model never saw a week before predicting it, but its rules were tuned on these seasons. The tackles and sacks models were built on 2023 and 2024 and then met newer prices they had never seen (tackles 2025 and 2026, sacks 2025): they held up. Tackles and sacks prices start in the second half of 2023, and the sacks prices stop after 2025. In the backtest more than one week in four lost money.</p></div>` },
+      extra: `<div class="panel flat prose" style="margin-top:14px"><h3>How much to believe</h3><p>Plan on about half of this at best. The rules were tuned on these seasons, and the push for receivers 30 and older and for players on the injury report was added on December 23, 2026 after looking at them (lines from 2020 to 2022 show the same). The tackles and sacks models were built on 2023 and 2024 and held up on newer prices. Those prices start in the second half of 2023, and the sacks prices stop after 2025. More than one week in four lost money.</p></div>` },
     dims: {
       mk: { n: "Bet", f: r => MKT[r.mk] || r.mk, order: ["Receptions", "Receiving yards", "Tackles + assists", "Sacks"] },
       sd: { n: "Side", f: r => r.sd === "over" ? "Over" : "Under", order: ["Under", "Over"] },
@@ -243,7 +250,7 @@
       const [today, live, status, par] = await Promise.all([load("nfl_today.json"), load("nfl_live.json"), load("nfl_status.json"), load("nfl_parlays.json").catch(() => null)]);
       const T = today || { picks: [], slate: [] }, RS = T.record_from || null;
       // a window's post rewrites nfl_today.json without results until the next grade: take them from the graded row of the same pick
-      const gk = r => [r.ses, r.wk, r.pk, r.mk, r.sd].join("|"), graded = new Map((live || []).filter(r => r.r).map(r => [gk(r), r])), withRes = r => { const g = r.r ? null : graded.get(gk(r)); return g ? { ...r, r: g.r, act: g.act ?? r.act, u: g.u ?? r.u, clv: g.clv ?? r.clv } : r };
+      const gk = r => [r.ses, r.wk, r.pk, r.mk, r.sd].join("|"), graded = new Map((live || []).filter(r => r.r).map(r => [gk(r), r])), withRes = r => { const g = r.r ? null : graded.get(gk(r)); return g ? { ...r, r: g.r, act: g.act ?? r.act, u: g.u ?? r.u, clv: g.clv ?? r.clv, cl: g.cl ?? r.cl } : r };
       const picks = (T.picks || []).filter(r => !r.off && r.mk !== "td" && !r.paper).map(r => toRec(withRes(r))), all = (live || []).filter(r => !r.off && ["W", "L", "P", "Void"].includes(r.r)).map(toRec);
       const inRec = r => !RS || +r.season > RS.season || (+r.season === RS.season && (r.raw.wk || 0) >= RS.week);
       let W = []; try { W = windows(T) } catch (e) { console.error("nfl windows", e) }
@@ -260,7 +267,7 @@
     how: `<div><div class="kicker">How it works</div><h1>One bet a <em>game</em>, or none</h1>
       <p class="lede">Three models price receiving lines, tackles and sacks. The best bet of each game makes the list if it is worth at least 5% at the posted price. Everything else is passed.</p></div>
     <div class="ridemap">
-      <div class="panel stop"><h3>Receiving unders</h3><p>Receptions and receiving yards for receivers, tight ends and backs. Books shade these lines toward the over, because that is what the public bets. Betting every under only breaks even, so the model looks for the players whose role, recent use and matchup point below the line.</p></div>
+      <div class="panel stop"><h3>Receiving unders</h3><p>Receptions and receiving yards for receivers, tight ends and backs. Books shade these lines toward the over, because that is what the public bets. Betting every under only breaks even, so the model looks for the players whose role, recent use and matchup point below the line. Receivers 30 and older and players on the injury report get a small extra push: their lines have run high every season since 2020.</p></div>
       <div class="panel stop"><h3>Tackles + assists</h3><p>DraftKings lines on defenders, over or under. The model estimates how many plays the defense will face, how many of them he will be on the field for, and how often he ends up in on the tackle.</p></div>
       <div class="panel stop"><h3>Sacks</h3><p>DraftKings lines, unders only: overs lost money in the tests. The model weighs his recent pressure and sacks, his snaps, and how often this quarterback goes down.</p></div>
       <div class="panel stop"><h3>Checked against the market</h3><p>No model is trusted on its own. Its number is mixed with the books' own price: 30% model for receiving, 50% for tackles and sacks. Value is our win chance times the price, minus one.</p></div>
@@ -275,7 +282,7 @@
         <li>A second bet in the same game.</li></ul></div>
       <div class="panel flat prose"><h3>Boost slips</h3><p>A same-game parlay is only worth it with a profit boost, because the book's fee eats the edge otherwise. Each kickoff shows at most one slip for DraftKings and one for Caesars, with the smallest price to take. They are tracked on paper and never count in the record.</p></div>
     </div>
-    <div class="panel flat prose"><h3>What to expect</h3><p>About ten bets a week. The backtest made 17% a bet; plan on about half of that. Losing weeks are normal: more than one in four even in the backtest, and a month below .500 can happen with a real edge.</p></div>`,
+    <div class="panel flat prose"><h3>What to expect</h3><p>About eleven bets a week. The backtest made 20% a bet; plan on about half of that at best. Losing weeks are normal: more than one in four even in the backtest, and a month below .500 can happen with a real edge.</p></div>`,
     hood: `<div><div class="kicker">Under the hood</div><h1>The <em>engine</em> room</h1>
       <p class="lede">The equations behind the list. Every input uses only games finished before the one being priced, and every backtest week was scored by a model that had never seen it.</p></div>
     <div class="hood">
@@ -299,7 +306,7 @@
         ${M(`<mi>P</mi><mo>(</mo><mtext>under</mtext><mspace width=".3em"/><mn>0.25</mn><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>S</mi><mo>=</mo><mn>0</mn><mspace width=".3em"/><mo>|</mo><mspace width=".3em"/><mi>λ</mi><mo>)</mo>`)}</div>
       <div class="panel eq"><h3>07 · Mixing with the market</h3>
         ${M(`<mtext>logit</mtext><mspace width=".2em"/><mi>p</mi><mo>=</mo><mi>w</mi><mspace width=".2em"/><mtext>logit</mtext><mspace width=".2em"/><mi>q</mi><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo>)</mo><mspace width=".2em"/><mtext>logit</mtext><mspace width=".2em"/><mi>m</mi>`)}
-        <p class="note">q is the model, m the market. w = 0.30 for receptions and yards, 0.50 for tackles and sacks. Receiving also carries a small home-field term.</p></div>
+        <p class="note">q is the model, m the market. w = 0.30 for receptions and yards, 0.50 for tackles and sacks. Receiving also carries three small terms on the over: home +0.06, away −0.06; 30 or older −0.10; on the injury report −0.10 (tackles too).</p></div>
       <div class="panel eq"><h3>08 · Picking the bets</h3>
         ${M(`<mtext>value</mtext><mo>=</mo><mi>p</mi><mi>d</mi><mo>−</mo><mn>1</mn><mo>≥</mo><mn>.05</mn><mo>,</mo><mspace width=".6em"/><mtext>edge</mtext><mo>=</mo><mi>p</mi><mo>−</mo><mi>m</mi>`)}
         <p class="note">One a game: a sack under first, otherwise the biggest edge. Five a kickoff at most. Each game locks after its own inactives.</p></div>
