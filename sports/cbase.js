@@ -180,7 +180,7 @@
     how: `<div class="panel flat prose"><h3>How to bet a pick</h3><ul>
         <li><b>Take the book, the line and the price shown,</b> 1 unit each. A better number at any of DraftKings, FanDuel or Caesars is fine too.</li>
         <li><b>Check the number in the pill.</b> "Good down to 12" means the under is still a bet at 12 or higher for about the posted price. "Good to +190" is the shortest price worth taking on a team. Past that, skip it.</li>
-        <li><b>Bet when it posts.</b> Limits are low and lines move. Most of a day's picks are up by 2 PM ET, because books hang the evening games around noon. Once a game starts the pick is closed.</li>
+        <li><b>Sooner is better, but you don't have to sit by the phone.</b> About 85% of a day's picks are up by 12:30 PM ET. In the backtest, betting only at 12:30 and 5 PM, and only what was still inside its number, kept 88% of the units at the same return. Once a game starts the pick is closed.</li>
         ${RULE.star ? `<li><b>A star marks the biggest edges,</b> ${RULE.star}% or more, ${RULE.star_n / RULE.days < 2.5 ? "one or two" : "about " + Math.round(RULE.star_n / RULE.days)} a day. In the backtest they made ${RULE.star_roi}% a bet and the rest ${RULE.rest_roi}%. If you want fewer bets, start with those.</li>` : ""}
         <li><b>A doubleheader is two games.</b> "DH game 2" is a bet on the second game only.</li>
       </ul></div>
