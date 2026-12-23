@@ -23,6 +23,7 @@
   const LIGHT = ["flyweight", "bantamweight", "featherweight", "women's strawweight", "women's flyweight", "women's bantamweight", "women's featherweight"];
   const pts = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
   const pctS = (v, d = 1) => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(100 * v).toFixed(d) + "%";
+  const evShort = ev => String(ev || "UFC").replace(/^UFC Fight Night:\s*/i, "");       // "Adesanya vs. Magomedov"; numbered cards keep their number
   const money = v => v == null ? "–" : "$" + Math.round(v).toLocaleString("en-US");
   const BK3 = [["FD", "fd"], ["DK", "dk"], ["CZR", "czr"]];
   const short = n => { const t = String(n || "").trim().split(/\s+/); return t.length >= 3 && /^(dos|de|da|del|van|von|la|le|di)$/i.test(t[t.length - 2]) ? t.slice(-2).join(" ") : t[t.length - 1] || "" };
@@ -65,6 +66,7 @@
 #ufc .nextup .nt{position:absolute;left:140px;width:16px;height:16px;border-radius:50%;background:var(--sky);border:2px solid var(--ink)}
 #ufc .nextup .nt.t{top:-9px;clip-path:inset(50% 0 0 0)} #ufc .nextup .nt.b{bottom:-9px;clip-path:inset(0 0 50% 0)}
 #ufc .nu-main,#ufc .nu-near{padding:18px;display:grid;gap:12px;align-content:start;min-width:0}
+#ufc .nu-main{align-content:center}
 #ufc .nu-near{border-left:2px solid var(--line)}
 #ufc .nu-main h2{font-size:clamp(21px,2.5vw,28px);line-height:1.04}
 #ufc .nu-main h2 em{font-style:normal;color:var(--coral-ink)}
@@ -511,7 +513,7 @@
     car: '<circle cx="-12" cy="-19" r="5.5" fill="#F4DDB8" stroke="var(--ink)" stroke-width="1.6"/><path d="M-17 -21 Q-12 -24 -7 -21" fill="none" stroke="var(--coral)" stroke-width="1.6"/>',
     labels: { card: "Fight card", live: "Live record", record: "Backtest" }, stops: ["card", "live", "record", "dfs", "how", "hood"],
     liveKicker: "Since October 2026 · real picks only", liveLede: "Every pick posted here, graded at the price shown when it posted. October includes eight props; everything since is moneylines.",
-    liveGroup: { label: "Card by card", col: "Card", key: r => r.d + "|" + r.ev, name: r => `${String(r.ev).replace(/^UFC Fight Night:\s*/i, "")} · ${dateTxt(r.d).replace(/^\w+, /, "").replace(" ", "\u00a0")}`, short: r => (r.raw.tier === "GTD" ? "Distance" : short(String(r.raw.pk).replace(/ by (decision|submission|ko\/tko)$/i, "")) + (isProp(r.raw) ? " dec" : "")) },
+    liveGroup: { label: "Card by card", col: "Card", key: r => r.d + "|" + r.ev, name: r => `${evShort(r.ev)} · ${dateTxt(r.d).replace(/^\w+, /, "").replace(" ", "\u00a0")}`, short: r => (r.raw.tier === "GTD" ? "Distance" : short(String(r.raw.pk).replace(/ by (decision|submission|ko\/tko)$/i, "")) + (isProp(r.raw) ? " dec" : "")) },
     liveEmpty: "The record starts with the first posted pick and grows after each event.",
     recordHead: { kicker: "Simulated · 2023 to 2026", label: "2023-2026", lede: "Today's rule replayed on past cards. Each year is predicted by models trained only on earlier fights and graded at the real opening price. A simulation, not a live record." },
     dims: {
@@ -543,7 +545,7 @@
       if (dec && w.ko != null) foot += `<br>Model KO chance <b>${pct0(w.ko)}</b>`;
       return { head: "Why the model likes it", sub: "points for / against", items: w.items.map(x => ({ label: x.label, v: x.v, pts: x.pts, txt: pts(x.pts) })), foot } },
     groupHead: (r, rs) => { const d = r.d, n = rs.filter(x => !x.paper && !isProp(x.raw)).length;
-      return `<div class="slip-ev"><h2>${esc(r.ev)}</h2><span class="note">${esc([dateTxt(d) + (whenTxt(d) ? " · " + whenTxt(d) : ""), `${n} of ${RULE.per_card} picks`].join(" · "))}</span></div>` },
+      return `<div class="slip-ev"><h2>${esc(evShort(r.ev))}</h2><span class="note">${esc([dateTxt(d) + (whenTxt(d) ? " · " + whenTxt(d) : ""), `${n} of ${RULE.per_card} picks`].join(" · "))}</span></div>` },
     async load() {
       const [today, live, status, paper] = await Promise.all([load("ufc_today.json"), load("ufc_live.json"), load("ufc_status.json"), load("ufc_paper.json")]);
       const T = today || { events: [], picks: [] }, evs = (T.events || []).slice().sort((a, b) => a.d < b.d ? -1 : 1);
@@ -555,7 +557,7 @@
       const nx = evs[0];
       const meta = {
         kicker: nx ? `Next up: ${dateTxt(nx.d)} · ${nx.ev}` : null, copyTitle: "picks", lede: esc(ledeTxt()), summary: "",
-        emptyHead: "No picks", empty: "No price is good enough right now. Most picks show up one to three weeks before a card, and prices are checked at 9 AM and 5 PM ET.",
+        emptyHead: "No picks", empty: "No price is good enough right now. Most picks show up one to three weeks before a card.",
         health: NCSUN.health(status, T.updated, 36, "Checked at 9 AM and 5 PM ET"), next: nx ? `${nx.ev.replace(/^UFC /, "UFC ").split(":")[0]} ${whenTxt(nx.d)}` : "", cadence: "9 AM and 5 PM ET",
         events: evs, openPaper, paperAll: paper || [],
       };
@@ -577,7 +579,7 @@
     afterCard(el, d) {
       const m = d.meta, picks = d.today.filter(r => !r.paper && !r.r); let html = nextCard(m.events, picks);
       html += m.events.length ? `<div class="sec-h"><h2>Full card</h2><span class="note">Every fight with a line: prices, the model's chance, how it might end</span></div>` + m.events.map((e, i) => { const np = picks.filter(p => p.d === e.d).length;
-        return `<details class="more"${i === 0 ? " open" : ""}><summary>${esc(e.ev)}<span>${esc(dateTxt(e.d))} · ${e.fights.length} fight${e.fights.length === 1 ? "" : "s"} with a line${np ? ` · ${np} pick${np > 1 ? "s" : ""}` : ""}</span></summary><div class="inner"><div class="fightcard">${e.fights.map(f => fightRow(f, picks)).join("")}</div></div></details>` }).join("")
+        return `<details class="more"${i === 0 ? " open" : ""}><summary>${esc(evShort(e.ev))}<span>${esc(dateTxt(e.d))} · ${e.fights.length} fight${e.fights.length === 1 ? "" : "s"} with a line${np ? ` · ${np} pick${np > 1 ? "s" : ""}` : ""}</span></summary><div class="inner"><div class="fightcard">${e.fights.map(f => fightRow(f, picks)).join("")}</div></div></details>` }).join("")
         + `<div class="legend"><span><i style="background:var(--cobalt)"></i>Red corner</span><span><i style="background:var(--coral)"></i>Blue corner</span><span><span class="tick"></span>The market's chance</span><span>Bars blend the model with the market. "Fair" is the break-even price.</span></div>`
         : `<div class="banner" style="margin-top:16px"><b>Quiet</b><span>No UFC lines are posted for the next 45 days yet.</span></div>`;
       html += `<div id="ufc-teaser"></div>`;
