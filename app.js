@@ -587,7 +587,7 @@
     });
   }
   // ------------------------------------------------------------------ Get picks: what this is, how to read a pick, picks by email
-  const GET = { ncaab: ["College hoops", "Spreads and totals, only the ones the model likes best.", "Early morning on game days (about 5:15 AM ET), Nov to April. Usually 1 to 5 bets, up to 10 or so on Saturdays, plus referee bets in the hour before tip."],
+  const GET = { ncaab: ["College hoops", "Spreads and totals, only the ones the model likes best.", "About 9:05 PM ET the evening before and 5:15 AM on game days, Nov to April. Usually 1 to 5 bets, up to 10 or so on Saturdays, plus referee bets in the hour before tip."],
     ufc: ["UFC", "Moneylines from the fight model.", "A week or two before each card, as lines open; checked at 9 AM and 5 PM ET."],
     nfl: ["NFL props", "Receiving props (receptions and yards).", "About 80 minutes before each kickoff, just after inactives. Time-sensitive: prop lines move fast."],
     cfb: ["College football", "Our hand-picked sides and totals. Not a model.", "During the week, when we've settled the card."],

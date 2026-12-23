@@ -15,6 +15,7 @@
   const TIERS = Object.keys(TN);
   const pickTxt = r => isT(r) ? `${r.side} ${r.ln}` : `${r.tm} ${lnTxt(r.ln)}`;
   const evTxt = r => isT(r) ? (r.ha === "N" ? `${r.op} vs ${r.tm}` : `${r.op} at ${r.tm}`) : r.ha === "A" ? `${r.tm} at ${r.op}` : r.ha === "N" ? `${r.tm} vs ${r.op}` : `${r.op} at ${r.tm}`;
+  const p100r = p => Math.round(+(100 * p).toFixed(1));             // 0.575 reads 58, as in the email
   const p100 = o => o > 0 ? 100 + o : 100 + 1e4 / -o;             // what a $100 bet pays back
   const to24 = s => { if (!s) return null; const m = String(s).match(/(\d+):(\d+)\s*(am|pm)/i); if (!m) return null; let h = +m[1] % 12; if (/pm/i.test(m[3])) h += 12; return `${String(h).padStart(2, "0")}:${m[2]}` };
 
@@ -22,7 +23,7 @@
     const g = r.min != null && r.min !== r.ln ? (isT(r) ? String(r.min) : lnTxt(r.min)) : null;
     return { d: r.d, t: r.tip || null, season: r.s, ev: evTxt(r), pick: pickTxt(r), detail: evTxt(r),
       mk: isT(r) ? "Total" : "Spread", tier: tn(r.t), o: r.o, bk: BOOK[r.bk] || r.bk, stake: r.u || 1, r: r.r || null, pl: r.r ? r.p : null, act: r.sc || null, clv: r.clv ?? null, p: r.wp || null,
-      limit: g ? `Good to ${g}` : null, worst: g, extra: r.r || paper || !r.wp ? "" : `<b>${Math.round(r.wp * 100)}%</b> to win`, raw: r,
+      limit: g ? `Good to ${g}` : null, worst: g, extra: r.r || paper || !r.wp ? "" : `<b>${p100r(r.wp)}%</b> to win`, raw: r,
       cl: closeOf(r), paper: !!paper, id: paper ? ["ncaab", "paper", r.d, r.tm, r.op, r.mk, r.t].join("|") : undefined };
   }
   // what we got vs where the line closed (clv is in points, positive = we got the better number)
@@ -32,7 +33,7 @@
   // a referee bet as the same kind of record
   function refRec(b) {
     return { d: b.d, t: b.tip, season: "2026-27", ev: b.g, pick: `${b.side} ${b.ln}`, detail: b.g, mk: "Total", tier: "Referee bet", o: b.o, bk: BOOK[b.bk] || b.bk || "DraftKings", stake: 1, r: b.r || null, pl: b.r ? b.p : null, act: b.act != null ? String(b.act) : null,
-      p: b.wp, limit: b.good != null && b.good !== b.ln ? `Good to ${b.good}` : null, extra: b.r ? "" : `<b>${Math.round(b.wp * 100)}%</b> to win`, ref: b, raw: { mk: "Total", side: b.side, ln: b.ln, d: b.d, t: "Referee bet", gid: b.id, tot: b.ln, bk: b.bk, o: b.o, ha: "", ct: "", co: "" }, id: ["ncaab", "ref", b.d, b.g, b.side].join("|") } }
+      p: b.wp, limit: b.good != null && b.good !== b.ln ? `Good to ${b.good}` : null, extra: b.r ? "" : `<b>${p100r(b.wp)}%</b> to win`, ref: b, raw: { mk: "Total", side: b.side, ln: b.ln, d: b.d, t: "Referee bet", gid: b.id, tot: b.ln, bk: b.bk, o: b.o, ha: "", ct: "", co: "" }, id: ["ncaab", "ref", b.d, b.g, b.side].join("|") } }
 
   // ------------------------------------------------------------------ live scores and what a bet is worth right now
   const ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=50&limit=400&dates=";
@@ -70,7 +71,7 @@
   // ------------------------------------------------------------------ pieces of the page
   // win chance as a ring; the tick marks break-even (52.4% at -110)
   function ring(p, cls, sub) {
-    if (p == null) return ""; const R = 23, C = 2 * Math.PI * R, a = BE * 2 * Math.PI - Math.PI / 2, x = k => (30 + k * Math.cos(a)).toFixed(1), y = k => (30 + k * Math.sin(a)).toFixed(1), t = p > .995 ? "99+" : p < .005 ? "&lt;1" : Math.round(p * 100);
+    if (p == null) return ""; const R = 23, C = 2 * Math.PI * R, a = BE * 2 * Math.PI - Math.PI / 2, x = k => (30 + k * Math.cos(a)).toFixed(1), y = k => (30 + k * Math.sin(a)).toFixed(1), t = p > .995 ? "99+" : p < .005 ? "&lt;1" : p100r(p);
     return `<span class="hc-ring ${cls || ""}" role="img" aria-label="${String(t).replace("&lt;", "under ")} percent ${sub || "to win"}"><svg viewBox="0 0 60 60" aria-hidden="true"><circle class="bg" cx="30" cy="30" r="${R}"/><circle class="fg" cx="30" cy="30" r="${R}" stroke-dasharray="${(C * Math.max(0, Math.min(1, p))).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 30 30)"/><line class="be" x1="${x(18)}" y1="${y(18)}" x2="${x(28)}" y2="${y(28)}"/></svg><b>${t}<i>%</i></b><small>${sub || "to win"}</small></span>`;
   }
   const RES = { W: "Won", L: "Lost", P: "Push" };
@@ -94,7 +95,7 @@
         <p class="hc-price"><b>${esc(r.bk)} ${am(r.o)}</b>${r.limit && ph === "wait" ? `<span>${esc(r.limit)}</span>` : ""}</p></div>${right}
       ${mid}
       ${b ? `<p class="hc-why">${b.refs.map(esc).join(", ")}: this crew is worth ${b.sh} points toward the ${esc(b.side.toLowerCase())}.</p>` : why.length ? `<p class="hc-why">${esc(why.map((t, k) => k ? t : t[0].toUpperCase() + t.slice(1)).join("; "))}.</p>` : ""}
-      ${ph === "wait" && !b && (x.bks || x.cr) ? `<p class="hc-foot">${bksTxt(x.bks)}${crowd(x.cr)}</p>` : ""}</article>`;
+      ${ph === "wait" && !b && (x.bks || x.cr) ? `<p class="hc-foot">${bksTxt(x.bks)}${x.ev && r.d === etToday() ? '<span class="hc-tag">Made last night</span>' : ""}${crowd(x.cr)}</p>` : ""}</article>`;
   }
   // bets hung on the track by start time
   function track(rs) {
@@ -111,15 +112,17 @@
       <a href="#ncaab-live" data-go="ncaab-live"><small>Vs the closing line</small><b class="${sgn(cv.avg)}">${cv.avg > 0 ? "+" : ""}${(cv.avg || 0).toFixed(2)}</b><em>points</em><span>better number on ${cv.n ? Math.round(100 * cv.beat / cv.n) : 0}% of bets</span></a></div>`;
   }
 
+  const dayWord = d => d === addDays(etToday(), 1) ? "Tomorrow" : dateTxt(d).split(",")[0];
   function drawToday(sp, el) {
     el.innerHTML = `<div class="hc-page"><p class="note">Loading the card…</p></div>`; const box = el.firstElementChild;
     NCSUN.data(sp).then(d => {
-      const m = d.meta, mine = d.today.filter(r => !r.paper && !r.ref).sort(byTip), refs = (m.refs ? m.refs.today : []).slice().sort(byTip), isToday = m.date === etToday();
+      const m = d.meta, nx = m.tomorrow, mine = d.today.filter(r => !r.paper && !r.ref && !(nx && r.d === nx.d)).sort(byTip), refs = (m.refs ? m.refs.today : []).slice().sort(byTip), isToday = m.date === etToday();
       const paint = () => {
         const all = mine.concat(refs), lives = all.filter(r => phase(r) === "on").length, n = mine.length, day = m.date ? dateTxt(m.date) : "";
         const head = `<header class="hc-head"><div><div class="kicker">${esc(day || dateTxt(etToday()))} · College hoops</div><h1>${n ? `${n} ${plural(n, "bet")} <em>${isToday ? "today" : dateTxt(m.date).split(",")[0]}</em>` : "No bets <em>today</em>"}</h1>
-          <p class="lede">${n ? "One unit each, earliest game first. Take the number shown or better; past “good to”, skip it." : esc(m.emptyTxt)}</p></div>
-          <div class="hc-meta">${m.mode === "best" && m.date >= NEW_FROM && m.date <= "2026-12-29" ? '<a class="hc-new" href="#ncaab-how" data-go="ncaab-how">New: fewer, stronger bets</a>' : ""}${m.posted ? `<span><i class="dot" style="background:var(--win)"></i>Posted ${esc(m.posted)}</span>` : ""}${lives ? `<button class="hc-on" data-golive>${lives} live now</button>` : ""}${n ? '<button class="ghost" data-copy>Copy list</button>' : ""}</div></header>`;
+          <p class="lede">${n ? `One unit each, earliest game first. Take the number shown or better; past “good to”, skip it.${m.early ? " Made last night; the 5:15 AM email adds any other game that clears the bar." : ""}` : esc(m.emptyTxt)}</p></div>
+          <div class="hc-meta">${m.mode === "best" && m.date >= NEW_FROM && m.date <= "2026-12-29" ? '<a class="hc-new" href="#ncaab-how" data-go="ncaab-how">New: fewer, stronger bets</a>' : ""}${m.posted ? `<span><i class="dot" style="background:var(--win)"></i>Posted ${esc(m.posted)}</span>` : ""}${lives ? `<button class="hc-on" data-golive>${lives} live now</button>` : ""}${nx ? `<button class="hc-nx" data-gonext>${nx.recs.length} up for ${esc(dayWord(nx.d).replace("Tom", "tom"))}</button>` : ""}${n ? '<button class="ghost" data-copy>Copy list</button>' : ""}</div></header>`;
+        const nxFirst = !mine.some(r => phase(r) !== "end"), nextSec = nx ? `<section class="hc-next" data-next><div class="hc-sech"><h2>${esc(dayWord(nx.d))}'s bets, <em>early</em></h2><span class="note">${esc(dateTxt(nx.d))}. Posted ${esc(nx.at)}. The 5:15 AM email adds any other game that clears the bar.</span></div>${track(nx.recs.slice().sort(byTip))}<button class="ghost" data-copynext>Copy list</button></section>` : "";
         const err = d.error ? `<div class="banner err"><b>Couldn't load</b><span>The card didn't load. Check your connection and refresh; nothing here should be read as "no bets".</span></div>` : "";
         const old = m.mode === "old" ? `<div class="banner"><b>Old card</b><span>The new model had no answer this morning, so today's bets come from the old rules.</span></div>` : "";
         const rr = m.refs || {}, rep = rr.replay || {}, open = refs.length;
@@ -127,8 +130,10 @@
           ${open ? track(refs) : `<div class="hc-wait">${isToday || !n ? "None yet today. Most show up between late morning and 10 PM." : "None for this card."}</div>`}
           ${rep.w ? `<p class="note">Live since Dec 22: ${rr.rec.w}-${rr.rec.l}, ${fmtU(rr.rec.u)}. The same rule replayed from Nov 1 to Dec 21, at the price when each crew was posted: ${rep.w}-${rep.l} (${pct(rep.w / (rep.w + rep.l))}), ${fmtU(rep.u)}. <a href="#ncaab-how" data-go="ncaab-how">How it works</a></p>` : ""}</section>`;
         const left = (m.left || []).length ? `<details class="more hc-left"><summary>Left off today<span>${m.left.length} ${plural(m.left.length, "bet")} the old card would have made; tracked, not bet</span></summary><div class="inner"><ul class="hc-ul">${m.left.map(x => `<li><b>${esc(x.bet)}</b> ${esc(x.g)}<span>${esc(timeTxt(x.tip))}</span></li>`).join("")}</ul></div></details>` : "";
-        box.innerHTML = head + strip(sp, d) + err + old + `<div class="hc-cols"><div class="hc-main">${n ? track(mine) : m.near ? `<div class="hc-wait">${m.graded} games graded. The closest was ${esc(m.near[1])} at ${pct(m.near[0])}; a bet needs ${pct(m.bar ? m.bar[0] : .575)}.</div>` : ""}${left}</div>${refSec}</div><div data-paper></div>`;
-        const cp = $("[data-copy]", box); if (cp) cp.onclick = e => U.copyText([`Hoops, ${day}: ${n} ${plural(n, "bet")}, 1 unit each`].concat(mine.map(r => `${timeTxt(r.t)}  ${r.pick}${isT(r.raw) ? " (" + r.ev + ")" : ""}  ${r.bk} ${am(r.o)}${r.limit ? ", " + r.limit.toLowerCase() : ""}`)).join("\n"), e.target, "Copy list");
+        box.innerHTML = head + strip(sp, d) + err + old + `<div class="hc-cols${nx ? nxFirst ? " nx1" : " nx2" : ""}"><div class="hc-main">${n ? track(mine) : m.near ? `<div class="hc-wait">${m.graded} games graded. The closest was ${esc(m.near[1])} at ${pct(m.near[0])}; a bet needs ${pct(m.bar ? m.bar[0] : .575)}.</div>` : ""}${left}</div>${refSec}${nextSec}</div><div data-paper></div>`;
+        const list = (rs, d_) => [`Hoops, ${d_}: ${rs.length} ${plural(rs.length, "bet")}, 1 unit each`].concat(rs.map(r => `${timeTxt(r.t)}  ${r.pick}${isT(r.raw) ? " (" + r.ev + ")" : ""}  ${r.bk} ${am(r.o)}${r.limit ? ", " + r.limit.toLowerCase() : ""}`)).join("\n");
+        const cp = $("[data-copy]", box); if (cp) cp.onclick = e => U.copyText(list(mine, day), e.target, "Copy list"); const cn = $("[data-copynext]", box); if (cn) cn.onclick = e => U.copyText(list(nx.recs.slice().sort(byTip), dateTxt(nx.d)), e.target, "Copy list");
+        const gn = $("[data-gonext]", box); if (gn) gn.onclick = () => $("[data-next]", box).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" });
         const gl = $("[data-golive]", box); if (gl) gl.onclick = () => { const x = $(".hc-track>li.live", box); if (x) x.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "center" }) };
         paperBox($("[data-paper]", box), d);
       };
@@ -216,29 +221,31 @@
     },
     filters: ["mkt", "tier", "wp", "season", "fav", "ou", "venue", "lvl", "conf", "month", "book"],
     badge: r => `<span class="tbadge ${r.ref ? "fade" : r.raw && r.raw.t === "Both agree" ? "ml" : ""}">${esc(r.tier)}</span>`,
-    cells: r => { const c = [["Bet at", am(r.o), r.bk]]; if (r.worst != null) c.push(["Good to", r.worst, "past that, skip it"]); if (r.p) c.push(["Win chance", Math.round(r.p * 100) + "%", "needs 52.4% at -110"]); return c },
+    cells: r => { const c = [["Bet at", am(r.o), r.bk]]; if (r.worst != null) c.push(["Good to", r.worst, "past that, skip it"]); if (r.p) c.push(["Win chance", p100r(r.p) + "%", "needs 52.4% at -110"]); return c },
     why: r => { if (r.ref) return { head: "Why", notes: [`${r.ref.refs.join(", ")}: this crew is worth ${r.ref.sh} points toward the ${r.ref.side.toLowerCase()}.`] }; const w = r.raw.why; if (!w || !w.txt || !w.txt.length) return null; return { head: "Why", notes: w.txt.map(t => t[0].toUpperCase() + t.slice(1)) } },
     async load() {
-      const [today, live, paper, refs] = await Promise.all([load("ncaab_today.json"), load("ncaab_live.json"), load("ncaab_paper.json"), load("ncaab_refs.json")]);
-      const T = today || { picks: [] }; fixT(T.picks); fixT(live || []);
+      const [day, live, paper, refs, eve] = await Promise.all([load("ncaab_today.json"), load("ncaab_live.json"), load("ncaab_paper.json"), load("ncaab_refs.json"), load("ncaab_tomorrow.json")]), now = etToday();
+      // bets made the evening before: their own list until midnight, then the day's card until the 5 AM run takes them over
+      let T = day || { picks: [] }, E = eve && eve.date && eve.date > (T.date || "") && (eve.picks || []).length ? eve : null, early = false; if (E && E.date <= now) { T = Object.assign({ vs: T.vs }, E); E = null; early = true }
+      fixT(T.picks); fixT(live || []); if (E) fixT(E.picks);
       const sp = NCSUN.byId.ncaab, P = (paper || []).map(r => toRec(r, true)), openPaper = P.filter(r => !r.r && r.d >= (T.date || etToday()));
-      const picks = (T.picks || []).map(r => toRec(r)), lv = (live || []).filter(r => r.r === "W" || r.r === "L" || r.r === "P").map(r => toRec(r));   // [Dec 10] .map(toRec) passed the row index as "paper": every graded pick but the first was hidden from Home
-      const date = T.date || null, posted = T.posted ? `${date} ${to24(T.posted) || "05:20"}` : null, now = etToday();
+      const picks = (T.picks || []).map(r => toRec(r)), nx = E ? E.picks.map(r => NCSUN.finish(toRec(r), sp)) : [], lv = (live || []).filter(r => r.r === "W" || r.r === "L" || r.r === "P").map(r => toRec(r));   // [Dec 10] .map(toRec) passed the row index as "paper": every graded pick but the first was hidden from Home
+      const date = T.date || null, posted = T.posted ? `${date} ${to24(T.posted) || "05:20"}` : null;
       const RB = (refs && refs.bets || []).map(b => NCSUN.finish(refRec(b), sp)), refDay = RB.some(r => r.d === now) || !date || date === now ? now : date;
-      const meta = { date, posted: posted ? timeTxt(posted.slice(11)) : null, mode: T.mode || null, bar: T.bar || null, near: T.near || null, vs: T.vs || null, graded: T.n || 0, left: T.left || [],
+      const meta = { date, posted: posted ? timeTxt(posted.slice(11)) : null, mode: T.mode || null, bar: T.bar || null, near: T.near || null, vs: T.vs || null, graded: T.n || 0, left: T.left || [], early, tomorrow: E ? { d: E.date, at: timeTxt(to24(E.posted) || "21:15"), recs: nx } : null,
         refs: refs ? { rec: refs.rec, replay: refs.replay, back: refs.back, all: RB, today: RB.filter(r => r.d === refDay) } : null,
-        emptyTxt: T.mode && !T.n ? "No games to bet today. The next card posts about 5:15 AM ET on game days." : "Nothing reached the bar this morning. The next card posts about 5:15 AM ET on game days.",
-        health: { ok: true, what: picks.length ? "Card posted" : "Last card", at: posted, note: "Posts about 5:15 AM ET on game days" },
-        next: "next card about 5:15 AM ET", cadence: "about 5:15 AM ET on game days", openPaper, paperGraded: P.filter(r => r.r === "W" || r.r === "L" || r.r === "P") };
-      return { today: picks.concat(RB.filter(r => !r.r && r.d >= addDays(now, -1)), openPaper), live: lv, meta };
+        emptyTxt: T.mode && !T.n ? "No games to bet today. The next bets post about 9:05 PM ET, and 5:15 AM on game days." : "Nothing reached the bar this morning. The next bets post about 9:05 PM ET, and 5:15 AM on game days.",
+        health: { ok: true, what: picks.length ? "Card posted" : "Last card", at: posted, note: "Posts about 9:05 PM the evening before and 5:15 AM ET" },
+        next: "next bets about 9:05 PM ET", cadence: "about 9:05 PM and 5:15 AM ET", openPaper, paperGraded: P.filter(r => r.r === "W" || r.r === "L" || r.r === "P") };
+      return { today: picks.concat(nx, RB.filter(r => !r.r && r.d >= addDays(now, -1)), openPaper), live: lv, meta };
     },
     async loadRecord() { const bt = fixT(await load("ncaab_backtest.json") || []); return bt.map(r => toRec(r)) },
     how: `<div class="stack hc-doc"><div><div class="kicker">How it works</div><h1>One number per <em>bet</em></h1>
-      <p class="lede">Every morning at 5 the model works out how likely each side and each total is to beat its line. Only the best few become bets.</p></div>
+      <p class="lede">Every evening about 9, and again at 5 in the morning, the model works out how likely each side and each total is to beat its line. Only the best few become bets.</p></div>
     <div class="ridemap hc-stops">
       <div class="panel stop"><h3>Grade every game</h3><p>About 50 facts go in, all known before tip: how lucky each team's shooting has been, how its rating has moved since preseason, the matchup on the boards and in turnovers, what its players have done in their careers, rest, the arena, and where the line has been. One number comes out: the chance the bet wins.</p></div>
       <div class="panel stop"><h3>Keep the best</h3><p>At the usual price you need 52.4% to break even. A bet here needs 57.5%. It needs 56% when our older rules, built separately, land on the same side. That is one to four bets on most days and four to ten on a Saturday, never more than 8 (16 on Saturdays).</p></div>
-      <div class="panel stop"><h3>Take the best number</h3><p>Each bet is listed at the best of DraftKings, Caesars and FanDuel, with the last number that is still worth taking. That is one point away: in past seasons our bets were still good after the number moved a point against us, and much weaker past that. One unit each, one bet a game.</p></div>
+      <div class="panel stop"><h3>Bet it early</h3><p>Most games have a number by 9 the evening before, and it is usually kinder than the one at 5 AM: bets made then won 61.6% in past seasons, against 59.1% for the same games at 5 AM. So tomorrow's bets go up about 9:05 PM and the morning adds the rest. Each is listed at the best of DraftKings, Caesars and FanDuel, with the last number still worth taking: two points away in the evening, one in the morning.</p></div>
       <div class="panel stop"><h3>Watch the refs</h3><p>Some referees call far more fouls than others. More fouls mean more free throws and more points. The three names go up about an hour before tip. When a crew moves the total enough, and the morning number doesn't argue, it's a bet.</p></div>
       <div class="panel stop"><h3>Know what it's worth</h3><p>During a game each open bet shows its chance of winning right now, from the score, the time left and the pregame line, and what a $100 ticket is worth. A cash-out offer above that number is a good one.</p></div>
       <div class="panel stop"><h3>Grade it in public</h3><p>Every bet is graded at the price shown when it went up, win or lose, and compared with where the line closed. Posted bets never change.</p></div>
@@ -249,10 +256,10 @@
       </tbody></table></div>
       <p class="note">Each season was predicted only from earlier ones. The old card made about twice as many bets and earned less on each, in every row. Its rules were chosen on 2022-23 to 2025-26, so that row flatters it. With every input that was picked by looking at these seasons taken out, this card still won 57%, 56%, 61% and 59%.</p></div>
     <div class="grid2">
-      <div class="panel flat prose"><h3>What to expect</h3><p>Somewhere around 56 to 58% on the morning card is a fair hope, not the 60% of the backtest. Referee bets won 59% over five replayed seasons and again in this season's replay; 56% is a fair hope there too.</p><p>Luck is loud. A bettor who is right 57% of the time still has 100-bet stretches at 50%, and losing months. The season page is the record that counts.</p></div>
+      <div class="panel flat prose"><h3>What to expect</h3><p>Somewhere around 56 to 58% on the card is a fair hope, not the 60% of the backtest. Referee bets won 59% over five replayed seasons and again in this season's replay; 56% is a fair hope there too.</p><p>Luck is loud. A bettor who is right 57% of the time still has 100-bet stretches at 50%, and losing months. The season page is the record that counts.</p></div>
       <div class="panel flat prose"><h3>What it doesn't bet</h3><ul>
         <li>Games where either team has played fewer than five. Everything we tried that early lost money.</li>
-        <li>Two bets on one game from the morning card.</li>
+        <li>Two bets on one game, unless a referee bet lands on it too.</li>
         <li>Virginia's college teams, which can't be bet in Virginia. They are tracked on paper.</li>
         <li>A referee bet without all three names, or when two sources list different crews.</li></ul></div>
     </div></div>`,
@@ -289,6 +296,7 @@
 
       <div class="panel eq"><h3>06 · Decision rule</h3>
         <div class="mbox"><math display="block"><mtext>bet</mtext><mo>⇔</mo><mi>P</mi><mo>≥</mo><mn>0.575</mn><mspace width=".8em"/><mtext>or</mtext><mspace width=".8em"/><mo>(</mo><mi>P</mi><mo>≥</mo><mn>0.56</mn><mspace width=".5em"/><mtext>and an old rule agrees</mtext><mo>)</mo></math></div>
+        <p>Tomorrow's games that have a number at 9 PM are decided then, by the 57.5% rule alone; every other game is decided at 5 AM. A team that plays that same evening waits for the morning, because its numbers will change.</p>
         <p>One bet per game, the likelier of side and total. At most 8 on a weekday and 16 on a Saturday. Both sides need a price at DraftKings, Caesars or FanDuel. If the model has no answer in the morning, the old card runs instead and the page says so.</p>
         <p class="note">Raising the bar past this point did not raise the return in testing; it only dropped bets.</p></div>
 

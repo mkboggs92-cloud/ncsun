@@ -743,6 +743,11 @@ button.hc-on{border:0;cursor:pointer;min-height:30px;padding-inline:12px}
 .hc-ul{list-style:none;margin:0;padding:0;display:grid}
 .hc-ul li{display:flex;flex-wrap:wrap;gap:2px 10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink2)}
 .hc-ul li:last-child{border-bottom:0}.hc-ul b{color:var(--ink)}.hc-ul span{margin-left:auto;font-variant-numeric:tabular-nums}
+/* tomorrow's bets, posted the evening before */
+.hc-next{display:grid;gap:16px;min-width:0;border-top:2px dashed var(--ink2);padding-top:20px}.hc-next>.ghost{justify-self:start}
+.nx1>.hc-next{order:-1;border-top:0;padding-top:0}
+@media (min-width:980px){.nx1,.nx2{grid-template-rows:auto 1fr}.nx1>*,.nx2>*{grid-column:1}.nx1>.hc-refs,.nx2>.hc-refs{grid-column:2;grid-row:1/span 2}.nx2>.hc-main,.nx1>.hc-next{grid-row:1}.nx2>.hc-next,.nx1>.hc-main{grid-row:2}}
+.hc-nx{font:800 13px/1 var(--body);color:var(--sun-ink);background:var(--sun);border:2px solid var(--ink);border-radius:999px;padding:8px 13px;min-height:32px;cursor:pointer}
 /* season page */
 .hc-sets{width:fit-content;max-width:100%;flex-wrap:wrap}.hc-sets small{opacity:.7;margin-left:6px;font-weight:700}
 .hc-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:20px}
@@ -920,8 +925,8 @@ button.hc-on{border:0;cursor:pointer;min-height:30px;padding-inline:12px}
 <nav class="tabbar" role="tablist" aria-label="Ride"></nav>
 </main>
 
-<script src="app.js?v=24"></script>
-<script src="sports/ncaab.js?v=24"></script>
+<script src="app.js?v=25"></script>
+<script src="sports/ncaab.js?v=25"></script>
 <script src="sports/ufc.js?v=19"></script>
 <script src="sports/cfb.js?v=19"></script>
 <script src="sports/nfl.js?v=19"></script>
