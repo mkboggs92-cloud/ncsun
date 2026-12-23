@@ -31,7 +31,7 @@
   .cbg-k>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.cbg-k b{color:var(--ink);font-weight:800}
   .cbg-k i{display:inline-block;flex:none}.cbg-k .m{width:9px;height:9px;border-radius:50%;background:var(--cobalt)}.cbg-k .l{width:3px;height:12px;border-radius:2px;background:var(--ink)}
   /* a season on one strip: a column a week, a square a day */
-  @media (max-width:640px){#cbase .kpis b{font-size:20px;white-space:nowrap}}#cbase section.view>div{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}#cbase [data-after]:empty{display:none}#cbase .slip-ev{margin-bottom:10px}#cbase .cbg-w{width:100%;max-width:520px;margin-top:16px}#cbase .prose{align-content:start}.cbs{display:grid;gap:14px}.cbs-w{display:grid;gap:18px 28px;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}.cbs-g{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 6px;align-items:stretch}
+  @media (max-width:640px){#cbase .kpis b{font-size:20px;white-space:nowrap}}#cbase section.view>div{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}#cbase [data-after]:empty{display:none}#cbase .slip-ev{margin-bottom:10px}.cbstar{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.bdg:has(.cbstar)+b::before{content:"★";margin-right:.28em;color:var(--coral-ink)}#cbase .cbg-w{width:100%;max-width:520px;margin-top:16px}#cbase .prose{align-content:start}.cbs{display:grid;gap:14px}.cbs-w{display:grid;gap:18px 28px;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}.cbs-g{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 6px;align-items:stretch}
   .cbs-m{grid-column:2;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;font:700 11px/1 var(--body);color:var(--ink2);height:12px}.cbs-m span{white-space:nowrap;overflow:visible;width:0}
   .cbs-d{display:grid;grid-template-rows:repeat(7,minmax(0,1fr));gap:3px;font:700 10px/1 var(--body);color:var(--ink2)}.cbs-d span{display:grid;place-items:center start}
   .cbs-c{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-auto-columns:minmax(0,1fr);gap:3px}
@@ -46,13 +46,14 @@
   .cbs-l i.neg::after{content:"";position:absolute;left:3px;right:3px;top:5.5px;height:2px;background:var(--panel)}
   </style>`);
   const U = NCSUN.u, { esc, am, fmtU, sgn, pct0, timeTxt, dateTxt, stampTxt, etDate, etToday, addDays, plural, copyText } = U;
-  const RULE = {"bar": 28, "hold": 15, "cap": 8, "bets": 1082, "roi": 39, "dd": 8.2, "lose": 24, "rl": 31, "open": "Feb 19, 2027", "s0": "02-19", "s1": "06-28", "chk": {"n": 5190, "won": 3017}};     // written by cbase_publish.py (card_rules.json, the backtest)
+  const RULE = {"bar": 28, "hold": 15, "cap": 8, "bets": 1082, "roi": 39, "dd": 8.2, "lose": 24, "rl": 31, "open": "Feb 19, 2027", "s0": "02-19", "s1": "06-28", "star": 40, "star_n": 363, "days": 195, "star_roi": 50, "rest_roi": 33, "chk": {"n": 5190, "won": 3017}};     // written by cbase_publish.py (card_rules.json, the backtest)
   const HOLD = RULE.hold / 100, CAP = RULE.cap, OPEN = RULE.open, WORD = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][CAP] || String(CAP), Word = WORD[0].toUpperCase() + WORD.slice(1);
   const gp = r => { const g = r.gp != null ? r.gp : (r.raw && r.raw.gp); return g == null ? "–" : g < 3 ? "Games 1-2" : g < 10 ? "Games 3-9" : g < 25 ? "Games 10-24" : "Games 25+" };
   const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const dow = d => d ? DOW[new Date(d + "T12:00:00").getDay()] : "";
   const pay = o => o > 0 ? o / 100 : 100 / -o;
   const toAm = b => b >= 1 ? Math.ceil(b * 100) : -Math.floor(100 / b);          // payout per unit -> American, rounded toward the bettor
+  const isStar = x => !!RULE.star && x.e != null && +x.e >= RULE.star - .05;          // the biggest edges carry a star (card_rules.json)
   const isTot = x => x.mk === "Total", lineOf = x => parseFloat(String(x.pick).split(" ")[1]);
   // "Old Dominion Monarchs at Georgia Tech Yellow Jackets (doubleheader game 1)" -> teams + game number
   function game(x) {
@@ -135,7 +136,7 @@
     dims: {
       tier: { n: "Bet type", f: r => r.tier || "–", order: ["Under", "Over", "Home ML", "Away ML", "Home run line fav", "Home run line dog", "Away run line fav", "Away run line dog"] },
       gp: { n: "Season stage", f: gp, order: ["Games 1-2", "Games 3-9", "Games 10-24", "Games 25+", "–"] },
-      edge: { n: "Edge when posted", f: r => r.e == null ? "–" : r.e < 35 ? "Under 35%" : r.e < 45 ? "35-45%" : "45%+", order: ["Under 35%", "35-45%", "45%+", "–"] },
+      edge: { n: "Edge when posted", f: r => r.e == null ? "–" : isStar(r) ? `★ ${RULE.star}%+` : r.e < 34 ? `${RULE.bar}-34%` : `34-${RULE.star || 100}%`, order: [`${RULE.bar}-34%`, `34-${RULE.star || 100}%`, `★ ${RULE.star}%+`, "–"] },
       dow: { n: "Day of week", f: r => { const k = dow(r.d); return k === "Fri" || k === "Sat" || k === "Sun" ? k : k ? "Midweek" : "–" }, order: ["Fri", "Sat", "Sun", "Midweek", "–"] },
       lead: { n: "Posted before first pitch", f: r => { if (!r.posted || !r.d || !r.t) return "–"; const h = (etDate(r.d, r.t) - etDate(r.posted.slice(0, 10), r.posted.slice(11, 16))) / 36e5; return h < 0 ? "–" : h < 2 ? "Under 2 hours" : h < 5 ? "2-5 hours" : "5+ hours" }, order: ["Under 2 hours", "2-5 hours", "5+ hours", "–"] },
     },
@@ -150,10 +151,10 @@
       groupings: ["event", "book"], groupName: "By time", evInSub: false, defaultDim: "tier",
       groupKey: r => r.status === "posted" ? "Bet now, earliest first pitch first" : r.status === "live" ? "Started, too late to bet" : r.status === "finished" ? "Finished, waiting on a grade" : "Graded",
       groupHead: (r, rs) => { const b = BUCKET[r.status] || BUCKET.posted, n = rs.length;
-        const note = { posted: `${n} ${plural(n, "pick")}, soonest first`, live: `${n} in progress · too late to bet`, finished: `${n} waiting on a grade`, graded: `${n} graded`, void: `${n} graded` }[r.status];
+        const note = { posted: `${n} ${plural(n, "pick")}, soonest first${rs.some(x => isStar(x.raw)) ? " · ★ biggest edges" : ""}`, live: `${n} in progress · too late to bet`, finished: `${n} waiting on a grade`, graded: `${n} graded`, void: `${n} graded` }[r.status];
         return `<div class="slip-ev" data-ord="${b[1]}"><h2>${esc(b[0])}</h2><span class="note">${esc(note)}</span></div>` },
       // the badge leads with what orders the card: first pitch. The headline already says Under / Over / the team.
-      badge: r => `<span class="tbadge${r.status === "posted" && r.start && r.start - Date.now() < 36e5 ? " gtd" : ""}">${r.t ? esc(timeTxt(r.t)) + " ET" : "Time TBA"}</span>${r.g && r.g.dh ? `<span class="tbadge fade">DH game ${r.g.dh}</span>` : ""}${r.count || ""}`,
+      badge: r => `<span class="tbadge${r.status === "posted" && r.start && r.start - Date.now() < 36e5 ? " gtd" : ""}">${r.t ? esc(timeTxt(r.t)) + " ET" : "Time TBA"}</span>${isStar(r.raw) ? `<span class="cbstar">Star pick, edge ${RULE.star}% or more</span>` : ""}${r.g && r.g.dh ? `<span class="tbadge fade">DH game ${r.g.dh}</span>` : ""}${r.count || ""}`,
       cells: r => { const x = r.raw, f = floorOf(x), c = [["Bet at", am(r.o), r.bk]];
         if (f.o != null) c.push(["Still a bet to", am(f.o), isTot(x) ? `at ${r.pick}` : "or better"]);
         if (isTot(x) && f.line != null && f.line !== lineOf(x)) c.push(["Worst line", `${sideWord(x)} ${f.line}`, `at ${am(r.o)} or better`]);
@@ -180,6 +181,7 @@
         <li><b>Take the book, the line and the price shown,</b> 1 unit each. A better number at any of DraftKings, FanDuel or Caesars is fine too.</li>
         <li><b>Check the number in the pill.</b> "Good down to 12" means the under is still a bet at 12 or higher for about the posted price. "Good to +190" is the shortest price worth taking on a team. Past that, skip it.</li>
         <li><b>Bet when it posts.</b> Limits are low and lines move. Most of a day's picks are up by 2 PM ET, because books hang the evening games around noon. Once a game starts the pick is closed.</li>
+        ${RULE.star ? `<li><b>A star marks the biggest edges,</b> ${RULE.star}% or more, about ${Math.max(1, Math.round(RULE.star_n / RULE.days))} a day. In the backtest they made ${RULE.star_roi}% a bet and the rest ${RULE.rest_roi}%. If you want fewer bets, start with those.</li>` : ""}
         <li><b>A doubleheader is two games.</b> "DH game 2" is a bet on the second game only.</li>
       </ul></div>
     <div><div class="kicker">The theory</div><h1>Three hundred teams. <em>One</em> lazy number.</h1>
@@ -248,7 +250,7 @@
   // ---------------------------------------------------------------- card extras: live clock, started games last, copy text, yesterday, new-pick check
   const copyCard = d => { const open = d.today.filter(r => r.status === "posted").sort(byStart);
     return [`College baseball, ${dateTxt(etToday())}. 1 unit each, soonest first.`, ""]
-      .concat(open.map((r, i) => `${i + 1}. ${timeTxt(r.t)} ET · ${r.g.name}${r.g.dh ? " (DH game " + r.g.dh + ")" : ""} · ${r.pick} ${am(r.o)} ${r.bk}${floorOf(r.raw).o != null ? " · " + limitTxt(r.raw).replace("Good to", "good to") : ""}`))
+      .concat(open.map((r, i) => `${i + 1}. ${isStar(r.raw) ? "★ " : ""}${timeTxt(r.t)} ET · ${r.g.name}${r.g.dh ? " (DH game " + r.g.dh + ")" : ""} · ${r.pick} ${am(r.o)} ${r.bk}${floorOf(r.raw).o != null ? " · " + limitTxt(r.raw).replace("Good to", "good to") : ""}`))
       .concat(open.length ? [] : ["Nothing left to bet: every game on the card has started."]).join("\n") };
   sp.afterCard = function (after, d) {
     const view = after.closest("section") || after.parentElement, picks = view.querySelector("[data-picks]"), copy = view.querySelector("[data-copy]");
