@@ -418,7 +418,7 @@
     const head = (kicker, h1, lede, extraHTML = "") => `<div><div class="kicker" data-k>${kicker}</div><h1>${h1}</h1><p class="lede" data-lede>${lede}</p>${extraHTML}</div>`;
     const done = {};
     sp.show = v => { if (done[v]) return; done[v] = true; const el = $(`#${sp.id}-${v}`, root); if (!el) return;
-      if (v === "card") drawCard(sp, el, head); else if (v === "live") drawLive(sp, el, head); else if (v === "record") drawRecord(sp, el, head);
+      if (v === "card") (sp.drawCard || drawCard)(sp, el, head); else if (v === "live") (sp.drawLive || drawLive)(sp, el, head); else if (v === "record") drawRecord(sp, el, head);
       else if (v === "how" || v === "hood") { const h = sp[v]; if (typeof h === "function") h(el); else el.innerHTML = h || "" }
       else if (extras[v]) { el.innerHTML = head(extras[v].kicker || "", extras[v].h1 || esc(labelOf(v)), extras[v].lede || "") + `<div id="${sp.id}-${v}-body" class="stack"></div>`; extras[v].draw($(`#${sp.id}-${v}-body`, root)) } };
     root.querySelectorAll("nav.stops button").forEach(b => b.addEventListener("click", () => show(sp.id, b.dataset.view, true)));
@@ -587,7 +587,7 @@
     });
   }
   // ------------------------------------------------------------------ Get picks: what this is, how to read a pick, picks by email
-  const GET = { ncaab: ["College hoops", "Spreads and totals from the luck-fade model.", "Early morning on game days (about 5:15 AM ET), Nov to April. Usually 3 to 10 picks."],
+  const GET = { ncaab: ["College hoops", "Spreads and totals, only the ones the model likes best.", "Early morning on game days (about 5:15 AM ET), Nov to April. Usually 1 to 5 bets, up to 10 or so on Saturdays, plus referee bets in the hour before tip."],
     ufc: ["UFC", "Moneylines from the fight model.", "A week or two before each card, as lines open; checked at 9 AM and 5 PM ET."],
     nfl: ["NFL props", "Receiving props (receptions and yards).", "About 80 minutes before each kickoff, just after inactives. Time-sensitive: prop lines move fast."],
     cfb: ["College football", "Our hand-picked sides and totals. Not a model.", "During the week, when we've settled the card."],
