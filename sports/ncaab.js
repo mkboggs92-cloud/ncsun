@@ -108,7 +108,7 @@
     const g = d.live.filter(r => r.status === "graded").sort(NCSUN.byTime), s = NCSUN.stats(g), cv = NCSUN.clvStats(g), R = d.meta.refs, rs = R && R.rec, wp = s.n ? s.w / s.n : 0; if (!g.length) return "";
     return `<div class="hc-strip"><a href="#ncaab-live" data-go="ncaab-live"><small>Season</small><b>${rec(s)}</b><em class="${sgn(s.u)}">${fmtU(s.u)}</em><span>${pct(wp)} wins</span></a>
       <a href="#ncaab-live" data-go="ncaab-live" class="hc-sp"><small>Last ${Math.min(60, g.length)} bets</small>${NCSUN.spark(g.slice(-60), 170, 44)}</a>
-      ${rs ? `<a href="#ncaab-live" data-go="ncaab-live"><small>Referee bets</small><b>${rs.w}-${rs.l}</b><em class="${sgn(rs.u)}">${fmtU(rs.u)}</em><span>since Dec 22</span></a>` : ""}
+      ${rs ? `<a href="#ncaab-live" data-go="ncaab-live"><small>Referee bets</small><b>${rs.w}-${rs.l}</b><em class="${sgn(rs.u)}">${fmtU(rs.u)}</em><span>included, since Dec 22</span></a>` : ""}
       <a href="#ncaab-live" data-go="ncaab-live"><small>Vs the closing line</small><b class="${sgn(cv.avg)}">${cv.avg > 0 ? "+" : ""}${(cv.avg || 0).toFixed(2)}</b><em>points</em><span>better number on ${cv.n ? Math.round(100 * cv.beat / cv.n) : 0}% of bets</span></a></div>`;
   }
 
@@ -173,8 +173,8 @@
   function drawSeason(sp, el, head) {
     el.innerHTML = head("2026-27 · real bets only", "The <em>season</em>", "Every bet posted here, graded at the book and price shown when it went up, one unit each. Nothing from the backtest is mixed in.") + `<div class="stack" data-s><p class="note">Loading…</p></div>`;
     NCSUN.data(sp).then(d => {
-      const body = $("[data-s]", el), cardR = d.live.filter(r => r.status === "graded").sort(NCSUN.byTime), refR = (d.meta.refs ? d.meta.refs.all : []).filter(r => r.r).sort(NCSUN.byTime), newR = cardR.filter(r => r.d >= NEW_FROM && r.raw.wp != null);
-      const SETS = [["all", "Morning card", cardR]]; if (newR.length) SETS.push(["new", "Since the Dec 23 change", newR]); if (refR.length) SETS.push(["ref", "Referee bets", refR]); let cur = "all";
+      const body = $("[data-s]", el), allR = d.live.filter(r => r.status === "graded").sort(NCSUN.byTime), cardR = allR.filter(r => !r.ref), refR = allR.filter(r => r.ref), newR = cardR.filter(r => r.d >= NEW_FROM && r.raw.wp != null);
+      const SETS = refR.length ? [["all", "All bets", allR], ["card", "The card", cardR]] : [["all", "All bets", cardR]]; if (newR.length) SETS.push(["new", "Since the Dec 23 change", newR]); if (refR.length) SETS.push(["ref", "Referee bets", refR]); let cur = "all";
       if (!cardR.length) { body.innerHTML = '<div class="banner"><b>Boarding</b><span>No graded bets yet.</span></div>'; return }
       body.innerHTML = `${SETS.length > 1 ? `<div class="viewtog hc-sets" role="group" aria-label="Which bets">${SETS.map(([k, n, r]) => `<button data-k="${k}" aria-pressed="${k === cur}">${esc(n)}<small>${r.length}</small></button>`).join("")}</div>` : ""}<div class="kpis" data-kp></div><div class="panel"><div class="lab-head"><h2>The ride</h2><span class="note">units won, bet by bet</span></div><div data-ride></div></div>${versus(d.meta.vs)}
         <div class="hc-two"><div class="panel"><div class="lab-head"><h2>By week</h2></div><div data-wk></div></div><div class="panel"><div class="lab-head"><h2>Against the closing line</h2></div><div data-cl></div></div></div>
@@ -237,7 +237,7 @@
         emptyTxt: T.mode && !T.n ? "No games to bet today. The next bets post about 9:05 PM ET, and 5:15 AM on game days." : "Nothing reached the bar this morning. The next bets post about 9:05 PM ET, and 5:15 AM on game days.",
         health: { ok: true, what: picks.length ? "Card posted" : "Last card", at: posted, note: "Posts about 9:05 PM the evening before and 5:15 AM ET" },
         next: "next bets about 9:05 PM ET", cadence: "about 9:05 PM and 5:15 AM ET", openPaper, paperGraded: P.filter(r => r.r === "W" || r.r === "L" || r.r === "P") };
-      return { today: picks.concat(nx, RB.filter(r => !r.r && r.d >= addDays(now, -1)), openPaper), live: lv, meta };
+      return { today: picks.concat(nx, RB.filter(r => !r.r && r.d >= addDays(now, -1)), openPaper), live: lv.concat(RB.filter(r => r.r)), meta };   // graded referee bets count in the season, on Home and on the models' track
     },
     async loadRecord() { const bt = fixT(await load("ncaab_backtest.json") || []); return bt.map(r => toRec(r)) },
     how: `<div class="stack hc-doc"><div><div class="kicker">How it works</div><h1>One number per <em>bet</em></h1>

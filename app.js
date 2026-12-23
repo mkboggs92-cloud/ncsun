@@ -318,8 +318,8 @@
   function betRow(r, i) {
     const sp = NCSUN.byId[r.sport], res = r.r === "W" ? "w" : r.r === "L" ? "l" : "p";
     const px = sp.stub ? "" : `${am(r.o)}${r.bk ? " " + esc(r.bk) : ""}`;
-    const cl = r.cl ? `got ${esc(r.cl.got)}, closed ${esc(r.cl.closed)}` : "";
-    return `<div class="brow ${res}" style="--i:${Math.min(i, 12)}"><span class="res">${r.r === "W" ? "Won" : r.r === "L" ? "Lost" : r.r === "P" ? "Push" : esc(r.r)}</span><span class="bw"><b>${esc(r.pick)}</b><small>${[`<b>${esc(sp.short)}</b>`, px, r.act ? esc(r.act) : "", cl].filter(Boolean).join(" · ")}</small></span>${r.cl ? `<span class="bclv ${sgn(r.clv)}" title="vs the closing line">${r.clv > 0 ? "beat close" : r.clv < 0 ? "missed close" : "matched close"}${r.cl.diff ? ` <b>${esc(r.cl.diff)}</b>` : ""}</span>` : ""}<b class="bu ${sgn(r.pl || 0)}">${fmtU(r.pl || 0)}</b></div>`;
+    const cl = r.cl ? `got ${esc(r.cl.got)}, closed ${esc(r.cl.closed)}` : "", gm = r.ev && /^(Over|Under) \d/.test(r.pick) ? esc(r.ev) + (r.ref ? " (referee bet)" : "") : "";   // a bare "Over 146.5" needs its game
+    return `<div class="brow ${res}" style="--i:${Math.min(i, 12)}"><span class="res">${r.r === "W" ? "Won" : r.r === "L" ? "Lost" : r.r === "P" ? "Push" : esc(r.r)}</span><span class="bw"><b>${esc(r.pick)}</b><small>${[`<b>${esc(sp.short)}</b>`, gm, px, r.act ? esc(r.act) + (r.ref ? " points" : "") : "", cl].filter(Boolean).join(" · ")}</small></span>${r.cl ? `<span class="bclv ${sgn(r.clv)}" title="vs the closing line">${r.clv > 0 ? "beat close" : r.clv < 0 ? "missed close" : "matched close"}${r.cl.diff ? ` <b>${esc(r.cl.diff)}</b>` : ""}</span>` : ""}<b class="bu ${sgn(r.pl || 0)}">${fmtU(r.pl || 0)}</b></div>`;
   }
   function betCard(r, opt = {}) {
     const sp = NCSUN.byId[r.sport], st = r.status, badge = sp.badge ? sp.badge(r) : `<span class="tbadge">${esc(r.tier || r.mk)}</span>`;
