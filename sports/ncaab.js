@@ -119,7 +119,7 @@
         const all = mine.concat(refs), lives = all.filter(r => phase(r) === "on").length, n = mine.length, day = m.date ? dateTxt(m.date) : "";
         const head = `<header class="hc-head"><div><div class="kicker">${esc(day || dateTxt(etToday()))} · College hoops</div><h1>${n ? `${n} ${plural(n, "bet")} <em>${isToday ? "today" : dateTxt(m.date).split(",")[0]}</em>` : "No bets <em>today</em>"}</h1>
           <p class="lede">${n ? "One unit each, earliest game first. Take the number shown or better; past “good to”, skip it." : esc(m.emptyTxt)}</p></div>
-          <div class="hc-meta">${m.posted ? `<span><i class="dot" style="background:var(--win)"></i>Posted ${esc(m.posted)}</span>` : ""}${lives ? `<button class="hc-on" data-golive>${lives} live now</button>` : ""}${n ? '<button class="ghost" data-copy>Copy list</button>' : ""}</div></header>`;
+          <div class="hc-meta">${m.mode === "best" && m.date >= NEW_FROM && m.date <= "2026-12-29" ? '<a class="hc-new" href="#ncaab-how" data-go="ncaab-how">New: fewer, stronger bets</a>' : ""}${m.posted ? `<span><i class="dot" style="background:var(--win)"></i>Posted ${esc(m.posted)}</span>` : ""}${lives ? `<button class="hc-on" data-golive>${lives} live now</button>` : ""}${n ? '<button class="ghost" data-copy>Copy list</button>' : ""}</div></header>`;
         const err = d.error ? `<div class="banner err"><b>Couldn't load</b><span>The card didn't load. Check your connection and refresh; nothing here should be read as "no bets".</span></div>` : "";
         const old = m.mode === "old" ? `<div class="banner"><b>Old card</b><span>The new model had no answer this morning, so today's bets come from the old rules.</span></div>` : "";
         const rr = m.refs || {}, rep = rr.replay || {}, open = refs.length;
@@ -145,7 +145,7 @@
   }
   function paperBox(el, d) {
     const m = d.meta, sp = NCSUN.byId.ncaab, op = m.openPaper || [], gr = m.paperGraded || []; if (!op.length && !gr.length) return;
-    const grp = [["Old card since Dec 23", r => / \(old card - not bet\)$/.test(r.raw.t)], ["Virginia schools (can't be bet here)", r => / \(VA - not bet\)$/.test(r.raw.t)], ["Everything else we test", r => !/ \((old card|VA) - not bet\)$/.test(r.raw.t)]];
+    const grp = [["Left off since Dec 23 (old card's picks)", r => / \(old card - not bet\)$/.test(r.raw.t)], ["Virginia schools (can't be bet here)", r => / \(VA - not bet\)$/.test(r.raw.t)], ["Everything else we test", r => !/ \((old card|VA) - not bet\)$/.test(r.raw.t)]];
     el.innerHTML = `<details class="more"><summary>Tracked on paper<span>ideas we grade in public but never bet</span></summary><div class="inner"><div class="tbl"><table><thead><tr><th>Group</th><th>Today</th><th>W-L</th><th>Units</th></tr></thead><tbody>${grp.map(([n, f]) => { const s = NCSUN.stats(gr.filter(f)), o = op.filter(f).length; return s.n || o ? `<tr><td style="white-space:normal">${esc(n)}</td><td>${o || "–"}</td><td class="mono">${s.n ? rec(s) : "–"}</td><td class="${sgn(s.u)}">${s.n ? fmtU(s.u) : "–"}</td></tr>` : "" }).join("")}</tbody></table></div></div></details>`;
   }
 
