@@ -9,17 +9,45 @@
      away, home     short school names ("Old Dominion", "Georgia Tech")
      dh             doubleheader game number, 1 or 2 (0 or missing: single game)
      site           neutral-site games only: where it is played ("Hoover, AL"); the matchup then reads "A vs B"
-     floor_o        worst American price at the posted line (or moneyline) where EV is still >= 20%
-     floor_line     totals only: worst line that is still >= 20% EV at the posted price
+     floor_o        worst American price at the posted line (or moneyline) where the edge is still RULE.hold
+     floor_line     totals only: worst line that is still worth it at the posted price
      sp             {a, h, a_st, h_st}: starters and "announced" | "projected"
      news, news_at  one-line note from the pregame news check, and when it ran ("YYYY-MM-DD HH:MM" ET)
      mt, temp       model total (runs) and first-pitch temperature (F)
      alt            [{bk, line, o}] the same bet at the other books when the pick posted */
 (function () {
-  // scoped to #cbase: long game names wrap in the bet log instead of pushing Result/Units off the panel
-  if (!document.getElementById("cbase-css")) document.head.insertAdjacentHTML("beforeend", '<style id="cbase-css">@media (min-width:641px){#cbase table.log td:nth-child(3){white-space:normal;min-width:190px}#cbase table.log td:nth-child(2){white-space:normal;min-width:120px}}</style>');
+  if (!document.getElementById("cbase-css")) document.head.insertAdjacentHTML("beforeend", `<style id="cbase-css">
+  @media (min-width:641px){#cbase table.log td:nth-child(3){white-space:normal;min-width:190px}#cbase table.log td:nth-child(2){white-space:normal;min-width:120px}}
+  /* the matchup line of a pick: the date is already in the badge, so only the teams and the gauge show here */
+  #cbase [data-picks] .bet .sub{font-size:0;width:100%}#cbase [data-picks] .bet .sub .cbm{font-size:14px}
+  /* model number against the book's number, on one fixed scale for every card */
+  .cbg{display:none}#cbase .cbg{display:block;margin-top:9px;width:min(236px,100%)}@media (min-width:641px){#cbase .cbg{width:min(320px,100%)}}
+  #cbase .bdg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.cbi{font:600 12.5px/1 var(--body);color:var(--ink2);white-space:nowrap}.cbi.soon{color:var(--coral-ink);font-weight:800}
+  .cbg-t{position:relative;display:block;height:8px;border-radius:4px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line)}
+  .cbg-t i{position:absolute;top:0}.cbg-t .f{height:8px;border-radius:4px;background:color-mix(in srgb,var(--cobalt) 34%,var(--panel2))}
+  .cbg-t .l{width:3px;height:16px;top:-4px;margin-left:-1.5px;border-radius:2px;background:var(--ink)}
+  .cbg-t .m{width:14px;height:14px;top:-3px;margin-left:-7px;border-radius:50%;background:var(--cobalt);box-shadow:0 0 0 2px var(--panel)}
+  .cbg-k{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:8px;font:600 12.5px/1.3 var(--body);color:var(--ink2)}
+  .cbg-k>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.cbg-k b{color:var(--ink);font-weight:800}
+  .cbg-k i{display:inline-block;flex:none}.cbg-k .m{width:9px;height:9px;border-radius:50%;background:var(--cobalt)}.cbg-k .l{width:3px;height:12px;border-radius:2px;background:var(--ink)}
+  /* a season on one strip: a column a week, a square a day */
+  #cbase .prose{align-content:start}.cbs{display:grid;gap:14px}.cbs-w{display:grid;gap:18px 28px;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}.cbs-g{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 6px;align-items:stretch}
+  .cbs-m{grid-column:2;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;font:700 11px/1 var(--body);color:var(--ink2);height:12px}.cbs-m span{white-space:nowrap;overflow:visible;width:0}
+  .cbs-d{display:grid;grid-template-rows:repeat(7,minmax(0,1fr));gap:3px;font:700 10px/1 var(--body);color:var(--ink2)}.cbs-d span{display:grid;place-items:center start}
+  .cbs-c{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-auto-columns:minmax(0,1fr);gap:3px}
+  .cbs-c button,.cbs-c span{display:block;width:100%;aspect-ratio:1;border:0;padding:0;margin:0;border-radius:4px;background:var(--panel2);min-height:0;position:relative}
+  .cbs-c span.off{background:transparent}.cbs-c button{cursor:pointer;background:color-mix(in srgb,var(--c) var(--k),var(--panel))}
+  .cbs-c button.neg::after{content:"";position:absolute;left:24%;right:24%;top:calc(50% - 1px);height:2px;border-radius:1px;background:var(--panel)}
+  .cbs-c button.neg.lt::after{background:var(--loss)}
+  .cbs-c button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:1px;z-index:1}@media (hover:hover){.cbs-c button:hover{outline:2px solid var(--ink2);outline-offset:1px;z-index:1}}
+  .cbs-h{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:13.5px;color:var(--ink2)}.cbs-h b{font:400 18px/1 var(--display);color:var(--ink)}.cbs-h em{font-style:normal;font-weight:800}
+  .cbs-h em.pos{color:var(--win)}.cbs-h em.neg{color:var(--loss)}
+  .cbs-l{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12.5px;color:var(--ink2)}.cbs-l i{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:5px;position:relative}
+  .cbs-l i.neg::after{content:"";position:absolute;left:3px;right:3px;top:5.5px;height:2px;background:var(--panel)}
+  </style>`);
   const U = NCSUN.u, { esc, am, fmtU, sgn, pct0, timeTxt, dateTxt, stampTxt, etDate, etToday, addDays, plural, copyText } = U;
-  const BAR = 0.20, CAP = 8, OPEN = "Feb 13, 2027";
+  const RULE = {"bar": 28, "hold": 15, "cap": 8, "bets": 1082, "roi": 39, "dd": 8.2, "lose": 24, "rl": 31, "open": "Feb 19, 2027", "s0": "02-19", "s1": "06-28"};     // written by cbase_publish.py (card_rules.json, the backtest)
+  const HOLD = RULE.hold / 100, CAP = RULE.cap, OPEN = RULE.open, WORD = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][CAP] || String(CAP), Word = WORD[0].toUpperCase() + WORD.slice(1);
   const gp = r => { const g = r.gp != null ? r.gp : (r.raw && r.raw.gp); return g == null ? "–" : g < 3 ? "Games 1-2" : g < 10 ? "Games 3-9" : g < 25 ? "Games 10-24" : "Games 25+" };
   const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const dow = d => d ? DOW[new Date(d + "T12:00:00").getDay()] : "";
@@ -36,14 +64,21 @@
   // (a half-run total: no push, and the model's chance does not depend on the price). Moneylines and whole-number totals need the feed.
   function floorOf(x) {
     let o = x.floor_o ?? null, calc = false;
-    if (o == null && isTot(x) && x.p && lineOf(x) % 1 !== 0) { o = toAm((BAR + 1 - x.p) / x.p); calc = true }
+    if (o == null && isTot(x) && x.p && lineOf(x) % 1 !== 0) { o = toAm((HOLD + 1 - x.p) / x.p); calc = true }
     if (o != null && x.o != null && pay(o) > pay(x.o)) o = x.o;                 // never "worse" than the price that posted
     return { o, line: x.floor_line ?? null, calc };
   }
   const sideWord = x => String(x.pick).split(" ")[0];
+  // one number to check at the window: the worst total at about the posted price, or the worst price for a team
   function limitTxt(x) {
-    const f = floorOf(x); if (f.o == null) return "Listed price or better";
-    return `Good to ${am(f.o)}` + (isTot(x) && f.line != null && f.line !== lineOf(x) ? `, or ${sideWord(x)} ${f.line} at ${am(x.o)}` : "");
+    const f = floorOf(x); if (isTot(x) && f.line != null && f.line !== lineOf(x)) return `Good ${sideWord(x) === "Under" ? "down" : "up"} to ${f.line}`;
+    return f.o == null ? "Listed price or better" : `Good to ${am(f.o)}`;
+  }
+  // model against the book on one fixed scale (5 to 20 runs, or 10% to 90%), so the gap means the same thing on every card
+  function gauge(x) {
+    const t = isTot(x), a = t ? x.mt : x.p != null ? x.p * 100 : null, b = t ? lineOf(x) : x.m != null ? x.m * 100 : null; if (a == null || b == null || isNaN(a) || isNaN(b)) return "";
+    const lo = t ? 5 : 10, hi = t ? 20 : 90, X = v => 100 * (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo), xa = X(+a), xb = X(b), A = t ? (+a).toFixed(1) : Math.round(a) + "%", B = t ? String(b) : Math.round(b) + "%";
+    return `<span class="cbg" role="img" aria-label="${t ? `Model total ${A} runs, line ${B}` : `Model chance ${A}, the price needs ${B}`}"><span class="cbg-t"><i class="f" style="left:${Math.min(xa, xb).toFixed(1)}%;width:${Math.abs(xa - xb).toFixed(1)}%"></i><i class="l" style="left:${xb.toFixed(1)}%"></i><i class="m" style="left:${xa.toFixed(1)}%"></i></span><span class="cbg-k"><span><i class="m"></i>Model <b>${A}</b></span><span><i class="l"></i>${t ? "Line" : "Price needs"} <b>${B}</b></span></span></span>`;
   }
   const until = ms => { const m = Math.round(ms / 6e4); return m < 60 ? `${m} min` : m < 600 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min` : `${Math.round(m / 60)} h` };
   const statusOf = r => r.r ? "graded" : !r.start ? "posted" : Date.now() < r.start.getTime() ? "posted" : Date.now() < r.start.getTime() + (r.hours || 3.5) * 36e5 ? "live" : "finished";
@@ -58,7 +93,7 @@
     const full = `${g.name} · ${dow(r.d)}${r.t ? " " + timeTxt(r.t) + " ET" : ""}${g.dh ? " · " + g.dhTxt : ""}`;
     if (where !== "today") r.ev = full;
     if (where === "record") return r;
-    r.detail = `${r.ev} · ${isTot(x) ? "total runs" : x.mk === "Run line" ? "run line" : "moneyline"}`;
+    r.detail = `<span class="cbm">${esc(r.ev)}</span>${r.r ? "" : gauge(x)}`;
     if (r.r && r.act && /^\d+-\d+$/.test(r.act)) { const [a, h] = r.act.split("-"); r.act = `${g.away} ${a}, ${g.home} ${h}` }
     if (!r.r) r.limit = limitTxt(x);
     return r;
@@ -69,108 +104,101 @@
     let changed = false; const now = Date.now();
     d.today.forEach(r => { const st = statusOf(r); if (st !== r.status) { r.status = st; changed = true }
       const ms = r.start ? r.start.getTime() - now : null, isNew = r.posted && now - etDate(r.posted.slice(0, 10), r.posted.slice(11, 16)).getTime() < 45 * 6e4;
-      const ex = st !== "posted" || ms == null ? "" : `${isNew ? '<b style="color:var(--coral-ink)">New</b> · ' : ""}First pitch in <b${ms < 36e5 ? ' style="color:var(--coral-ink)"' : ""}>${until(ms)}</b>`;
-      if (ex !== r.extra) { r.extra = ex; changed = true } });
+      const ex = st !== "posted" || ms == null ? "" : `<span class="cbi${ms < 36e5 ? " soon" : ""}">in ${until(ms)}</span>${isNew ? '<span class="cbi soon">New</span>' : ""}`;
+      if (ex !== r.count) { r.count = ex; changed = true } });
     const open = d.today.filter(r => r.status === "posted").sort(byStart), started = d.today.filter(r => !r.r && r.status !== "posted").length, m = d.meta;
-    m.summary = d.today.length ? [open.length ? `${open.length} still to bet, next first pitch ${timeTxt(open[0].t)} ET` : "every game has started", started && open.length ? `${started} started` : "", `${d.today.length} of ${CAP} daily bets used`].filter(Boolean).join(" · ") : "";
+    m.summary = d.today.length ? [open.length ? `next first pitch ${timeTxt(open[0].t)} ET` : "every game has started", started && open.length ? `${started} started` : ""].filter(Boolean).join(" · ") : "";
     return changed;
   }
   function emptyTxt(updated) {
     const t = etToday(), md = t.slice(5), p = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hourCycle: "h23", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date()), hm = +p.find(x => x.type === "hour").value * 60 + +p.find(x => x.type === "minute").value;
     const chk = updated && updated.slice(0, 10) === t ? ` Board last checked ${timeTxt(updated.slice(11, 16))} ET.` : "";
-    if (md < "02-13" || md > "06-24") return { head: "Out of season", empty: `College baseball is out of season. The first card posts on opening day, ${OPEN}; the backtest and the method are on the other stops.`, more: "" };
-    if (hm < 600) return { empty: "No bets yet today. The board is checked every 30 minutes from 10 AM to 7:30 PM ET on game days, and a bet posts here the moment the model takes it.", more: " More can post until 7:30 PM ET." };
-    if (hm <= 19 * 60 + 35) return { empty: `No bets so far today.${chk} The board is checked every 30 minutes until 7:30 PM ET, so a bet can still post; some days have none.`, more: " More can post until 7:30 PM ET." + chk };
-    return { empty: `No more bets today.${chk} The next check is at 10 AM ET on the next game day.`, more: " The last check of the day was at 7:30 PM ET." };
+    if (md < RULE.s0 || md > RULE.s1) return { head: "Out of season", empty: `The first picks post on opening day, ${OPEN}. Until then, see how two seasons would have gone on the Backtest stop.`, more: "" };
+    if (hm < 600) return { empty: "No picks yet today. Prices are checked every 30 minutes from 10 AM ET, and a pick posts here the moment one is good enough. Most are up by 2 PM.", more: " More can post until 7:30 PM ET." };
+    if (hm <= 19 * 60 + 35) return { empty: `No picks so far today.${chk} Prices are checked every 30 minutes until 7:30 PM ET, so one can still post. Some days have none.`, more: " More can post until 7:30 PM ET." + chk };
+    return { empty: `No more picks today.${chk} The next check is at 10 AM ET on the next game day.`, more: " The last check of the day was at 7:30 PM ET." };
   }
 
-  const MD = etToday().slice(5), OFF = MD < "02-13" || MD > "06-24";
+  const MD = etToday().slice(5), OFF = MD < RULE.s0 || MD > RULE.s1;
   const sp = NCSUN.generic({
     id: "cbase", name: "College Baseball", short: "Baseball", tag: "Diamond",
     icon: '<svg viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/><circle cx="12" cy="12" r="2.2"/></svg>',
     kicker: "College baseball · totals and moneylines", h1: "Diamond <em>card</em>", defaultTime: "15:00", durationH: 3.5, seasonLabel: "2027",
     car: '<path d="M-12 -26 l6.5 6.5 -6.5 6.5 -6.5 -6.5z" fill="#fff" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="-12" cy="-19.5" r="1.6" fill="var(--coral)"/>',
-    cadence: "every 30 minutes on game days, 10 AM to 7:30 PM ET", note: "Board checked every 30 minutes on game days, 10 AM to 7:30 PM ET, mid-February to late June", maxHours: OFF ? 1e6 : 36,                       // no "stale" warning between seasons
-    empty: `College baseball is out of season. The first card posts on opening day, ${OPEN}.`,
+    cadence: "every 30 minutes on game days, 10 AM to 7:30 PM ET", note: OFF ? "" : "Prices checked every 30 minutes, 10 AM to 7:30 PM ET", maxHours: OFF ? 1e6 : 36,                       // no "stale" warning between seasons
+    empty: `The first picks post on opening day, ${OPEN}.`,
     labels: { card: "Today's card", live: "2027 live", record: "Backtest" },
     bar: 0.0,
     recordHead: { kicker: "Simulated backtest · 2025 and 2026 · not a live record", label: "2025-2026",
-      lede: "The live loop replayed on two seasons of odds history at DraftKings, FanDuel and Caesars: great prices taken at once, the rest decided about 90 minutes before first pitch, one bet a game, eight a day at most. Nobody placed these bets. Expect live results below it; the panel underneath says why and by how much." },
+      lede: `Two seasons of real odds, replayed as if the model had been running: the first price good enough at DraftKings, FanDuel or Caesars, one pick a game, ${WORD} a day at most. Nobody placed these bets.` },
     dims: {
       tier: { n: "Bet type", f: r => r.tier || "–", order: ["Under", "Over", "Home ML", "Away ML", "Home run line fav", "Home run line dog", "Away run line fav", "Away run line dog"] },
       gp: { n: "Season stage", f: gp, order: ["Games 1-2", "Games 3-9", "Games 10-24", "Games 25+", "–"] },
-      edge: { n: "Model EV when posted", f: r => r.e == null ? "–" : r.e < 30 ? "20-30%" : r.e < 40 ? "30-40%" : "40%+", order: ["20-30%", "30-40%", "40%+", "–"] },
+      edge: { n: "Edge when posted", f: r => r.e == null ? "–" : r.e < 35 ? "Under 35%" : r.e < 45 ? "35-45%" : "45%+", order: ["Under 35%", "35-45%", "45%+", "–"] },
       dow: { n: "Day of week", f: r => { const k = dow(r.d); return k === "Fri" || k === "Sat" || k === "Sun" ? k : k ? "Midweek" : "–" }, order: ["Fri", "Sat", "Sun", "Midweek", "–"] },
       lead: { n: "Posted before first pitch", f: r => { if (!r.posted || !r.d || !r.t) return "–"; const h = (etDate(r.d, r.t) - etDate(r.posted.slice(0, 10), r.posted.slice(11, 16))) / 36e5; return h < 0 ? "–" : h < 2 ? "Under 2 hours" : h < 5 ? "2-5 hours" : "5+ hours" }, order: ["Under 2 hours", "2-5 hours", "5+ hours", "–"] },
     },
     override: {
       icon: '<svg viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/><circle cx="12" cy="12" r="2.2"/></svg>',   // generic() does not copy cfg.icon
-      lede: "Bet each pick at the listed line and price or better, 1 unit each, earliest first pitch first. One bet a game, eight a day at most. The best prices post right away; the rest post about 90 minutes before first pitch, once the day's board is ranked. Every pick says how far it is still a bet.",
+      lede: "1 unit each, soonest first. If the number has moved past the one on the card, skip it.",
       searchHint: "Search a team",
-      liveKicker: "Every pick posted here, graded at the price it posted",
-      liveLede: "Every pick posted on this tab, graded at the book, line and price shown when it posted, 1 unit each. Scores read away team first. Nothing from the backtest is mixed in.",
-      liveEmpty: `The record starts with the first posted card on opening weekend, ${OPEN}.`,
+      liveKicker: "Every pick, graded at the price it posted",
+      liveLede: "Graded at the book, line and price shown when each pick posted, 1 unit each. Nothing from the backtest is mixed in.",
+      liveEmpty: `The record starts on opening day, ${OPEN}.`,
       trendLabel: "2027 so far", finishedText: "Final · graded overnight",
-      groupings: ["event", "book"], groupName: "By first pitch", evInSub: false, defaultDim: "tier",
+      groupings: ["event", "book"], groupName: "By time", evInSub: false, defaultDim: "tier",
       groupKey: r => r.status === "posted" ? "Bet now, earliest first pitch first" : r.status === "live" ? "Started, too late to bet" : r.status === "finished" ? "Finished, waiting on a grade" : "Graded",
       groupHead: (r, rs) => { const b = BUCKET[r.status] || BUCKET.posted, n = rs.length;
-        const note = { posted: `${n} ${plural(n, "pick")} · earliest first pitch first · 1 unit each`, live: `${n} in progress · too late to bet`, finished: `${n} waiting on a grade`, graded: `${n} graded`, void: `${n} graded` }[r.status];
+        const note = { posted: `${n} ${plural(n, "pick")}, soonest first`, live: `${n} in progress · too late to bet`, finished: `${n} waiting on a grade`, graded: `${n} graded`, void: `${n} graded` }[r.status];
         return `<div class="slip-ev" data-ord="${b[1]}"><h2>${esc(b[0])}</h2><span class="note">${esc(note)}</span></div>` },
       // the badge leads with what orders the card: first pitch. The headline already says Under / Over / the team.
-      badge: r => `<span class="tbadge${r.status === "posted" && r.start && r.start - Date.now() < 36e5 ? " gtd" : ""}">${r.t ? esc(timeTxt(r.t)) + " ET" : "Time TBA"}</span>${r.g && r.g.dh ? `<span class="tbadge fade">DH game ${r.g.dh}</span>` : ""}`,
+      badge: r => `<span class="tbadge${r.status === "posted" && r.start && r.start - Date.now() < 36e5 ? " gtd" : ""}">${r.t ? esc(timeTxt(r.t)) + " ET" : "Time TBA"}</span>${r.g && r.g.dh ? `<span class="tbadge fade">DH game ${r.g.dh}</span>` : ""}${r.count || ""}`,
       cells: r => { const x = r.raw, f = floorOf(x), c = [["Bet at", am(r.o), r.bk]];
-        if (f.o != null) c.push(["Still a bet to", am(f.o), isTot(x) ? `at ${r.pick}` : "worst price to take"]);
+        if (f.o != null) c.push(["Still a bet to", am(f.o), isTot(x) ? `at ${r.pick}` : "or better"]);
         if (isTot(x) && f.line != null && f.line !== lineOf(x)) c.push(["Worst line", `${sideWord(x)} ${f.line}`, `at ${am(r.o)} or better`]);
         if (isTot(x) && (x.mt != null || (x.why && x.why[0]))) c.push(["Model total", x.mt != null ? Number(x.mt).toFixed(1) : String(x.why[0].v).split(" ")[0], `runs · line ${lineOf(x)}`]);
         if (r.p) c.push([isTot(x) ? `${sideWord(x)} chance` : x.mk === "Run line" ? "Cover chance" : "Win chance", pct0(r.p), r.m != null ? `needs ${pct0(r.m)}` : ""]);
-        if (r.evp != null) c.push(["Model EV", `+${Math.round(r.evp)}%`, "bar is 20%", "pos"]);
+        if (r.evp != null) c.push(["Edge", `+${Math.round(r.evp)}%`, `needs ${RULE.bar}%`, "pos"]);
         return c },
       details: r => { const x = r.raw, s = x.sp, h = [];
         if (s && (s.a || s.h)) { const one = (n, st) => n ? `${esc(n)} <span class="note" style="margin:0">(${st === "announced" ? "announced" : "projected"})</span>` : "not known"; h.push(`<p class="note" style="margin:0"><b>Starters</b> · ${esc(r.g.away)}: ${one(s.a, s.a_st)} · ${esc(r.g.home)}: ${one(s.h, s.h_st)}</p>`) }
         if (x.news) h.push(`<p class="note" style="margin:0"><b>News check${x.news_at ? " " + esc(timeTxt(String(x.news_at).slice(11, 16))) + " ET" : ""}</b> · ${esc(x.news)}</p>`);
-        if (x.temp != null) h.push(`<p class="note" style="margin:0"><b>First pitch</b> · ${Math.round(x.temp)}°F${r.g.dh ? " · a doubleheader is two separate games; this bet is on game " + r.g.dh + " only" : ""}</p>`);
+        if (x.temp != null) h.push(`<p class="note" style="margin:0"><b>Weather</b> · ${Math.round(x.temp)}°F at first pitch${r.g.dh ? " · a doubleheader is two separate games; this bet is on game " + r.g.dh + " only" : ""}</p>`);
         else if (r.g.dh) h.push(`<p class="note" style="margin:0">A doubleheader is two separate games. This bet is on game ${r.g.dh} only: check the start time at the book before you bet.</p>`);
         if (!r.r && x.alt && x.alt.length) h.push(`<p class="note" style="margin:0"><b>Other books when it posted</b> · ${x.alt.map(a => `${esc(a.bk)} ${a.line != null ? esc(sideWord(x) + " " + a.line) + " " : ""}${am(a.o)}`).join(" · ")}</p>`);
         if (!r.r && floorOf(x).o == null) h.push(`<p class="note" style="margin:0">Take the listed ${isTot(x) ? "line and price" : "price"} or better. If it has moved against you, pass.</p>`);
         return h.join("") },
-      // reasons read in the pick's favour: an under 3.6 runs below the line is +3.6 for the under, not a red bar
-      why: r => { const x = r.raw, w = x.why && x.why[0]; if (!w) return null;
-        const t = isTot(x), v = Math.abs(w.pts), under = sideWord(x) === "Under";
-        return { head: "Why the model likes it", items: [{ label: t ? "Model total vs the line" : "Model win chance vs the price", v: w.v, pts: v, txt: t ? `${v.toFixed(1)} ${under ? "under" : "over"}` : `+${v.toFixed(1)} pts` }],
-          foot: r.p ? `Model <b>${pct0(r.p)}</b>${r.m != null ? ` · the price needs <b>${pct0(r.m)}</b>` : ""} to break even` : "" } },
-      liveGroup: { label: "Day by day", col: "Game day", note: "by game day · 1 unit a bet, graded at the posted price", key: r => r.d, name: r => dateTxt(r.d),
-        short: r => isTot(r.raw) ? `${r.g.name}${r.g.dh ? " G" + r.g.dh : ""}: ${r.pick}` : `${r.pick}${r.g.dh ? " G" + r.g.dh : ""} ${am(r.o)}` },
+      why: r => { const x = r.raw, w = (x.why || []).slice(1), t = isTot(x), n = [];
+        if (t && x.mt != null) n.push(`The model makes it ${Number(x.mt).toFixed(1)} runs, ${Math.abs(x.mt - lineOf(x)).toFixed(1)} ${x.mt < lineOf(x) ? "under" : "over"} the line.`);
+        w.forEach(y => { if (/^Wind/.test(y.label)) n.push(`Wind at this park: ${y.v}.`) });
+        if (r.p && r.m != null) n.push(`In the model ${t ? "the " + sideWord(x).toLowerCase() : "this side"} wins ${pct0(r.p)} of the time. The price needs ${pct0(r.m)} to break even.`);
+        return n.length ? { head: "Why", notes: n } : null },
+      liveGroup: null,
     },
     how: `<div class="panel flat prose"><h3>How to bet a pick</h3><ul>
-        <li><b>Work down the card.</b> Picks are listed by first pitch, soonest first. Bet them in that order, 1 unit each.</li>
-        <li><b>Match the book, the line and the price.</b> "Under 12.5, -112, FanDuel" is the number that posted. The same line at a better price, or a better line, is fine at any of DraftKings, FanDuel or Caesars.</li>
-        <li><b>Check how far it is still a bet.</b> "Good to -135, or Under 12 at -112" means the bet holds at Under 12.5 down to -135, or at Under 12 if the price is -112 or better. Past that, pass. Where a pick says only "Listed price or better", take the posted number or nothing.</li>
-        <li><b>Bet when it posts.</b> Limits are low and lines move. Most prices last an hour or two, some only minutes. Once a game starts the pick is closed.</li>
-        <li><b>Doubleheaders are two games.</b> A pick marked "DH game 2" is a bet on the second game only. Match the start time at the book.</li>
-        <li><b>Picks arrive all afternoon.</b> The board is checked every 30 minutes from 10 AM to 7:30 PM ET, and about three picks in ten wait until roughly 90 minutes before first pitch, so a 7 PM game can post at 5:30. The card page offers the new card when it changes; email is faster.</li>
+        <li><b>Take the book, the line and the price shown,</b> 1 unit each. A better number at any of DraftKings, FanDuel or Caesars is fine too.</li>
+        <li><b>Check the number in the pill.</b> "Good down to 12" means the under is still a bet at 12 or higher for about the posted price. "Good to +190" is the shortest price worth taking on a team. Past that, skip it.</li>
+        <li><b>Bet when it posts.</b> Limits are low and lines move. Most of a day's picks are up by 2 PM ET, because books hang the evening games around noon. Once a game starts the pick is closed.</li>
+        <li><b>A doubleheader is two games.</b> "DH game 2" is a bet on the second game only.</li>
       </ul></div>
     <div><div class="kicker">The theory</div><h1>Three hundred teams. <em>One</em> lazy number.</h1>
       <p class="lede">College baseball has about 300 Division I teams, dozens of games a day and very little money behind the lines. Books post totals from a thin model and copy each other. We rebuild every game from the play-by-play, rate each team against the schedule it actually played, and work out the whole range of final scores inning by inning.</p></div>
     <div class="ridemap">
-      <div class="panel stop"><h3>Luck-free ratings</h3><p>Every team's offense and pitching, adjusted for the opponents, the parks and the weather it played in, and rebuilt each morning. Runs are rated on what a team's hits, walks and strikeouts should have produced, so a lucky inning barely moves it.</p></div>
-      <div class="panel stop"><h3>Who's pitching</h3><p>A rotation model picks the likely starter (right two times in three, more on weekends) and the game is priced across the three most likely arms. A news check looks for the announced starter before each bet.</p></div>
-      <div class="panel stop"><h3>The bullpen</h3><p>How good the relievers are, how many outs they've thrown in the last three days, and whether the two best arms are used up. Sunday and midweek games lean on the pen far more than Friday.</p></div>
-      <div class="panel stop"><h3>The setting</h3><p>The park the game is really played in, neutral sites included, and the forecast wind and temperature over the first two and a half hours, read through that park's own wind profile. Also travel, the game's slot in the series, and the run rule, which now ends about one game in eight early.</p></div>
-      <div class="panel stop"><h3>The card</h3><p>Every half hour the day's games are ranked by expected value. At 30% or better the pick posts at once; a game between 20% and 30% waits until about 90 minutes before first pitch and posts if it is still among the best left (run lines need 25%). One bet a game: a total, a moneyline or a run line, never two. Eight a day at most.</p></div>
+      <div class="panel stop"><h3>Luck-free ratings</h3><p>Every team's offense and pitching, adjusted for opponents, parks and weather, and rebuilt each morning. Runs are rated on what a team's hits, walks and strikeouts should have produced, so one lucky inning barely moves it.</p></div>
+      <div class="panel stop"><h3>The arms</h3><p>A rotation model picks the likely starter (right two times in three) and the game is priced across the three most likely ones; a news check looks for the announced starter before each pick. Then the bullpen: how good it is, how much it has thrown in three days, and whether the two best arms are used up.</p></div>
+      <div class="panel stop"><h3>The setting</h3><p>The park the game is really played in, and the forecast wind and temperature over the first two and a half hours, read through that park's own wind history. Also travel, the slot in the series, and the run rule, which ends about one game in eight early.</p></div>
+      <div class="panel stop"><h3>The pick</h3><p>Every half hour the model prices each game's total, moneyline and run line at three books. The first price with an edge of ${RULE.bar}% or better posts as a pick. One pick a game, ${WORD} a day at most, best first.</p></div>
     </div>
     <div class="grid2">
-      <div class="panel flat prose"><h3>What it doesn't bet</h3><ul>
-        <li>Games under a roof, or at a neutral park it can't place. The model has shown no edge there.</li>
-        <li>Moneylines and run lines longer than +250.</li>
-        <li>A second bet on a game it already has. A doubleheader is two games.</li>
-        <li>Any book other than DraftKings, FanDuel and Caesars.</li>
+      <div class="panel flat prose"><h3>What it skips</h3><ul>
+        <li>Games under a roof, and neutral parks it can't place. It has shown no edge there.</li>
+        <li>Totals on a game with no weather forecast.</li>
+        <li>Any price longer than +250.</li>
       </ul></div>
       <div class="panel flat prose"><h3>What to expect</h3><ul>
-        <li>Mostly unders. The market prices college totals high, most of all early in the season and in the cold.</li>
-        <li>Moneylines are mostly home teams, often underdogs. About one pick in thirty-five is a run line.</li>
-        <li>About one betting day in four loses. The backtest's worst stretch was 6 units.</li>
-        <li>The backtest made 36% a bet. That is a replay, tuned on the seasons it was tested on; plan on something nearer 12% to 18% live, and less if you miss the posted price.</li>
-        <li>Limits are low and lines move. The price you get matters more than anything else on this page.</li>
+        <li><b>Mostly unders.</b> The market prices college totals high, most of all early in the season and in the cold.</li>
+        <li><b>Losing days.</b> About one betting day in ${RULE.lose < 23 ? "five" : RULE.lose < 29 ? "four" : "three"} loses. The backtest's worst stretch was ${Math.round(RULE.dd)} units.</li>
+        <li><b>Less than the backtest.</b> It made ${RULE.roi}% a bet on seasons the rules were tuned on. Plan on something nearer 12% to 18%, and less if you miss the posted price.</li>
       </ul></div>
     </div>`,
     hood: `<div><div class="kicker">Under the hood · model specification</div><h1>The <em>engine</em> room</h1>
@@ -190,9 +218,9 @@
       <div class="panel eq"><h3>05 · Price and expected value</h3>
         <p>The simulated chance of the over is calibrated on earlier seasons; the moneyline blends the simulation with the market's own price. Expected value at American odds with payout <i>b</i>, win chance <i>q</i> and push chance <i>p</i><sub>push</sub>:</p>
         <div class="mbox"><math display="block"><mtext>EV</mtext><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mtext>push</mtext></msub><mo>)</mo><mo>(</mo><mi>q</mi><mi>b</mi><mo>−</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo>)</mo><mo>)</mo></math></div>
-        <p class="note">A pick needs EV of 20% or more. DraftKings voids a total when the run rule ends a game before it is decided, so the chance of that comes off an under there and is added to an over.</p></div>
+        <p class="note">A pick needs ${RULE.bar}% or more; that number is what the site calls the edge. DraftKings voids a total when the run rule ends a game before it is decided, so the chance of that comes off an under there and is added to an over.</p></div>
       <div class="panel eq"><h3>06 · Honesty checks</h3>
-        <p>Every input is rebuilt from data available before the game and compared with the backtest's value. The backtest uses predicted starters, not the ones who actually pitched, and replays the live loop on real odds history. An independent audit fixed sportsbook grading and odds matched to the wrong day. The bar and the daily cap were chosen with 2025-26 in view, so live results should come in lower.</p></div>
+        <p>Every input is rebuilt from data available before the game and compared with the backtest's value. The backtest uses predicted starters, not the ones who actually pitched, and replays the live loop on real odds history. An independent audit fixed sportsbook grading and odds matched to the wrong day. The bar and the daily limit were chosen with 2025-26 in view, so live results should come in lower.</p></div>
     </div>`,
 
   });
@@ -208,14 +236,14 @@
     const rank = r => r.r ? 3 : BUCKET[statusOf(r)][1];
     d.today.sort((a, b) => rank(a) - rank(b) || byStart(a, b));
     const e = emptyTxt(today && today.updated); d.meta.empty = (today && today.empty) || e.empty; d.meta.more = e.more; d.meta.emptyHead = e.head || "No bets yet";
-    d.meta.copyTitle = "today's card"; d.meta.updated = today && today.updated;
+    d.meta.copyTitle = "today's card"; d.meta.updated = today && today.updated; d.meta.kicker = `${dateTxt(etToday())} · college baseball`;
     tick(d); return d;
   };
   sp.loadRecord = async function () { return (await rec0.call(sp)).map(r => shape(r, "record")) };
 
   // ---------------------------------------------------------------- card extras: live clock, started games last, copy text, yesterday, new-pick check
   const copyCard = d => { const open = d.today.filter(r => r.status === "posted").sort(byStart);
-    return [`College baseball · ${dateTxt(etToday())} · 1 unit each · listed line and price or better · earliest first pitch first`, ""]
+    return [`College baseball, ${dateTxt(etToday())}. 1 unit each, soonest first.`, ""]
       .concat(open.map((r, i) => `${i + 1}. ${timeTxt(r.t)} ET · ${r.g.name}${r.g.dh ? " (DH game " + r.g.dh + ")" : ""} · ${r.pick} ${am(r.o)} ${r.bk}${floorOf(r.raw).o != null ? " · " + limitTxt(r.raw).replace("Good to", "good to") : ""}`))
       .concat(open.length ? [] : ["Nothing left to bet: every game on the card has started."]).join("\n") };
   sp.afterCard = function (after, d) {
@@ -230,7 +258,7 @@
     // the last graded day, so a morning visit answers "how did yesterday go" without leaving the card
     const g = d.live.filter(r => r.status === "graded" || r.status === "void"), last = g.map(r => r.d).sort().pop();
     if (last) { const rs = g.filter(r => r.d === last).sort(byStart), s = NCSUN.stats(rs), y = last === addDays(etToday(), -1);
-      after.insertAdjacentHTML("beforeend", `<section class="hsec" style="margin-top:26px"><div class="lab-head"><h2>${y ? "Yesterday" : "Last card"}</h2><span class="note">${esc(dateTxt(last))} · graded at the posted price · scores read away, home</span></div><div class="dayblk"><div class="dayhead"><b>${NCSUN.recTxt(s)}</b><span><em class="${sgn(s.u)}">${fmtU(s.u)}</em> on ${rs.length} ${plural(rs.length, "bet")}</span></div><div class="brows">${rs.map(NCSUN.betRow).join("")}</div></div><p><button class="ghost" data-go="cbase-live">Day by day and the full record</button></p></section>`) }
+      after.insertAdjacentHTML("beforeend", `<section class="hsec" style="margin-top:26px"><div class="lab-head"><h2>${y ? "Yesterday" : "Last card"}</h2><span class="note">${esc(dateTxt(last))} · graded at the posted price</span></div><div class="dayblk"><div class="dayhead"><b>${NCSUN.recTxt(s)}</b><span><em class="${sgn(s.u)}">${fmtU(s.u)}</em> on ${rs.length} ${plural(rs.length, "bet")}</span></div><div class="brows">${rs.map(rowTxt).join("")}</div></div><p><button class="ghost" data-go="cbase-live">Day by day and the full record</button></p></section>`) }
     // picks post all afternoon: look for a changed card every few minutes and offer it, instead of leaving a stale page up
     const sig = t => JSON.stringify(((t && t.picks) || []).map(p => [p.d, p.t, p.ev, p.pick, p.o, p.bk, p.r || ""]));
     let have = null; U.load("cbase_today.json").then(t => have = sig(t));
@@ -240,25 +268,50 @@
         picks.insertAdjacentHTML("beforebegin", `<div class="banner" data-newcard style="margin-bottom:14px"><b>${n > 0 ? `${n} new ${plural(n, "pick")}` : "Card updated"}</b><span>The card changed at ${esc(timeTxt(String(t.updated || "").slice(11, 16)) || "the last check")} ET. <button class="ghost" onclick="location.reload()">Show the current card</button></span></div>`); clearInterval(iv) }).catch(() => { }) }, 4 * 60000);
   };
 
+  // ---------------------------------------------------------------- the season strip: a column a week (Monday on top), a square a day
+  const MONTH = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], wd = d => (new Date(d + "T12:00:00").getDay() + 6) % 7, gap = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
+  const recU = rs => { const s = NCSUN.stats(rs); return { s, txt: `${NCSUN.recTxt(s)}, ${fmtU(s.u)}` } };
+  function strip(rows, title) {
+    const by = new Map(); rows.forEach(r => { if (r.d && r.r) { if (!by.has(r.d)) by.set(r.d, []); by.get(r.d).push(r) } }); const ds = [...by.keys()].sort(); if (!ds.length) return "";
+    const d0 = addDays(ds[0], -wd(ds[0])), n = Math.max(18, Math.floor(gap(d0, ds[ds.length - 1]) / 7) + 1), all = recU(rows); let cells = "", months = "", seen = "";
+    for (let w = 0; w < n; w++) { let m = ""; for (let k = 0; k < 7; k++) { const d = addDays(d0, 7 * w + k), rs = by.get(d); if ((w === 0 && k === 0) || d.slice(8) === "01") { const t = MONTH[+(w === 0 && k === 0 ? ds[0] : d).slice(5, 7) - 1]; if (t !== seen) { m = seen = t } }
+        if (!rs) { cells += `<span class="${d < ds[0] ? "off" : ""}"></span>`; continue }
+        const u = recU(rs), v = u.s.u, a = Math.abs(v), q = a < .05 ? 0 : a < 1 ? 38 : a < 2.5 ? 58 : a < 4.5 ? 80 : 100;
+        cells += `<button type="button" tabindex="-1" data-day="${d}" aria-pressed="false" class="${v < -.05 ? "neg" + (q < 50 ? " lt" : "") : ""}" style="--c:var(${v < 0 ? "--loss" : "--win"});--k:${q}%" title="${esc(dateTxt(d))}: ${u.txt}" aria-label="${esc(dateTxt(d))}: ${u.txt}"></button>` }
+      months += `<span>${m}</span>` }
+    return `<div data-strip><div class="cbs-h"><b>${esc(title)}</b><span>${rows.length.toLocaleString()} ${plural(rows.length, "bet")} · ${NCSUN.recTxt(all.s)} · <em class="${sgn(all.s.u)}">${fmtU(all.s.u)}</em>${all.s.n >= 30 ? ` · ${(all.s.roi * 100).toFixed(0)}% a bet` : ""}</span></div>
+      <div class="cbs-g" style="margin-top:9px;max-width:${n * 34 + 28}px"><div></div><div class="cbs-m" aria-hidden="true">${months}</div><div class="cbs-d" aria-hidden="true"><span>M</span><span></span><span>W</span><span></span><span>F</span><span></span><span>S</span></div><div class="cbs-c" role="group" aria-label="${esc(title)}, day by day">${cells}</div></div></div>`;
+  }
+  const rowTxt = (r, i) => { const m = /^(\d+)-(\d+)$/.exec(r.act || ""); return NCSUN.betRow(m && r.g ? Object.assign({}, r, { act: `${r.g.away} ${m[1]}, ${r.g.home} ${m[2]}` }) : r, i).replace(/<b>Baseball<\/b> · /, "") };
+  // panel with one strip per season; tapping a square (or the arrow keys) shows that day's bets underneath
+  function stripPanel(groups, head, open) {
+    const el = document.createElement("div"), all = groups.flatMap(g => g[1]); el.className = "panel"; el.innerHTML = `<div class="lab-head"><h2>${esc(head)}</h2><span class="note">Tap a day to see its bets</span></div><div class="cbs" style="margin-top:12px"><div class="cbs-w">${groups.map(g => strip(g[1], g[0])).join("")}</div>
+      <div class="cbs-l"><span><i style="background:var(--win)"></i>Won the day</span><span><i class="neg" style="background:var(--loss)"></i>Lost the day</span><span>Deeper means more units</span></div><div data-read aria-live="polite"></div></div>`;
+    const btn = [...el.querySelectorAll("[data-day]")], read = el.querySelector("[data-read]"); let cur = -1;
+    const pickDay = (i, focus) => { if (i < 0 || i >= btn.length) return; if (cur >= 0) { btn[cur].setAttribute("aria-pressed", "false"); btn[cur].tabIndex = -1 } cur = i; const b = btn[i], d = b.dataset.day, rs = all.filter(r => r.d === d).sort(byStart), u = recU(rs); b.setAttribute("aria-pressed", "true"); b.tabIndex = 0; if (focus) b.focus({ preventScroll: true });
+      read.innerHTML = `<div class="dayblk"><div class="dayhead"><b>${esc(dateTxt(d))}${groups.length > 1 ? ", " + d.slice(0, 4) : ""}</b><span>${NCSUN.recTxt(u.s)} · <em class="${sgn(u.s.u)}">${fmtU(u.s.u)}</em></span></div><div class="brows">${rs.map(rowTxt).join("")}</div></div>` };
+    el.addEventListener("click", e => { const b = e.target.closest("[data-day]"); if (b) pickDay(btn.indexOf(b)) });
+    el.addEventListener("keydown", e => { const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (k && e.target.dataset.day) { e.preventDefault(); pickDay(cur + k, true) } });
+    if (btn.length) { if (open) pickDay(btn.length - 1); else btn[btn.length - 1].tabIndex = 0 } return el;
+  }
+  sp.afterLive = function (body, d) {
+    const g = d.live.filter(r => r.status === "graded" || r.status === "void"), lab = body.querySelector("[data-lab]"); if (!g.length || !lab) return;
+    const ride = lab.querySelector(".kpis + .panel"); (ride || lab.firstElementChild).insertAdjacentElement("afterend", stripPanel([[RULE.open.slice(-4) + " so far", g]], "Day by day", true));
+  };
+
   // ---------------------------------------------------------------- backtest: say what it is before the numbers
   sp.recordDraw = function (body, g) {
     const s = NCSUN.stats(g), days = new Map(); g.forEach(r => days.set(r.d, (days.get(r.d) || 0) + (r.pl || 0)));
     let c = 0, pk = 0, dd = 0; g.forEach(r => { c += r.pl || 0; pk = Math.max(pk, c); dd = Math.max(dd, pk - c) });
-    const lose = [...days.values()].filter(v => v < 0).length, nd = days.size, tot = s.n + s.p;
-    body.innerHTML = `<div class="grid2">
-      <div class="panel flat prose"><h3>Read this first</h3><ul>
-        <li><b>Simulated.</b> ${tot.toLocaleString()} bets the live loop would have posted in 2025 and 2026: ${s.w} won, ${s.l} lost, ${s.p} pushed, ${fmtU(s.u)} at 1 unit each (${(s.roi * 100).toFixed(1)}% a bet). No money was on them.</li>
-        <li><b>Expect less live: roughly +12% to +18%.</b> The 20% bar, the eight-a-day cap and the timing rule were chosen with these two seasons in view, and an audit of the method puts live results in that range.</li>
+    const lose = [...days.values()].filter(v => v < 0).length, nd = days.size, tot = s.n + s.p, Y = [...new Set(g.map(r => r.d.slice(0, 4)))].sort();
+    body.innerHTML = `<div class="banner"><b>Simulated</b><span>${tot.toLocaleString()} bets nobody placed. The rules were chosen with these two seasons in view, so expect less live: something like +12% to +18% a bet, not ${(s.roi * 100).toFixed(0)}%.</span></div><div class="stack" data-l></div>
+      <details class="more"><summary>How to read this <span>prices, bad runs, repeat matchups</span></summary><div class="inner prose"><ul>
         <li><b>The price is the catch.</b> Every bet is graded at the price on the board when the rule took it. Limits are low and lines move, so you will miss some and get worse numbers on others.</li>
         <li><b>It is bumpy.</b> ${lose} of ${nd} betting days lost (about ${Math.round(lose / nd * 100)}%), and the worst run gave back ${dd.toFixed(1)} units.</li>
-      </ul></div>
-      <div class="panel flat prose"><h3>Same matchup twice?</h3><ul>
-        <li><b>One bet a game, always.</b> No game here has both a total and a moneyline, or two bets on the same market.</li>
-        <li><b>A series is three games.</b> The same teams meet Friday, Saturday and Sunday, and the model often likes the same side each day. Each row in the bet log names its own game day and first pitch.</li>
-        <li><b>A doubleheader is two games</b> on one day. Those rows say "doubleheader game 1" or "game 2".</li>
-        <li><b>Scores read away team first</b>, the same order as the game name.</li>
-      </ul></div></div><div class="stack" data-l></div>`;
-    NCSUN.lab(body.querySelector("[data-l]"), g, "cbase-bt", (sp.recordHead || {}).label || "2025-2026", sp);
+        <li><b>One bet a game.</b> The same teams meet Friday, Saturday and Sunday, and the model often likes the same side each day. A doubleheader is two games; those rows say which one.</li>
+        <li><b>Scores read away team first.</b></li></ul></div></details>`;
+    const L = body.querySelector("[data-l]"); NCSUN.lab(L, g, "cbase-bt", (sp.recordHead || {}).label || "2025-2026", sp);
+    const ride = L.querySelector(".kpis + .panel"); if (ride) ride.insertAdjacentElement("afterend", stripPanel(Y.map(y => [y, g.filter(r => r.d.slice(0, 4) === y)]), "Day by day", false));
   };
   NCSUN.register(sp);
 })();

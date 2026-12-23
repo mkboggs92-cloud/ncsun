@@ -194,7 +194,7 @@ tr.tot td{font-weight:800;border-top:2px solid var(--ink)}
 
 /* ---------- how ---------- */
 .ridemap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:22px 16px;counter-reset:stop;padding-top:10px}
-.stop{position:relative;padding-top:30px}
+.stop,.panel.stop{position:relative;padding-top:30px}
 .stop::before{counter-increment:stop;content:counter(stop);position:absolute;top:-16px;left:16px;width:36px;height:36px;border-radius:50%;background:var(--coral);color:#fff;border:2px solid var(--ink);display:grid;place-items:center;font:400 16px/1 var(--display)}
 .stop p{margin:8px 0 0}
 .prose{display:grid;gap:10px;max-width:72ch}
@@ -801,13 +801,13 @@ svg.ride.still .endlbl,svg.ride.still .bt.on,svg.ride.still .ddm.on{animation:no
 <nav class="tabbar" role="tablist" aria-label="Ride"></nav>
 </main>
 
-<script src="app.js?v=16"></script>
-<script src="sports/ncaab.js?v=18"></script>
-<script src="sports/ufc.js?v=16"></script>
-<script src="sports/cfb.js?v=16"></script>
-<script src="sports/nfl.js?v=16"></script>
-<script src="sports/mlb.js?v=16"></script>
-<script src="sports/cbase.js?v=17"></script>
+<script src="app.js?v=19"></script>
+<script src="sports/ncaab.js?v=19"></script>
+<script src="sports/ufc.js?v=19"></script>
+<script src="sports/cfb.js?v=19"></script>
+<script src="sports/nfl.js?v=19"></script>
+<script src="sports/mlb.js?v=19"></script>
+<script src="sports/cbase.js?v=19"></script>
 <script>NCSUN.boot()</script>
 <noscript><p style="padding:16px">This site needs JavaScript to show picks and results.</p></noscript>
 </body>
