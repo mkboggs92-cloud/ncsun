@@ -74,7 +74,7 @@
     const v = e.view || {}, res = e.result === "W" ? "Won" : e.result === "L" ? "Lost" : e.result ? "Void" : "", n = x => x == null ? "–" : minus(x > 0 ? "+" + x : String(x));
     return `<article class="nf-slip${res ? " " + res.toLowerCase() : ""}"><header><b>${esc(v.book || BOOK[e.book] || "")}</b><span>${esc(e.kind === "cross" ? "different games" : e.gm || "")}</span>${res ? `<em class="tag ${res === "Won" ? "w" : res === "Lost" ? "l" : "small"}">${res}</em>` : ""}</header>
       <ol>${(v.legs || []).map(x => `<li>${esc(x)}</li>`).join("")}</ol>
-      <div class="take"><div><small>33% boost</small><b>${n(v.min33)}</b></div><div><small>50% boost</small><b>${n(v.min50)}</b></div><div><small>Should show</small><b>${n(v.est)}</b></div></div>${v.note ? `<p class="note">${esc(v.note)}</p>` : ""}</article>`;
+      <div class="take"><div><small>Min. with 33%</small><b>${n(v.min33)}</b></div><div><small>Min. with 50%</small><b>${n(v.min50)}</b></div><div><small>Should show</small><b>${n(v.est)}</b></div></div>${v.note ? `<p class="note">${esc(v.note)}</p>` : ""}</article>`;
   }
   // Mark's own slips, owner view only (open the site once with #owner)
   const REAL_SLIPS = [
@@ -109,7 +109,7 @@
     }
     // boost slips
     const tw = ((P && P.this_week) || []).filter(e => e.top), so = tw.filter(e => !e.result && kickMs(e) > Date.now() - 4 * 36e5), sd = tw.filter(e => e.result), sr = slipRecord(P);
-    const slips = so.length || sd.length || sr ? `<section class="nf-slips"><div class="nf-sec"><h2>Boost ${plural(so.length || 2, "slip")}</h2></div><p class="note">Only with a profit boost. The first two numbers are the smallest price to take, read before the boost. No boost, skip it.</p>${so.map(slipHTML).join("")}${sd.length ? `<details class="more"><summary>Graded this week<span>${sd.filter(e => e.result === "W").length}-${sd.filter(e => e.result === "L").length} on paper</span></summary><div class="inner">${sd.map(slipHTML).join("")}</div></details>` : ""}${sr ? `<p class="note">${esc(sr)}</p>` : ""}${ownSlips()}</section>` : "";
+    const slips = so.length || sd.length || sr ? `<section class="nf-slips"><div class="nf-sec"><h2>Boost ${plural(so.length || 2, "slip")}</h2></div><p class="note">Only with a profit boost, and only if the price before the boost is at least the minimum for your boost. No boost, skip it.</p>${so.map(slipHTML).join("")}${sd.length ? `<details class="more"><summary>Graded this week<span>${sd.filter(e => e.result === "W").length}-${sd.filter(e => e.result === "L").length} on paper</span></summary><div class="inner">${sd.map(slipHTML).join("")}</div></details>` : ""}${sr ? `<p class="note">${esc(sr)}</p>` : ""}${ownSlips()}</section>` : "";
     if (so.length) parts.push(slips);
     // what is next
     if (ahead.length) parts.push(`<section class="nf-next"><div class="nf-sec"><h2>Coming up</h2></div><div class="nf-rows flat">${ahead.map((w, i) => `<div class="nf-line${i ? "" : " first"}"><b>${esc(w.name)}</b><span>${esc(w.what)}</span><em>${w.st === "locking" ? "posting now" : `bets ${esc(w.lockTxt.replace(/^\w+ /, ""))}`}</em></div>`).join("")}</div><p class="note">Bets post here and by email right after a game's inactives, about 80 minutes before kickoff.</p></section>`);
