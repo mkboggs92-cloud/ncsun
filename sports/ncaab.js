@@ -23,7 +23,7 @@
     const g = r.min != null && r.min !== r.ln ? (isT(r) ? String(r.min) : lnTxt(r.min)) : null;
     return { d: r.d, t: r.tip || null, season: r.s, ev: evTxt(r), pick: pickTxt(r), detail: evTxt(r),
       mk: isT(r) ? "Total" : "Spread", tier: tn(r.t), o: r.o, bk: BOOK[r.bk] || r.bk, stake: r.u || 1, r: r.r || null, pl: r.r ? r.p : null, act: r.sc || null, clv: r.clv ?? null, p: r.wp || null,
-      limit: g ? `Good to ${g}` : null, worst: g, extra: r.r || paper || !r.wp ? "" : `<b>${p100r(r.wp)}%</b> to win`, raw: r,
+      limit: g ? `Good to ${g}` : null, worst: g, extra: r.r || paper || !r.wp ? "" : `<b>${p100r(r.wp)}%</b> to win`, ord: -(r.wp || 0), raw: r,
       cl: closeOf(r), paper: !!paper, id: paper ? ["ncaab", "paper", r.d, r.tm, r.op, r.mk, r.t].join("|") : undefined };
   }
   // what we got vs where the line closed (clv is in points, positive = we got the better number)
@@ -33,7 +33,7 @@
   // a referee bet as the same kind of record
   function refRec(b) {
     return { d: b.d, t: b.tip, season: "2026-27", ev: b.g, pick: `${b.side} ${b.ln}`, detail: b.g, mk: "Total", tier: "Referee bet", o: b.o, bk: BOOK[b.bk] || b.bk || "DraftKings", stake: 1, r: b.r || null, pl: b.r ? b.p : null, act: b.act != null ? String(b.act) : null,
-      p: b.wp, limit: b.good != null && b.good !== b.ln ? `Good to ${b.good}` : null, extra: b.r ? "" : `<b>${p100r(b.wp)}%</b> to win`, ref: b, raw: { mk: "Total", side: b.side, ln: b.ln, d: b.d, t: "Referee bet", gid: b.id, tot: b.ln, bk: b.bk, o: b.o, ha: "", ct: "", co: "" }, id: ["ncaab", "ref", b.d, b.g, b.side].join("|") } }
+      p: b.wp, limit: b.good != null && b.good !== b.ln ? `Good to ${b.good}` : null, extra: b.r ? "" : `<b>${p100r(b.wp)}%</b> to win`, ord: -(b.wp || 0), ref: b, raw: { mk: "Total", side: b.side, ln: b.ln, d: b.d, t: "Referee bet", gid: b.id, tot: b.ln, bk: b.bk, o: b.o, ha: "", ct: "", co: "" }, id: ["ncaab", "ref", b.d, b.g, b.side].join("|") } }
 
   // ------------------------------------------------------------------ live scores and what a bet is worth right now
   const ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=50&limit=400&dates=";
