@@ -40,10 +40,11 @@
     else if (R.mk === "tkl") line = c.mu != null ? `We project ${n1(c.mu)} tackles + assists${c.sh ? ` on ${pct0(c.sh)} of the snaps` : ""}${c.mm != null ? `. The line is priced for about ${n1(c.mm)}` : ""}.` : "";
     else if (c.mu != null) line = `We project ${n1(c.mu)} ${R.mk === "rec" ? "catches" : "yards"}${c.mm != null ? `. The line is priced for about ${n1(c.mm)}` : ""}.`;
     const notes = [line].filter(Boolean);
-    const fl = c.fl || [], old = fl.find(x => x.k === "age"), rep = fl.some(x => x.k === "listed");      // the two facts in the price
+    const fl = c.fl || [], old = fl.find(x => x.k === "age"), rep = fl.some(x => x.k === "listed"), form = fl.find(x => x.k === "form");      // the facts in the price
     if (old && rep) notes.push(`He is ${old.n} and on the injury report. Lines run high for both.`);
     else if (old) notes.push(`He is ${old.n}. Lines run high for receivers 30 and older.`);
     else if (rep) notes.push("He is on the injury report. Lines run high for players who are, even when they play.");
+    if (form) notes.push(`He went over his line in ${form.o} of his last ${form.n} games. Lines run high after a run like that.`);
     if (R.note) notes.push(`News: ${R.note}`);
     if ((c.fl || []).some(x => x.k === "missed" || x.k === "exit")) notes.push("Coming off an injury: check that he is active and not limited.");
     return notes.length || items.length ? { head: "Why", notes, items } : null;
@@ -228,7 +229,7 @@
     liveEmpty: "The record starts with the first posted bet and grows every week.",
     recordHead: { kicker: "Backtest · 2023 to 2026 Week 14", label: "2023-2026",
       lede: "What today's rule would have bet: one bet a game, at least 5% value, five a kickoff at most, half a unit each, at prices that were really posted. Simulated, not a live record.",
-      extra: `<div class="panel flat prose" style="margin-top:14px"><h3>How much to believe</h3><p>Plan on about half of this at best. The rules were tuned on these seasons, and the push for receivers 30 and older and for players on the injury report was added on December 23, 2026 after looking at them (lines from 2020 to 2022 show the same). The tackles and sacks models were built on 2023 and 2024 and held up on newer prices. Those prices start in the second half of 2023, and the sacks prices stop after 2025. More than one week in four lost money.</p></div>` },
+      extra: `<div class="panel flat prose" style="margin-top:14px"><h3>How much to believe</h3><p>Plan on about half of this at best. The rules were tuned on these seasons, and the small push for receivers 30 and older, for players on the injury report and for players coming off a run of overs was added on December 23, 2026 after looking at them (older lines show the same). The tackles and sacks models were built on 2023 and 2024 and held up on newer prices. Those prices start in the second half of 2023, and the sacks prices stop after 2025. More than one week in four lost money.</p></div>` },
     dims: {
       mk: { n: "Bet", f: r => MKT[r.mk] || r.mk, order: ["Receptions", "Receiving yards", "Tackles + assists", "Sacks"] },
       sd: { n: "Side", f: r => r.sd === "over" ? "Over" : "Under", order: ["Under", "Over"] },
@@ -267,7 +268,7 @@
     how: `<div><div class="kicker">How it works</div><h1>One bet a <em>game</em>, or none</h1>
       <p class="lede">Three models price receiving lines, tackles and sacks. The best bet of each game makes the list if it is worth at least 5% at the posted price. Everything else is passed.</p></div>
     <div class="ridemap">
-      <div class="panel stop"><h3>Receiving unders</h3><p>Receptions and receiving yards for receivers, tight ends and backs. Books shade these lines toward the over, because that is what the public bets. Betting every under only breaks even, so the model looks for the players whose role, recent use and matchup point below the line. Receivers 30 and older and players on the injury report get a small extra push: their lines have run high every season since 2020.</p></div>
+      <div class="panel stop"><h3>Receiving unders</h3><p>Receptions and receiving yards for receivers, tight ends and backs. Books shade these lines toward the over, because that is what the public bets. Betting every under only breaks even, so the model looks for the players whose role, recent use and matchup point below the line. Three facts add a small extra push, because those lines run high: he is 30 or older, he is on the injury report, or he went over in most of his last five games.</p></div>
       <div class="panel stop"><h3>Tackles + assists</h3><p>DraftKings lines on defenders, over or under. The model estimates how many plays the defense will face, how many of them he will be on the field for, and how often he ends up in on the tackle.</p></div>
       <div class="panel stop"><h3>Sacks</h3><p>DraftKings lines, unders only: overs lost money in the tests. The model weighs his recent pressure and sacks, his snaps, and how often this quarterback goes down.</p></div>
       <div class="panel stop"><h3>Checked against the market</h3><p>No model is trusted on its own. Its number is mixed with the books' own price: 30% model for receiving, 50% for tackles and sacks. Value is our win chance times the price, minus one.</p></div>
@@ -306,7 +307,7 @@
         ${M(`<mi>P</mi><mo>(</mo><mtext>under</mtext><mspace width=".3em"/><mn>0.25</mn><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>S</mi><mo>=</mo><mn>0</mn><mspace width=".3em"/><mo>|</mo><mspace width=".3em"/><mi>λ</mi><mo>)</mo>`)}</div>
       <div class="panel eq"><h3>07 · Mixing with the market</h3>
         ${M(`<mtext>logit</mtext><mspace width=".2em"/><mi>p</mi><mo>=</mo><mi>w</mi><mspace width=".2em"/><mtext>logit</mtext><mspace width=".2em"/><mi>q</mi><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo>)</mo><mspace width=".2em"/><mtext>logit</mtext><mspace width=".2em"/><mi>m</mi>`)}
-        <p class="note">q is the model, m the market. w = 0.30 for receptions and yards, 0.50 for tackles and sacks. Receiving also carries three small terms on the over: home +0.06, away −0.06; 30 or older −0.10; on the injury report −0.10 (tackles too).</p></div>
+        <p class="note">q is the model, m the market. w = 0.30 for receptions and yards, 0.50 for tackles and sacks. Receiving also carries four small terms on the over: home +0.06, away −0.06; 30 or older −0.10; on the injury report −0.10 (tackles too); and −0.10 times the balance of his last n ≤ 5 lined games, (overs − unders) / (n + 2).</p></div>
       <div class="panel eq"><h3>08 · Picking the bets</h3>
         ${M(`<mtext>value</mtext><mo>=</mo><mi>p</mi><mi>d</mi><mo>−</mo><mn>1</mn><mo>≥</mo><mn>.05</mn><mo>,</mo><mspace width=".6em"/><mtext>edge</mtext><mo>=</mo><mi>p</mi><mo>−</mo><mi>m</mi>`)}
         <p class="note">One a game: a sack under first, otherwise the biggest edge. Five a kickoff at most. Each game locks after its own inactives.</p></div>
