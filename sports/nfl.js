@@ -99,7 +99,7 @@
     const wd = T.withdrawn || []; if (wd.length) parts.push(`<div class="banner err"><b>Withdrawn</b><span>Don't bet: ${wd.map(x => esc(`${x.pk} ${String(x.lab || "").toLowerCase()}`)).join("; ")}.${wd[0].why ? " " + esc(wd[0].why) : ""}</span></div>`);
     // record
     const fams = ["Receiving", "Tackles", "Sacks"].map(f => [f, tally(run.filter(r => FAM(r.raw) === f))]).filter(x => x[1].n);
-    if (tot.n) parts.push(`<section class="nf-score panel" aria-label="Record"><div class="big"><small>All bets since Week ${RS.week || 1}</small><b>${tot.w}-${tot.l}</b><em class="${sgn(tot.u)}">${u2(tot.u)}</em></div>${NCSUN.spark(run.slice(-80), 190, 56)}
+    if (tot.n) parts.push(`<section class="nf-score panel" aria-label="Record"><div class="big"><small>All bets since Week ${RS.week || 1}</small><b>${tot.w}-${tot.l}</b><em class="${sgn(tot.u)}">${u2(tot.u)}</em></div>${NCSUN.spark(run.slice(-80), 190, 56).replace('class="sl"', 'class="sl" pathLength="1"')}
       <div class="big wk"><small>Week ${T.week}</small><b>${wk.n ? `${wk.w}-${wk.l}` : "–"}</b><em class="${sgn(wk.u)}">${wk.n ? u2(wk.u) : "no results yet"}</em></div>${fams.length > 1 ? `<ul>${fams.map(([f, t]) => `<li>${f} <b>${t.w}-${t.l}</b> <i class="${sgn(t.u)}">${u2(t.u)}</i></li>`).join("")}</ul>` : ""}</section>`);
     // the list
     if (open.length) {
@@ -129,7 +129,7 @@
 #nfl-card .nf-score small{font:700 12px/1.2 var(--body);color:var(--ink2)}
 #nfl-card .nf-score .big b{font:400 28px/1 var(--display);font-variant-numeric:tabular-nums}
 #nfl-card .nf-score .big em{font:700 14px/1.2 var(--body);font-style:normal}
-#nfl-card .nf-score svg.spark{width:100%;height:56px;min-width:0}
+#nfl-card .nf-score svg.spark{width:100%;height:56px;min-width:0}#nfl-card .nf-score svg.spark path.sl{stroke-dasharray:1.02;stroke-dashoffset:1.02}
 #nfl-card .nf-score ul{grid-column:1/-1;list-style:none;margin:0;padding:10px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--ink2)}
 #nfl-card .nf-score li b{color:var(--ink);font-weight:700}#nfl-card .nf-score li i{font-style:normal;font-weight:700}
 #nfl-card .nf-sec{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
@@ -177,7 +177,10 @@
 #nfl-live .nf-weeks .sq{display:flex;flex-wrap:wrap;gap:3px}#nfl-live .nf-weeks .sq i{width:11px;height:11px;border-radius:3px;background:var(--line)}#nfl-live .nf-weeks .sq i.w{background:var(--win)}#nfl-live .nf-weeks .sq i.l{background:var(--loss)}
 #nfl-live .nf-weeks em{font-style:normal;font-weight:700;text-align:right}
 #nfl-how .ridemap{margin-top:26px}#nfl-how .panel.stop{padding-top:30px}#nfl-how .grid2,#nfl-how .grid2+.panel{margin-top:22px}#nfl-hood .hood{margin-top:22px}
-#nfl-record [data-rec]{margin-top:22px}`;
+#nfl-record [data-rec]{margin-top:22px}
+#nfl-record .kpis>div:nth-child(5){display:none}#nfl-record .kpis>div:nth-child(4){border-right:0}#nfl-record .lab .tbl table:not(.heat):not(.log) :is(th,td):nth-child(7){display:none}
+:is(#nfl-live,#nfl-record) table.log :is(th,td):nth-child(6){display:none}
+@media (max-width:640px){:is(#nfl-live,#nfl-record) table.log tr{position:relative;gap:4px 10px}:is(#nfl-live,#nfl-record) table.log td:nth-child(2){padding-right:84px;line-height:1.35}:is(#nfl-live,#nfl-record) table.log td:is(:nth-child(8),:nth-child(9)){position:absolute;top:11px;margin:0;line-height:20px}:is(#nfl-live,#nfl-record) table.log td:nth-child(8){right:48px}:is(#nfl-live,#nfl-record) table.log td:nth-child(9){right:0;font-size:14px}}`;
   function drawPage(el, d) {
     const keep = new Set([...el.querySelectorAll("details[open]")].map((x, i) => i)), first = !el.classList.contains("nf"); el.classList.add("nf"); el.innerHTML = page(d);
     if (matchMedia("(min-width:980px)").matches) {        // two columns on a computer: the bets on the left, record, slips and projections on the right
