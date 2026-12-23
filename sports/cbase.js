@@ -14,7 +14,8 @@
      sp             {a, h, a_st, h_st}: starters and "announced" | "projected"
      news, news_at  one-line note from the pregame news check, and when it ran ("YYYY-MM-DD HH:MM" ET)
      mt, temp       model total (runs) and first-pitch temperature (F)
-     alt            [{bk, line, o}] the same bet at the other books when the pick posted */
+     alt            [{bk, line, o}] the same bet at the other books when the pick posted
+     clv, cl        graded picks: our number against the same book's last one before first pitch, as a share of the stake (0.05 = 5% better), and {got, closed, diff} */
 (function () {
   if (!document.getElementById("cbase-css")) document.head.insertAdjacentHTML("beforeend", `<style id="cbase-css">
   @media (min-width:641px){#cbase table.log td:nth-child(3){white-space:normal;min-width:190px}#cbase table.log td:nth-child(2){white-space:normal;min-width:120px}}
@@ -42,11 +43,12 @@
   .cbs-c button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:1px;z-index:1}@media (hover:hover){.cbs-c button:hover{outline:2px solid var(--ink2);outline-offset:1px;z-index:1}}
   .cbs-h{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:13.5px;color:var(--ink2)}.cbs-h b{font:400 18px/1 var(--display);color:var(--ink)}.cbs-h em{font-style:normal;font-weight:800}
   .cbs-h em.pos{color:var(--win)}.cbs-h em.neg{color:var(--loss)}
+  .cbc{display:flex;gap:2px;height:14px;margin-top:14px;max-width:520px}.cbc i{display:block;border-radius:4px;min-width:3px}.cbc .up,.cbg-k .cu{background:var(--win)}.cbc .eq,.cbg-k .ce{background:color-mix(in srgb,var(--ink2) 38%,var(--panel))}.cbc .dn,.cbg-k .cd{background:var(--loss)}.cbg-k .cu,.cbg-k .ce,.cbg-k .cd{width:11px;height:11px;border-radius:3px}
   .cbs-l{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12.5px;color:var(--ink2)}.cbs-l i{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:5px;position:relative}
   .cbs-l i.neg::after{content:"";position:absolute;left:3px;right:3px;top:5.5px;height:2px;background:var(--panel)}
   </style>`);
   const U = NCSUN.u, { esc, am, fmtU, sgn, pct0, timeTxt, dateTxt, stampTxt, etDate, etToday, addDays, plural, copyText } = U;
-  const RULE = {"bar": 28, "hold": 15, "cap": 8, "bets": 1082, "roi": 39, "dd": 8.2, "lose": 24, "rl": 31, "open": "Feb 19, 2027", "s0": "02-19", "s1": "06-28", "star": 40, "star_n": 363, "days": 195, "star_roi": 50, "rest_roi": 33, "chk": {"n": 5190, "won": 3017}};     // written by cbase_publish.py (card_rules.json, the backtest)
+  const RULE = {"bar": 28, "hold": 15, "cap": 8, "bets": 1050, "roi": 37, "dd": 8.2, "lose": 25, "rl": 33, "open": "Feb 19, 2027", "s0": "02-19", "s1": "06-28", "star": 40, "star_n": 343, "days": 195, "star_roi": 48, "rest_roi": 31, "beat": 56, "lost": 12, "chk": {"n": 5190, "won": 3017}};     // written by cbase_publish.py (card_rules.json, the backtest)
   const HOLD = RULE.hold / 100, CAP = RULE.cap, OPEN = RULE.open, WORD = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][CAP] || String(CAP), Word = WORD[0].toUpperCase() + WORD.slice(1);
   const gp = r => { const g = r.gp != null ? r.gp : (r.raw && r.raw.gp); return g == null ? "–" : g < 3 ? "Games 1-2" : g < 10 ? "Games 3-9" : g < 25 ? "Games 10-24" : "Games 25+" };
   const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -54,6 +56,7 @@
   const pay = o => o > 0 ? o / 100 : 100 / -o;
   const toAm = b => b >= 1 ? Math.ceil(b * 100) : -Math.floor(100 / b);          // payout per unit -> American, rounded toward the bettor
   const isStar = x => !!RULE.star && x.e != null && +x.e >= RULE.star - .05;          // the biggest edges carry a star (card_rules.json)
+  const pctClv = c => c == null ? "–" : (c > 0 ? "+" : c < 0 ? "−" : "") + Math.abs(100 * c).toFixed(1) + "%";
   const isTot = x => x.mk === "Total", lineOf = x => parseFloat(String(x.pick).split(" ")[1]);
   // "Old Dominion Monarchs at Georgia Tech Yellow Jackets (doubleheader game 1)" -> teams + game number
   function game(x) {
@@ -89,12 +92,13 @@
     const x = r.raw, g = game(x);
     r.g = g; r.evp = x.e; r.e = null;                                             // the engine labels r.e "pts"; ours is EV in percent, shown by this module
     r.id = ["cbase", r.d, r.t, g.name, g.dh, r.pick].join("|");                  // two games of a doubleheader can carry the same pick at the same book
-    r.start = r.d ? etDate(r.d, r.t || "15:00") : null;
+    r.start = r.d ? etDate(r.d, r.t || "15:00") : null; r.cl = r.r && x.cl || null;
     r.ev = g.name + (g.dh ? ` · ${g.dhTxt}` : "");
     const full = `${g.name} · ${dow(r.d)}${r.t ? " " + timeTxt(r.t) + " ET" : ""}${g.dh ? " · " + g.dhTxt : ""}`;
     if (where !== "today") r.ev = full;
     if (where === "record") return r;
-    r.detail = `<span class="cbm">${esc(r.ev)}</span>${r.r ? "" : gauge(x)}`;
+    // data-ev holds the plain name: Home leaves out the game when the detail already has it, and "Texas A&M" is not "Texas A&amp;M" to it
+    r.detail = `<span class="cbm" data-ev="${String(r.ev).replace(/"/g, "&quot;")}">${esc(r.ev)}</span>${r.r ? "" : gauge(x)}`;
     if (r.r && r.act && /^\d+-\d+$/.test(r.act)) { const [a, h] = r.act.split("-"); r.act = `${g.away} ${a}, ${g.home} ${h}` }
     if (!r.r) r.limit = limitTxt(x);
     return r;
@@ -130,7 +134,7 @@
     cadence: "every 30 minutes on game days, 10 AM to 7:30 PM ET", note: OFF ? "" : "Prices checked every 30 minutes, 10 AM to 7:30 PM ET", maxHours: OFF ? 1e6 : 36,                       // no "stale" warning between seasons
     empty: `The first picks post on opening day, ${OPEN}.`,
     labels: { card: "Today's card", live: "2027 live", record: "Backtest" },
-    bar: 0.0,
+    bar: 0.0, clv: { fmt: pctClv, label: "average, against the book's last number", title: "What our number was worth against the same book's closing number, as a share of the stake" },
     recordHead: { kicker: "Simulated backtest · 2025 and 2026 · not a live record", label: "2025-2026",
       lede: `Two seasons of real odds, replayed as if the model had been running: the first price good enough at DraftKings, FanDuel or Caesars, one pick a game, ${WORD} a day at most. Nobody placed these bets.` },
     dims: {
@@ -138,6 +142,7 @@
       gp: { n: "Season stage", f: gp, order: ["Games 1-2", "Games 3-9", "Games 10-24", "Games 25+", "–"] },
       edge: { n: "Edge when posted", f: r => r.e == null ? "–" : isStar(r) ? `★ ${RULE.star}%+` : r.e < 34 ? `${RULE.bar}-34%` : `34-${RULE.star || 100}%`, order: [`${RULE.bar}-34%`, `34-${RULE.star || 100}%`, `★ ${RULE.star}%+`, "–"] },
       dow: { n: "Day of week", f: r => { const k = dow(r.d); return k === "Fri" || k === "Sat" || k === "Sun" ? k : k ? "Midweek" : "–" }, order: ["Fri", "Sat", "Sun", "Midweek", "–"] },
+      close: { n: "Against the close", f: r => r.clv == null ? "–" : r.clv >= .005 ? "Beat the close" : r.clv <= -.005 ? "Worse than the close" : "Same as the close", order: ["Beat the close", "Same as the close", "Worse than the close", "–"] },
       lead: { n: "Posted before first pitch", f: r => { if (!r.posted || !r.d || !r.t) return "–"; const h = (etDate(r.d, r.t) - etDate(r.posted.slice(0, 10), r.posted.slice(11, 16))) / 36e5; return h < 0 ? "–" : h < 2 ? "Under 2 hours" : h < 5 ? "2-5 hours" : "5+ hours" }, order: ["Under 2 hours", "2-5 hours", "5+ hours", "–"] },
     },
     override: {
@@ -175,7 +180,7 @@
         w.forEach(y => { if (/^Wind/.test(y.label)) n.push(`Wind at this park: ${y.v}.`) });
         if (r.p && r.m != null) n.push(`In the model ${t ? "the " + sideWord(x).toLowerCase() : "this side"} wins ${pct0(r.p)} of the time. The price needs ${pct0(r.m)} to break even.`);
         return n.length ? { head: "Why", notes: n } : null },
-      liveGroup: null,
+      liveGroup: null, clvFront: true,
     },
     how: `<div class="panel flat prose"><h3>How to bet a pick</h3><ul>
         <li><b>Take the book, the line and the price shown,</b> 1 unit each. A better number at any of DraftKings, FanDuel or Caesars is fine too.</li>
@@ -195,12 +200,14 @@
     <div class="grid2">
       <div class="panel flat prose"><h3>What it skips</h3><ul>
         <li>Games under a roof, and neutral parks it can't place. It has shown no edge there.</li>
+        <li>Virginia's college teams, which can't be bet in Virginia.</li>
         <li>Totals on a game with no weather forecast.</li>
         <li>Any price longer than +250.</li>
       </ul></div>
       <div class="panel flat prose"><h3>What to expect</h3><ul>
         <li><b>Mostly unders.</b> The market prices college totals high, most of all early in the season and in the cold.</li>
         <li><b>Losing days.</b> About one betting day in ${RULE.lose < 23 ? "five" : RULE.lose < 29 ? "four" : "three"} loses. The backtest's worst stretch was ${Math.round(RULE.dd)} units.</li>
+        ${RULE.beat ? `<li><b>A quick answer on whether it works.</b> In the backtest ${RULE.beat}% of picks got a better number than the same book's last one and ${RULE.lost}% a worse one. Picking at random gives about a third each. Fifty live picks will show which it is, long before the win-loss record can.</li>` : ""}
         <li><b>Less than the backtest.</b> It made ${RULE.roi}% a bet on seasons the rules were tuned on. Plan on something nearer 12% to 18%, and less if you miss the posted price.</li>
       </ul></div>
     </div>`,
@@ -306,11 +313,17 @@
     const p = 100 * won / n, X = v => 4 * (Math.min(70, Math.max(45, v)) - 45), a = X(p), b = X(50), el = document.createElement("div"); el.className = "panel";
     el.innerHTML = `<div class="lab-head"><h2>Every lined game</h2><span class="note">Bet or not</span></div><div class="cbg cbg-w" role="img" aria-label="The side the model leaned to won ${p.toFixed(0)}%, a coin flip wins 50%"><span class="cbg-t"><i class="f" style="left:${Math.min(a, b).toFixed(1)}%;width:${Math.abs(a - b).toFixed(1)}%"></i><i class="l" style="left:${b}%"></i><i class="m" style="left:${a.toFixed(1)}%"></i></span><span class="cbg-k"><span><i class="m"></i>Model's side won <b>${p.toFixed(0)}%</b></span><span><i class="l"></i>Coin flip <b>50%</b></span></span></div><p class="note" style="margin-top:10px">${txt}</p>`; return el;
   }
+  // the closing number: did the market end up agreeing with us? The quickest read on whether live picks are the backtest's kind of picks
+  function closePanel(rows, txt) {
+    const c = rows.filter(r => r.clv != null), n = c.length; if (n < 10) return null; const b = c.filter(r => r.clv >= .005).length, w = c.filter(r => r.clv <= -.005).length, P = v => Math.round(100 * v / n), el = document.createElement("div"); el.className = "panel";
+    el.innerHTML = `<div class="lab-head"><h2>Against the closing number</h2><span class="note">Same book, last price before first pitch</span></div><div class="cbc" role="img" aria-label="${P(b)}% beat the close, ${P(w)}% were worse"><i class="up" style="flex:${b}"></i><i class="eq" style="flex:${n - b - w}"></i><i class="dn" style="flex:${w}"></i></div><div class="cbg-k"><span><i class="cu"></i>Beat it <b>${P(b)}%</b></span><span><i class="ce"></i>Same <b>${100 - P(b) - P(w)}%</b></span><span><i class="cd"></i>Worse <b>${P(w)}%</b></span></div><p class="note" style="margin-top:10px">${txt(P(b), P(w), c.reduce((a, r) => a + r.clv, 0) / n, n)}</p>`; return el;
+  }
   const C0 = RULE.chk, base = C0 ? Math.round(100 * C0.won / C0.n) : 58;
   sp.afterLive = function (body, d) {
     const g = d.live.filter(r => r.status === "graded" || r.status === "void"), lab = body.querySelector("[data-lab]"); if (!g.length || !lab) return;
     const ride = lab.querySelector(".kpis + .panel"), st = stripPanel([[RULE.open.slice(-4) + " so far", g]], "Day by day", true), c = d.meta && d.meta.check; (ride || lab.firstElementChild).insertAdjacentElement("afterend", st);
-    if (c && c.n >= 20) st.insertAdjacentElement("afterend", checkPanel(c.n, c.won, `${c.won.toLocaleString()} of ${c.n.toLocaleString()} totals went the way the model leaned. In the two-season test it was ${base}%.${c.n < 500 ? " It takes about 500 games to tell a working model from luck." : ""}`));
+    const cp = closePanel(g, (b, w, a, n) => `Our number was worth ${pctClv(a)} of the stake against where the same book closed, on average.${RULE.beat ? ` In the two-season test ${RULE.beat}% beat the close and ${RULE.lost}% were worse.` : ""}${n < 50 ? " Give it 50 picks." : ""}`); if (cp) st.insertAdjacentElement("afterend", cp);
+    if (c && c.n >= 20) (cp || st).insertAdjacentElement("afterend", checkPanel(c.n, c.won, `${c.won.toLocaleString()} of ${c.n.toLocaleString()} totals went the way the model leaned. In the two-season test it was ${base}%.${c.n < 500 ? " It takes about 500 games to tell a working model from luck." : ""}`));
   };
 
   // ---------------------------------------------------------------- backtest: say what it is before the numbers
@@ -326,7 +339,8 @@
         <li><b>Scores read away team first.</b></li></ul></div></details>`;
     const L = body.querySelector("[data-l]"); NCSUN.lab(L, g, "cbase-bt", (sp.recordHead || {}).label || "2025-2026", sp);
     const ride = L.querySelector(".kpis + .panel"), st = stripPanel(Y.map(y => [y, g.filter(r => r.d.slice(0, 4) === y)]), "Day by day", false); if (ride) ride.insertAdjacentElement("afterend", st);
-    if (ride && C0) st.insertAdjacentElement("afterend", checkPanel(C0.n, C0.won, `Every game with a total in both seasons, not just the ones bet: ${C0.won.toLocaleString()} of ${C0.n.toLocaleString()} went the way the model leaned.`));
+    const cp = closePanel(g, (b, w, a) => `After a pick, the line usually came our way: our number was worth ${pctClv(a)} of the stake against where the same book closed. That is the sign to watch for in 2027.`); if (ride && cp) st.insertAdjacentElement("afterend", cp);
+    if (ride && C0) (cp || st).insertAdjacentElement("afterend", checkPanel(C0.n, C0.won, `Every game with a total in both seasons, not just the ones bet: ${C0.won.toLocaleString()} of ${C0.n.toLocaleString()} went the way the model leaned.`));
   };
   NCSUN.register(sp);
 })();
