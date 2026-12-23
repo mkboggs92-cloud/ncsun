@@ -297,10 +297,10 @@
         <p class="note">Everything the old card would still bet is graded on paper every day, so the two can be compared.</p></div>
 
       <div class="panel eq"><h3>08 · Referee crews</h3>
-        <p>Every official carries a running estimate of how many points his games land above or below the total, shrunk hard toward zero and updated after each game since 2007-08. A crew's effect <i>c</i> is the sum of its three, in log-odds. It is joined with the morning totals score <i>m</i>:</p>
+        <p>Every official carries a running estimate of how many extra free throws his games have, beyond what the two teams normally shoot. It starts at zero, moves slowly and is updated after each game since 2007-08. A crew's effect <i>c</i> is the sum of its three, turned into log-odds of the over. It is joined with the morning totals score <i>m</i>:</p>
         <div class="mbox"><math display="block"><msub><mi>s</mi><mtext>ref</mtext></msub><mo>=</mo><mn>1.15</mn><mspace width=".15em"/><mi>c</mi><mo>+</mo><mn>0.85</mn><mspace width=".15em"/><mi>m</mi></math></div>
         <p>It is a bet when the crew alone is worth 3% or more, the two together 7% or more, and both point the same way.</p>
-        <p class="note">2021-22 to 2025-26, at real prices inside the last hour: 1,754-1,216, +13.5%. Shuffling the same crews among the same week's games lost money.</p></div>
+        <p class="note">2021-22 to 2025-26, at real prices inside the last hour: 1,754-1,216, +13.5%. Giving each game another game's crew from the same day wipes the edge out.</p></div>
 
       <div class="panel eq"><h3>09 · What a bet is worth mid-game</h3>
         <p>For every 30 seconds of regulation, 15,325 games say how the rest of the game usually goes, given the pregame line, the score and the pace so far. That gives a win chance <i>P</i> and a push chance <i>P</i><sub>0</sub>, and a $100 bet that pays back <i>R</i> is worth:</p>
