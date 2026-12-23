@@ -31,7 +31,7 @@
   .cbg-k>span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.cbg-k b{color:var(--ink);font-weight:800}
   .cbg-k i{display:inline-block;flex:none}.cbg-k .m{width:9px;height:9px;border-radius:50%;background:var(--cobalt)}.cbg-k .l{width:3px;height:12px;border-radius:2px;background:var(--ink)}
   /* a season on one strip: a column a week, a square a day */
-  #cbase .prose{align-content:start}.cbs{display:grid;gap:14px}.cbs-w{display:grid;gap:18px 28px;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}.cbs-g{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 6px;align-items:stretch}
+  @media (max-width:640px){#cbase .kpis b{font-size:20px;white-space:nowrap}}#cbase section.view>div{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}#cbase [data-after]:empty{display:none}#cbase .slip-ev{margin-bottom:10px}#cbase .cbg-w{width:100%;max-width:520px;margin-top:16px}#cbase .prose{align-content:start}.cbs{display:grid;gap:14px}.cbs-w{display:grid;gap:18px 28px;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}.cbs-g{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 6px;align-items:stretch}
   .cbs-m{grid-column:2;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;font:700 11px/1 var(--body);color:var(--ink2);height:12px}.cbs-m span{white-space:nowrap;overflow:visible;width:0}
   .cbs-d{display:grid;grid-template-rows:repeat(7,minmax(0,1fr));gap:3px;font:700 10px/1 var(--body);color:var(--ink2)}.cbs-d span{display:grid;place-items:center start}
   .cbs-c{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-auto-columns:minmax(0,1fr);gap:3px}
@@ -46,7 +46,7 @@
   .cbs-l i.neg::after{content:"";position:absolute;left:3px;right:3px;top:5.5px;height:2px;background:var(--panel)}
   </style>`);
   const U = NCSUN.u, { esc, am, fmtU, sgn, pct0, timeTxt, dateTxt, stampTxt, etDate, etToday, addDays, plural, copyText } = U;
-  const RULE = {"bar": 28, "hold": 15, "cap": 8, "bets": 1082, "roi": 39, "dd": 8.2, "lose": 24, "rl": 31, "open": "Feb 19, 2027", "s0": "02-19", "s1": "06-28"};     // written by cbase_publish.py (card_rules.json, the backtest)
+  const RULE = {"bar": 28, "hold": 15, "cap": 8, "bets": 1082, "roi": 39, "dd": 8.2, "lose": 24, "rl": 31, "open": "Feb 19, 2027", "s0": "02-19", "s1": "06-28", "chk": {"n": 5190, "won": 3017}};     // written by cbase_publish.py (card_rules.json, the backtest)
   const HOLD = RULE.hold / 100, CAP = RULE.cap, OPEN = RULE.open, WORD = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][CAP] || String(CAP), Word = WORD[0].toUpperCase() + WORD.slice(1);
   const gp = r => { const g = r.gp != null ? r.gp : (r.raw && r.raw.gp); return g == null ? "–" : g < 3 ? "Games 1-2" : g < 10 ? "Games 3-9" : g < 25 ? "Games 10-24" : "Games 25+" };
   const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -220,7 +220,7 @@
         <div class="mbox"><math display="block"><mtext>EV</mtext><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mtext>push</mtext></msub><mo>)</mo><mo>(</mo><mi>q</mi><mi>b</mi><mo>−</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo>)</mo><mo>)</mo></math></div>
         <p class="note">A pick needs ${RULE.bar}% or more; that number is what the site calls the edge. DraftKings voids a total when the run rule ends a game before it is decided, so the chance of that comes off an under there and is added to an over.</p></div>
       <div class="panel eq"><h3>06 · Honesty checks</h3>
-        <p>Every input is rebuilt from data available before the game and compared with the backtest's value. The backtest uses predicted starters, not the ones who actually pitched, and replays the live loop on real odds history. An independent audit fixed sportsbook grading and odds matched to the wrong day. The bar and the daily limit were chosen with 2025-26 in view, so live results should come in lower.</p></div>
+        <p>Every input is rebuilt from data available before the game and compared with the backtest's value. The backtest uses predicted starters, not the ones who actually pitched, and replays the live loop on real odds history. An independent audit fixed sportsbook grading and odds matched to the wrong day. Checked against the raw odds snapshots, 99% of the replay's prices were still on the board when it took them. The bar and the daily limit were chosen with 2025-26 in view, so live results should come in lower.</p></div>
     </div>`,
 
   });
@@ -236,7 +236,7 @@
     const rank = r => r.r ? 3 : BUCKET[statusOf(r)][1];
     d.today.sort((a, b) => rank(a) - rank(b) || byStart(a, b));
     const e = emptyTxt(today && today.updated); d.meta.empty = (today && today.empty) || e.empty; d.meta.more = e.more; d.meta.emptyHead = e.head || "No bets yet";
-    d.meta.copyTitle = "today's card"; d.meta.updated = today && today.updated; d.meta.kicker = `${dateTxt(etToday())} · college baseball`;
+    d.meta.check = today && today.check; d.meta.copyTitle = "today's card"; d.meta.updated = today && today.updated; d.meta.kicker = `${dateTxt(etToday())} · college baseball`;
     tick(d); return d;
   };
   sp.loadRecord = async function () { return (await rec0.call(sp)).map(r => shape(r, "record")) };
@@ -294,9 +294,16 @@
     el.addEventListener("keydown", e => { const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (k && e.target.dataset.day) { e.preventDefault(); pickDay(cur + k, true) } });
     if (btn.length) { if (open) pickDay(btn.length - 1); else btn[btn.length - 1].tabIndex = 0 } return el;
   }
+  // the model on every game with a total, bet or not: with 30 to 40 games a day it says sooner than the bets whether it works
+  function checkPanel(n, won, txt) {
+    const p = 100 * won / n, X = v => 4 * (Math.min(70, Math.max(45, v)) - 45), a = X(p), b = X(50), el = document.createElement("div"); el.className = "panel";
+    el.innerHTML = `<div class="lab-head"><h2>Every lined game</h2><span class="note">Bet or not</span></div><div class="cbg cbg-w" role="img" aria-label="The side the model leaned to won ${p.toFixed(0)}%, a coin flip wins 50%"><span class="cbg-t"><i class="f" style="left:${Math.min(a, b).toFixed(1)}%;width:${Math.abs(a - b).toFixed(1)}%"></i><i class="l" style="left:${b}%"></i><i class="m" style="left:${a.toFixed(1)}%"></i></span><span class="cbg-k"><span><i class="m"></i>Model's side won <b>${p.toFixed(0)}%</b></span><span><i class="l"></i>Coin flip <b>50%</b></span></span></div><p class="note" style="margin-top:10px">${txt}</p>`; return el;
+  }
+  const C0 = RULE.chk, base = C0 ? Math.round(100 * C0.won / C0.n) : 58;
   sp.afterLive = function (body, d) {
     const g = d.live.filter(r => r.status === "graded" || r.status === "void"), lab = body.querySelector("[data-lab]"); if (!g.length || !lab) return;
-    const ride = lab.querySelector(".kpis + .panel"); (ride || lab.firstElementChild).insertAdjacentElement("afterend", stripPanel([[RULE.open.slice(-4) + " so far", g]], "Day by day", true));
+    const ride = lab.querySelector(".kpis + .panel"), st = stripPanel([[RULE.open.slice(-4) + " so far", g]], "Day by day", true), c = d.meta && d.meta.check; (ride || lab.firstElementChild).insertAdjacentElement("afterend", st);
+    if (c && c.n >= 20) st.insertAdjacentElement("afterend", checkPanel(c.n, c.won, `${c.won.toLocaleString()} of ${c.n.toLocaleString()} totals went the way the model leaned. In the two-season test it was ${base}%.${c.n < 500 ? " It takes about 500 games to tell a working model from luck." : ""}`));
   };
 
   // ---------------------------------------------------------------- backtest: say what it is before the numbers
@@ -311,7 +318,8 @@
         <li><b>One bet a game.</b> The same teams meet Friday, Saturday and Sunday, and the model often likes the same side each day. A doubleheader is two games; those rows say which one.</li>
         <li><b>Scores read away team first.</b></li></ul></div></details>`;
     const L = body.querySelector("[data-l]"); NCSUN.lab(L, g, "cbase-bt", (sp.recordHead || {}).label || "2025-2026", sp);
-    const ride = L.querySelector(".kpis + .panel"); if (ride) ride.insertAdjacentElement("afterend", stripPanel(Y.map(y => [y, g.filter(r => r.d.slice(0, 4) === y)]), "Day by day", false));
+    const ride = L.querySelector(".kpis + .panel"), st = stripPanel(Y.map(y => [y, g.filter(r => r.d.slice(0, 4) === y)]), "Day by day", false); if (ride) ride.insertAdjacentElement("afterend", st);
+    if (ride && C0) st.insertAdjacentElement("afterend", checkPanel(C0.n, C0.won, `Every game with a total in both seasons, not just the ones bet: ${C0.won.toLocaleString()} of ${C0.n.toLocaleString()} went the way the model leaned.`));
   };
   NCSUN.register(sp);
 })();
