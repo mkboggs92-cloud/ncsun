@@ -127,10 +127,10 @@
         const old = m.mode === "old" ? `<div class="banner"><b>Old card</b><span>The new model had no answer this morning, so today's bets come from the old rules.</span></div>` : "";
         const rr = m.refs || {}, rep = rr.replay || {}, open = refs.length;
         const refSec = `<section class="hc-refs"><div class="hc-sech"><h2>Referee <em>bets</em></h2><span class="note">Crews are announced about an hour before tip. A bet shows up here, and by email, as soon as one qualifies.</span></div>
-          ${open ? track(refs) : `<div class="hc-wait">${isToday || !n ? "None yet today. Most show up between late morning and 10 PM." : "None for this card."}</div>`}
+          ${open ? track(refs) : `<div class="hc-wait">${m.brk ? `No games until ${esc(dateTxt(m.brk))}.` : isToday || !n ? "None yet today. Most show up between late morning and 10 PM." : "None for this card."}</div>`}
           ${rep.w ? `<p class="note">Live since Dec 22: ${rr.rec.w}-${rr.rec.l}, ${fmtU(rr.rec.u)}. The same rule replayed from Nov 1 to Dec 21, at the price when each crew was posted: ${rep.w}-${rep.l} (${pct(rep.w / (rep.w + rep.l))}), ${fmtU(rep.u)}. <a href="#ncaab-how" data-go="ncaab-how">How it works</a></p>` : ""}</section>`;
         const left = (m.left || []).length ? `<details class="more hc-left"><summary>Left off today<span>${m.left.length} ${plural(m.left.length, "bet")} the old card would have made; tracked, not bet</span></summary><div class="inner"><ul class="hc-ul">${m.left.map(x => `<li><b>${esc(x.bet)}</b> ${esc(x.g)}<span>${esc(timeTxt(x.tip))}</span></li>`).join("")}</ul></div></details>` : "";
-        box.innerHTML = head + strip(sp, d) + err + old + `<div class="hc-cols${nx ? nxFirst ? " nx1" : " nx2" : ""}"><div class="hc-main">${n ? track(mine) : m.near ? `<div class="hc-wait">${m.graded} games graded. The closest was ${esc(m.near[1])} at ${pct(m.near[0])}; a bet needs ${pct(m.bar ? m.bar[0] : .575)}.</div>` : ""}${left}</div>${refSec}${nextSec}</div><div data-paper></div>`;
+        box.innerHTML = head + strip(sp, d) + err + old + `<div class="hc-cols${nx ? nxFirst ? " nx1" : " nx2" : ""}"><div class="hc-main">${n ? track(mine) : m.near ? `<div class="hc-wait">${m.graded} games graded. The closest was ${esc(m.near[1])} at ${pct(m.near[0])}; a bet needs ${pct(m.bar ? m.bar[0] : .575)}.</div>` : ""}${n ? "" : lastDays(d)}${left}</div>${refSec}${nextSec}</div><div data-paper></div>`;
         const list = (rs, d_) => [`Hoops, ${d_}: ${rs.length} ${plural(rs.length, "bet")}, 1 unit each`].concat(rs.map(r => `${timeTxt(r.t)}  ${r.pick}${isT(r.raw) ? " (" + r.ev + ")" : ""}  ${r.bk} ${am(r.o)}${r.limit ? ", " + r.limit.toLowerCase() : ""}`)).join("\n");
         const cp = $("[data-copy]", box); if (cp) cp.onclick = e => U.copyText(list(mine, day), e.target, "Copy list"); const cn = $("[data-copynext]", box); if (cn) cn.onclick = e => U.copyText(list(nx.recs.slice().sort(byTip), dateTxt(nx.d)), e.target, "Copy list");
         const gn = $("[data-gonext]", box); if (gn) gn.onclick = () => $("[data-next]", box).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" });
@@ -164,6 +164,10 @@
     const g = new Map(); rows.forEach(r => { if (!g.has(r.d)) g.set(r.d, []); g.get(r.d).push(r) }); const ks = [...g.keys()].sort().reverse();
     const row = k => { const rs = g.get(k).slice().sort(byTip), s = NCSUN.stats(rs); return `<details class="hc-day"><summary><b>${esc(dateTxt(k))}</b><span class="hc-pips">${rs.map(r => `<i class="${r.r}"></i>`).join("")}</span><em>${rec(s)}</em><strong class="${sgn(s.u)}">${fmtU(s.u)}</strong></summary><ul>${rs.map(r => `<li class="${r.r}"><b>${RES[r.r] || r.r}</b><span><strong>${esc(r.pick)}</strong> ${esc(r.ev)}</span><small>${am(r.o)} · ${r.ref ? `${r.act} points` : esc(r.act || "")}${r.cl ? ` · got ${esc(r.cl.got)}, closed ${esc(r.cl.closed)}` : ""}</small><em class="${sgn(r.pl)}">${fmtU(r.pl || 0)}</em></li>`).join("")}</ul></details>` };
     return ks.slice(0, 10).map(row).join("") + (ks.length > 10 ? `<details class="more"><summary>Earlier days<span>${ks.length - 10} more</span></summary><div class="inner" style="gap:0">${ks.slice(10).map(row).join("")}</div></details>` : "");
+  }
+  function lastDays(d) {   // no bets today: how the last three days went
+    const g = d.live.filter(r => r.status === "graded"), ds = [...new Set(g.map(r => r.d))].sort().slice(-3); if (!ds.length) return "";
+    return `<section style="display:grid;gap:16px;min-width:0"><div class="hc-sech"><h2>Latest <em>results</em></h2><span class="note">tap a day for its bets</span></div><div class="panel">${dayList(g.filter(r => ds.includes(r.d)))}</div></section>`;
   }
   function versus(v) {   // the Dec 23 change, judged in public: this card's bets against what the old card would have bet
     if (!v || !(v.new[0] + v.new[1] + v.old[0] + v.old[1])) return "";
@@ -232,11 +236,12 @@
       const picks = (T.picks || []).map(r => toRec(r)), nx = E ? E.picks.map(r => NCSUN.finish(toRec(r), sp)) : [], lv = (live || []).filter(r => r.r === "W" || r.r === "L" || r.r === "P").map(r => toRec(r));   // [Dec 10] .map(toRec) passed the row index as "paper": every graded pick but the first was hidden from Home
       const date = T.date || null, posted = T.posted ? `${date} ${to24(T.posted) || "05:20"}` : null;
       const RB = (refs && refs.bets || []).map(b => NCSUN.finish(refRec(b), sp)), refDay = RB.some(r => r.d === now) || !date || date === now ? now : date;
-      const meta = { date, posted: posted ? timeTxt(posted.slice(11)) : null, mode: T.mode || null, bar: T.bar || null, near: T.near || null, vs: T.vs || null, graded: T.n || 0, left: T.left || [], early, tomorrow: E ? { d: E.date, at: timeTxt(to24(E.posted) || "21:15"), recs: nx } : null,
+      const brk = T.nxt && addDays(T.nxt, -1) > now ? T.nxt : null;      // no games for a day or more (Christmas): the next day with some
+      const meta = { date, brk, posted: posted ? timeTxt(posted.slice(11)) : null, mode: T.mode || null, bar: T.bar || null, near: T.near || null, vs: T.vs || null, graded: T.n || 0, left: T.left || [], early, tomorrow: E ? { d: E.date, at: timeTxt(to24(E.posted) || "21:15"), recs: nx } : null,
         refs: refs ? { rec: refs.rec, replay: refs.replay, back: refs.back, all: RB, today: RB.filter(r => r.d === refDay) } : null,
-        emptyTxt: T.mode && !T.n ? "No games to bet today. The next bets post about 9:05 PM ET, and 5:15 AM on game days." : "Nothing reached the bar this morning. The next bets post about 9:05 PM ET, and 5:15 AM on game days.",
+        emptyTxt: brk ? `No games until ${dateTxt(brk)}. The first bets for it post ${dateTxt(addDays(brk, -1))}, about 9:05 PM ET.` : T.mode && !T.n ? "No games to bet today. The next bets post about 9:05 PM ET, and 5:15 AM on game days." : "Nothing reached the bar this morning. The next bets post about 9:05 PM ET, and 5:15 AM on game days.",
         health: { ok: true, what: picks.length ? "Card posted" : "Last card", at: posted, note: "Posts about 9:05 PM the evening before and 5:15 AM ET" },
-        next: "next bets about 9:05 PM ET", cadence: "about 9:05 PM and 5:15 AM ET", openPaper, paperGraded: P.filter(r => r.r === "W" || r.r === "L" || r.r === "P") };
+        next: brk ? `next bets ${dateTxt(addDays(brk, -1))}, about 9:05 PM ET` : "next bets about 9:05 PM ET", cadence: "about 9:05 PM and 5:15 AM ET", openPaper, paperGraded: P.filter(r => r.r === "W" || r.r === "L" || r.r === "P") };
       return { today: picks.concat(nx, RB.filter(r => !r.r && r.d >= addDays(now, -1)), openPaper), live: lv.concat(RB.filter(r => r.r)), meta };   // graded referee bets count in the season, on Home and on the models' track
     },
     async loadRecord() { const bt = fixT(await load("ncaab_backtest.json") || []); return bt.map(r => toRec(r)) },
