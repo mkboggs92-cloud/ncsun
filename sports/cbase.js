@@ -47,7 +47,7 @@
   .cbs-l{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12.5px;color:var(--ink2)}.cbs-l i{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:5px;position:relative}
   .cbs-l i.neg::after{content:"";position:absolute;left:3px;right:3px;top:5.5px;height:2px;background:var(--panel)}
   </style>`);
-  const U = NCSUN.u, { esc, am, fmtU, sgn, pct0, timeTxt, dateTxt, stampTxt, etDate, etToday, addDays, plural, copyText } = U;
+  const U = NCSUN.u, { esc, am, sgn, pct0, timeTxt, dateTxt, stampTxt, etDate, etToday, addDays, plural, copyText } = U, fmtU = v => U.fmtU(Math.abs(v) < .05 ? 0 : v);     // no "-0.0u"
   const RULE = {"bar": 28, "hold": 15, "cap": 8, "bets": 1050, "roi": 37, "dd": 8.2, "lose": 25, "rl": 33, "open": "Feb 19, 2027", "s0": "02-19", "s1": "06-28", "star": 40, "star_n": 343, "days": 195, "star_roi": 48, "rest_roi": 31, "beat": 56, "lost": 12, "chk": {"n": 5190, "won": 3017}};     // written by cbase_publish.py (card_rules.json, the backtest)
   const HOLD = RULE.hold / 100, CAP = RULE.cap, OPEN = RULE.open, WORD = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][CAP] || String(CAP), Word = WORD[0].toUpperCase() + WORD.slice(1);
   const gp = r => { const g = r.gp != null ? r.gp : (r.raw && r.raw.gp); return g == null ? "–" : g < 3 ? "Games 1-2" : g < 10 ? "Games 3-9" : g < 25 ? "Games 10-24" : "Games 25+" };
@@ -249,8 +249,8 @@
     d.meta.empty = pz ? `${pz} It is tried again every 30 minutes.` : e.empty; d.meta.more = e.more; d.meta.emptyHead = pz ? "New picks are paused" : e.head || "No bets yet"; d.meta.paused = pz;
     d.meta.check = today && today.check; d.meta.copyTitle = "today's card"; d.meta.updated = today && today.updated; d.meta.kicker = `${dateTxt(etToday())} · college baseball`;
     // between seasons: a real day from the backtest, so the tab shows what a card looks like (a middling day on purpose)
-    if (OFF && !d.today.length) (window.requestIdleCallback || (f => setTimeout(f, 600)))(() => NCSUN.record(sp).then(bt => { const ex = bt.filter(r => r.d === "2026-05-16").sort(byStart).map(r => Object.assign({}, r, { status: "graded", ev: r.g.name, detail: `<span class="cbm">${esc(r.g.name)}</span>${gauge(r.raw)}` })); if (!ex.length) return;
-      const s = NCSUN.stats(ex); d.meta.exampleHTML = `<div class="banner" style="margin-top:18px"><b>Example</b><span>Here's how a card looks: the ${ex.length} backtest picks from ${esc(dateTxt("2026-05-16"))}, 2026. That day went ${NCSUN.recTxt(s)}, ${fmtU(s.u)}.</span></div><div style="margin-top:18px">${NCSUN.cardList(ex, "event", sp).replace(/<h2>Graded<\/h2><span class="note">[^<]*<\/span>/, `<h2>${esc(dateTxt("2026-05-16"))}</h2><span class="note">from the backtest</span>`)}</div>`; if (sp.redrawCard) sp.redrawCard() }).catch(() => { }));
+    if (OFF && !d.today.length) (window.requestIdleCallback || (f => setTimeout(f, 600)))(() => NCSUN.record(sp).then(bt => { const ex = bt.filter(r => r.d === "2026-05-05").sort(byStart).map(r => Object.assign({}, r, { status: "graded", ev: r.g.name, detail: `<span class="cbm">${esc(r.g.name)}</span>${gauge(r.raw)}` })); if (!ex.length) return;
+      const s = NCSUN.stats(ex); d.meta.exampleHTML = `<div class="banner" style="margin-top:18px"><b>Example</b><span>Here's how a card looks: the ${ex.length} backtest picks from ${esc(dateTxt("2026-05-05"))}, 2026. That day went ${NCSUN.recTxt(s)}, ${fmtU(s.u)}.</span></div><div style="margin-top:18px">${NCSUN.cardList(ex, "event", sp).replace(/<h2>Graded<\/h2><span class="note">[^<]*<\/span>/, `<h2>${esc(dateTxt("2026-05-05"))}</h2><span class="note">from the backtest</span>`)}</div>`; if (sp.redrawCard) sp.redrawCard() }).catch(() => { }));
     tick(d); return d;
   };
   sp.loadRecord = async function () { return (await rec0.call(sp)).map(r => shape(r, "record")) };
