@@ -26,7 +26,9 @@
   const evShort = ev => String(ev || "UFC").replace(/^UFC Fight Night:\s*/i, "");       // "Adesanya vs. Magomedov"; numbered cards keep their number
   const money = v => v == null ? "–" : "$" + Math.round(v).toLocaleString("en-US");
   const BK3 = [["FD", "fd"], ["DK", "dk"], ["CZR", "czr"]];
-  const short = n => { const t = String(n || "").trim().split(/\s+/); return t.length >= 3 && /^(dos|de|da|del|van|von|la|le|di)$/i.test(t[t.length - 2]) ? t.slice(-2).join(" ") : t[t.length - 1] || "" };
+  // surname for tight spots: "Saint Denis", "dos Anjos", "Rosas Jr."
+  const PART = /^(dos|das|de|da|do|del|della|di|du|van|von|der|den|la|le|st\.?|saint|san|santa|el|al|bin|ben|abu)$/i, SUFX = /^(jr\.?|sr\.?|ii|iii|iv)$/i;
+  const short = n => { const t = String(n || "").trim().split(/\s+/); let e = t.length, x = ""; if (e > 1 && SUFX.test(t[e - 1])) x = " " + t[--e]; let i = e - 1; while (i > 1 && PART.test(t[i - 1])) i--; return t.slice(i, e).join(" ") + x };
   const pubTxt = (u, full) => !u ? "" : full
     ? `DraftKings public on this side: <b>${u.bets}%</b> of bets · <b>${u.handle}%</b> of money${u.handle - u.bets >= 15 ? " (bigger bettors on it)" : u.bets - u.handle >= 15 ? " (mostly small bets)" : ""} <span class="note">as of ${esc(u.at)} UTC</span>`
     : `DK ${u.bets}% bets · ${u.handle}% $`;
