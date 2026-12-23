@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22 19:21",
+ "updated": "2026-12-22 23:24",
  "scoring": "DraftKings MMA classic",
  "rules": [
   [
@@ -52,10 +52,10 @@
   ]
  ],
  "how": [
-  "Win and method chances come from the same model as the bets: the blended moneyline (market plus model) sets who wins, the model's outcome table splits each win into KO, submission or decision and the finish into rounds.",
-  "Volume points (strikes, takedowns, control, knockdowns) are each fighter's per-minute rates from earlier UFC fights, mixed half and half with what his opponent usually allows, times the minutes each outcome implies. Winners out-land their projected rate and losers fall short; both effects are fitted on every UFC fight since 2010.",
-  "Projection = sum over outcomes of chance x (win bonus + volume). The 10th to 90th percentile range comes from simulating 4,000 fights. Checked walk-forward on 2018-2026: projections were calibrated (58.0 projected vs 58.8 scored per fighter) with correlation 0.45 to actual points.",
-  "Lineups: the 6 fighters with the highest projected total under the $50,000 cap, never both fighters from one fight. The second lineup is the best one that changes at least 2 fighters."
+  "Who wins comes from the same blended number as the fight card. The method model splits each win into knockout, submission or decision, and by round.",
+  "Strikes, takedowns, control time and knockdowns come from each fighter's past rates, mixed with what the opponent usually allows, times the minutes each outcome implies.",
+  "The projection adds that up over every outcome. The range is the 10th to 90th percentile of 4,000 simulated fights. Checked on 2018 to 2026: 58.0 points projected per fighter, 58.8 scored.",
+  "Lineups take the highest projected total under the $50,000 cap, never both fighters from one fight. The second one changes at least two fighters."
  ],
  "slates": [
   {
