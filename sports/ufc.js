@@ -87,7 +87,7 @@
 #ufc .gauge.neg i{background:var(--ink2);opacity:.55}
 #ufc .gauge em{position:absolute;top:-6px;bottom:-6px;width:3px;border-radius:2px;background:var(--coral);transform:translateX(-50%)}
 #ufc .gkey{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--ink2)} #ufc .gkey i{width:3px;height:14px;border-radius:2px;background:var(--coral);flex:none}
-#ufc .labgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:12px;grid-auto-flow:dense}
+#ufc .labgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:12px;grid-auto-flow:dense}
 #ufc .labt{border:2px solid var(--line);border-radius:12px;background:var(--panel);min-width:0}
 #ufc .labt>summary{list-style:none;cursor:pointer;display:grid;gap:5px;padding:12px 14px;min-height:104px;align-content:start}
 #ufc .labt>summary::-webkit-details-marker{display:none}
@@ -183,7 +183,7 @@
   }
 
   // ---------------------------------------------------------------- fight rows (full card)
-  const BLOCK = { debut: "Debut · no pick", few: "Under two UFC fights · no pick", books: "One book so far · no pick", name: "Name not matched · no pick" };
+  const BLOCK = { debut: "Debut · no pick", few: "Under two UFC fights · no pick", books: "One book so far · no pick", name: "Name not matched · no pick", data: "A rating is missing · no pick" };
   // tale of the tape (ufc_today.json fights[].tape, written by tape.py): closed until tapped, the better number in that corner's color
   const ftin = v => v ? `${Math.floor(v / 12)}'${v % 12}"` : "–", ago = d => d == null ? "–" : d < 60 ? `${d} days` : d < 730 ? `${Math.round(d / 30.44)} months` : `${(d / 365.25).toFixed(1)} years`;
   const pips = l => (l || []).map(([r, how, opp, d]) => `<i class="${esc(r)}" title="${esc(`${{ W: "Beat", L: "Lost to", D: "Drew with" }[r] || "No contest with"} ${opp}${how ? " by " + ({ KO: "knockout", Sub: "submission", Dec: "decision" }[how] || how) : ""}, ${dateTxt(d).replace(/^\w+, /, "")} ${d.slice(0, 4)}`)}">${r === "NC" ? "–" : esc(r)}</i>`).join("");
@@ -365,6 +365,16 @@
       + `<div class="chk">${T.map(t => `<div><b>${t[0]}</b><span class="mono">${esc(t[1])}</span>${pill(t[2], L[t[2]])}<p class="note">${esc([t[3], t[4]].filter(Boolean).join(" "))}</p></div>`).join("")}</div>`, W === "g" ? "" : "neg");
   }
 
+  // Live v backtest (livecheck.py -> "check" in ufc_today.json): every fight counts, not only picks, so it answers within about five cards.
+  function checkTile(K) {
+    if (!K || !K.exp) return "";
+    const n = K.n || 0, q = n ? K.to / n : 0, P = x => Math.round(100 * x) + "%", ready = n >= 30, low = ready && q < K.exp - 1.65 * Math.sqrt(K.exp * (1 - K.exp) / n);
+    const row = (lab, a, b) => `<tr><td class="l" ${WRAP}><b>${lab}</b></td><td class="mono">${a}</td><td class="mono">${b}</td></tr>`;
+    return labTile("check", "Live v backtest", ready ? (low ? "Behind" : "On track") : `${n} of 30`, n ? `the line moved the model's way in ${K.to} of ${n} fights, ${P(K.exp)} expected` : `fights so far. The line should move the model's way in ${P(K.exp)} of them`,
+      lead(`The fastest test of the model, because every fight counts, not only the picks. When the model is 5 points or more away from the first price we see, the line should then move its way. In the backtest it did ${P(K.exp)} of the time, and between ${P(K.lo)} and ${P(K.hi)} in every year since 2018. Half would mean the edge is gone. Five cards are enough to tell.`)
+      + `<div class="tbl"><table><thead><tr><th class="l">Test</th><th>Live</th><th>Backtest</th></tr></thead><tbody>${row("Line moved the model's way", n ? P(q) : "–", P(K.exp))}${row("Share of the gap it closed", K.pull != null ? P(K.pull) : "–", P(K.exp_pull))}${row("Same fight, live number v backtest number", K.same != null ? `${K.same.toFixed(1)} apart` : "–", "under 3")}</tbody></table></div>`, low ? "neg" : "");
+  }
+
   // Moneylines that qualified after the card was full: would a third pick have helped?
   function thirdPick(paper) {
     const all = (paper || []).filter(r => !isWithdrawn(r) && !isProp(r) && !isV2(r)).sort(bydate).reverse(), c = mse(all.filter(isGraded).map(r => r.clv)), n = c ? c.n : 0, fire = n >= 20 && c.m >= 0.015;
@@ -454,7 +464,7 @@
       <div class="panel stop"><h3>One number per fighter</h3><p>How the market priced past fights, how each round went and how good the opponents were, rolled into one strength rating. Old fights fade, and a win grows in value when that opponent keeps winning.</p></div>
       <div class="panel stop"><h3>Two models, averaged</h3><p>Boosted trees and a logistic regression read ${M.inputs || "about 90"} inputs: strength, age, reach, striking, grappling, layoffs and more. They learn from how one-sided ${M.fights ? n0(M.fights) : "8,000"} past fights were, not only from who got the decision.</p></div>
       <div class="panel stop"><h3>The market gets a vote</h3><p>The model's chance is blended with the book's own price. The weights come from earlier years: the model counts most on a fresh line and less as the fight gets close.</p></div>
-      <div class="panel stop"><h3>The pick</h3><p>When a price pays ${barPct()} over fair and the card has room, it posts. The pick says how far the price can drop before you skip it. Bet early: opening prices don't last.</p></div>
+      <div class="panel stop"><h3>The pick</h3><p>When a price pays ${barPct()} over fair and the card has room, it posts. The pick says how far the price can drop before you skip it. Bet it the same day: prices usually hold for hours, not days.</p></div>
       <div class="panel stop"><h3>Picks stand</h3><p>Every pick is graded at its posted price, whatever the line does next. Only a cancelled fight or a new opponent takes one down.</p></div>
     </div>
     <div class="grid2">
@@ -462,12 +472,13 @@
         <li>Debuts, and fighters with one UFC fight. There is too little to go on.</li>
         <li>Prices worth less than ${barPct()}. The bar was 5% until December 2026. In a replay of 2023 to 2026, picks worth 5% to 7% only matched the closing line, while those above 10% beat it by about 5%.</li>
         <li>Props. They got worse prices than the close when they were bet, so they are only logged.</li>
-        <li>Ideas that added nothing once tested: public betting splits, gyms, travel, altitude, cage size, home crowds and earlier line moves.</li></ul></div>
+        <li>Ideas that added nothing once tested: style matchups, the official rankings, public betting splits, gyms, travel, altitude, cage size, home crowds and earlier line moves.</li></ul></div>
       <div class="panel flat prose"><h3>How the backtest stays honest</h3><ul>
         <li>Each year is predicted by models trained only on earlier fights. Blends and corrections are fitted on earlier years too.</li>
         <li>Bets are graded at the real opening price at FanDuel or BetMGM, vig included, at most ${num(RULE.per_card)} a card.</li>
         <li>With the inputs shuffled, the edge disappears.</li>
-        <li>It is still a simulation. The backtest tab shows what the closing line says those bets were worth, which is a lot less.</li></ul></div>
+        <li>It is still a simulation. The backtest tab shows what the closing line says those bets were worth, which is a lot less.</li>
+        <li>Whether the live model still acts like the backtested one is checked on every fight: Live record, Model lab.</li></ul></div>
     </div></div>`;
   }
 
@@ -526,7 +537,7 @@
     </div></div>`;
   }
   const withModel = f => el => { el.innerHTML = '<p class="note">Loading…</p>'; load("ufc_backtest.json").then(b => { const S = (b && b.summary) || {}; if (S.rule) Object.assign(RULE, S.rule); el.innerHTML = f(S.model || {}, S) }, () => { el.innerHTML = f({}, {}) }) };
-  const ledeTxt = () => `One kind of pick: a moneyline for ${RULE.stake} unit, at most ${num(RULE.per_card)} a card. It posts when a book pays at least ${barPct()} more than the fair price. Take it early: opening prices don't last.`;
+  const ledeTxt = () => `One kind of pick: a moneyline for ${RULE.stake} unit, at most ${num(RULE.per_card)} a card. It posts when a book pays at least ${barPct()} more than the fair price. Take it the same day: prices usually hold for hours, not days.`;
 
   NCSUN.register({
     id: "ufc", clvFront: true, icon: '<svg viewBox="0 0 24 24"><path d="M8.5 3h7l5 5v8l-5 5h-7l-5-5V8z"/><path d="M9 14.5c0-2 1.3-3 3-3s3 1 3 3v2H9z"/><path d="M12 8.5v3"/></svg>', name: "UFC", short: "UFC", tag: "Fights",
@@ -584,7 +595,7 @@
         kicker: nx ? `Next up: ${dateTxt(nx.d)} · ${nx.ev}` : null, copyTitle: "picks", lede: esc(ledeTxt()), summary: "",
         emptyHead: "No picks", empty: "No price is good enough right now. Most picks show up one to three weeks before a card.",
         health: NCSUN.health(status, T.updated, 36, "Checked at 9 AM and 5 PM ET"), next: nx ? `${nx.ev.replace(/^UFC /, "UFC ").split(":")[0]} ${whenTxt(nx.d)}` : "", cadence: "9 AM and 5 PM ET",
-        events: evs, openPaper, paperAll: paper || [],
+        events: evs, openPaper, paperAll: paper || [], check: T.check,
       };
       meta.health.what = "Prices updated";
       const ss = staleSteps(status); if (ss) meta.health.stale = meta.health.stale ? meta.health.stale + "; " + ss : ss;
@@ -621,7 +632,7 @@
         const s = $("select", L); if (s && [...s.options].some(o => o.value === "tier")) { s.value = "tier"; s.dispatchEvent(new Event("change")) }
         const log = fold(P[2], "Every pick", `${raw.filter(isGraded).length} graded, newest first`), lab = fold(P[1], "Slice lab", "split the record by price, division, book and more"); if (log && lab) lab.before(log);
       }
-      el.insertAdjacentHTML("beforeend", `<div class="panel" id="ufc-modlab" style="display:grid;gap:14px">${head2("Model <em>lab</em>", "tracked and graded, never bet")}<div class="labgrid">${safety(raw)}${thirdPick(paper)}<span data-shadow hidden></span><span data-public hidden></span>${propTile(paper)}${mineTile(raw.concat(d.meta.openRaw || []))}</div></div>`);
+      el.insertAdjacentHTML("beforeend", `<div class="panel" id="ufc-modlab" style="display:grid;gap:14px">${head2("Model <em>lab</em>", "tracked and graded, never bet")}<div class="labgrid">${checkTile(d.meta.check)}${safety(raw)}${thirdPick(paper)}<span data-shadow hidden></span><span data-public hidden></span>${propTile(paper)}${mineTile(raw.concat(d.meta.openRaw || []))}</div></div>`);
       const put = (sel, f) => x => { const s = $(sel, el), h = f(x); if (s) h ? s.outerHTML = h : s.remove() };
       load("ufc_shadow.json").then(put("[data-shadow]", shadowTile), () => {}); load("ufc_public.json").then(put("[data-public]", publicTile), () => {});
     },
