@@ -50,7 +50,8 @@
   const kickTxt = (d, k) => `${dow(d)} ${timeTxt(k)}`;
   function windows(T) {
     const now = etNow(), W = new Map(), WS = T.windows || [], missed = new Set(T.missed || []);
-    for (const g of T.slate || []) { const k = g.d + " " + g.kick; if (!W.has(k)) W.set(k, { d: g.d, kick: g.kick, games: [], lock: g.lock }); W.get(k).games.push(g.gm) }
+    for (const w of WS) if (w.d && w.kick) W.set(w.d + " " + w.kick, { d: w.d, kick: w.kick, games: [...(w.games || [])], lock: w.lock });
+    for (const g of T.slate || []) { const k = g.d + " " + g.kick; if (!W.has(k)) W.set(k, { d: g.d, kick: g.kick, games: [], lock: g.lock }); const x = W.get(k).games; if (!x.includes(g.gm)) x.push(g.gm) }
     return [...W.values()].sort((a, b) => a.d + a.kick < b.d + b.kick ? -1 : 1).map(w => {
       const ws = WS.find(x => x.d === w.d && x.kick === w.kick) || {}, at = `${w.d} ${w.kick}`, name = kickTxt(w.d, w.kick);
       const st = missed.has(name) || ws.status === "missed" ? "missed" : ws.status === "done" ? "done" : ws.status === "failed" ? "failed" : now < addMin(w.d, w.kick, -85) ? "ahead" : now < addMin(w.d, w.kick, -25) ? "locking" : "done";
@@ -220,7 +221,7 @@
     liveEmpty: "The record starts with the first posted bet and grows every week.",
     recordHead: { kicker: "Backtest · 2023 to 2026 Week 14", label: "2023-2026",
       lede: "What today's rule would have bet: one bet a game, at least 5% value, five a kickoff at most, half a unit each, at prices that were really posted. Simulated, not a live record.",
-      extra: `<div class="panel flat prose" style="margin-top:14px"><h3>How much to believe</h3><p>Plan on about half of this return. The receiving model never saw a week before predicting it, but its rules were tuned on these seasons. The tackles and sacks models were built on 2023 and 2024 and then met 2025 and 2026 prices they had never seen: they held up. Tackles prices start in the second half of 2023; sacks prices stop after 2025. In the backtest about one week in five lost money.</p></div>` },
+      extra: `<div class="panel flat prose" style="margin-top:14px"><h3>How much to believe</h3><p>Plan on about half of this return. The receiving model never saw a week before predicting it, but its rules were tuned on these seasons. The tackles and sacks models were built on 2023 and 2024 and then met newer prices they had never seen (tackles 2025 and 2026, sacks 2025): they held up. Tackles and sacks prices start in the second half of 2023, and the sacks prices stop after 2025. In the backtest more than one week in four lost money.</p></div>` },
     dims: {
       mk: { n: "Bet", f: r => MKT[r.mk] || r.mk, order: ["Receptions", "Receiving yards", "Tackles + assists", "Sacks"] },
       sd: { n: "Side", f: r => r.sd === "over" ? "Over" : "Under", order: ["Under", "Over"] },
@@ -274,7 +275,7 @@
         <li>A second bet in the same game.</li></ul></div>
       <div class="panel flat prose"><h3>Boost slips</h3><p>A same-game parlay is only worth it with a profit boost, because the book's fee eats the edge otherwise. Each kickoff shows at most one slip for DraftKings and one for Caesars, with the smallest price to take. They are tracked on paper and never count in the record.</p></div>
     </div>
-    <div class="panel flat prose"><h3>What to expect</h3><p>About ten bets a week. The backtest made 19% a bet; plan on about half of that. Losing weeks are normal: about one in five even in the backtest, and a month below .500 can happen with a real edge.</p></div>`,
+    <div class="panel flat prose"><h3>What to expect</h3><p>About ten bets a week. The backtest made 17% a bet; plan on about half of that. Losing weeks are normal: more than one in four even in the backtest, and a month below .500 can happen with a real edge.</p></div>`,
     hood: `<div><div class="kicker">Under the hood</div><h1>The <em>engine</em> room</h1>
       <p class="lede">The equations behind the list. Every input uses only games finished before the one being priced, and every backtest week was scored by a model that had never seen it.</p></div>
     <div class="hood">
