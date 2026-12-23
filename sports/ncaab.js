@@ -160,13 +160,18 @@
     const row = k => { const rs = g.get(k).slice().sort(byTip), s = NCSUN.stats(rs); return `<details class="hc-day"><summary><b>${esc(dateTxt(k))}</b><span class="hc-pips">${rs.map(r => `<i class="${r.r}"></i>`).join("")}</span><em>${rec(s)}</em><strong class="${sgn(s.u)}">${fmtU(s.u)}</strong></summary><ul>${rs.map(r => `<li class="${r.r}"><b>${RES[r.r] || r.r}</b><span><strong>${esc(r.pick)}</strong> ${esc(r.ev)}</span><small>${am(r.o)} · ${r.ref ? `${r.act} points` : esc(r.act || "")}${r.cl ? ` · got ${esc(r.cl.got)}, closed ${esc(r.cl.closed)}` : ""}</small><em class="${sgn(r.pl)}">${fmtU(r.pl || 0)}</em></li>`).join("")}</ul></details>` };
     return ks.slice(0, 10).map(row).join("") + (ks.length > 10 ? `<details class="more"><summary>Earlier days<span>${ks.length - 10} more</span></summary><div class="inner" style="gap:0">${ks.slice(10).map(row).join("")}</div></details>` : "");
   }
+  function versus(v) {   // the Dec 23 change, judged in public: this card's bets against what the old card would have bet
+    if (!v || !(v.new[0] + v.new[1] + v.old[0] + v.old[1])) return "";
+    const side = (n, [w, l, p, u], c) => `<div class="${c}"><small>${n}</small><b>${w}-${l}${p ? "-" + p : ""}</b><strong class="${sgn(u)}">${fmtU(u)}</strong></div>`;
+    return `<div class="panel"><div class="lab-head"><h2>New card, old card</h2><span class="note">both since December 23</span></div><div class="hc-vs">${side("this card", v.new, "on")}${side("old card, on paper", v.old, "")}</div><p class="note">The old card is still worked out every morning and graded, but not bet. This is how we'll know whether the change was right.</p></div>`;
+  }
   function drawSeason(sp, el, head) {
     el.innerHTML = head("2026-27 · real bets only", "The <em>season</em>", "Every bet posted here, graded at the book and price shown when it went up, one unit each. Nothing from the backtest is mixed in.") + `<div class="stack" data-s><p class="note">Loading…</p></div>`;
     NCSUN.data(sp).then(d => {
       const body = $("[data-s]", el), cardR = d.live.filter(r => r.status === "graded").sort(NCSUN.byTime), refR = (d.meta.refs ? d.meta.refs.all : []).filter(r => r.r).sort(NCSUN.byTime), newR = cardR.filter(r => r.d >= NEW_FROM && r.raw.wp != null);
       const SETS = [["all", "Morning card", cardR]]; if (newR.length) SETS.push(["new", "Since the Dec 23 change", newR]); if (refR.length) SETS.push(["ref", "Referee bets", refR]); let cur = "all";
       if (!cardR.length) { body.innerHTML = '<div class="banner"><b>Boarding</b><span>No graded bets yet.</span></div>'; return }
-      body.innerHTML = `${SETS.length > 1 ? `<div class="viewtog hc-sets" role="group" aria-label="Which bets">${SETS.map(([k, n, r]) => `<button data-k="${k}" aria-pressed="${k === cur}">${esc(n)}<small>${r.length}</small></button>`).join("")}</div>` : ""}<div class="kpis" data-kp></div><div class="panel"><div class="lab-head"><h2>The ride</h2><span class="note">units won, bet by bet</span></div><div data-ride></div></div>
+      body.innerHTML = `${SETS.length > 1 ? `<div class="viewtog hc-sets" role="group" aria-label="Which bets">${SETS.map(([k, n, r]) => `<button data-k="${k}" aria-pressed="${k === cur}">${esc(n)}<small>${r.length}</small></button>`).join("")}</div>` : ""}<div class="kpis" data-kp></div><div class="panel"><div class="lab-head"><h2>The ride</h2><span class="note">units won, bet by bet</span></div><div data-ride></div></div>${versus(d.meta.vs)}
         <div class="hc-two"><div class="panel"><div class="lab-head"><h2>By week</h2></div><div data-wk></div></div><div class="panel"><div class="lab-head"><h2>Against the closing line</h2></div><div data-cl></div></div></div>
         <div class="panel"><div class="lab-head"><h2>Day by day</h2><span class="note">tap a day for its bets</span></div><div data-dy></div></div>
         <details class="more" data-lab><summary>Slice it yourself<span>by pick type, side, month, book and more, with the full bet log</span></summary><div class="inner"><div class="stack" data-lb></div></div></details>`;
@@ -220,7 +225,7 @@
       const picks = (T.picks || []).map(r => toRec(r)), lv = (live || []).filter(r => r.r === "W" || r.r === "L" || r.r === "P").map(r => toRec(r));   // [Dec 10] .map(toRec) passed the row index as "paper": every graded pick but the first was hidden from Home
       const date = T.date || null, posted = T.posted ? `${date} ${to24(T.posted) || "05:20"}` : null, now = etToday();
       const RB = (refs && refs.bets || []).map(b => NCSUN.finish(refRec(b), sp)), refDay = RB.some(r => r.d === now) || !date || date === now ? now : date;
-      const meta = { date, posted: posted ? timeTxt(posted.slice(11)) : null, mode: T.mode || null, bar: T.bar || null, near: T.near || null, graded: T.n || 0, left: T.left || [],
+      const meta = { date, posted: posted ? timeTxt(posted.slice(11)) : null, mode: T.mode || null, bar: T.bar || null, near: T.near || null, vs: T.vs || null, graded: T.n || 0, left: T.left || [],
         refs: refs ? { rec: refs.rec, replay: refs.replay, back: refs.back, all: RB, today: RB.filter(r => r.d === refDay) } : null,
         emptyTxt: T.mode && !T.n ? "No games to bet today. The next card posts about 5:15 AM ET on game days." : "Nothing reached the bar this morning. The next card posts about 5:15 AM ET on game days.",
         health: { ok: true, what: picks.length ? "Card posted" : "Last card", at: posted, note: "Posts about 5:15 AM ET on game days" },

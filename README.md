@@ -20,7 +20,7 @@ Every ride has the same stops: **Card · Live · Backtest (or All seasons) · Ho
 | `ncaab_today.json`, `ncaab_live.json` | PC, `Basketball\ncsun\daily.py` → `publish_site.py` | 4:40 AM on game days |
 | `ncaab_refs.json` | PC, the referee tracker (`ncsun_refwatch.py` → `ncsun\ref_feed.py`) | when a referee bet appears, is called off, or is graded |
 | `ncaab_ingame.json` | in-game model (`ncsun\cashout`), read by the hoops page during games | when that model is refit |
-| `ncaab_backtest.json` | cloud pipeline (`gen_site_json.py`) | when the backtest changes |
+| `ncaab_backtest.json` | made by hand in a Claude session: the current card replayed on 2022-23 to 2025-26 | when the card's rule changes |
 | `ufc_today/live/backtest/status/paper/dfs.json` | `ufc_model\v2\ufcmodel\publish_site.py` | 9 AM and 5 PM ET |
 | `nfl_today/live/backtest/status.json` | `Basketball\nfl_model\publish_site.py` via `nfl_auto.py` | prep, each lock window, grade |
 | `cfb_picks.json`, `cfb_totals.json` | `Basketball\cfb_sync.py` from the "Nothing Can Stop Us Now Bets" Google Sheet | when the sheet changes |
