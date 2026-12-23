@@ -113,7 +113,8 @@
   function emptyTxt(updated) {
     const t = etToday(), md = t.slice(5), p = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hourCycle: "h23", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date()), hm = +p.find(x => x.type === "hour").value * 60 + +p.find(x => x.type === "minute").value;
     const chk = updated && updated.slice(0, 10) === t ? ` Board last checked ${timeTxt(updated.slice(11, 16))} ET.` : "";
-    if (md < RULE.s0 || md > RULE.s1) return { head: "Out of season", empty: `The first picks post on opening day, ${OPEN}. Until then, see how two seasons would have gone on the Backtest stop.`, more: "" };
+    if (md < RULE.s0 || md > RULE.s1) { const [m, dd, y] = OPEN.replace(",", "").split(" "), od = `${y}-${String(MONTH.indexOf(m) + 1).padStart(2, "0")}-${dd.padStart(2, "0")}`, n = gap(t, od);
+      return { head: n > 1 ? `${n} days to opening day` : n === 1 ? "Opening day is tomorrow" : "Out of season", empty: `The first picks post ${dateTxt(od)}, ${y}. Until then, the Backtest stop shows how the last two seasons would have gone.`, more: "" } }
     if (hm < 600) return { empty: "No picks yet today. Prices are checked every 30 minutes from 10 AM ET, and a pick posts here the moment one is good enough. Most are up by 2 PM.", more: " More can post until 7:30 PM ET." };
     if (hm <= 19 * 60 + 35) return { empty: `No picks so far today.${chk} Prices are checked every 30 minutes until 7:30 PM ET, so one can still post. Some days have none.`, more: " More can post until 7:30 PM ET." + chk };
     return { empty: `No more picks today.${chk} The next check is at 10 AM ET on the next game day.`, more: " The last check of the day was at 7:30 PM ET." };
@@ -237,6 +238,9 @@
     d.today.sort((a, b) => rank(a) - rank(b) || byStart(a, b));
     const e = emptyTxt(today && today.updated); d.meta.empty = (today && today.empty) || e.empty; d.meta.more = e.more; d.meta.emptyHead = e.head || "No bets yet";
     d.meta.check = today && today.check; d.meta.copyTitle = "today's card"; d.meta.updated = today && today.updated; d.meta.kicker = `${dateTxt(etToday())} · college baseball`;
+    // between seasons: a real day from the backtest, so the tab shows what a card looks like (a middling day on purpose)
+    if (OFF && !d.today.length) (window.requestIdleCallback || (f => setTimeout(f, 600)))(() => NCSUN.record(sp).then(bt => { const ex = bt.filter(r => r.d === "2026-05-16").sort(byStart).map(r => Object.assign({}, r, { status: "graded", ev: r.g.name, detail: `<span class="cbm">${esc(r.g.name)}</span>${gauge(r.raw)}` })); if (!ex.length) return;
+      const s = NCSUN.stats(ex); d.meta.exampleHTML = `<div class="banner" style="margin-top:18px"><b>Example</b><span>Here's how a card looks: the ${ex.length} backtest picks from ${esc(dateTxt("2026-05-16"))}, 2026. That day went ${NCSUN.recTxt(s)}, ${fmtU(s.u)}.</span></div><div style="margin-top:18px">${NCSUN.cardList(ex, "event", sp).replace(/<h2>Graded<\/h2><span class="note">[^<]*<\/span>/, `<h2>${esc(dateTxt("2026-05-16"))}</h2><span class="note">from the backtest</span>`)}</div>`; if (sp.redrawCard) sp.redrawCard() }).catch(() => { }));
     tick(d); return d;
   };
   sp.loadRecord = async function () { return (await rec0.call(sp)).map(r => shape(r, "record")) };
