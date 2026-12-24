@@ -20,6 +20,7 @@ Static site (GitHub Pages, deploy from `main` at `/`). No build step: `index.htm
 | `road.js` | "The road ahead" on the live pages: where the next bets can take the record |
 | `replay.js` | "Replay": a finished day of hoops bets again in half a minute, from the scores in `ncaab_flow.json` |
 | `preview.js` | before a game: a sheet for every NFL game of the week (tap it under "Coming up"), and each UFC fight 50 times. Draws from outside, so `sports/nfl.js` and `sports/ufc.js` stay as they are |
+| `lines.js` | where the line went since it opened, in the sheet of every hoops bet of this season, and "now -8.5" next to "good to" on a bet that has not started. From `ncaab_lines.json` |
 | `mine.js` | "My bets": your own tickets, stakes, prices and cash-outs. Kept in your browser only, never sent |
 | `park.js`, `teams.json` | the pictures on Home (Dec 23, 2026): the park at the top, team flags, the score box and the "heading for" strip on live bets, the season pass. Home asks for each piece and is plain without this file. "Ride the season in 3D" fetches `ride3d.js` (150 KB compressed) on the first tap: a coaster in the browser's own 3D, drawn with three.js (MIT licence); its source and build line are in `ncsun\_home1223\ride_src` on the PC. `teams.json` holds abbreviations and colours (schools as the hoops card spells them, NFL by abbreviation) |
 | `sports/ncaab.js`, `ufc.js`, `nfl.js`, `cfb.js`, `mlb.js` | one adapter per model: how to read its files, its slicing dimensions, its "why" chart, its extras (UFC full card + DFS, NFL slate projections, CFB win totals), and its How-it-works / Under-the-hood text |
@@ -71,6 +72,7 @@ A final score counts as a result on Home right away (when `liveOf` gives `res`);
 | `ncaab_refs.json` | PC, the referee tracker (`ncsun_refwatch.py` → `ncsun\ref_feed.py`) | when a referee bet appears, is called off, or is graded |
 | `ncaab_ingame.json` | in-game model (`ncsun\cashout`), read by the hoops page during games | when that model is refit |
 | `ncaab_flow.json` | PC, `ncsun\flow_feed.py` (called at the end of `daily.py`): the score every 30 seconds of every hoops game we bet, from the play-by-play we already keep | every morning after the card |
+| `ncaab_lines.json` | PC, `ncsun\line_feed.py` (called by `lines_logger.py` after every hourly snapshot and at the end of `daily.py`): the middle of the big books for our side of every hoops bet, from about a day before tip to tip-off | hourly, 9 AM to 9 PM ET, and every morning |
 | `ncaab_btflow.json` | made by hand in a Claude session with the backtest: the win chance every minute of each backtest bet. It carries a checksum of `ncaab_backtest.json`; a new backtest file needs a new one, otherwise the chart stays away | with the backtest |
 | `ncaab_backtest.json` | made by hand in a Claude session: the current card replayed on 2022-23 to 2025-26 | when the card's rule changes |
 | `ufc_today/live/backtest/status/paper/dfs.json` | `ufc_model\v2\ufcmodel\publish_site.py` | 9 AM and 5 PM ET |
@@ -115,7 +117,7 @@ Then `python ncsun_hub_register.py` from the Basketball folder (once), and fill 
 
 ## Changes, Dec 24 2026 (every tab)
 
-- New: `flags.js`, `flow.js`, `viz.js`, `ask.js`, `extra.js`, `live.js`, `pages.js`, `ways.js`, `road.js`, `mine.js`, `replay.js`, `preview.js`, `ncaab_flow.json`, `ncaab_btflow.json`. On the PC `python ncsun_site1224.py status | off | on`, or one part: `off dots`. Source copies and the list of small edits to the older files: `ncsun\_site1224`.
+- New: `flags.js`, `flow.js`, `viz.js`, `ask.js`, `extra.js`, `live.js`, `pages.js`, `ways.js`, `road.js`, `mine.js`, `replay.js`, `preview.js`, `lines.js`, `ncaab_lines.json`, `ncaab_flow.json`, `ncaab_btflow.json`. On the PC `python ncsun_site1224.py status | off | on`, or one part: `off dots`. Source copies and the list of small edits to the older files: `ncsun\_site1224`.
 - `app.js`: every tab and link goes through one function (`NCSUN.go`), live pages show the record and the ride first on every sport, the ride has less empty space, filters start folded.
 - `sports/cfb.js`: no empty "Wins" column on Win totals. College football pages have the same gap under the title as the others.
 
