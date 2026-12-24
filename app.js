@@ -440,7 +440,7 @@
     const done = {};
     sp.show = v => { if (done[v]) return; done[v] = true; const el = $(`#${sp.id}-${v}`, root); if (!el) return;
       if (v === "card") (sp.drawCard || drawCard)(sp, el, head); else if (v === "live") (sp.drawLive || drawLive)(sp, el, head); else if (v === "record") drawRecord(sp, el, head);
-      else if (v === "how" || v === "hood") { const h = sp[v]; if (typeof h === "function") h(el); else el.innerHTML = h || ""; if (sp.afterDoc) sp.afterDoc(el, v) }
+      else if (v === "how" || v === "hood") { const h = sp[v]; if (typeof h === "function") h(el); else el.innerHTML = h || ""; if (sp.afterDoc) sp.afterDoc(el, v); if (v === "how" && NCSUN.tryRule) NCSUN.tryRule(el, sp) }
       else if (extras[v]) { el.innerHTML = head(extras[v].kicker || "", extras[v].h1 || esc(labelOf(v)), extras[v].lede || "") + `<div id="${sp.id}-${v}-body" class="stack"></div>`; extras[v].draw($(`#${sp.id}-${v}-body`, root)) } };
     root.querySelectorAll("nav.stops button").forEach(b => b.addEventListener("click", () => go(sp.id, b.dataset.view)));
   }
@@ -507,7 +507,7 @@
     const R = sp.recordHead || {};
     el.innerHTML = head(esc(R.kicker || "Out-of-sample backtest"), R.h1 || "The <em>ride</em> so far", R.lede || "", R.extra || "") + `<div class="stack" data-rec><p class="note">Loading the graded record…</p></div>`;
     NCSUN.record(sp).then(rs => { const body = $("[data-rec]", el), g = rs.filter(r => r.status === "graded").sort(byTime);
-      if (g.length) { if (sp.recordDraw) sp.recordDraw(body, g); else lab(body, g, sp.id + "-bt", R.label || "all seasons", sp); if (sp.afterRecord) sp.afterRecord(body, g) }
+      if (g.length) { if (sp.recordDraw) sp.recordDraw(body, g); else lab(body, g, sp.id + "-bt", R.label || "all seasons", sp); if (sp.afterRecord) sp.afterRecord(body, g); const rd = NCSUN.fit && !sp.hand && (body.querySelector(".hpp") || body.querySelector(".kpis + .panel")); if (rd) NCSUN.fit(rd, g) }
       else body.innerHTML = '<div class="banner"><b>Loading</b><span>Record file not published yet.</span></div>' });
   }
   const byTime = (a, b) => (a.d || a.season || "") < (b.d || b.season || "") ? -1 : (a.d || a.season || "") > (b.d || b.season || "") ? 1 : ((a.t || "") < (b.t || "") ? -1 : (a.t || "") > (b.t || "") ? 1 : (a.ord || 0) - (b.ord || 0));

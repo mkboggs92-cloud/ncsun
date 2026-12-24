@@ -213,7 +213,7 @@
     defaultTime: "19:00", durationH: 2.5, seasonLabel: "2026-27", evInSub: false, tierOrder: TIERS.map(tn), finishedText: "Final · graded in the morning",
     minN: 75, defaultDim: "tier", searchHint: "Search a team", drawCard: drawToday, drawLive: drawSeason,
     afterDoc(el) { const x = el.querySelector("[data-surf]"); if (x) NCSUN.surface ? NCSUN.surface(x).catch(e => { console.error("surface", e); x.remove() }) : x.remove() },
-    afterRecord(body, g) { const rd = body.querySelector(".kpis + .panel"); if (!NCSUN.paths || !rd) return; const x = document.createElement("div"); x.className = "panel"; rd.after(x); NCSUN.paths(x, g, true).catch(() => x.remove()) },
+    afterRecord(body, g) { const rd = body.querySelector(".kpis + .panel"); if (!NCSUN.paths || !rd) return; const x = document.createElement("div"); x.className = "panel hpp"; rd.after(x); NCSUN.paths(x, g, true).catch(() => x.remove()) },
     watch: ["ncaab_today.json", "ncaab_refs.json", "ncaab_tomorrow.json"], scores, liveOf: homeLive, gameKey: r => r.raw.gid != null ? String(r.raw.gid) : null,
     clv: { fmt: c => c == null ? "–" : (c > 0 ? "+" : "") + c.toFixed(2), label: "avg points", title: "Average points vs the closing line" },
     car: '<circle cx="-12" cy="-19" r="5.5" fill="var(--ball)" stroke="var(--ink)" stroke-width="1.6"/>',

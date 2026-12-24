@@ -10,5 +10,8 @@
    share a picture of the open bets or a day's results
    surf  the hoops win chance in 3D (Under the hood)
    board the live board: every bet that is on, side by side
+   fit   "What it said, what happened" on the backtests
+   rule  "Try the rule" on the How pages
+   tale  the sentence about a day's swings on Home
    On the PC: python ncsun_site1224.py off <part>   (and "on", "status") */
-window.NCSUN_FLAGS = { flow: 1, dock: 1, sheet: 1, ask: 1, drag: 1, dots: 1, luck: 1, paths: 1, share: 1, surf: 1, board: 1 };
+window.NCSUN_FLAGS = { flow: 1, dock: 1, sheet: 1, ask: 1, drag: 1, dots: 1, luck: 1, paths: 1, share: 1, surf: 1, board: 1, fit: 1, rule: 1, tale: 1 };
