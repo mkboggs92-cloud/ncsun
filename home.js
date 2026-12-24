@@ -137,7 +137,7 @@
         : tod.length ? [`${T.n ? `${tod.length} more` : n(tod.length)} <em>${word}</em>`, `${tod[0].start && tod[0].start.getTime() < Date.now() ? "About to start. " : clock(tod[0]) ? `${tod.length > 1 ? `The ${T.n ? "next" : "first"} starts` : "It starts"} at ${clock(tod[0])}. ` : ""}${take}`]
           : wait.length ? [`${n(wait.length)} <em>${w0.d === tmr ? "tomorrow" : "waiting"}</em>`, `${!w0.d || w0.d === tmr && !w0.t ? "" : `The first is ${w0.d === tmr ? "" : dateTxt(w0.d)}${w0.t ? `${w0.d === tmr ? "" : ","} at ${clock(w0)}` : ""}. `.replace("is  at", "is at")}${take}`]
             : ["No bets <em>right now</em>", next || "Each model shows below when it posts next."];
-    put("home-kicker", esc(dateTxt(today))); put("home-h1", h1); $("#home-lede").textContent = lede;
+    put("home-kicker", esc(dateTxt(today))); put("home-h1", h1); $("#home-lede").textContent = lede; if (NCSUN.replayCta) NCSUN.replayCta(!open.length);
     const lost = sp.length > 0 && sp.every(s => s.data.error); ["#hm-score", ".hm-s2", ".hm-s3"].forEach(q => $(q).hidden = lost);
     // today, yesterday (or the last day with results), everything
     const last = fin.filter(r => r.d < today && P.get(r).res).map(r => r.d).sort().pop(), Y = tally(fin.filter(r => r.d === last)), models = sp.filter(s => !s.hand), run = models.flatMap(s => s.data.live.filter(r => r.status === "graded" && (!s.headline || s.headline(r)))).sort(NCSUN.byTime), R = stats(run), cv = NCSUN.clvStats(run);

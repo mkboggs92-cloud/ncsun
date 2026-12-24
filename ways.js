@@ -36,7 +36,7 @@
       const q = (tot ? M.qp : M.qm)["2400_0"], c = at(q, M.pg, up ? 1 - p : p); return { v: LV.map(z => line - c + at(q, M.pg, z)), line, up, name, tick, act } }
     if (!(p > 0 && p < 1)) return null;
     if (r.sport === "nfl") {
-      const k = x.mk, ln = +x.ln, up = side === "over"; if (!COUNT[k] && k !== "yds" || !(ln >= 0) || !side) return null; const m = middle(k, side, ln, p), got = on ? parseFloat(l.now) || 0 : 0, left = on ? clamp(1 - (l.el ?? 0), 0, 1) : 1, name = k === "yds" ? "receiving yards" : COUNT[k][1], act = fin ? x.act != null ? +x.act : l.now ? parseFloat(l.now) : null : null; if (on && (l.el == null || !l.now)) return null;
+      const k = x.mk, ln = +x.ln, up = side === "over"; if (!COUNT[k] && k !== "yds" || !(ln >= 0) || !side) return null; const m = middle(k, side, ln, p), got = on ? parseFloat(l.now) || 0 : 0, left = on ? clamp(1 - (l.el ?? 0), 0, 1) : 1, name = k === "yds" ? "receiving yards" : COUNT[k][1], act = fin ? x.act != null ? +x.act : l.now ? parseFloat(l.now) : null : null; if (on && (l.el == null || !l.now)) return null; if (on && l.at) return { v: LV.map(l.at), line: ln, up, int: k !== "yds", name, tick: String, act: null, on };
       if (k === "yds") { const f = Math.max(.02, left); return { v: LV.map(z => got + solve(t => yds(m, t, f) < z, 0, 420)), line: ln, up, name, tick: String, act, on, got } }
       const c = cdfOf(Math.max(.001, m * left), COUNT[k][0]); return { v: LV.map(z => got + quant(c, z)), line: ln, up, int: true, name, tick: String, act, on, got } }
     if (r.sport === "cbase" && /^(over|under)/i.test(r.pick)) { const ln = parseFloat(String(r.pick).split(" ")[1]), up = side === "over", a = sum(x.act || r.act); if (!(ln > 0)) return null; const c = cdfOf(middle("runs", side, ln, p), COUNT.runs[0]); return { v: LV.map(z => quant(c, z)), line: ln, up, int: true, name: "total runs", tick: String, act: fin && a ? a[0] + a[1] : null } }
@@ -70,8 +70,23 @@
   if (F.ways) NCSUN.ways = async (el, r) => {
     if (!el || !r) return; const st = NCSUN.board ? NCSUN.board.stand(r) : { ph: r.r ? "graded" : "wait", res: r.r }; if (st.res === "P" || st.ph === "over") return; let M = null; try { M = await endings(r, st) } catch (e) { console.error("ways", e) }
     if (!el.isConnected || el._r && el._r !== r) return; el._r = r; if (!M) { if (el._w && st.ph === "live") return; el.innerHTML = ""; el._w = null; return }
-    const sig = JSON.stringify([M.v && M.v.map(v => +v.toFixed(1)), M.grid, M.act, st.res, el.clientWidth]); if (sig === el._sig && el._w) return; el._sig = sig; draw(el, M, st, r) };
+    const sig = JSON.stringify([M.v && M.v.map(v => +v.toFixed(1)), M.grid, M.act, st.res, el.clientWidth]); const cash = () => { const l = st.l || {}, on = st.ph === "live" && !st.res && l.worth != null && NCSUN.cashOut; let c = el.previousElementSibling; c = c && c.matches("[data-co]") ? c : null; if (!on) { if (c) c.remove(); return } if (!c) { c = document.createElement("div"); c.dataset.co = ""; el.before(c) } c._f = l.worth; if (!c._say) c._say = NCSUN.cashOut(c, r, () => c._f, c); else if (!c.contains(document.activeElement)) c._say() };      // the offer against what the ticket is worth, between the chart and the dots
+    if (sig === el._sig && el._w) return cash(); el._sig = sig; draw(el, M, st, r); cash() };
   NCSUN.waysDraw = (el, M, r) => draw(el, M, { ph: "wait" }, r || {}); NCSUN.waysMath = { cdfOf, quant, middle, under, yds, solve, LV, COUNT };
+
+  // ---------------------------------------------------------------- NFL props while the game is on: the chance to win now
+  // Fitted on 12,000 receptions and 12,600 yards props of 2023 to 2026 at every eighth of the game (fitted on 2023-24, right on 2025-26: said 65%, came 66%; said 85%, came 86%).
+  // Start from the market's fair chance at the line; LEFT is the share of a normal game's catches, yards, tackles and sacks still to come, by twelfths of the clock. What a
+  // player has done so far says next to nothing about his rate from here on; the score does: a team that trails by 10 completes about 15% more from then on.
+  const LEFT = { rec: [1, .922, .849, .772, .701, .629, .491, .421, .349, .266, .191, .108, .006], yds: [1, .925, .854, .777, .707, .633, .497, .423, .351, .265, .191, .109, .007], tkl: [1, .913, .836, .755, .681, .606, .491, .416, .339, .256, .182, .099, .006], sack: [1, .943, .873, .802, .731, .662, .521, .453, .379, .296, .221, .13, .007] };
+  const leftAt = (k, el) => { const x = clamp(el, 0, 1) * 12, i = Math.min(11, Math.floor(x)); return LEFT[k][i] + (LEFT[k][i + 1] - LEFT[k][i]) * (x - i) };
+  const yz = (x, m) => { if (x <= 0) return 0; m = Math.max(m, 1e-4); const p = Math.exp(-m / 9.37), mu = m / (1 - p), a = clamp(1.02 + m / 53.3, .05, 12); return p + (1 - p) * gam(a, x / (mu / a)) };      // yards from here on: nothing more, or a gamma
+  function nflNow(r, l) {
+    const x = r.raw || {}, k = x.mk, side = String(x.sd || "").toLowerCase(), ln = +x.ln, got = parseFloat(l.now) || 0; if (!LEFT[k] || !side || !(ln > 0) || l.el == null || got > ln) return null; const fair = r.m > 0 && r.m < 1 ? r.m : clamp(1 / dec(r.o) - .0238, .05, .95), pu = side === "under" ? fair : 1 - fair;
+    const s = /^(\w+) (\d+), (\w+) (\d+)$/.exec(l.score || ""), lead = s && x.tm ? s[1] === x.tm ? s[2] - s[4] : s[3] === x.tm ? s[4] - s[2] : 0 : 0, f = leftAt(k, l.el), push = Math.exp((k === "rec" ? -.081 : k === "yds" ? -.077 : 0) - (k === "rec" ? .152 : k === "yds" ? .147 : 0) * clamp(lead, -24, 24) / 10);
+    const m0 = k === "yds" ? solve(m => yz(ln, m) > pu, .5, 400) : solve(m => under(cdfOf(m, COUNT[k][0]), ln) > pu, .02, 80), m = Math.max(1e-3, m0 * f * push), d = k === "sack" ? 1.001 : 1.1, u = k === "yds" ? yz(ln - got, m) : under(cdfOf(m, d), ln - got), win = clamp(side === "under" ? u : 1 - u, .002, .998);
+    const cdf = k === "yds" ? null : cdfOf(m, d); return { win, left: f, worth: win * 100 * dec(r.o), at: z => got + (k === "yds" ? solve(t => yz(t, m) < z, 0, 420) : quant(cdf, z)) } }
+  if (F.nflwin && NCSUN.byId.nfl && NCSUN.byId.nfl.liveOf) { const old = NCSUN.byId.nfl.liveOf; NCSUN.byId.nfl.liveOf = r => { const l = old(r); if (l && !l.pre && !l.fin && !l.res && l.now) try { Object.assign(l, nflNow(r, l) || {}) } catch (e) { console.error("nflwin", e) } return l } }
 
   // ---------------------------------------------------------------- how tonight ends
   const PLAN = { ncaab: .088, nfl: .09, ufc: .035, cbase: .15 };      // what we plan on live, the same numbers as "Skill or luck"

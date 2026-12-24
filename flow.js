@@ -108,6 +108,13 @@
     addEventListener("load", () => { Promise.all(NCSUN.sports.filter(s => !s.hidden).map(s => NCSUN.data(s))).then(() => { loop(); setInterval(() => { k++; paint() }, 4200); setInterval(loop, 45e3) }) });
     document.addEventListener("visibilitychange", () => { if (!document.hidden) loop() }); document.addEventListener("click", () => setTimeout(paint, 60)); addEventListener("popstate", () => setTimeout(paint, 60)) }
 
+  // ---------------------------------------------------------------- things that are not a page: the same names on a button (data-act), in Ask and as a link (#board, #mybets, #replay=2026-12-19, #game=HOU@PHI, #ride)
+  const ACT = { board: () => NCSUN.liveBoard && NCSUN.liveBoard(), mybets: () => NCSUN.mine && NCSUN.mine.list(), replay: d => { const x = d || NCSUN.replayDay && NCSUN.replayDay(); if (x && NCSUN.replay) NCSUN.replay(x) }, game: g => NCSUN.nflGame && NCSUN.nflGame(String(g || "").toUpperCase().replace(/\s*@\s*/, " @ ")), ride: () => { if (NCSUN.at()[0] !== "home") NCSUN.go("home"); let n = 0; const t = setInterval(() => { const b = $(".gx-go:not([hidden])"); if (b || ++n > 30) { clearInterval(t); if (b) b.click() } }, 200) } };
+  NCSUN.act = s => { const [k, v] = String(s).split("="); if (ACT[k]) ACT[k](v) };
+  document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (!b) return; e.preventDefault(); const on = openNow.length; openNow.slice().forEach(o => o.close()); setTimeout(() => NCSUN.act(b.dataset.act), on ? 280 : 0) });
+  const linked = () => { let h = ""; try { h = decodeURIComponent(location.hash.slice(1)) } catch (e) { } const k = h.split("=")[0]; if (!ACT[k] || k === "ask") return; history.replaceState(null, "", location.pathname + location.search); Promise.all(NCSUN.sports.filter(s => !s.hidden).map(s => NCSUN.data(s))).then(() => setTimeout(() => NCSUN.act(h), 350)) };
+  if (F.sheet) { addEventListener("load", linked); addEventListener("hashchange", linked) }
+
   // ---------------------------------------------------------------- keyboard and swipe
   const typing = () => { const a = document.activeElement; return a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable) };
   const hop = k => { const o = order().filter(x => x !== "get"), i = o.indexOf(NCSUN.at()[0]); NCSUN.go(o[(i + k + o.length) % o.length]) };
