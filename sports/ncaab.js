@@ -52,7 +52,8 @@
       else { const a = Math.abs(m), d = [[3, 6], [6, 10], [10, 15], [15, 20], [20, 99]].map(([lo, hi]) => a > lo && a <= hi ? 1 : 0); mu = dot([1, o.closeTot, P - o.closeTot * (1 - f), ...d, em], M.cp[rem]); q = cell(M.qp, w, c); need = o.line - P }
       let win, push = 0; if (Math.abs(need - Math.round(need)) < 1e-9) { const lo = cdf(need - .5 - mu, q), hi = cdf(need + .5 - mu, q); win = 1 - hi; push = hi - lo } else win = 1 - cdf(need - mu, q);
       if (o.kind === "total" && o.side === "Under") win = 1 - win - push;
-      return { win, push, fair: win * p100(o.odds) + push * 100 } } }
+      const at = p => { let i = 1; while (i < PG.length - 1 && PG[i] < p) i++; return q[i - 1] + (q[i] - q[i - 1]) * (p - PG[i - 1]) / (PG[i] - PG[i - 1]) }, now = (o.kind === "spread" ? m : P) + mu;
+      return { win, push, fair: win * p100(o.odds) + push * 100, rng: [.1, .5, .9].map(p => now + at(p)) } } }
   async function pullScores(days) {
     const js = await Promise.all(days.map(d => fetch(ESPN + d.replace(/-/g, "")).then(r => r.ok ? r.json() : null).catch(() => null)));
     if (!js.some(Boolean)) return false;
@@ -157,7 +158,7 @@
   async function scores(rs) {
     const open = rs.filter(begun), id = r => String(r.raw.gid), fresh = open.some(r => !L.games.has(id(r)) && !L.asked.has(id(r)));       // asked: a game ESPN does not list is looked for once
     if (open.length && Date.now() - L.at > 4e4 && (fresh || due(open)) && await pull(open)) open.forEach(r => L.asked.add(id(r))); return L.at }
-  function homeLive(r) { const g = L.games.get(String((r.raw || {}).gid)); if (g && g.state === "pre") return { pre: true }; const l = liveOf(r); return l && { fin: l.fin, txt: l.txt, score: l.score, short: l.short, res: l.res || null, win: l.win, worth: l.fair } }
+  function homeLive(r) { const g = L.games.get(String((r.raw || {}).gid)); if (g && g.state === "pre") return { pre: true }; const l = liveOf(r); return l && { fin: l.fin, txt: l.txt, score: l.score, short: l.short, res: l.res || null, win: l.win, worth: l.fair, rng: l.rng } }
   function paperBox(el, d) {
     const m = d.meta, sp = NCSUN.byId.ncaab, op = m.openPaper || [], gr = m.paperGraded || []; if (!op.length && !gr.length) return;
     const grp = [["Left off since Dec 23 (old card's picks)", r => / \(old card - not bet\)$/.test(r.raw.t)], ["Virginia schools (can't be bet here)", r => / \(VA - not bet\)$/.test(r.raw.t)], ["Everything else we test", r => !/ \((old card|VA) - not bet\)$/.test(r.raw.t)]];

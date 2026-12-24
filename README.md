@@ -9,6 +9,7 @@ Static site (GitHub Pages, deploy from `main` at `/`). No build step: `index.htm
 | `index.html` | the shell: styles, header (one mascot per ride), Home, and an empty container per model |
 | `app.js` | the engine. Normalizes every model's bets into one record, and renders everything from it: Home, the card, live record, backtest, Slice Lab, coaster chart, bet log, bet cards, routing |
 | `home.js` | the Home page (Dec 23, 2026): bets by start time with one card per game, live scores, results, every model's record. If it is missing or fails, the older Home inside `app.js` draws instead |
+| `park.js`, `teams.json` | the pictures on Home (Dec 23, 2026): the park at the top, team flags, the score box and the "heading for" strip on live bets, the season pass. Home asks for each piece and is plain without this file. `teams.json` holds abbreviations and colours (schools as the hoops card spells them, NFL by abbreviation) |
 | `sports/ncaab.js`, `ufc.js`, `nfl.js`, `cfb.js`, `mlb.js` | one adapter per model: how to read its files, its slicing dimensions, its "why" chart, its extras (UFC full card + DFS, NFL slate projections, CFB win totals), and its How-it-works / Under-the-hood text |
 | `activity.json`, `hub_status.json` | written by the hub (below): the Home page's activity log and the hub heartbeat |
 
@@ -25,6 +26,8 @@ Home reads the same records as every other page (`load()` → `today`, `live`, `
 | `hand: true` | shown as hand picks and left off the combined record and ride |
 | `scores(bets)`, `liveOf(bet)` | live scores. `scores` fetches what these open bets need and returns a time stamp; `liveOf` returns `{pre, fin, txt: "2nd half 5:21", score: "New Mexico 60, Boise St. 51", short: "111 points", now: "3 catches", win: 0.98, worth: 187, res: "W"/"L"/"P"}` or null. Hoops has its own in `sports/ncaab.js`; NFL props and UFC moneylines use the ones in `home.js` until their own module brings them; baseball has none yet, so its bets say "In progress" |
 | `gameKey(bet)` | bets with the same key share a card |
+| `ev` as "Away at Home" | both teams in `teams.json`: their flags on the card. `score` as "Idaho 30, Arizona St. 47": the score box |
+| `rng` in what `liveOf` returns | `[low, middle, high]` of where the game is likely to end (10%, 50%, 90%): points for totals, the picked team's margin for spreads. Drawn against our number as "Heading for ..." (hoops) |
 
 A final score counts as a result on Home right away (when `liveOf` gives `res`); the pipeline's own grade replaces it when it posts.
 
@@ -84,3 +87,4 @@ Then `python ncsun_hub_register.py` from the Basketball folder (once), and fill 
 - `sports/nfl.js` got one word-sized change (`this.onData` in `afterCard`), in the master (`nfl_model\site\sports_nfl.js`) and here.
 - A model whose today file fails to load now says so instead of looking like a day without bets.
 - The small record charts (`NCSUN.spark`) draw all the way to their last point.
+- Pictures (`park.js`): the park shows real things. The track is every bet on the combined record, the flag at its end the units; the wheel has one cabin per bet today (yellow to come, orange live, green won, red lost); the sky follows the time in New York, the moon is the real one. No pictures: `python ncsun_home1223.py graphics off` (or remove the `park.js` line from `index.html`).

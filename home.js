@@ -10,6 +10,7 @@
 (function () {
   "use strict";
   const U = NCSUN.u, { $, esc, fmtU, pct, am, sgn, dateTxt, timeTxt, etToday, addDays, plural, payout, load, copyText } = U, stats = NCSUN.stats, rec = NCSUN.recTxt;
+  const gx = (f, ...a) => { const G = NCSUN.gfx; if (!G) return ""; try { return G[f](...a) || "" } catch (e) { console.error("park.js", f, e); return "" } };      // the graphics (park.js); without that file the page is plain
   const spOf = r => NCSUN.byId[r.sport], nameOf = s => s.name.replace(/^College B/, "College b"), cap1 = s => s ? s[0].toUpperCase() + s.slice(1) : "";
 
   // ---------------------------------------------------------------- NFL props: score, clock and the player's line so far, from ESPN's public pages
@@ -77,12 +78,12 @@
       : on && l.win != null ? `<b class="${l.win >= 11 / 21 ? "pos" : "neg"}">${l.win > .995 ? "99+" : l.win < .005 ? "&lt;1" : Math.round(+(100 * l.win).toFixed(1))}%</b><span>to win now</span>`
         : on && l.now ? `<b>${esc(l.now.split(" ")[0])}</b><span>${esc(l.now.split(" ").slice(1).join(" "))}</span>` : `<b class="px">${am(r.o)}</b><span>${hand ? "hand pick" : esc(r.bk || "")}</span>`;
     const foe = r.sport === "ufc" ? String(r.detail || "").split(" · ")[0] : "", sub = on || st.res ? [foe, l.worth != null ? `Worth <b>$${l.worth.toFixed(0)}</b> per $100 bet` : st.res || l.now ? px : "", l.worth != null ? "" : u] : [foe, goodTo(r) ? `<span class="${r.limitGone ? "warn" : "hm-good"}">${esc(goodTo(r))}</span>` : "", r.extra || "", u], why = r.r ? "" : NCSUN.betBody(r);
-    const top = `<span class="hm-what"><b class="${r.pick.length > 24 ? "long" : ""}">${esc(shortPick(r))}</b>${tag}<small>${sub.filter(Boolean).join(" · ")}</small></span><span class="hm-px">${right}</span>`;
+    const top = `<span class="hm-what"><b class="${r.pick.length > 24 ? "long" : ""}">${esc(shortPick(r))}</b>${tag}<small>${sub.filter(Boolean).join(" · ")}</small></span><span class="hm-px">${right}</span>${on && !st.res ? gx("strip", r, l) : ""}`;
     return why ? `<details class="hm-bet" data-k="${esc(r.id)}"><summary>${top}</summary><div class="hm-body">${why}</div></details>` : `<div class="hm-bet"><div class="hm-sum">${top}</div></div>` }
   // one card per game: its name (or the live score), then every bet we have on it
   function gameHTML(rs) {
     const r = rs.find(x => !x.ref) || rs[0], s = spOf(r), l = rs.map(x => stand(x)).find(x => x.ph === "live"), sc = l && l.l;
-    return `<article class="hm-game${l ? " live" : ""}"><header>${ico(s)}${l ? `<span class="hm-on">Live</span><span>${esc(sc ? sc.txt : "In progress")}</span><b>${esc(sc ? sc.score : clean(r.ev))}</b>` : `<span>${esc(clean(r.ev))}</span>`}</header>${rs.map(betHTML).join("")}</article>` }
+    return `<article class="hm-game${l ? " live" : ""}">${(!l || sc) && gx("head", r.sport, clean(r.ev), sc, ico(s)) || `<header>${ico(s)}${l ? `<span class="hm-on">Live</span><span>${esc(sc ? sc.txt : "In progress")}</span><b>${esc(sc ? sc.score : clean(r.ev))}</b>` : `<span>${esc(clean(r.ev))}</span>`}</header>`}${rs.map(betHTML).join("")}</article>` }
   function boardHTML(open, today) {
     const days = new Map(); open.forEach(r => { const d = r.d || "~"; if (!days.has(d)) days.set(d, new Map()); const T = days.get(d), t = r.t || "~"; if (!T.has(t)) T.set(t, new Map()); const G = T.get(t), k = key(r); if (!G.has(k)) G.set(k, []); G.get(k).push(r) });
     const name = d => d === "~" ? "This week" : d === today ? "Today" : d === addDays(today, 1) ? "Tomorrow" : d < today ? "Last night" : dateTxt(d), many = days.size > 1 || !days.has(today);
@@ -107,7 +108,7 @@
     return `<li><a href="#${s.id}" data-go="${s.id}">${ico(s)}<span class="nm"><b>${esc(nameOf(s))}</b>${since ? `<small>${esc(since)}</small>` : ""}</span><span class="rc"><b>${g.length ? rec(st) : "–"}</b><em class="${sgn(st.u)}">${g.length ? fmtU(st.u) : ""}</em></span><span class="ln"><span>${cap1(line) || "Nothing open"}</span>${g.length > 1 ? NCSUN.spark(g.slice(-40), 92, 28) : ""}</span></a></li>` }
 
   // ---------------------------------------------------------------- the page
-  const extra = { nflLock: null }, shown = {}, size = () => innerWidth < 600 ? 0 : innerWidth < 980 ? 1 : 2; let el = null, chart = "", copy = "", was = -1;
+  const extra = { nflLock: null }, shown = {}, size = () => innerWidth < 600 ? 0 : innerWidth < 980 ? 1 : 2; let el = null, chart = "", copy = "", was = -1, ticked = false;
   function put(id, html) {      // redraw one part, and only when it changed; whatever was open stays open
     if (shown[id] === html) return; shown[id] = html; const x = $("#" + id), open = new Set([...x.querySelectorAll("details[data-k][open]")].map(d => d.dataset.k)); x.innerHTML = html; x.querySelectorAll("details[data-k]").forEach(d => { if (open.has(d.dataset.k)) d.open = true }) }
   const sportsOn = () => NCSUN.sports.filter(s => !s.hidden && s.data);
@@ -120,10 +121,10 @@
     NCSUN.homeMascot = (live[0] || wait[0] || fin.slice().sort(NCSUN.byTime).pop() || {}).sport; if (!$("#home").hidden) NCSUN.mascot("home");
     // headline
     const n = x => `${x} ${plural(x, "bet")}`, soon = sp.map(s => [nextAt(s), s]).filter(x => x[0]).sort((a, b) => a[0] < b[0] ? -1 : 1).slice(0, 2), nx = soon.map(([at, s]) => `${s.id === "nfl" ? "NFL props" : s.short.length > 3 ? s.short.toLowerCase() : s.short} ${dayAt(at)}`).join(", "), w0 = tod[0] || wait[0];
-    const T = tally(fin.filter(r => r.d === today)), tmr = addDays(today, 1), tm = wait.filter(r => r.d === tmr), clock = r => r.t ? `${timeTxt(r.t)} ET` : "", take = "Take the number shown or better; past “good to”, skip it.", next = nx ? `Next bets: ${nx}.` : "";
+    const T = tally(fin.filter(r => r.d === today)), tmr = addDays(today, 1), tm = wait.filter(r => r.d === tmr), clock = r => r.t ? `${timeTxt(r.t)} ET`.replace(/ /g, "\u00a0") : "", take = "Past “good to”, skip it.", next = nx ? `Next bets: ${nx}.` : "";
     const [h1, lede] = sp.length && sp.every(s => s.data.error) ? ["Couldn't <em>load</em>", ""]
-      : live.length ? [`${live.length} live <em>now</em>`, tod.length ? `${tod.length} more ${word}${clock(tod[0]) ? `, ${tod.length > 1 ? "the next " : ""}at ${clock(tod[0])}` : ""}.` : tm.length ? `${tm.length} more tomorrow${clock(tm[0]) ? `, the first at ${clock(tm[0])}` : ""}.` : next]
-        : tod.length ? [`${T.n ? `${tod.length} more` : n(tod.length)} <em>${word}</em>`, `${clock(tod[0]) ? `${tod.length > 1 ? `The ${T.n ? "next" : "first"} starts` : "It starts"} at ${clock(tod[0])}. ` : ""}${take}`]
+      : live.length ? [`${live.length} live <em>now</em>`, tod.length ? `${tod.length} more ${word}${tod[0].start && tod[0].start.getTime() < Date.now() ? ", about to start" : clock(tod[0]) ? `, ${tod.length > 1 ? "the next " : ""}at ${clock(tod[0])}` : ""}.` : tm.length ? `${tm.length} more tomorrow${clock(tm[0]) ? `, the first at ${clock(tm[0])}` : ""}.` : next]
+        : tod.length ? [`${T.n ? `${tod.length} more` : n(tod.length)} <em>${word}</em>`, `${tod[0].start && tod[0].start.getTime() < Date.now() ? "About to start. " : clock(tod[0]) ? `${tod.length > 1 ? `The ${T.n ? "next" : "first"} starts` : "It starts"} at ${clock(tod[0])}. ` : ""}${take}`]
           : wait.length ? [`${n(wait.length)} <em>${w0.d === tmr ? "tomorrow" : "waiting"}</em>`, `${!w0.d || w0.d === tmr && !w0.t ? "" : `The first is ${w0.d === tmr ? "" : dateTxt(w0.d)}${w0.t ? `${w0.d === tmr ? "" : ","} at ${clock(w0)}` : ""}. `.replace("is  at", "is at")}${take}`]
             : ["No bets <em>right now</em>", next || "Each model shows below when it posts next."];
     put("home-kicker", esc(dateTxt(today))); put("home-h1", h1); $("#home-lede").textContent = lede;
@@ -132,6 +133,8 @@
     const last = fin.filter(r => r.d < today && P.get(r).res).map(r => r.d).sort().pop(), Y = tally(fin.filter(r => r.d === last)), models = sp.filter(s => !s.hand), run = models.flatMap(s => s.data.live.filter(r => r.status === "graded" && (!s.headline || s.headline(r)))).sort(NCSUN.byTime), R = stats(run), cv = NCSUN.clvStats(run);
     const cell = (a, s, none) => `<div><small>${a}</small><b>${s && s.n + s.p ? rec(s) : "–"}</b><em class="${s && s.n ? sgn(s.u) : ""}">${s && s.n + s.p ? fmtU(s.u) : none}</em></div>`;
     put("hm-score", cell("Today", T, open.some(r => r.d === today) ? "none yet" : "no bets") + cell(last === yday ? "Yesterday" : last ? dateTxt(last).split(",")[0] : "Yesterday", Y, "no bets") + cell("All models", R, "none yet"));
+    const wd = [today, tmr].find(d => all.some(r => r.d === d)) || (wait[0] || {}).d, wh = all.filter(r => r.d && r.d === wd).sort(byStart), cum = [0]; run.forEach(r => cum.push(cum[cum.length - 1] + (r.pl || 0)));
+    gx("scene", { cum, bets: wh.map(r => { const s = P.get(r); return { t: `${r.pick}, ${clean(r.ev)}`, st: s.res || (s.ph === "wait" ? "wait" : s.ph === "live" ? "live" : "P") } }), sign: wh.length ? wd === today ? word : wd === tmr ? "tomorrow" : dateTxt(wd).split(",")[0] : "no bets", won: !open.length && T.n > 1 && T.u > 0, ready: ticked });
     // bets
     const failed = sp.filter(s => s.data.error), err = failed.length ? `<div class="banner err"><b>Couldn't load</b><span>${failed.map(s => esc(nameOf(s))).join(", ")} didn't load, so ${failed.length === sp.length ? "there is nothing to show yet" : "those bets are missing here"}. Check your connection and refresh.</span></div>` : "";
     put("hm-bets", err + (open.length ? boardHTML(open, today) + `<div class="hm-foot"><span>Eastern time. ${open.every(r => (r.stake ?? 1) === 1) ? "One unit each." : "One unit each unless it says otherwise."}${live.some(r => P.get(r).l) ? " Scores update by themselves." : ""}</span>${wait.length ? '<button class="ghost" data-hmcopy>Copy list</button>' : ""}</div>` : ""));
@@ -144,22 +147,23 @@
     const sig = run.length + "|" + R.u.toFixed(2) + "|" + !was; $("#hm-ride").hidden = run.length < 2;
     if (sig !== chart && run.length > 1) { chart = sig; const since = models.map(s => [s, (/since .+$/i.exec(s.trendLabel || "") || [""])[0]]).filter(x => x[1]);
       $("#hm-k").innerHTML = `<div><small>Record</small><b>${rec(R)}</b><span>${pct(R.wp)}; 52.4% breaks even</span></div><div><small>Units</small><b class="${R.u >= 0 ? "pos" : "neg"}">${fmtU(R.u)}</b><span>at the posted prices</span></div><div><small>Return</small><b class="${R.roi >= 0 ? "pos" : "neg"}">${R.roi >= 0 ? "+" : "−"}${Math.abs(100 * R.roi).toFixed(1)}%</b><span>per unit bet</span></div><div><small>Vs the close</small><b>${cv.beat}-${cv.worse}</b><span>better vs worse number</span></div>`;
-      $("#hm-note").textContent = `Every model's bets this season in date order${since.length ? `; ${since.map(([s, t]) => `${s.short} ${t}`).join(", ")}` : ""}.${sp.some(s => s.hand && s.data.live.length) ? " Hand picks are not on it." : ""}`; NCSUN.coaster($("#h-chart"), run, null) }
+      $("#hm-note").textContent = `Every model's bets this season in date order${since.length ? `; ${since.map(([s, t]) => `${s.short} ${t}`).join(", ")}` : ""}.${sp.some(s => s.hand && s.data.live.length) ? " Hand picks are not on it." : ""}`; NCSUN.coaster($("#h-chart"), run, null); const ps = gx("pass", run), q = $("#hm-pass"); q.hidden = !ps; if (ps) q.querySelector(".panel").innerHTML = ps }
     if (NCSUN.owner && !$("#h-activity").innerHTML) NCSUN.activity() }
 
   async function tick() {      // scores when a game is on; the clock moves bets from waiting to live to finished either way
     if (document.hidden || !el || $("#home").hidden) return; const open = bets().filter(r => !r.r);
-    try { await Promise.all(sportsOn().filter(s => s.scores).map(s => { const rs = open.filter(r => r.sport === s.id); return rs.length ? s.scores(rs) : null })) } catch (e) { console.error("scores", e) } paint() }
+    try { await Promise.all(sportsOn().filter(s => s.scores).map(s => { const rs = open.filter(r => r.sport === s.id); return rs.length ? s.scores(rs) : null })) } catch (e) { console.error("scores", e) } paint(); ticked = true }
   NCSUN.home = function (root) {
     try {
       if (!el) { el = root; $("#v-home h1").id = "home-h1"; if (!$("#hm-css")) document.head.insertAdjacentHTML("beforeend", `<style id="hm-css">${CSS}</style>`);
         if (!$("#hm-score")) root.insertAdjacentHTML("beforebegin", '<div id="hm-score"></div>');
-        root.innerHTML = `<div class="hm-cols"><div class="hm-l"><section id="hm-bets" aria-label="Open bets"></section><section id="hm-ride" hidden><div class="hm-h"><h2>All models, <em>one ride</em></h2></div><div class="kpis" id="hm-k"></div><div class="panel"><div id="h-chart"></div><p class="note" id="hm-note"></p></div></section></div><div class="hm-r"><section class="hm-s2"><div class="hm-h"><h2>The <em>models</em></h2></div><div id="hm-rides"></div></section><section class="hm-s3"><div class="hm-h"><h2>Results</h2></div><div id="hm-results"></div></section></div></div><p class="note hm-end">A free hobby project. Every bet is posted before the game and graded in public.</p><div id="h-activity"></div>`;
+        gx("mount", $("#v-home > div"), $("#hm-score")); NCSUN.homePaint = () => { if (el && !$("#home").hidden) paint() };
+        root.innerHTML = `<div class="hm-cols"><div class="hm-l"><section id="hm-bets" aria-label="Open bets"></section><section id="hm-ride" hidden><div class="hm-h"><h2>All models, <em>one ride</em></h2></div><div class="kpis" id="hm-k"></div><div class="panel"><div id="h-chart"></div><p class="note" id="hm-note"></p></div></section><section id="hm-pass" hidden><div class="hm-h"><h2>Season <em>pass</em></h2><p class="note">One hole a day: green days are up, red days down, darker for more units. Tap one.</p></div><div class="panel"></div></section></div><div class="hm-r"><section class="hm-s2"><div class="hm-h"><h2>The <em>models</em></h2></div><div id="hm-rides"></div></section><section class="hm-s3"><div class="hm-h"><h2>Results</h2></div><div id="hm-results"></div></section></div></div><p class="note hm-end">A free hobby project. Every bet is posted before the game and graded in public.</p><div id="h-activity"></div>`;
         root.addEventListener("click", e => { const b = e.target.closest("[data-hmcopy]"); if (b) copyText(copy, b, "Copy list") });
         setInterval(tick, 45e3); document.addEventListener("visibilitychange", () => { if (!document.hidden) tick() }); addEventListener("resize", () => { if (el && size() !== was) paint() }) }
       Promise.all(NCSUN.sports.filter(s => !s.hidden).map(s => NCSUN.data(s)).concat(load("nfl_today.json").then(T => { extra.nflLock = T && T.next_lock || null }))).then(() => { paint(); tick() }).catch(fail);
     } catch (e) { fail(e) } };
-  function fail(e) { console.error("home", e); if (el) { el.innerHTML = ""; el = null } const h = $("#v-home h1"), sc = $("#hm-score"), cs = $("#hm-css"); if (sc) sc.remove(); if (cs) cs.remove(); if (h) h.innerHTML = "Right <em>now</em>"; NCSUN.oldHome() }
+  function fail(e) { console.error("home", e); gx("unmount"); if (el) { el.innerHTML = ""; el = null } const h = $("#v-home h1"), sc = $("#hm-score"), cs = $("#hm-css"); if (sc) sc.remove(); if (cs) cs.remove(); if (h) h.innerHTML = "Right <em>now</em>"; NCSUN.oldHome() }
 
   const CSS = `
 #v-home{gap:18px}#home-body{gap:22px;padding-top:0}
