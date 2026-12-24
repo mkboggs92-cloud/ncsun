@@ -30,7 +30,7 @@
 
   // ---------------------------------------------------------------- a day in a sentence or two
   if (F.tale) NCSUN.tale = async rows => {
-    if (!NCSUN.manyPaths) return ""; const g = rows.filter(r => r.sport === "ncaab" && (r.r === "W" || r.r === "L")); if (!g.length) return ""; const xs = await NCSUN.manyPaths(g, false), lo = x => Math.min(...x.w.slice(3, 40)), hi = x => Math.max(...x.w.slice(3, 40)), nm = r => NCSUN.betLine(r), at = (x, v) => { const k = x.w.lastIndexOf(v); return k === 20 ? "at the half" : k < 20 ? `${20 - k} minutes before the half` : k >= 39 ? "with a minute left" : `with ${40 - k} minutes left` };
+    if (!NCSUN.manyPaths) return ""; const g = rows.filter(r => r.sport === "ncaab" && (r.r === "W" || r.r === "L")); if (!g.length) return ""; const xs = await NCSUN.manyPaths(g, false), { low: lo, high: hi, left } = NCSUN.swingOf, nm = r => NCSUN.betLine(r), at = (x, v) => { const m = left(x, v), n = Math.floor(m > 20 ? m - 20 : m); return m === 20 ? "at the half" : n < 1 ? m > 20 ? "just before the half" : "in the last minute" : `${m > 20 ? "" : "with "}${n} minute${n === 1 ? "" : "s"} ${m > 20 ? "before the half" : "left"}` };
     const L = xs.filter(x => x.r.r === "L" && hi(x) >= .85).sort((a, b) => hi(b) - hi(a)), W = xs.filter(x => x.r.r === "W" && lo(x) <= .18).sort((a, b) => lo(a) - lo(b)), tie = r => NCSUN.tie ? NCSUN.tie(r) : ""; const out = [];
     if (L[0]) out.push(`<span${tie(L[0].r)}><b>${esc(nm(L[0].r))}</b> was at ${p0(Math.min(.99, hi(L[0])))} ${at(L[0], hi(L[0]))} and lost.</span>`); if (W[0]) out.push(`<span${tie(W[0].r)}><b>${esc(nm(W[0].r))}</b> was down to ${p0(Math.max(.01, lo(W[0])))} ${at(W[0], lo(W[0]))} and won.</span>`); return out.join(" ") };
 
