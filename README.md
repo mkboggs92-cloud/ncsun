@@ -33,6 +33,8 @@ A final score counts as a result on Home right away (when `liveOf` gives `res`);
 
 **An open page keeps itself current.** Every two minutes, while the page is in front, `app.js` reads each model's `<id>_today.json` (or the files in `watch`) again. When one has changed it loads that model again and calls its `onData(data)` if it has one (hoops Today, NFL This week); Home always redraws. A page without `onData` gets a "The bets changed. Refresh" button.
 
+**The iPhone widget** ("Tonight's Bets", Dec 23 2026; source and notes in `Basketball\ncsun\_widget`) reads `ncaab_today`, `ncaab_refs`, `ncaab_tomorrow`, `ncaab_live`, `ncaab_ingame`, `nfl_today`, `nfl_live`, `ufc_today`, `ufc_live`, `cbase_today` and `cbase_live` (`.json`) straight from this site, by the same rules as Home. Keep the field names in those files: a renamed one goes missing on the phone too. A new model shows up there only after the widget has been told about its files.
+
 ## Data files (unchanged: each model's pipeline writes exactly what it wrote before)
 
 | File | Written by | When |
