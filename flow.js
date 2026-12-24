@@ -23,7 +23,7 @@
   if (F.flow) NCSUN.nextUp = (sp, stops, s, label) => {
     const on = NCSUN.sports.filter(x => !x.hidden || x === sp), i = stops.indexOf(s), j = on.indexOf(sp), nx = stops[i + 1], pv = stops[i - 1], ns = on[j + 1];
     const to = nx ? [`${sp.id}-${nx}`, "Next", label(nx)] : ns ? [ns.id, "Next model", nameOf(ns)] : ["home", "Back to", "Home"], from = pv ? [`${sp.id}-${pv}`, label(pv)] : null;
-    return `<nav class="nextup" aria-label="Next page">${from ? `<button type="button" class="pv" data-go="${from[0]}">${ARR}<span>${esc(from[1])}</span></button>` : "<span></span>"}<button type="button" class="nx" data-go="${to[0]}"><small>${to[1]}</small><b>${esc(to[2])}</b>${ARR}</button></nav>` };
+    return `<nav class="pgnx" aria-label="Next page">${from ? `<button type="button" class="pv" data-go="${from[0]}">${ARR}<span>${esc(from[1])}</span></button>` : "<span></span>"}<button type="button" class="nx" data-go="${to[0]}"><small>${to[1]}</small><b>${esc(to[2])}</b>${ARR}</button></nav>` };
 
   // ---------------------------------------------------------------- sheets: one look for everything that opens over a page
   let nSheet = 0, mute = 0; const openNow = [];
@@ -149,11 +149,11 @@ html.flow .brand svg{width:86px;height:60px}html.flow .wordmark{font-size:16.5px
  html.flow .brand svg{width:64px;height:44px}html.flow .wordmark{font-size:14px}.askb{height:38px;padding:0 13px 0 11px;margin-left:auto}.askb kbd{display:none}.brand{margin-right:0}}
 @media (min-width:641px) and (max-width:1120px){.askb kbd{display:none}html.flow .top .wrap{gap:8px 10px}html.flow .seg button{padding-inline:12px;letter-spacing:.06em}}@media (min-width:641px) and (max-width:1010px){.askb span{display:none}.askb{width:40px;padding:0;justify-content:center}}
 .kpis b{white-space:nowrap}@media (min-width:980px) and (max-width:1180px){#hm-k b{font-size:20px}}
-.nextup{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:10px;padding-top:18px;border-top:2px dashed var(--line)}
-.nextup button{display:inline-flex;align-items:center;gap:10px;border:0;background:none;color:var(--ink2);font:800 13px/1.1 var(--body);cursor:pointer;padding:10px 4px;min-height:44px;text-align:left;border-radius:10px}
-.nextup svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}.nextup .pv{justify-self:start}.nextup .pv svg{transform:scaleX(-1)}
-.nextup .nx{border:2px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:14px;padding:11px 16px 11px 18px;box-shadow:3px 3px 0 var(--ink)}.nextup .nx small{font:800 10.5px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}.nextup .nx b{font:400 17px/1 var(--display);text-transform:uppercase}
-@media (hover:hover){.nextup .nx:hover svg{transform:translateX(4px)}.nextup .pv:hover{color:var(--ink)}.nextup .pv:hover svg{transform:scaleX(-1) translateX(4px)}}
+.pgnx{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:10px;padding-top:18px;border-top:2px dashed var(--line)}
+.pgnx button{display:inline-flex;align-items:center;gap:10px;border:0;background:none;color:var(--ink2);font:800 13px/1.1 var(--body);cursor:pointer;padding:10px 4px;min-height:44px;text-align:left;border-radius:10px}
+.pgnx svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}.pgnx .pv{justify-self:start}.pgnx .pv svg{transform:scaleX(-1)}
+.pgnx .nx{border:2px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:14px;padding:11px 16px 11px 18px;box-shadow:3px 3px 0 var(--ink)}.pgnx .nx small{font:800 10.5px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}.pgnx .nx b{font:400 17px/1 var(--display);text-transform:uppercase}
+@media (hover:hover){.pgnx .nx:hover svg{transform:translateX(4px)}.pgnx .pv:hover{color:var(--ink)}.pgnx .pv:hover svg{transform:scaleX(-1) translateX(4px)}}
 /* sheets */
 dialog.sheet{outline:none;border:2px solid var(--ink);background:var(--panel);color:var(--ink);padding:0;border-radius:20px;width:min(600px,calc(100vw - 32px));max-width:none;max-height:min(86dvh,860px);overflow:hidden;box-shadow:0 24px 70px rgba(6,10,34,.38);opacity:1;font:400 15px/1.5 var(--body)}
 dialog.sheet[open]{display:flex;flex-direction:column;animation:sh-in .26s cubic-bezier(.2,.8,.2,1)}dialog.sheet.bye{animation:sh-out .2s ease-in forwards}
