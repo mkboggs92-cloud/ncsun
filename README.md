@@ -25,6 +25,7 @@ Static site (GitHub Pages, deploy from `main` at `/`). No build step: `index.htm
 | `pulse.js` | the NFL page while games are on: score and clock, count so far, where it is heading and the chance to win now on every open bet. Draws on the rows of `sports/nfl.js` from outside |
 | `tv.js` | the channel of every game with a bet and of the NFL games coming up, from ESPN's public scoreboard (asked once per day and sport) |
 | `story.js` | "Follow one bet": a bet from the morning's board to the season's line, one picture at a time on a full screen (hoops up to eight; NFL, UFC and baseball the edge, why, the end and the season). Also `#story`, `#story=nfl`, `#story=2026-12-23|st. john` |
+| `season.js` | "The season in pictures": every bet so far as a mark, the units, who earned them, by how much the games beat our number, where the market went after we bet, a thousand seasons without an edge, the road from here. For all models (`#season`) or one (`#season=nfl`); uses the player in `story.js` |
 | `mine.js` | "My bets": your own tickets, stakes, prices and cash-outs. Kept in your browser only, never sent |
 | `park.js`, `teams.json` | the pictures on Home (Dec 23, 2026): the park at the top, team flags, the score box and the "heading for" strip on live bets, the season pass. Home asks for each piece and is plain without this file. "Ride the season in 3D" fetches `ride3d.js` (150 KB compressed) on the first tap: a coaster in the browser's own 3D, drawn with three.js (MIT licence); its source and build line are in `ncsun\_home1223\ride_src` on the PC. `teams.json` holds abbreviations and colours (schools as the hoops card spells them, NFL by abbreviation) |
 | `sports/ncaab.js`, `ufc.js`, `nfl.js`, `cfb.js`, `mlb.js` | one adapter per model: how to read its files, its slicing dimensions, its "why" chart, its extras (UFC full card + DFS, NFL slate projections, CFB win totals), and its How-it-works / Under-the-hood text |
@@ -45,7 +46,7 @@ Every ride has the same stops: **Card · Live · Backtest (or All seasons) · Ho
 - **What it said, what happened** and **Try the rule** need `p` in the backtest and a line in `RULE` (`pages.js`).
 - **My bets** works for every real bet that has an `id`; nothing to do.
 - **NFL props have a live chance** (`nflNow` in `ways.js`): the market's fair chance at the line before the game, what the player has so far, the share of a normal game still to come and the score. Fitted on 2023-24, checked on 2025-26 (12,000 receptions and 12,600 yards props): said 65%, came 66%; said 85%, came 86%. Tackles and sacks use the same shape, not checked against lines.
-- Links and buttons to things that are not a page: `#board`, `#mybets`, `#replay=2026-12-19`, `#game=HOU@PHI`, `#ride`, or `data-act="board"` on a button. Ask finds them too.
+- Links and buttons to things that are not a page: `#season`, `#story`, `#board`, `#mybets`, `#replay=2026-12-19`, `#game=HOU@PHI`, `#ride`, or `data-act="board"` on a button. Ask finds them too.
 - Keys: `/` ask, `1` to `6` pages of a tab, `[` and `]` tabs, `h` home, `b` live board, `m` my bets, `?` the list.
 
 ## How a model shows up on Home
@@ -123,7 +124,7 @@ Then `python ncsun_hub_register.py` from the Basketball folder (once), and fill 
 
 ## Changes, Dec 24 2026 (every tab)
 
-- New: `flags.js`, `flow.js`, `viz.js`, `ask.js`, `extra.js`, `live.js`, `pages.js`, `ways.js`, `road.js`, `mine.js`, `replay.js`, `preview.js`, `lines.js`, `why.js`, `story.js`, `tv.js`, `pulse.js`, `ncaab_lines.json`, `ncaab_why.json`, `ncaab_slate.json`, `ncaab_flow.json`, `ncaab_btflow.json`. On the PC `python ncsun_site1224.py status | off | on`, or one part: `off dots`. Source copies and the list of small edits to the older files: `ncsun\_site1224`.
+- New: `flags.js`, `flow.js`, `viz.js`, `ask.js`, `extra.js`, `live.js`, `pages.js`, `ways.js`, `road.js`, `mine.js`, `replay.js`, `preview.js`, `lines.js`, `why.js`, `story.js`, `season.js`, `tv.js`, `pulse.js`, `ncaab_lines.json`, `ncaab_why.json`, `ncaab_slate.json`, `ncaab_flow.json`, `ncaab_btflow.json`. On the PC `python ncsun_site1224.py status | off | on`, or one part: `off dots`. Source copies and the list of small edits to the older files: `ncsun\_site1224`.
 - `app.js`: every tab and link goes through one function (`NCSUN.go`), live pages show the record and the ride first on every sport, the ride has less empty space, filters start folded.
 - `sports/cfb.js`: no empty "Wins" column on Win totals. College football pages have the same gap under the title as the others.
 
