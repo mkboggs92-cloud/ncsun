@@ -16,6 +16,7 @@
    ways  "50 ways it ends" in a bet's sheet
    night "How tonight ends" on Home
    road  "The road ahead" on the live pages
+   replay a finished day of hoops bets again in half a minute
    mine  "My bets": your own tickets, kept in your browser
    On the PC: python ncsun_site1224.py off <part>   (and "on", "status") */
-window.NCSUN_FLAGS = { flow: 1, dock: 1, sheet: 1, ask: 1, drag: 1, dots: 1, luck: 1, paths: 1, share: 1, surf: 1, board: 1, fit: 1, rule: 1, tale: 1, ways: 1, night: 1, road: 1, mine: 1 };
+window.NCSUN_FLAGS = { flow: 1, dock: 1, sheet: 1, ask: 1, drag: 1, dots: 1, luck: 1, paths: 1, share: 1, surf: 1, board: 1, fit: 1, rule: 1, tale: 1, ways: 1, night: 1, road: 1, mine: 1, replay: 1 };

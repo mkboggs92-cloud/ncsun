@@ -18,6 +18,7 @@ Static site (GitHub Pages, deploy from `main` at `/`). No build step: `index.htm
 | `pages.js` | small pieces for single pages: "What it said, what happened" (backtests with a stated chance), "Try the rule" (How pages), the sentence about a day's swings (Home) |
 | `ways.js` | a chance as things that can happen: "50 ways it ends" in a bet's sheet and "How tonight ends" on Home |
 | `road.js` | "The road ahead" on the live pages: where the next bets can take the record |
+| `replay.js` | "Replay": a finished day of hoops bets again in half a minute, from the scores in `ncaab_flow.json` |
 | `mine.js` | "My bets": your own tickets, stakes, prices and cash-outs. Kept in your browser only, never sent |
 | `park.js`, `teams.json` | the pictures on Home (Dec 23, 2026): the park at the top, team flags, the score box and the "heading for" strip on live bets, the season pass. Home asks for each piece and is plain without this file. "Ride the season in 3D" fetches `ride3d.js` (150 KB compressed) on the first tap: a coaster in the browser's own 3D, drawn with three.js (MIT licence); its source and build line are in `ncsun\_home1223\ride_src` on the PC. `teams.json` holds abbreviations and colours (schools as the hoops card spells them, NFL by abbreviation) |
 | `sports/ncaab.js`, `ufc.js`, `nfl.js`, `cfb.js`, `mlb.js` | one adapter per model: how to read its files, its slicing dimensions, its "why" chart, its extras (UFC full card + DFS, NFL slate projections, CFB win totals), and its How-it-works / Under-the-hood text |
@@ -111,7 +112,7 @@ Then `python ncsun_hub_register.py` from the Basketball folder (once), and fill 
 
 ## Changes, Dec 24 2026 (every tab)
 
-- New: `flags.js`, `flow.js`, `viz.js`, `ask.js`, `extra.js`, `live.js`, `pages.js`, `ways.js`, `road.js`, `mine.js`, `ncaab_flow.json`, `ncaab_btflow.json`. On the PC `python ncsun_site1224.py status | off | on`, or one part: `off dots`. Source copies and the list of small edits to the older files: `ncsun\_site1224`.
+- New: `flags.js`, `flow.js`, `viz.js`, `ask.js`, `extra.js`, `live.js`, `pages.js`, `ways.js`, `road.js`, `mine.js`, `replay.js`, `ncaab_flow.json`, `ncaab_btflow.json`. On the PC `python ncsun_site1224.py status | off | on`, or one part: `off dots`. Source copies and the list of small edits to the older files: `ncsun\_site1224`.
 - `app.js`: every tab and link goes through one function (`NCSUN.go`), live pages show the record and the ride first on every sport, the ride has less empty space, filters start folded.
 - `sports/cfb.js`: no empty "Wins" column on Win totals. College football pages have the same gap under the title as the others.
 
