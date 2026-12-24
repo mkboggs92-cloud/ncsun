@@ -9,11 +9,16 @@ Static site (GitHub Pages, deploy from `main` at `/`). No build step: `index.htm
 | `index.html` | the shell: styles, header (one mascot per ride), Home, and an empty container per model |
 | `app.js` | the engine. Normalizes every model's bets into one record, and renders everything from it: Home, the card, live record, backtest, Slice Lab, coaster chart, bet log, bet cards, routing |
 | `home.js` | the Home page (Dec 23, 2026): bets by start time with one card per game, live scores, results, every model's record. If it is missing or fails, the older Home inside `app.js` draws instead |
-| `flags.js` | switches for the four files below, one per feature. 0 turns a part off and nothing else has to change (Dec 24, 2026) |
+| `flags.js` | switches for the files below, one per feature. 0 turns a part off and nothing else has to change (Dec 24, 2026) |
 | `flow.js` | what ties the tabs together: page changes that slide, section tabs that stay in view, "next" at the end of a page, the live bar on every tab, keyboard and swipe, and the sheet that opens for any bet |
 | `viz.js` | the charts every tab shares: the ride you can drag, the Slice Lab's "Dots", "Skill or luck", and a hoops game minute by minute |
 | `ask.js` | "Ask the record": a question in plain words, matched in the browser to every graded bet. Nothing is sent anywhere. `#ask=unders%20in%20december` links to an answer |
 | `extra.js` | the picture of today's bets to share, and the hoops win chance as a surface in 3D |
+| `live.js` | the live board: every bet that is on, side by side, full screen |
+| `pages.js` | small pieces for single pages: "What it said, what happened" (backtests with a stated chance), "Try the rule" (How pages), the sentence about a day's swings (Home) |
+| `ways.js` | a chance as things that can happen: "50 ways it ends" in a bet's sheet and "How tonight ends" on Home |
+| `road.js` | "The road ahead" on the live pages: where the next bets can take the record |
+| `mine.js` | "My bets": your own tickets, stakes, prices and cash-outs. Kept in your browser only, never sent |
 | `park.js`, `teams.json` | the pictures on Home (Dec 23, 2026): the park at the top, team flags, the score box and the "heading for" strip on live bets, the season pass. Home asks for each piece and is plain without this file. "Ride the season in 3D" fetches `ride3d.js` (150 KB compressed) on the first tap: a coaster in the browser's own 3D, drawn with three.js (MIT licence); its source and build line are in `ncsun\_home1223\ride_src` on the PC. `teams.json` holds abbreviations and colours (schools as the hoops card spells them, NFL by abbreviation) |
 | `sports/ncaab.js`, `ufc.js`, `nfl.js`, `cfb.js`, `mlb.js` | one adapter per model: how to read its files, its slicing dimensions, its "why" chart, its extras (UFC full card + DFS, NFL slate projections, CFB win totals), and its How-it-works / Under-the-hood text |
 | `activity.json`, `hub_status.json` | written by the hub (below): the Home page's activity log and the hub heartbeat |
@@ -27,7 +32,12 @@ Every ride has the same stops: **Card · Live · Backtest (or All seasons) · Ho
 - **Skill or luck** on the live page, from 20 graded bets on. "No edge" is every bet at its fair chance (`m` when the feed has it, else the price less half the usual margin); "as planned" is the return we plan on live (`PLAN` in `viz.js`), well under each backtest.
 - **Ask** knows a new model's bets from the same records; `dims` are not needed. Names come from the feed (`raw.tm/op`, `aw/hm/pk`, `away/home`, `pk/op`).
 - **The live bar** uses the module's `scores` / `liveOf`, like Home.
-- Keys: `/` ask, `1` to `6` pages of a tab, `[` and `]` tabs, `h` home, `?` the list.
+- **50 ways it ends**, in the sheet of every bet with a chance (`p`): 50 equally likely results around the line. Hoops uses the spread of finals in `ncaab_ingame.json`, NFL and baseball a count or yardage curve that gives exactly the stated chance, fights a plain grid. While a game is on the dots move with the score.
+- **How tonight ends**, on Home from two open bets on: every record the day can still finish on. Bets that have not started count at the return we plan on (`PLAN` in `ways.js`, the same numbers as in `viz.js`), live ones at their live chance.
+- **The road ahead**, on the live page: the return we plan on, give or take our doubt about it, over the bets still to come (`S` in `road.js`: number of bets, usual price, stake). A page without results yet shows it too.
+- **What it said, what happened** and **Try the rule** need `p` in the backtest and a line in `RULE` (`pages.js`).
+- **My bets** works for every real bet that has an `id`; nothing to do.
+- Keys: `/` ask, `1` to `6` pages of a tab, `[` and `]` tabs, `h` home, `b` live board, `m` my bets, `?` the list.
 
 ## How a model shows up on Home
 
@@ -101,7 +111,7 @@ Then `python ncsun_hub_register.py` from the Basketball folder (once), and fill 
 
 ## Changes, Dec 24 2026 (every tab)
 
-- New: `flags.js`, `flow.js`, `viz.js`, `ask.js`, `extra.js`, `ncaab_flow.json`, `ncaab_btflow.json`. On the PC `python ncsun_site1224.py status | off | on`, or one part: `off dots`. Source copies and the list of small edits to the older files: `ncsun\_site1224`.
+- New: `flags.js`, `flow.js`, `viz.js`, `ask.js`, `extra.js`, `live.js`, `pages.js`, `ways.js`, `road.js`, `mine.js`, `ncaab_flow.json`, `ncaab_btflow.json`. On the PC `python ncsun_site1224.py status | off | on`, or one part: `off dots`. Source copies and the list of small edits to the older files: `ncsun\_site1224`.
 - `app.js`: every tab and link goes through one function (`NCSUN.go`), live pages show the record and the ride first on every sport, the ride has less empty space, filters start folded.
 - `sports/cfb.js`: no empty "Wins" column on Win totals. College football pages have the same gap under the title as the others.
 

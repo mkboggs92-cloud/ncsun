@@ -489,10 +489,10 @@
         lab($("[data-lab]", body), graded, sp.id + "-lv", sp.seasonLabel || "this season", sp);
       } else {
         const open = d.today.filter(r => !r.r && !r.paper).length;
-        body.innerHTML = `<div class="banner"><b>Boarding</b><span>No graded picks yet. ${esc(sp.liveEmpty || "The record starts with the first posted pick.")}${open ? ` ${open} ${plural(open, "pick is", "picks are")} posted and waiting.` : ""}</span></div>`;
+        body.innerHTML = `<div class="banner"><b>Boarding</b><span>No graded picks yet. ${esc(sp.liveEmpty || "The record starts with the first posted pick.")}${open ? ` ${open} ${plural(open, "pick is", "picks are")} posted and waiting.` : ""}</span></div>`; if (NCSUN.road) NCSUN.road(body.firstElementChild, [], sp);
       }
       if (sp.afterLive) sp.afterLive(body, d);
-      const lb = $("[data-lab]", body), k = lb && $(".kpis", lb), rd = k && k.nextElementSibling; if (rd && rd.classList.contains("panel")) { body.prepend(k, rd); if (NCSUN.luck) NCSUN.luck(rd, graded, sp) }
+      const lb = $("[data-lab]", body), k = lb && $(".kpis", lb), rd = k && k.nextElementSibling; if (rd && rd.classList.contains("panel")) { body.prepend(k, rd); if (NCSUN.luck) NCSUN.luck(rd, graded, sp); if (NCSUN.road) NCSUN.road($(".luck", body) || rd, graded, sp) }
     });
   }
   function groupTable(el, rows, sp) {
