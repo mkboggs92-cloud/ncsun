@@ -440,7 +440,7 @@
     const done = {};
     sp.show = v => { if (done[v]) return; done[v] = true; const el = $(`#${sp.id}-${v}`, root); if (!el) return;
       if (v === "card") (sp.drawCard || drawCard)(sp, el, head); else if (v === "live") (sp.drawLive || drawLive)(sp, el, head); else if (v === "record") drawRecord(sp, el, head);
-      else if (v === "how" || v === "hood") { const h = sp[v]; if (typeof h === "function") h(el); else el.innerHTML = h || ""; if (sp.afterDoc) sp.afterDoc(el, v); if (v === "how" && NCSUN.tryRule) NCSUN.tryRule(el, sp) }
+      else if (v === "how" || v === "hood") { const h = sp[v]; if (typeof h === "function") h(el); else el.innerHTML = h || ""; if (sp.afterDoc) sp.afterDoc(el, v); if (v === "how" && NCSUN.storyCta) NCSUN.storyCta(el, sp); if (v === "how" && NCSUN.tryRule) NCSUN.tryRule(el, sp) }
       else if (extras[v]) { el.innerHTML = head(extras[v].kicker || "", extras[v].h1 || esc(labelOf(v)), extras[v].lede || "") + `<div id="${sp.id}-${v}-body" class="stack"></div>`; extras[v].draw($(`#${sp.id}-${v}-body`, root)) } };
     root.querySelectorAll("nav.stops button").forEach(b => b.addEventListener("click", () => go(sp.id, b.dataset.view)));
   }
