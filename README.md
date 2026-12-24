@@ -22,6 +22,7 @@ Static site (GitHub Pages, deploy from `main` at `/`). No build step: `index.htm
 | `preview.js` | before a game: a sheet for every NFL game of the week (tap it under "Coming up"), and each UFC fight 50 times. Draws from outside, so `sports/nfl.js` and `sports/ufc.js` stay as they are |
 | `lines.js` | where the line went since it opened, in the sheet of every hoops bet of this season, and "now -8.5" next to "good to" on a bet that has not started; "After we bet" on the season page: how far our number was ahead of the market's, all bets at once. From `ncaab_lines.json` |
 | `why.js` | how a hoops bet of the new card got from 50% to its win chance, group by group, in the bet's sheet, and its reasons also after the game. From `ncaab_why.json`; "How the card was picked" on hoops Today: every game the model scored that day, a dot each. From `ncaab_slate.json` |
+| `pulse.js` | the NFL page while games are on: score and clock, count so far, where it is heading and the chance to win now on every open bet. Draws on the rows of `sports/nfl.js` from outside |
 | `tv.js` | the channel of every game with a bet and of the NFL games coming up, from ESPN's public scoreboard (asked once per day and sport) |
 | `story.js` | "Follow one bet": a bet from the morning's board to the season's line, one picture at a time on a full screen (hoops up to eight; NFL, UFC and baseball the edge, why, the end and the season). Also `#story`, `#story=nfl`, `#story=2026-12-23|st. john` |
 | `mine.js` | "My bets": your own tickets, stakes, prices and cash-outs. Kept in your browser only, never sent |
@@ -122,7 +123,7 @@ Then `python ncsun_hub_register.py` from the Basketball folder (once), and fill 
 
 ## Changes, Dec 24 2026 (every tab)
 
-- New: `flags.js`, `flow.js`, `viz.js`, `ask.js`, `extra.js`, `live.js`, `pages.js`, `ways.js`, `road.js`, `mine.js`, `replay.js`, `preview.js`, `lines.js`, `why.js`, `story.js`, `tv.js`, `ncaab_lines.json`, `ncaab_why.json`, `ncaab_slate.json`, `ncaab_flow.json`, `ncaab_btflow.json`. On the PC `python ncsun_site1224.py status | off | on`, or one part: `off dots`. Source copies and the list of small edits to the older files: `ncsun\_site1224`.
+- New: `flags.js`, `flow.js`, `viz.js`, `ask.js`, `extra.js`, `live.js`, `pages.js`, `ways.js`, `road.js`, `mine.js`, `replay.js`, `preview.js`, `lines.js`, `why.js`, `story.js`, `tv.js`, `pulse.js`, `ncaab_lines.json`, `ncaab_why.json`, `ncaab_slate.json`, `ncaab_flow.json`, `ncaab_btflow.json`. On the PC `python ncsun_site1224.py status | off | on`, or one part: `off dots`. Source copies and the list of small edits to the older files: `ncsun\_site1224`.
 - `app.js`: every tab and link goes through one function (`NCSUN.go`), live pages show the record and the ride first on every sport, the ride has less empty space, filters start folded.
 - `sports/cfb.js`: no empty "Wins" column on Win totals. College football pages have the same gap under the title as the others.
 
