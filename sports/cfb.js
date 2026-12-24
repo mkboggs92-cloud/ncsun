@@ -20,7 +20,7 @@
   const SI = {}; let WT = { seasons: {} }, seasons = [], cur = null, ALL = [];
   function seasonTiles(rows, focus, onPick) {
     const S = NCSUN.stats, R = NCSUN.recTxt;
-    return `<div class="seasons">` + `<button class="season" data-s="" aria-pressed="${focus == null}"><small>All seasons</small><b>${R(S(rows))}</b><span>${pct(S(rows).wp)} · ${fmtU(S(rows).u)}</span></button>` + seasons.map(s => { const st = S(rows.filter(r => r.season === String(s))); const sheet = SI[s] && SI[s].rec;
+    return `<div class="seasons">` + `<button class="season" data-s="" aria-pressed="${focus == null}"><small>All seasons</small><b${R(S(rows)).length > 8 ? ' class="long"' : ""}>${R(S(rows))}</b><span>${pct(S(rows).wp)} · ${fmtU(S(rows).u)}</span></button>` + seasons.map(s => { const st = S(rows.filter(r => r.season === String(s))); const sheet = SI[s] && SI[s].rec;
       return `<button class="season" data-s="${s}" aria-pressed="${focus === s}"><small>${s}${s === cur ? " · live" : ""}</small><b>${R(st)}</b><span>${pct(st.wp)} · ${fmtU(st.u)}${sheet && sheet.replace(/-0$/, "") !== R(st) ? ` · sheet says ${esc(sheet)}` : ""}</span></button>` }).join("") + `</div>`;
   }
   function drawTotals(el) {

@@ -186,6 +186,9 @@ html.sheets [data-bet]{cursor:pointer}@media (hover:hover){html.sheets li[data-b
 /* every page on the same rhythm: the gap under the intro was missing on college football */
 #cfb section.view>div:first-child{display:grid;gap:20px;min-width:0}#cfb section.view>div:first-child>*{min-width:0}#cfb .head-row{margin-top:14px}
 #cbase-how>.panel.prose:first-child{order:1}#cbase-how>div:not(.panel):nth-child(2){order:0}#cbase-how>:nth-child(n+3){order:2}
+/* model pages read down one column, then the next, like the fights: no holes between short and long cards */
+#ncaab .hood,#nfl .hood,#cbase .hood{display:block;columns:2 440px;column-gap:22px}#ncaab .hood>.panel,#nfl .hood>.panel,#cbase .hood>.panel{break-inside:avoid;margin:0 5px 20px 0}
+.season b{white-space:nowrap}.season b.long{font-size:17px;line-height:27px}
 @media (max-width:640px){.kpis:not(.clvp .kpis)>div:last-child:nth-child(odd){grid-column:1/-1}.cards-tbl th:nth-child(2),.cards-tbl td:nth-child(2){display:none}.cards-tbl th,.cards-tbl td{padding-inline:6px}}
 </style>`);
 })();
