@@ -23,7 +23,7 @@ Home reads the same records as every other page (`load()` → `today`, `live`, `
 | `meta.next`, `meta.nextAt` | "next bets Thu 6:55 PM"; `nextAt` is `"2026-12-24 18:55"` in Eastern time and also feeds the line under the headline (NFL's comes from `next_lock` in `nfl_today.json`) |
 | `trendLabel` with "since ..." | a record that starts later than the season says so next to the name (NFL: "since Week 10") |
 | `hand: true` | shown as hand picks and left off the combined record and ride |
-| `scores(bets)`, `liveOf(bet)` | live scores. `scores` fetches what these open bets need and returns a time stamp; `liveOf` returns `{pre, fin, txt: "2nd half 5:21", score: "New Mexico 60, Boise St. 51", short: "111 points", now: "3 catches", win: 0.98, worth: 187, res: "W"/"L"/"P"}` or null. Hoops has its own in `sports/ncaab.js`; NFL props use the ones in `home.js` until `sports/nfl.js` brings its own; UFC and baseball have none yet, so their bets say "In progress" |
+| `scores(bets)`, `liveOf(bet)` | live scores. `scores` fetches what these open bets need and returns a time stamp; `liveOf` returns `{pre, fin, txt: "2nd half 5:21", score: "New Mexico 60, Boise St. 51", short: "111 points", now: "3 catches", win: 0.98, worth: 187, res: "W"/"L"/"P"}` or null. Hoops has its own in `sports/ncaab.js`; NFL props and UFC moneylines use the ones in `home.js` until their own module brings them; baseball has none yet, so its bets say "In progress" |
 | `gameKey(bet)` | bets with the same key share a card |
 
 A final score counts as a result on Home right away (when `liveOf` gives `res`); the pipeline's own grade replaces it when it posts.

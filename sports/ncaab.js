@@ -31,7 +31,7 @@
     const c = isT(r) && r.side === "Over" ? r.ln + r.clv : r.ln - r.clv, f = v => isT(r) ? String(v) : lnTxt(v);
     return { got: f(r.ln), closed: f(c), diff: r.clv ? (r.clv > 0 ? "+" : "") + r.clv + (Math.abs(r.clv) === 1 ? " pt" : " pts") : "" } }
   // ESPN's school names in the spelling the card uses ("Arizona State" is "Arizona St." there), so one game reads the same everywhere
-  const nm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/Hawai'i/g, "Hawaii").replace(/(\S+) State\b/g, (m, a) => a === "NC" ? m : a + " St.");
+  const nm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/Hawai'i/g, "Hawaii").replace(/(\S+) State\b/g, (m, a) => /^N\.?C\.?$/.test(a) ? "N.C. State" : a + " St.");
   // a referee bet as the same kind of record
   function refRec(b) {
     const g = nm(b.g); return { d: b.d, t: b.tip, season: "2026-27", ev: g, pick: `${b.side} ${b.ln}`, detail: g, mk: "Total", tier: "Referee bet", o: b.o, bk: BOOK[b.bk] || b.bk || "DraftKings", stake: 1, r: b.r || null, pl: b.r ? b.p : null, act: b.act != null ? String(b.act) : null,
@@ -128,7 +128,7 @@
         const err = d.error ? `<div class="banner err"><b>Couldn't load</b><span>The card didn't load. Check your connection and refresh; nothing here should be read as "no bets".</span></div>` : "";
         const old = m.mode === "old" ? `<div class="banner"><b>Old card</b><span>The new model had no answer this morning, so today's bets come from the old rules.</span></div>` : "";
         const rr = m.refs || {}, rep = rr.replay || {}, open = refs.length;
-        const refSec = `<section class="hc-refs"><div class="hc-sech"><h2>Referee <em>bets</em></h2><span class="note">Crews are announced about an hour before tip. A bet shows up here, and by email, as soon as one qualifies.</span></div>
+        const refSec = `<section class="hc-refs"><div class="hc-sech"><h2>Referee <em>bets</em></h2><span class="note">Crews are announced about an hour before tip. A bet shows up here, and by email, as soon as one qualifies. If the card already has a bet on the game, that is the only one.</span></div>
           ${open ? track(refs) : `<div class="hc-wait">${m.brk ? `No games until ${esc(dateTxt(m.brk))}.` : isToday || !n ? "None yet today. Most show up between late morning and 10 PM." : "None for this card."}</div>`}
           ${rep.w ? `<p class="note">Live since Dec 22: ${rr.rec.w}-${rr.rec.l}, ${fmtU(rr.rec.u)}. The same rule replayed from Nov 1 to Dec 21, at the price when each crew was posted: ${rep.w}-${rep.l} (${pct(rep.w / (rep.w + rep.l))}), ${fmtU(rep.u)}. <a href="#ncaab-how" data-go="ncaab-how">How it works</a></p>` : ""}</section>`;
         const left = (m.left || []).length ? `<details class="more hc-left"><summary>Left off today<span>${m.left.length} ${plural(m.left.length, "bet")} the old card would have made; tracked, not bet</span></summary><div class="inner"><ul class="hc-ul">${m.left.map(x => `<li><b>${esc(x.bet)}</b> ${esc(x.g)}<span>${esc(timeTxt(x.tip))}</span></li>`).join("")}</ul></div></details>` : "";
@@ -264,7 +264,7 @@
       <div class="panel stop"><h3>Grade every game</h3><p>About 50 facts go in, all known before tip: how lucky each team's shooting has been, how its rating has moved since preseason, the matchup on the boards and in turnovers, what its players have done in their careers, rest, the arena, and where the line has been. One number comes out: the chance the bet wins.</p></div>
       <div class="panel stop"><h3>Keep the best</h3><p>At the usual price you need 52.4% to break even. A bet here needs 57.5%. It needs 56% when our older rules, built separately, land on the same side. That is one to four bets on most days and four to ten on a Saturday, never more than 8 (16 on Saturdays).</p></div>
       <div class="panel stop"><h3>Bet it early</h3><p>Most games have a number by 9 the evening before, and it is usually kinder than the one at 5 AM: bets made then won 61.6% in past seasons, against 59.1% for the same games at 5 AM. So tomorrow's bets go up about 9:05 PM and the morning adds the rest. Each is listed at the best of DraftKings, Caesars and FanDuel, with the last number still worth taking: two points away in the evening, one in the morning.</p></div>
-      <div class="panel stop"><h3>Watch the refs</h3><p>Some referees call far more fouls than others. More fouls mean more free throws and more points. The three names go up about an hour before tip. When a crew moves the total enough, and the morning number doesn't argue, it's a bet.</p></div>
+      <div class="panel stop"><h3>Watch the refs</h3><p>Some referees call far more fouls than others. More fouls mean more free throws and more points. The three names go up about an hour before tip. When a crew moves the total enough, and the morning number doesn't argue, it's a bet, unless the card already has one on that game.</p></div>
       <div class="panel stop"><h3>Know what it's worth</h3><p>During a game each open bet shows its chance of winning right now, from the score, the time left and the pregame line, and what a $100 ticket is worth. A cash-out offer above that number is a good one.</p></div>
       <div class="panel stop"><h3>Grade it in public</h3><p>Every bet is graded at the price shown when it went up, win or lose, and compared with where the line closed. Posted bets never change.</p></div>
     </div>
@@ -274,10 +274,10 @@
       </tbody></table></div>
       <p class="note">Each season was predicted only from earlier ones. The old card made about twice as many bets and earned less on each, in every row. Its rules were chosen on 2022-23 to 2025-26, so that row flatters it. With every input that was picked by looking at these seasons taken out, this card still won 57%, 56%, 61% and 59%.</p></div>
     <div class="grid2">
-      <div class="panel flat prose"><h3>What to expect</h3><p>Somewhere around 56 to 58% on the card is a fair hope, not the 60% of the backtest. Referee bets won 59% over five replayed seasons and again in this season's replay; 56% is a fair hope there too.</p><p>Luck is loud. A bettor who is right 57% of the time still has 100-bet stretches at 50%, and losing months. The season page is the record that counts.</p></div>
+      <div class="panel flat prose"><h3>What to expect</h3><p>Somewhere around 56 to 58% on the card is a fair hope, not the 60% of the backtest. Referee bets won 59% over five replayed seasons and 60% in this season's replay; 56% is a fair hope there too.</p><p>Luck is loud. A bettor who is right 57% of the time still has 100-bet stretches at 50%, and losing months. The season page is the record that counts.</p></div>
       <div class="panel flat prose"><h3>What it doesn't bet</h3><ul>
         <li>Games where either team has played fewer than five. Everything we tried that early lost money.</li>
-        <li>Two bets on one game, unless a referee bet lands on it too.</li>
+        <li>Two bets on one game. The card goes first; a referee bet is only made on a game it left alone.</li>
         <li>Virginia's college teams, which can't be bet in Virginia. They are tracked on paper.</li>
         <li>A referee bet without all three names, or when two sources list different crews.</li></ul></div>
     </div></div>`,
@@ -326,7 +326,7 @@
         <p>Every official carries a running estimate of how many extra free throws his games have, beyond what the two teams normally shoot. It starts at zero, moves slowly and is updated after each game since 2007-08. A crew's effect <i>c</i> is the sum of its three, turned into log-odds of the over. It is joined with the morning totals score <i>m</i>:</p>
         <div class="mbox"><math display="block"><msub><mi>s</mi><mtext>ref</mtext></msub><mo>=</mo><mn>1.15</mn><mspace width=".15em"/><mi>c</mi><mo>+</mo><mn>0.85</mn><mspace width=".15em"/><mi>m</mi></math></div>
         <p>It is a bet when the crew alone is worth 3% or more, the two together 7% or more, and both point the same way.</p>
-        <p class="note">2021-22 to 2025-26, at real prices inside the last hour: 1,754-1,216, +13.5%. Giving each game another game's crew from the same day wipes the edge out.</p></div>
+        <p class="note">2021-22 to 2025-26, at real prices inside the last hour: 1,754-1,216, +13.5%. Leaving out games the card already had a bet on changes nothing. Giving each game another game's crew from the same day wipes the edge out.</p></div>
 
       <div class="panel eq"><h3>09 · What a bet is worth mid-game</h3>
         <p>For every 30 seconds of regulation, 15,325 games say how the rest of the game usually goes, given the pregame line, the score and the pace so far. That gives a win chance <i>P</i> and a push chance <i>P</i><sub>0</sub>, and a $100 bet that pays back <i>R</i> is worth:</p>

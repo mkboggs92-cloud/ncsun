@@ -13,7 +13,7 @@
   const spOf = r => NCSUN.byId[r.sport], nameOf = s => s.name.replace(/^College B/, "College b"), cap1 = s => s ? s[0].toUpperCase() + s.slice(1) : "";
 
   // ---------------------------------------------------------------- NFL props: score, clock and the player's line so far, from ESPN's public pages
-  const N = { games: new Map(), box: new Map(), at: 0 }, API = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/";
+  const N = { games: new Map(), box: new Map(), at: 0 }, ESPN = "https://site.api.espn.com/apis/site/v2/sports/", API = ESPN + "football/nfl/";
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null), abb = x => ({ WSH: "WAS", LAR: "LA" })[x] || x;
   const plain = s => String(s || "").normalize("NFD").toLowerCase().replace(/[^a-z ]/g, "").replace(/ (jr|sr|ii|iii|iv|v)$/, "").trim();
   const STAT = { rec: ["receiving", "receptions", "catch", "catches"], yds: ["receiving", "receivingYards", "yard", "yards"], tkl: ["defensive", "totalTackles", "tackle", "tackles"], sack: ["defensive", "sacks", "sack", "sacks"] };
@@ -35,6 +35,19 @@
     if (v == null || isNaN(v)) { if (!g.done) o.now = `0 ${S[3]}`; return o }      // not in the box score: nothing yet, or he sat out. After the game that is for the official grade.
     o.now = `${v} ${v === 1 ? S[2] : S[3]}`; const over = x.sd === "over"; if (v > x.ln) o.res = over ? "W" : "L"; else if (g.done) o.res = v === x.ln ? "P" : over ? "L" : "W"; return o }
   if (NCSUN.byId.nfl && !NCSUN.byId.nfl.liveOf) Object.assign(NCSUN.byId.nfl, { scores: nflScores, liveOf: nflLive });
+
+  // ---------------------------------------------------------------- UFC moneylines: the round, and who won and how as soon as the fight ends
+  const F = { by: new Map(), at: 0 };
+  async function ufcScores(rs) {
+    const fight = r => F.by.get(r.d + "|" + plain(r.raw.pk)), open = rs.filter(r => (r.raw.mk || "ML") === "ML" && r.d <= etToday() && r.d >= addDays(etToday(), -1) && !(fight(r) || {}).done); if (!open.length || Date.now() - F.at < 4e4) return F.at;
+    const days = [...new Set(open.map(r => r.d))], js = await Promise.all(days.map(d => get(`${ESPN}mma/ufc/scoreboard?dates=${d.replace(/-/g, "")}`))); if (!js.some(Boolean)) return F.at;
+    js.forEach((j, i) => ((j && j.events) || []).forEach(e => (e.competitions || []).forEach(c => { const s = c.status || {}, ty = s.type || {}, how = /Winner (.+)$/.exec(((c.details || []).map(x => (x.type || {}).text || "").find(x => /Winner/.test(x))) || ""), ps = (c.competitors || []).map(x => ({ n: plain(x.athlete && x.athlete.displayName), w: x.winner === true }));
+      ps.forEach(p => F.by.set(`${days[i]}|${p.n}`, { state: ty.state, done: !!ty.completed, res: ps.some(x => x.w) ? p.w ? "W" : "L" : null, how: how ? how[1].replace(/kotko/i, "KO/TKO") : "", rd: s.period || 1, clock: s.displayClock || "" })) })));
+    return F.at = Date.now() }
+  function ufcLive(r) {
+    const f = (r.raw.mk || "ML") === "ML" ? F.by.get(r.d + "|" + plain(r.raw.pk)) : null; if (!f) return null; if (f.state === "pre") return { pre: true };
+    return f.done ? { fin: true, txt: "Final", score: clean(r.ev), short: f.how ? `${f.how}${/dec/i.test(f.how) ? "" : `, round ${f.rd}`}` : "", res: f.res } : { txt: `Round ${f.rd}, ${f.clock}`, score: clean(r.ev) } }
+  if (NCSUN.byId.ufc && !NCSUN.byId.ufc.liveOf) Object.assign(NCSUN.byId.ufc, { scores: ufcScores, liveOf: ufcLive });
 
   // ---------------------------------------------------------------- where a bet stands: wait, live, done (final score known, not graded yet), over (finished, no score) or graded
   function stand(r) {
