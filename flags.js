@@ -17,10 +17,11 @@
    night "How tonight ends" on Home
    road  "The road ahead" on the live pages
    nflgame what the model expects in any NFL game of the week, from "Coming up"
+   news  the row with what is new on Home, until it is closed or January 4
    lines where the line went since it opened, for every hoops bet of this season
    nflwin the chance to win now on NFL props while the game is on
    fifty every fight of the UFC card 50 times
    replay a finished day of hoops bets again in half a minute
    mine  "My bets": your own tickets, kept in your browser
    On the PC: python ncsun_site1224.py off <part>   (and "on", "status") */
-window.NCSUN_FLAGS = { flow: 1, dock: 1, sheet: 1, ask: 1, drag: 1, dots: 1, luck: 1, paths: 1, share: 1, surf: 1, board: 1, fit: 1, rule: 1, tale: 1, ways: 1, night: 1, road: 1, mine: 1, replay: 1, nflgame: 1, fifty: 1, nflwin: 1, lines: 1 };
+window.NCSUN_FLAGS = { flow: 1, dock: 1, sheet: 1, ask: 1, drag: 1, dots: 1, luck: 1, paths: 1, share: 1, surf: 1, board: 1, fit: 1, rule: 1, tale: 1, ways: 1, night: 1, road: 1, mine: 1, replay: 1, nflgame: 1, fifty: 1, nflwin: 1, lines: 1, news: 1 };
