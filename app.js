@@ -34,7 +34,7 @@
   // "now" and "today" in Eastern time, since every pipeline posts in ET
   const etParts = (dt = new Date()) => { const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: ET, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(dt).forEach(x => p[x.type] = x.value); return p };
   const etToday = () => { const p = etParts(); return `${p.year}-${p.month}-${p.day}` };
-  const etOffsetMs = () => { const p = etParts(), asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute); return asUTC - Math.floor(Date.now() / 60000) * 60000 };
+  let offAt = -1, offMs = 0; const etOffsetMs = () => { const m = Math.floor(Date.now() / 60000); if (m !== offAt) { const p = etParts(); offMs = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute) - m * 60000; offAt = m } return offMs };
   // a wall-clock "YYYY-MM-DD HH:MM" in ET -> real Date
   const etDate = (d, t) => { if (!d) return null; const [y, mo, da] = d.split("-").map(Number), [h, mi] = (t || "12:00").split(":").map(Number); if (!y || !mo || !da) return null; return new Date(Date.UTC(y, mo - 1, da, h || 0, mi || 0) - etOffsetMs()) };
   const dateTxt = d => { if (!d) return ""; const x = new Date(String(d).slice(0, 10) + "T12:00:00"); return isNaN(x) ? "" : `${DOW[x.getDay()]}, ${MON[x.getMonth()]} ${x.getDate()}` };

@@ -89,7 +89,7 @@
   function ride(first) {      // downhill fast, uphill slowly, and a stop at the end of the track: the rest is not built yet
     const T = park && park._t; if (!T || !T.L) return; cancelAnimationFrame(raf); ran = true; const end = T.L - 6; if (calm()) { place(end); return }
     let s = 0, v = 0, last = 0; const base = T.L / (T.L > 600 ? 4600 : 3600); place(0);
-    const step = t => { if (!last) last = t; const dt = Math.min(48, t - last); last = t; const a = T.path.getPointAtLength(Math.max(0, s - 6)), b = T.path.getPointAtLength(Math.min(T.L, s + 6)), sl = (b.y - a.y) / (Math.hypot(b.x - a.x, b.y - a.y) || 1), want = base * (1 + (sl > 0 ? 1.5 : .62) * sl) * Math.min(1, .28 + (end - s) / 70); v += (want - v) * Math.min(1, dt / 130); s += v * dt; if (s >= end - .6) { place(end); if (first && S && S.won) boom(); return } place(s); raf = requestAnimationFrame(step) };
+    const step = t => { if (document.getElementById("home").hidden) { place(end); return } if (!last) last = t; const dt = Math.min(48, t - last); last = t; const a = T.path.getPointAtLength(Math.max(0, s - 6)), b = T.path.getPointAtLength(Math.min(T.L, s + 6)), sl = (b.y - a.y) / (Math.hypot(b.x - a.x, b.y - a.y) || 1), want = base * (1 + (sl > 0 ? 1.5 : .62) * sl) * Math.min(1, .28 + (end - s) / 70); v += (want - v) * Math.min(1, dt / 130); s += v * dt; if (s >= end - .6) { place(end); if (first && S && S.won) boom(); return } place(s); raf = requestAnimationFrame(step) };
     raf = requestAnimationFrame(step) }
   function boom() {
     const f = park && park.querySelector(".gx-fx"); if (!f || calm()) return; const W = hero.clientWidth, H = park.offsetHeight, C = ["#FFC93A", "#FF5B3D", "#4FDB96", "#7F96FF", "#FFFFFF"]; let h = "";
