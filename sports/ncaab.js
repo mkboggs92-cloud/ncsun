@@ -242,7 +242,7 @@
     },
     filters: ["mkt", "tier", "wp", "season", "fav", "ou", "venue", "lvl", "conf", "month", "book"],
     badge: r => `<span class="tbadge ${r.ref ? "fade" : r.raw && r.raw.t === "Both agree" ? "ml" : ""}">${esc(r.tier)}</span>`,
-    cells: r => { const c = [["Bet at", am(r.o), r.bk]]; if (r.worst != null) c.push(["Good to", r.worst, "past that, skip it"]); if (r.p) c.push(["Win chance", p100r(r.p) + "%", "needs 52.4% at -110"]); return c },
+    cells: r => { const c = [["Bet at", am(r.o), r.bk]]; if (r.worst != null) c.push(["Good to", r.worst, "past that, skip it"]); if (r.p) c.push(["Win chance", p100r(r.p) + "%", `needs ${(100 / (1 + (r.o > 0 ? r.o / 100 : 100 / -r.o))).toFixed(1)}% at ${am(r.o)}`]); return c },
     why: r => { if (r.ref) return { head: "Why", notes: [`${r.ref.refs.join(", ")}: this crew is worth ${r.ref.sh} points toward the ${r.ref.side.toLowerCase()}.`] }; const w = r.raw.why; if (!w || !w.txt || !w.txt.length) return null; return { head: "Why", notes: w.txt.map(t => t[0].toUpperCase() + t.slice(1)) } },
     async load() {
       const [day, live, paper, refs, eve] = await Promise.all([load("ncaab_today.json"), load("ncaab_live.json"), load("ncaab_paper.json"), load("ncaab_refs.json"), load("ncaab_tomorrow.json")]), now = etToday();
