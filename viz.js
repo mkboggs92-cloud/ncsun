@@ -108,7 +108,7 @@
     for (let k = 0; k <= S.end; k++) { if (k === 80) { win.push(null); break } const v = P({ kind: tot ? "total" : "spread", side: x.side, line: x.ln, closeSp: tot ? (S.sp != null ? Math.abs(S.sp) : null) : x.ln, closeTot: tot ? x.tot || x.ln : 0, mine: S.me[k], opp: S.op[k], sec: 2400 - 30 * k, odds: r.o || -110 }); win.push(v.win); S.fair = v.fair }
     if (S.end === 80) { const v = tot ? (x.side === "Over" ? 1 : -1) * (S.me[80] + S.op[80] - x.ln) : S.me[80] - S.op[80] + x.ln; win[80] = S.ot ? win[79] : v > 0 ? 1 : v < 0 ? 0 : .5 } else if (S.live && NCSUN.board) { const l = (NCSUN.board.stand(r) || {}).l; if (l && l.win != null) { win[win.length - 1] = l.win; if (l.worth != null) S.fair = l.worth } }      // the scoreboard is a little ahead of the play-by-play
     return Object.assign(S, { win, tot }) }
-  NCSUN.path = path;
+  NCSUN.path = path; NCSUN.pathSay = (res, S) => (S.ot ? "It went to overtime, which is not on the chart. " : "") + moral(res, S.win.map(v => v == null ? .5 : v), S.live);
   const clock = k => { const left = 2400 - 30 * k; if (k >= 80) return "Final"; if (k === 40) return "Halftime"; if (!k) return "Tip-off"; const s = left > 1200 ? left - 1200 : left; return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} left, ${left > 1200 ? "1st" : "2nd"} half` };
   // the swings worth a sentence
   function moral(res, w, live) { const v = w.slice(2, w.length - 1); if (v.length < 12) return ""; const lo = Math.min(...v), hi = Math.max(...v), kl = w.lastIndexOf(lo), kh = w.lastIndexOf(hi), pc = x => x < .01 ? "under 1%" : x > .99 ? "over 99%" : p0(x), at = k => clock(k).replace(/^Halftime$/, "halftime");
