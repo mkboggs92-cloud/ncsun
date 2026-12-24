@@ -47,7 +47,7 @@ Every ride has the same stops: **Card · Live · Backtest (or All seasons) · Ho
 - **What it said, what happened** and **Try the rule** need `p` in the backtest and a line in `RULE` (`pages.js`).
 - **My bets** works for every real bet that has an `id`; nothing to do.
 - **NFL props have a live chance** (`nflNow` in `ways.js`): the market's fair chance at the line before the game, what the player has so far, the share of a normal game still to come and the score. Fitted on 2023-24, checked on 2025-26 (12,000 receptions and 12,600 yards props): said 65%, came 66%; said 85%, came 86%. Tackles and sacks use the same shape, not checked against lines.
-- Links and buttons to things that are not a page: `#season`, `#story`, `#board`, `#mybets`, `#replay=2026-12-19`, `#game=HOU@PHI`, `#ride`, or `data-act="board"` on a button. Ask finds them too.
+- Links and buttons to things that are not a page: `#season`, `#story`, `#bowls`, `#board`, `#mybets`, `#replay=2026-12-19`, `#game=HOU@PHI`, `#ride`, or `data-act="board"` on a button. Ask finds them too.
 - Keys: `/` ask, `1` to `6` pages of a tab, `[` and `]` tabs, `h` home, `b` live board, `m` my bets, `?` the list.
 
 ## How a model shows up on Home
