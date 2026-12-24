@@ -260,7 +260,7 @@
       return { today: picks, live: all.filter(r => inRec(r) && r.raw.mk !== "td" && !r.raw.paper), meta: { health, week: T.week || null, next: nx ? `next bets ${nx.lockTxt}` : "", cadence: "bets post 80 min before kickoff", emptyHead: "No open bets", empty: nx ? `Next bets ${nx.lockTxt}, ${nx.what}.` : "The next slate posts Wednesday morning.", stake: picks.length ? `${uTxt(picks[0].stake)} each` : null } };
     },
     async loadRecord() { const bt = await load("nfl_backtest.json"); return (bt || []).filter(r => r.mk !== "td" && ["W", "L", "P"].includes(r.r)).map(toRec) },
-    afterCard(el, d) { const root = el.parentElement; try { drawPage(root, d); this.redrawCard = () => drawPage(root, d) } catch (e) { console.error("nfl page", e) } },
+    afterCard(el, d) { const root = el.parentElement; try { drawPage(root, d); this.redrawCard = () => drawPage(root, d); this.onData = x => drawPage(root, x) } catch (e) { console.error("nfl page", e) } },
     afterLive(el, d) {
       const g = d.live.filter(r => r.r === "W" || r.r === "L"); if (g.length) el.insertAdjacentHTML("afterbegin", `<div class="grid2">${famTable(g)}${weeksHTML(d.live)}</div>`);
       const s = slipRecord(D.P); el.insertAdjacentHTML("beforeend", (s ? `<div class="panel flat prose"><h3>Boost slips</h3><p>${esc(s)} They are optional, need a profit boost, and are never part of the record above.</p></div>` : "") + archiveHTML(D.v1, D.RS));

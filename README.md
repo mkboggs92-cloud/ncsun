@@ -8,10 +8,27 @@ Static site (GitHub Pages, deploy from `main` at `/`). No build step: `index.htm
 |---|---|
 | `index.html` | the shell: styles, header (one mascot per ride), Home, and an empty container per model |
 | `app.js` | the engine. Normalizes every model's bets into one record, and renders everything from it: Home, the card, live record, backtest, Slice Lab, coaster chart, bet log, bet cards, routing |
+| `home.js` | the Home page (Dec 23, 2026): bets by start time with one card per game, live scores, results, every model's record. If it is missing or fails, the older Home inside `app.js` draws instead |
 | `sports/ncaab.js`, `ufc.js`, `nfl.js`, `cfb.js`, `mlb.js` | one adapter per model: how to read its files, its slicing dimensions, its "why" chart, its extras (UFC full card + DFS, NFL slate projections, CFB win totals), and its How-it-works / Under-the-hood text |
 | `activity.json`, `hub_status.json` | written by the hub (below): the Home page's activity log and the hub heartbeat |
 
 Every ride has the same stops: **Card · Live · Backtest (or All seasons) · How it works · Under the hood**, plus any extras the module declares. Hashes: `#ufc`, `#ufc-live`, `#nfl-record`, … Home is `#` or `#home`.
+
+## How a model shows up on Home
+
+Home reads the same records as every other page (`load()` → `today`, `live`, `meta`), so a new model needs nothing extra. These are optional and make it better:
+
+| In the module | What Home does with it |
+|---|---|
+| `meta.next`, `meta.nextAt` | "next bets Thu 6:55 PM"; `nextAt` is `"2026-12-24 18:55"` in Eastern time and also feeds the line under the headline (NFL's comes from `next_lock` in `nfl_today.json`) |
+| `trendLabel` with "since ..." | a record that starts later than the season says so next to the name (NFL: "since Week 10") |
+| `hand: true` | shown as hand picks and left off the combined record and ride |
+| `scores(bets)`, `liveOf(bet)` | live scores. `scores` fetches what these open bets need and returns a time stamp; `liveOf` returns `{pre, fin, txt: "2nd half 5:21", score: "New Mexico 60, Boise St. 51", short: "111 points", now: "3 catches", win: 0.98, worth: 187, res: "W"/"L"/"P"}` or null. Hoops has its own in `sports/ncaab.js`; NFL props use the ones in `home.js` until `sports/nfl.js` brings its own; UFC and baseball have none yet, so their bets say "In progress" |
+| `gameKey(bet)` | bets with the same key share a card |
+
+A final score counts as a result on Home right away (when `liveOf` gives `res`); the pipeline's own grade replaces it when it posts.
+
+**An open page keeps itself current.** Every two minutes, while the page is in front, `app.js` reads each model's `<id>_today.json` (or the files in `watch`) again. When one has changed it loads that model again and calls its `onData(data)` if it has one (hoops Today, NFL This week); Home always redraws. A page without `onData` gets a "The bets changed. Refresh" button.
 
 ## Data files (unchanged: each model's pipeline writes exactly what it wrote before)
 
@@ -60,3 +77,10 @@ Then `python ncsun_hub_register.py` from the Basketball folder (once), and fill 
 - **Closing line**: every graded hoops and UFC card shows got / closed; hoops Live has a "Beating the close" panel; Home tiles and the trend strip show it. Home's combined track is models only (CFB hand picks shown apart).
 - **Guards**: `.git/hooks/pre-commit` (source: `Basketball\ncsun_ops\pre-commit`) refuses broken JSON, NaN and backup files; it is per-clone, so re-install it after a fresh clone with `python ncsun_ops_install.py`. `.github/workflows/watchdog.yml` opens an issue ("NCSUN laptop quiet") when `hub_status.json` is 100+ minutes old.
 - **Tab files have masters in the model folders**: `nfl_model\site\sports_nfl.js` → `sports/nfl.js`, `ufc_model\v2\site\sports_ufc.js` → `sports/ufc.js`. Edit the master, or the next model run puts the old one back.
+
+## Changes, Dec 23 2026 (Home)
+
+- New Home in `home.js`; pages keep themselves current (`NCSUN.refresh` in `app.js`). To put the old Home back: `python ncsun_home1223.py off` in the Basketball folder (or remove the `home.js` line from `index.html`).
+- `sports/nfl.js` got one word-sized change (`this.onData` in `afterCard`), in the master (`nfl_model\site\sports_nfl.js`) and here.
+- A model whose today file fails to load now says so instead of looking like a day without bets.
+- The small record charts (`NCSUN.spark`) draw all the way to their last point.

@@ -30,14 +30,16 @@
   function closeOf(r) { if (r.clv == null || r.ln == null || !r.r) return null;
     const c = isT(r) && r.side === "Over" ? r.ln + r.clv : r.ln - r.clv, f = v => isT(r) ? String(v) : lnTxt(v);
     return { got: f(r.ln), closed: f(c), diff: r.clv ? (r.clv > 0 ? "+" : "") + r.clv + (Math.abs(r.clv) === 1 ? " pt" : " pts") : "" } }
+  // ESPN's school names in the spelling the card uses ("Arizona State" is "Arizona St." there), so one game reads the same everywhere
+  const nm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/Hawai'i/g, "Hawaii").replace(/(\S+) State\b/g, (m, a) => a === "NC" ? m : a + " St.");
   // a referee bet as the same kind of record
   function refRec(b) {
-    return { d: b.d, t: b.tip, season: "2026-27", ev: b.g, pick: `${b.side} ${b.ln}`, detail: b.g, mk: "Total", tier: "Referee bet", o: b.o, bk: BOOK[b.bk] || b.bk || "DraftKings", stake: 1, r: b.r || null, pl: b.r ? b.p : null, act: b.act != null ? String(b.act) : null,
+    const g = nm(b.g); return { d: b.d, t: b.tip, season: "2026-27", ev: g, pick: `${b.side} ${b.ln}`, detail: g, mk: "Total", tier: "Referee bet", o: b.o, bk: BOOK[b.bk] || b.bk || "DraftKings", stake: 1, r: b.r || null, pl: b.r ? b.p : null, act: b.act != null ? String(b.act) : null,
       p: b.wp, limit: b.good != null && b.good !== b.ln ? `Good to ${b.good}` : null, extra: b.r ? "" : `<b>${p100r(b.wp)}%</b> to win`, ord: -(b.wp || 0), ref: b, raw: { mk: "Total", side: b.side, ln: b.ln, d: b.d, t: "Referee bet", gid: b.id, tot: b.ln, bk: b.bk, o: b.o, ha: "", ct: "", co: "" }, id: ["ncaab", "ref", b.d, b.g, b.side].join("|") } }
 
   // ------------------------------------------------------------------ live scores and what a bet is worth right now
   const ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=50&limit=400&dates=";
-  const L = { games: new Map(), price: null, at: 0, on: false };
+  const L = { games: new Map(), asked: new Set(), price: null, at: 0, on: false };
   // in-game model (15,325 games, 2023-26): chance the bet still wins from the pregame line, the score and the time left. See ncsun/cashout.
   function cashModel(M) {
     const PG = M.pg, wgroup = r => r > 600 ? 600 + 120 * Math.ceil((r - 600) / 120) : 60 * Math.ceil(r / 60), mclass = m => [3.5, 6.5, 10.5, 15.5].filter(b => Math.abs(m) >= b).length, hinge = (m, k) => Math.sign(m) * Math.max(Math.abs(m) - k, 0);
@@ -55,14 +57,14 @@
     const js = await Promise.all(days.map(d => fetch(ESPN + d.replace(/-/g, "")).then(r => r.ok ? r.json() : null).catch(() => null)));
     if (!js.some(Boolean)) return false;
     js.forEach(j => (j && j.events || []).forEach(e => { const c = (e.competitions || [])[0]; if (!c) return; const s = e.status || {}, ty = s.type || {}, h = c.competitors.find(x => x.homeAway === "home"), a = c.competitors.find(x => x.homeAway === "away"); if (!h || !a) return; const od = (c.odds || []).find(Boolean) || {};
-      L.games.set(String(e.id), { state: ty.state, done: !!ty.completed, off: /POSTPONED|CANCELED/.test(ty.name || ""), per: s.period || 0, clock: s.displayClock || "", half: /HALF/.test(ty.name || ""), hs: +h.score || 0, as: +a.score || 0, h: h.team.location || h.team.displayName, a: a.team.location || a.team.displayName, tot: od.overUnder || null, sp: typeof od.spread === "number" ? od.spread : null }) }));
+      L.games.set(String(e.id), { state: ty.state, done: !!ty.completed, off: /POSTPONED|CANCELED/.test(ty.name || ""), per: s.period || 0, clock: s.displayClock || "", half: /HALF/.test(ty.name || ""), hs: +h.score || 0, as: +a.score || 0, h: nm(h.team.location || h.team.displayName), a: nm(a.team.location || a.team.displayName), tot: od.overUnder || null, sp: typeof od.spread === "number" ? od.spread : null }) }));
     L.at = Date.now(); return true }
   // {txt, score, win, worth, res} for one bet, or null when there is no live game behind it
   function liveOf(r) {
     const x = r.raw || {}, g = x.gid != null ? L.games.get(String(x.gid)) : null; if (!g || g.off || g.state === "pre" || !g.state) return null;
     const tot = isT(x), home = tot || x.hm === 1 || (x.hm == null && x.ha === "H"), mine = home ? g.hs : g.as, opp = home ? g.as : g.hs, v = tot ? (x.side === "Over" ? 1 : -1) * (g.hs + g.as - x.ln) : mine - opp + x.ln;
     const score = tot ? `${g.a} ${g.as}, ${g.h} ${g.hs} · ${g.hs + g.as} points` : `${home ? g.h : g.a} ${mine}, ${home ? g.a : g.h} ${opp}`;
-    if (g.state === "post" || g.done) return { fin: true, txt: g.per > 2 ? "Final (OT)" : "Final", score, res: v > 0 ? "W" : v < 0 ? "L" : "P", v };
+    if (g.state === "post" || g.done) return { fin: true, txt: g.per > 2 ? "Final (OT)" : "Final", score, short: tot ? `${g.hs + g.as} points` : `${mine}-${opp}`, res: v > 0 ? "W" : v < 0 ? "L" : "P", v };
     const [mm, ss] = g.clock.split(":").map(Number), left = (mm || 0) * 60 + (ss || 0), ot = g.per > 2, sec = g.half ? 1200 : ot ? left : g.per === 1 ? left + 1200 : left;
     const o = { txt: g.half ? "Halftime" : ot ? `Overtime ${g.clock}` : `${g.per === 1 ? "1st" : "2nd"} half ${g.clock}`, score, v };
     if (L.price && !ot) { const cs = tot ? (g.sp != null ? Math.abs(g.sp) : null) : (x.cs != null ? x.cs : x.ln); try { Object.assign(o, L.price({ kind: tot ? "total" : "spread", side: x.side, line: x.ln, closeSp: cs, closeTot: tot ? (g.tot || x.tot || x.ln) : 0, mine: tot ? g.hs : mine, opp: tot ? g.as : opp, sec, odds: x.o || -110 })) } catch (e) { } }
@@ -115,8 +117,8 @@
   const dayWord = d => d === addDays(etToday(), 1) ? "Tomorrow" : dateTxt(d).split(",")[0];
   function drawToday(sp, el) {
     el.innerHTML = `<div class="hc-page"><p class="note">Loading the card…</p></div>`; const box = el.firstElementChild;
-    NCSUN.data(sp).then(d => {
-      const m = d.meta, nx = m.tomorrow, mine = d.today.filter(r => !r.paper && !r.ref && !(nx && r.d === nx.d)).sort(byTip), refs = (m.refs ? m.refs.today : []).slice().sort(byTip), isToday = m.date === etToday();
+    NCSUN.data(sp).then(d0 => {
+      let d, m, nx, mine, refs, isToday; const take = x => { d = x; m = d.meta; nx = m.tomorrow; mine = d.today.filter(r => !r.paper && !r.ref && !(nx && r.d === nx.d)).sort(byTip); refs = (m.refs ? m.refs.today : []).slice().sort(byTip); isToday = m.date === etToday() }; take(d0);
       const paint = () => {
         const all = mine.concat(refs), lives = all.filter(r => phase(r) === "on").length, n = mine.length, day = m.date ? dateTxt(m.date) : "";
         const head = `<header class="hc-head"><div><div class="kicker">${esc(day || dateTxt(etToday()))} · College hoops</div><h1>${n ? `${n} ${plural(n, "bet")} <em>${isToday ? "today" : dateTxt(m.date).split(",")[0]}</em>` : "No bets <em>today</em>"}</h1>
@@ -137,17 +139,25 @@
         const gl = $("[data-golive]", box); if (gl) gl.onclick = () => { const x = $(".hc-track>li.live", box); if (x) x.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "center" }) };
         paperBox($("[data-paper]", box), d);
       };
-      sp.redrawCard = paint; paint(); liveLoop(mine.concat(refs), paint);
+      sp.redrawCard = paint; sp.onData = x => { take(x); paint() }; paint(); liveLoop(() => mine.concat(refs), paint);      // onData: a new bet or grade shows up without a refresh
     });
   }
   // live scores: only while one of our games is on (or about to be) and the page is in front; every 45 seconds
+  const begun = r => r.raw.gid != null && r.start && Date.now() > r.start.getTime() - 6e4, due = rs => rs.some(r => { const g = L.games.get(String(r.raw.gid)); return begun(r) && Date.now() - r.start.getTime() < 5 * 36e5 && !(g && g.done) });
+  async function pull(rs) {
+    const days = [...new Set(rs.filter(r => r.raw.gid != null).map(r => r.d))].filter(d => d >= addDays(etToday(), -1)).sort().slice(-2); if (!days.length) return false;
+    if (!L.price) { const M = await load("ncaab_ingame.json"); if (M) L.price = cashModel(M) } return pullScores(days) }
   function liveLoop(rs, paint) {
-    if (L.on || !rs.length) return; L.on = true; const days = [...new Set(rs.filter(r => r.raw.gid != null).map(r => r.d))].filter(d => d >= addDays(etToday(), -1)).slice(-2);
-    const due = () => rs.some(r => { if (r.raw.gid == null || !r.start) return false; const t = Date.now() - r.start.getTime(), g = L.games.get(String(r.raw.gid)); return t > -6e4 && t < 5 * 36e5 && !(g && g.done) });
-    const go = async force => { if (!days.length || document.hidden || !(force || due())) return; if (!L.price) { const M = await load("ncaab_ingame.json"); if (M) L.price = cashModel(M) } if (await pullScores(days)) paint() };
-    if (rs.some(r => r.raw.gid != null && r.start && Date.now() > r.start.getTime() - 6e4)) go(true);
+    if (L.on) return; L.on = true;
+    const go = async force => { if (document.hidden || !(force || due(rs()))) return; if (await pull(rs())) paint() };
+    if (rs().some(begun)) go(true);
     setInterval(() => go(false), 45000); document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - L.at > 3e4) go(false) });
   }
+  // for Home (home.js): fresh scores for these bets when a game is on, and where one bet stands. Shares the scoreboard with this page.
+  async function scores(rs) {
+    const open = rs.filter(begun), id = r => String(r.raw.gid), fresh = open.some(r => !L.games.has(id(r)) && !L.asked.has(id(r)));       // asked: a game ESPN does not list is looked for once
+    if (open.length && Date.now() - L.at > 4e4 && (fresh || due(open)) && await pull(open)) open.forEach(r => L.asked.add(id(r))); return L.at }
+  function homeLive(r) { const g = L.games.get(String((r.raw || {}).gid)); if (g && g.state === "pre") return { pre: true }; const l = liveOf(r); return l && { fin: l.fin, txt: l.txt, score: l.score, short: l.short, res: l.res || null, win: l.win, worth: l.fair } }
   function paperBox(el, d) {
     const m = d.meta, sp = NCSUN.byId.ncaab, op = m.openPaper || [], gr = m.paperGraded || []; if (!op.length && !gr.length) return;
     const grp = [["Left off since Dec 23 (old card's picks)", r => / \(old card - not bet\)$/.test(r.raw.t)], ["Virginia schools (can't be bet here)", r => / \(VA - not bet\)$/.test(r.raw.t)], ["Everything else we test", r => !/ \((old card|VA) - not bet\)$/.test(r.raw.t)]];
@@ -199,6 +209,7 @@
     id: "ncaab", clvFront: true, clvUnit: " pts", icon: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5.5c3 3.5 3 9.5 0 13M18 5.5c-3 3.5-3 9.5 0 13"/></svg>', name: "College hoops", short: "Hoops", tag: "Hoops", navName: "College hoops",
     defaultTime: "19:00", durationH: 2.5, seasonLabel: "2026-27", evInSub: false, tierOrder: TIERS.map(tn), finishedText: "Final · graded in the morning",
     minN: 75, defaultDim: "tier", searchHint: "Search a team", drawCard: drawToday, drawLive: drawSeason,
+    watch: ["ncaab_today.json", "ncaab_refs.json", "ncaab_tomorrow.json"], scores, liveOf: homeLive, gameKey: r => r.raw.gid != null ? String(r.raw.gid) : null,
     clv: { fmt: c => c == null ? "–" : (c > 0 ? "+" : "") + c.toFixed(2), label: "avg points", title: "Average points vs the closing line" },
     car: '<circle cx="-12" cy="-19" r="5.5" fill="var(--ball)" stroke="var(--ink)" stroke-width="1.6"/>',
     labels: { card: "Today", live: "Season", record: "Backtest" },
@@ -233,6 +244,7 @@
       // bets made the evening before: their own list until midnight, then the day's card until the 5 AM run takes them over
       let T = day || { picks: [] }, E = eve && eve.date && eve.date > (T.date || "") && (eve.picks || []).length ? eve : null, early = false; if (E && E.date <= now) { T = Object.assign({ vs: T.vs }, E); E = null; early = true }
       fixT(T.picks); fixT(live || []); if (E) fixT(E.picks);
+      if (!T.nxt && eve && eve.nxt && eve.date > (T.date || "")) T = Object.assign({}, T, { nxt: eve.nxt });      // the 9 PM run already knows that tomorrow has no games
       const sp = NCSUN.byId.ncaab, P = (paper || []).map(r => toRec(r, true)), openPaper = P.filter(r => !r.r && r.d >= (T.date || etToday()));
       const picks = (T.picks || []).map(r => toRec(r)), nx = E ? E.picks.map(r => NCSUN.finish(toRec(r), sp)) : [], lv = (live || []).filter(r => r.r === "W" || r.r === "L" || r.r === "P").map(r => toRec(r));   // [Dec 10] .map(toRec) passed the row index as "paper": every graded pick but the first was hidden from Home
       const date = T.date || null, posted = T.posted ? `${date} ${to24(T.posted) || "05:20"}` : null;
@@ -242,7 +254,7 @@
         refs: refs ? { rec: refs.rec, replay: refs.replay, back: refs.back, all: RB, today: RB.filter(r => r.d === refDay) } : null,
         emptyTxt: brk ? `No games until ${dateTxt(brk)}. The first bets for it post ${dateTxt(addDays(brk, -1))}, about 9:05 PM ET.` : T.mode && !T.n ? "No games to bet today. The next bets post about 9:05 PM ET, and 5:15 AM on game days." : "Nothing reached the bar this morning. The next bets post about 9:05 PM ET, and 5:15 AM on game days.",
         health: { ok: true, what: picks.length ? "Card posted" : "Last card", at: posted, note: "Posts about 9:05 PM the evening before and 5:15 AM ET" },
-        next: brk ? `next bets ${dateTxt(addDays(brk, -1))}, about 9:05 PM ET` : "next bets about 9:05 PM ET", cadence: "about 9:05 PM and 5:15 AM ET", openPaper, paperGraded: P.filter(r => r.r === "W" || r.r === "L" || r.r === "P") };
+        next: brk ? `next bets ${dateTxt(addDays(brk, -1))}, about 9:05 PM ET` : "next bets about 9:05 PM ET", cadence: "about 9:05 PM and 5:15 AM ET", nextAt: T.nxt && addDays(T.nxt, -1) > now ? `${addDays(T.nxt, -1)} 21:05` : null, openPaper, paperGraded: P.filter(r => r.r === "W" || r.r === "L" || r.r === "P") };
       return { today: picks.concat(nx, RB.filter(r => !r.r && r.d >= addDays(now, -1)), openPaper), live: lv.concat(RB.filter(r => r.r)), meta };   // graded referee bets count in the season, on Home and on the models' track
     },
     async loadRecord() { const bt = fixT(await load("ncaab_backtest.json") || []); return bt.map(r => toRec(r)) },

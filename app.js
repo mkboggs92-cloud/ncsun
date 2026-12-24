@@ -45,7 +45,8 @@
   const addDays = (d, k) => { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + k); return x.toISOString().slice(0, 10) };
   const cap = s => String(s || "").replace(/\b\w/g, c => c.toUpperCase());
   const plural = (n, s, p) => n === 1 ? s : (p || s + "s");
-  const getJSON = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const raw = {}, getText = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.text() : null).catch(() => null), parse = t => { try { return t == null ? null : JSON.parse(t) } catch (e) { return null } };
+  const getJSON = u => getText(u).then(t => { raw[u] = t; return parse(t) });
   const cache = {}; const load = u => cache[u] || (cache[u] = getJSON(u));
   const reduced = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
   function copyText(t, btn, label) {
@@ -183,7 +184,7 @@
     let c = 0; const ys = [0].concat(rows.map(r => (c += r.pl || 0))), ymin = Math.min(0, ...ys), ymax = Math.max(0.5, ...ys), span = ymax - ymin || 1, n = ys.length;
     const x = i => 3 + i / (n - 1) * (w - 10), y = v => 4 + (ymax - v) / span * (h - 8);
     const pts = ys.map((v, i) => [x(i), y(v)]), d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(""), e = pts[n - 1], z = y(0);
-    const svg = `<svg class="spark" viewBox="0 0 ${w} ${h}" role="img" aria-label="Units over the last ${n - 1} picks, ${fmtU(ys[n - 1])}"><line class="z" x1="3" x2="${w - 7}" y1="${z.toFixed(1)}" y2="${z.toFixed(1)}"/><path class="sa" d="${d} L${e[0].toFixed(1)} ${z.toFixed(1)} L${pts[0][0].toFixed(1)} ${z.toFixed(1)} Z"/><path class="sl" d="${d}" style="--len:${(n * w / n * 1.6).toFixed(0)}"/><circle class="e" cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="3.5"/></svg>`;
+    const svg = `<svg class="spark" viewBox="0 0 ${w} ${h}" role="img" aria-label="Units over the last ${n - 1} picks, ${fmtU(ys[n - 1])}"><line class="z" x1="3" x2="${w - 7}" y1="${z.toFixed(1)}" y2="${z.toFixed(1)}"/><path class="sa" d="${d} L${e[0].toFixed(1)} ${z.toFixed(1)} L${pts[0][0].toFixed(1)} ${z.toFixed(1)} Z"/><path class="sl" pathLength="1" d="${d}" style="--len:1.02"/><circle class="e" cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="3.5"/></svg>`;
     return svg;
   }
   const dots = rows => rows.length ? `<span class="dots"><small>Last ${rows.length}</small>${rows.map((r, i) => `<i class="${r.r === "W" ? "w" : r.r === "L" ? "l" : "p"}" style="--i:${i}" title="${esc(r.pick)} · ${r.r}">${r.r === "W" || r.r === "L" ? r.r : "–"}</i>`).join("")}</span>` : "";
@@ -404,8 +405,20 @@
     NCSUN.sports.push(sp); NCSUN.byId[sp.id] = sp;
   };
   // data: each sport returns {today:[recs], live:[recs], meta:{...}} from its own files
-  const loaded = {};
-  NCSUN.data = sp => loaded[sp.id] || (loaded[sp.id] = Promise.resolve(sp.load()).then(d => { d = d || {}; d.today = (d.today || []).map(r => finish(r, sp)); d.live = (d.live || []).map(r => finish(r, sp)); sp.data = d; return d }).catch(e => { console.error(sp.id, e); sp.data = { today: [], live: [], meta: {}, error: String(e) }; return sp.data }));
+  const loaded = {}, watchOf = s => (s.watch || [`${s.id}_today.json`, `${s.id}_picks.json`]).filter(u => u in raw);     // the files that hold a model's open bets
+  NCSUN.data = sp => loaded[sp.id] || (loaded[sp.id] = Promise.resolve(sp.load()).then(d => { d = d || {}; d.today = (d.today || []).map(r => finish(r, sp)); d.live = (d.live || []).map(r => finish(r, sp)); if (raw[watchOf(sp)[0]] === null) d.error = d.error || "its bets did not load"; sp.data = d; return d }).catch(e => { console.error(sp.id, e); sp.data = { today: [], live: [], meta: {}, error: String(e) }; return sp.data }));
+  // An open page keeps itself current: every two minutes, while it is in front, the small "today" files are read again. When one has changed, that
+  // model is loaded again, Home redraws in place, and so does a page that gave itself an onData. A load that fails halfway changes nothing.
+  const picksOf = d => JSON.stringify(((d && d.today) || []).filter(r => !r.paper).map(r => [r.id, r.r, r.o, r.bk, r.limit]));
+  NCSUN.refresh = async () => {
+    const hit = [];
+    await Promise.all(NCSUN.sports.filter(s => !s.hidden && loaded[s.id]).map(async s => {
+      const watch = watchOf(s), now = await Promise.all(watch.map(getText)); if (!watch.some((u, i) => now[i] != null && now[i] !== raw[u])) return;
+      const all = Object.keys(raw).filter(u => u.startsWith(s.id + "_") && !/_(backtest|ingame)\.json$/.test(u)), got = await Promise.all(all.map(getText));
+      if (all.some((u, i) => raw[u] != null && parse(got[i]) == null)) return;
+      all.forEach((u, i) => { raw[u] = got[i]; cache[u] = Promise.resolve(parse(got[i])) });
+      const was = picksOf(s.data); delete loaded[s.id]; const d = await NCSUN.data(s); hit.push({ s, picks: was !== picksOf(d) }) }));
+    return hit };
   const recordLoaded = {};
   NCSUN.record = sp => recordLoaded[sp.id] || (recordLoaded[sp.id] = Promise.resolve(sp.loadRecord ? sp.loadRecord() : []).then(rs => (rs || []).map(r => finish(r, sp))).catch(() => []));
 
@@ -531,8 +544,11 @@
   }
 
   // ------------------------------------------------------------------ Home: every model, right now
-  let homeDrawn = false;
+  // home.js draws it. What follows is the Home it replaced on Dec 23, 2026, used when that file is missing or fails.
+  let homeDrawn = false, homeSeen = false;
+  NCSUN.oldHome = () => { NCSUN.home = null; homeDrawn = false; drawHome() };
   function drawHome() {
+    homeSeen = true; if (NCSUN.home) return NCSUN.home(document.getElementById("home-body"));
     if (homeDrawn) return; homeDrawn = true;
     const el = document.getElementById("home-body");
     const sports = NCSUN.sports.filter(s => !s.hidden);
@@ -617,8 +633,22 @@
       $("#h-activity").innerHTML = `<section class="hsec"><div class="lab-head"><h2>Activity <em>log</em></h2><span class="note">owner view · what the hub saw, newest first${a.updated ? " · checked " + esc(stampTxt(a.updated)) + " ET" : ""}</span></div><div class="panel flat"><ul class="act">${ev.map(e => `<li class="k-${esc(e.kind)}"><span class="mono">${esc(stampTxt(e.ts))}</span><b>${esc((NCSUN.byId[e.sport] || {}).short || e.sport || "")}</b><em>${esc(K[e.kind] || e.kind)}</em><span>${esc(e.text)}</span></li>`).join("")}</ul></div></section>` });
   }
 
+  NCSUN.betBody = r => bodyHTML(r, NCSUN.byId[r.sport]); NCSUN.activity = activity; NCSUN.mascot = mascot;
+
   // ------------------------------------------------------------------ boot
+  let looked = Date.now();
+  async function lookAgain() {
+    if (document.hidden || Date.now() - looked < 110e3) return; looked = Date.now();
+    const hit = await NCSUN.refresh(); if (!hit.length) return;
+    hit.forEach(({ s }) => { if (s.onData) try { s.onData(s.data) } catch (e) { console.error(s.id, e) } });
+    if (homeSeen) { homeDrawn = false; drawHome() }
+    // a page that cannot redraw itself offers a refresh (college baseball shows its own notice)
+    const on = hit.find(({ s, picks }) => picks && s.id === curSport && !s.onData && s.id !== "cbase"); if (!on || document.getElementById("newbets")) return;
+    document.body.insertAdjacentHTML("beforeend", '<button id="newbets" style="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;font:800 14px/1 var(--body);padding:14px 20px;border-radius:999px;border:2px solid var(--ink);background:var(--sun);color:var(--sun-ink);box-shadow:3px 3px 0 var(--ink);cursor:pointer">The bets changed. Refresh</button>');
+    document.getElementById("newbets").onclick = () => location.reload();
+  }
   function boot() {
+    setInterval(lookAgain, 20e3); document.addEventListener("visibilitychange", lookAgain); addEventListener("focus", lookAgain);
     const seg = $(".seg"), order = NCSUN.sports.filter(s => !s.hidden);
     seg.innerHTML = `<button role="tab" data-model="home" aria-selected="true">Home</button>` + order.map(s => `<button role="tab" data-model="${s.id}" aria-selected="false" tabindex="-1">${esc(s.navName || s.name)}</button>`).join("");
     const bar = $(".tabbar"); if (bar) bar.innerHTML = `<button role="tab" data-model="home" aria-selected="true">${ICON.home}<span>Home</span></button>` + order.map(s => `<button role="tab" data-model="${s.id}" aria-selected="false" tabindex="-1">${s.icon || ICON.dot}<span>${esc(s.short)}</span></button>`).join("");
