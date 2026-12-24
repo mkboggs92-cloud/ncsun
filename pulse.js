@@ -1,4 +1,4 @@
-/* The NFL page while games are on: every open bet shows the score and clock, its count so far and where that is heading, and its chance to win now, like on Home;
+/* The NFL page while games are on (and the UFC tickets while fights are): every open bet shows the score and clock, its count so far and where that is heading, and its chance to win now, like on Home;
    a finished one shows won or lost before the official grade. Before kickoff it names the channel. [Dec 24, 2026]
    Draws from outside on the rows sports/nfl.js makes (.nf-bet), with what Home knows (NCSUN.board), so that file stays as it is. Switch: pulse in flags.js. */
 (function () {
@@ -7,8 +7,10 @@
   // the bet behind a row: player and game, and the line when he has two
   const find = el => { const t = q => plain(($(q, el) || {}).textContent), n = t(".who>b"), gm = t(".who>small"), b = t(".who>span").toLowerCase(), L = NCSUN.board.bets().filter(r => r.sport === "nfl" && !r.r && plain(r.raw.pk) === n && gm.startsWith(r.raw.gm)); return L.length < 2 ? L[0] : L.find(r => b.includes(`${r.raw.sd} ${r.raw.ln}`)) };
   const set = (x, h) => { if (x && x._h !== h) { x._h = h; x.innerHTML = h } };
+  // UFC tickets: the round and the clock, then who won and how
+  function fights() { const B = NCSUN.board, L = B.bets().filter(r => r.sport === "ufc" && !r.r); if (!L.length) return; document.querySelectorAll("#ufc details.bet").forEach(el => { const f = $(".floor.live", el) || $(".floor.pw,.floor.pl", el), n = plain(($(".what>b", el) || {}).textContent), r = L.find(x => plain(x.pick) === n); if (!r) return; const st = B.stand(r), l = st.l || {}, sub = $(".what .sub", el); if (st.ph === "wait" && NCSUN.tvTag && sub && !$(".tvt", sub)) { const t = NCSUN.tvTag(r); if (t) sub.insertAdjacentHTML("beforeend", t) } if (!f || !st.l || !(l.txt || st.res)) return; const h = st.res ? `${RES[st.res]}${l.short ? `: ${esc(l.short)}` : ""}` : esc(l.txt); if (f._h === h) return; set(f, h); f.className = `floor ${st.res === "W" ? "pw" : st.res === "L" ? "pl" : "live"}` }) }
   function draw() {
-    const B = NCSUN.board; if (!B || document.hidden || NCSUN.at()[0] !== "nfl") return; const rows = document.querySelectorAll("#nfl-card .nf-bet:not(.w):not(.l):not(.p)"); if (!rows.length) return; let on = false;
+    const B = NCSUN.board; if (!B || document.hidden) return; if (NCSUN.at()[0] === "ufc") return fights(); if (NCSUN.at()[0] !== "nfl") return; const rows = document.querySelectorAll("#nfl-card .nf-bet:not(.w):not(.l):not(.p)"); if (!rows.length) return; let on = false;
     rows.forEach(el => { const r = el._bet && !el._bet.r && NCSUN.board.bets().includes(el._bet) ? el._bet : el._bet = find(el); if (!r) return; const st = B.stand(r), l = st.l || {}, px = $(".px", el), sub = $(".who>small", el), live = st.ph === "live" && st.l; if (st.ph === "live") on = true;
       if (!live && st.ph !== "done") { const tv = st.ph === "wait" && NCSUN.tvTag ? NCSUN.tvTag(r) : ""; if (tv && !$(".tvt", sub)) sub.insertAdjacentHTML("beforeend", tv); return }
       el.classList.add("pulse"); set(sub, `${esc(l.score || r.raw.gm)} · <i class="on">${esc(l.txt || "Final")}</i>${live && NCSUN.tvTag ? NCSUN.tvTag(r) : ""}`);
@@ -17,6 +19,6 @@
     if (on && !F.dock && Date.now() - asked > 45e3) { asked = Date.now(); B.pull().then(draw).catch(() => { }) } }      // the live bar asks for the scores; without it this page does
   setInterval(draw, 2500); document.addEventListener("click", () => setTimeout(draw, 150)); addEventListener("popstate", () => setTimeout(draw, 150)); document.addEventListener("visibilitychange", draw);
   document.head.insertAdjacentHTML("beforeend", `<style id="pulse-css">
-#nfl-card .nf-bet .nf-now{grid-column:1/-1;margin-top:6px}#nfl-card .nf-bet .who small .tvt{margin-left:9px;font:700 12.5px/1 var(--body);color:var(--ink2)}#nfl-card .nf-bet.pulse .px b{font:400 23px/1.15 var(--display)}#nfl-card .nf-bet.pulse .px .pos{color:var(--win)}#nfl-card .nf-bet.pulse .px .neg{color:var(--loss)}
+#nfl-card .nf-bet .nf-now{grid-column:1/-1;margin-top:6px}#nfl-card .nf-bet .who small .tvt{margin-left:9px;font:700 12.5px/1 var(--body);color:var(--ink2)}#nfl-card .nf-bet.pulse .px b{font:400 23px/1.15 var(--display)}#nfl-card .nf-bet.pulse .px .pos{color:var(--win)}#nfl-card .nf-bet.pulse .px .neg{color:var(--loss)}#ufc .bet .floor.pw{background:var(--win);color:#fff;border-color:transparent}#ufc .bet .floor.pl{background:var(--loss);color:#fff;border-color:transparent}#ufc .what .sub .tvt{margin-left:9px;font:600 12px/1 var(--body)}
 </style>`);
 })();
