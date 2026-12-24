@@ -47,8 +47,9 @@
   const cabin = '<svg viewBox="0 0 20 23"><path d="M10 0V5" stroke="#0F1736" stroke-width="1.6"/><path class="bd" d="M3 9.5H17V17Q17 21.5 12.5 21.5H7.5Q3 21.5 3 17Z"/><path class="rf" d="M1.6 9.8Q10 -.6 18.4 9.8Z"/></svg>';
 
   let hero = null, sky = null, park = null, S = null, sig = {}, seen = null, raf = 0, ran = false, ready = false;
+  function css() { if (!document.getElementById("gx-css")) document.head.insertAdjacentHTML("beforeend", `<style id="gx-css">${CSS}</style>`) }
   function mount(head, score) {
-    if (!document.getElementById("gx-css")) document.head.insertAdjacentHTML("beforeend", `<style id="gx-css">${CSS}</style>`);
+    css();
     hero = document.createElement("div"); hero.id = "hm-hero"; head.before(hero); hero.innerHTML = '<div class="gx-sky" aria-hidden="true"></div><div class="gx-tx"></div><div class="gx-park" aria-hidden="true"></div><div class="gx-snow" aria-hidden="true"></div><div class="gx-bulbs" aria-hidden="true"></div>' + GO;
     hero.querySelector(".gx-tx").append(head); hero.append(score); hero.querySelector(".gx-go").addEventListener("click", e => launch(e.currentTarget)); sky = hero.querySelector(".gx-sky"); park = hero.querySelector(".gx-park"); sig = {}; draw(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { sig.park = ""; draw() });
     park.addEventListener("click", () => ride()); hero.addEventListener("click", e => { if (e.target === hero || e.target.closest(".gx-sky")) ride() });
@@ -126,8 +127,8 @@
       const tot = x.mk === "Total", under = x.side === "Under", T = tot ? x.ln : -x.ln, m = Math.round(g[1]), lo = Math.min(g[0], T) - 2.5, hi = Math.max(g[2], T) + 2.5, w = hi - lo, P = v => r1((v - lo) / w * 100), good = l.win >= 11 / 21, an = /^(8|11|18|8\d)$/.test(Math.abs(m)) ? "an" : "a";
       const need = tot ? under ? `needs ${Math.ceil(T) - 1} or fewer` : `needs ${Math.floor(T) + 1} or more` : T > 0 ? `needs to win by ${Math.floor(T) + 1}` : T > -1 ? "needs a win" : `can lose by ${Math.ceil(-T) - 1}`, by = Math.abs(m), to = tot ? `<b>${m}</b> points` : m === 0 ? "a <b>tie</b>" : `${an} <b>${by}</b>-point ${m > 0 ? "win" : "loss"}`;
       return `<div class="gx-st ${tot && under ? "u" : "o"}" style="--t:${P(T)}%;--a:${P(g[0])}%;--b:${r1(100 - P(g[2]))}%;--m:${P(g[1])}%"><div class="tr"><i class="bn ${good ? "g" : "n"}"></i><i class="tk"></i><i class="ct ${good ? "g" : "n"}"></i></div><small><span>Heading for ${to}</span><span>${need}</span></small></div>` }
-    const v = l.now ? parseFloat(l.now) : NaN, ln = x.ln; if (r.sport !== "nfl" || isNaN(v) || !ln) return ""; const over = x.sd === "over", top = Math.max(ln * 1.35, v * 1.08), good = over ? v > ln : v < ln;
-    return `<div class="gx-st p ${over ? "o" : "u"}" style="--t:${r1(ln / top * 100)}%;--a:0%;--b:${r1(100 - v / top * 100)}%;--m:${r1(v / top * 100)}%"><div class="tr"><i class="bn ${good || over ? "g" : "n"}"></i><i class="tk"></i></div><small><span>${esc(l.now)} so far</span><span>our number ${ln}</span></small></div>` }
+    const v = l.now ? parseFloat(l.now) : NaN, ln = x.ln; if (r.sport !== "nfl" || isNaN(v) || !ln) return ""; const over = x.sd === "over", yd = x.mk === "yds", sd = yd ? .62 * ln + 8 : Math.sqrt(1.25 * ln), want = Math.max(0, ln + (over ? 1 : -1) * ((r.p || .5) - .5) * sd / .42), go = l.el != null && l.el < 1 && !l.res ? v + want * (1 - l.el) : null, top = Math.max(ln * 1.35, v * 1.08, (go || 0) * 1.08), good = over ? v > ln : v < ln, ok = go == null || (over ? go > ln : go < ln);      // want: the middle of what we expected, from our chance at the line
+    return `<div class="gx-st p ${over ? "o" : "u"}" style="--t:${r1(ln / top * 100)}%;--a:0%;--b:${r1(100 - v / top * 100)}%;--m:${r1(v / top * 100)}%"><div class="tr"><i class="bn ${good || over ? "g" : "n"}"></i><i class="tk"></i>${go != null ? `<i class="ct ${ok ? "g" : "n"}" style="--m:${r1(go / top * 100)}%"></i>` : ""}</div><small><span>${esc(l.now)} so far${go != null ? `, heading for about <b>${yd ? Math.round(go) : go.toFixed(1).replace(/\.0$/, "")}</b>` : ""}</span><span>our number ${ln}</span></small></div>` }
 
   // ---------------------------------------------------------------- the season pass: a punched ticket, one hole a day
   function pass(rows) {
@@ -184,5 +185,5 @@
 @media (min-width:980px){#hm-hero{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto}#hm-hero>*{grid-column:1/-1}#hm-hero #hm-score{grid-column:1}#hm-hero .gx-go{grid-row:4;grid-column:2;border-top:0;border-left:2px solid var(--ink)}#hm-hero:not(:has(.gx-go:not([hidden]))) #hm-score{grid-column:1/-1}.gx-tx{grid-row:1/3;padding:26px 30px 0}.gx-park{grid-row:1/3;align-self:end}#hm-hero #hm-score{grid-template-columns:1fr 1fr 1.25fr}#hm-hero #hm-score>div{flex-wrap:nowrap;align-items:baseline;justify-content:center;gap:12px;padding:11px 16px 15px;white-space:nowrap}#hm-hero #hm-score small,#hm-hero #hm-score b{flex-basis:auto}#hm-hero #hm-score small{font-size:13.5px}}
 @media (max-width:640px){#hm-hero{border-radius:16px;box-shadow:3px 3px 0 var(--ink)}.gx-fg{width:41px;height:18px}.hm-game>.gx-hd{padding-inline:12px}.gx-sb>div{padding-inline:11px 10px}.gx-sb aside{min-width:78px;padding-inline:9px}.gx-sb p{gap:7px;font-size:14px}#hm-pass .panel{padding:14px 18px 12px}}
 @media (prefers-reduced-motion:reduce){#hm-hero *,#hm-hero ::before,#hm-hero ::after,.gx-sb aside em::before{animation:none!important}}`;
-  NCSUN.gfx = { mount, unmount, scene, head, strip, pass, boom, ride };
+  NCSUN.gfx = { css, mount, unmount, scene, head, strip, pass, boom, ride };
 })();

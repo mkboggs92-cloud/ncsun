@@ -54,6 +54,7 @@
       if (o.kind === "total" && o.side === "Under") win = 1 - win - push;
       const at = p => { let i = 1; while (i < PG.length - 1 && PG[i] < p) i++; return q[i - 1] + (q[i] - q[i - 1]) * (p - PG[i - 1]) / (PG[i] - PG[i - 1]) }, now = (o.kind === "spread" ? m : P) + mu;
       return { win, push, fair: win * p100(o.odds) + push * 100, rng: [.1, .5, .9].map(p => now + at(p)) } } }
+  NCSUN.cashModel = cashModel;      // viz.js draws a game's win chance with it
   async function pullScores(days) {
     const js = await Promise.all(days.map(d => fetch(ESPN + d.replace(/-/g, "")).then(r => r.ok ? r.json() : null).catch(() => null)));
     if (!js.some(Boolean)) return false;
@@ -82,18 +83,19 @@
   function crowd(cr) { if (!cr || cr.m == null) return ""; const m = Math.round(cr.m); return `<span class="hc-tag" title="Share of DraftKings money on our side this morning. Tracked, not used to pick.">${m}% of the money with us</span>` }
   // where a bet stands: "wait", "on" or "end" (scores first; the clock when there are none)
   const phase = r => { const l = liveOf(r); if (r.r || l && l.fin) return "end"; if (l) return "on"; if (!r.start) return "wait"; const g = L.games.get(String((r.raw || {}).gid)), t = Date.now() - r.start.getTime(); return t < 0 || g && g.state === "pre" ? "wait" : t < r.hours * 36e5 ? "on" : "end" };
+  const tie = r => NCSUN.tie ? NCSUN.tie(r) : "";      // opens the bet's own sheet
   // one bet. The same card for the morning list and the referee bets.
   function card(r, i) {
     const x = r.raw, lv = liveOf(r), res = r.r || (lv && lv.fin ? lv.res : null), inplay = lv && !lv.fin, why = (x.why && x.why.txt || []).slice(0, 2), b = r.ref;
     if (res) {   // finished: one line, the live games below it matter more
       const gm = isT(x) ? esc(r.ev) + ": " : "", fin = r.r ? `${b ? `${gm}${r.act != null ? +r.act : ""} points` : `${gm}${esc(r.act || "")}`}${r.cl ? ` · got ${esc(r.cl.got)}, closed ${esc(r.cl.closed)}` : ""}` : esc(lv.score);
-      return `<article class="hc-bet over ${res}" style="--i:${Math.min(i || 0, 10)}"><div class="hc-what"><h3>${esc(r.pick)}</h3><p class="hc-game">${r.r ? "Final" : esc(lv.txt)}. ${fin}</p></div><span class="hc-res ${res}">${RES[res]}${r.r ? `<small>${fmtU(r.pl || 0)}</small>` : ""}</span></article>`;
+      return `<article class="hc-bet over ${res}"${tie(r)} style="--i:${Math.min(i || 0, 10)}"><div class="hc-what"><h3>${esc(r.pick)}</h3><p class="hc-game">${r.r ? "Final" : esc(lv.txt)}. ${fin}</p></div><span class="hc-res ${res}">${RES[res]}${r.r ? `<small>${fmtU(r.pl || 0)}</small>` : ""}</span></article>`;
     }
     if (!inplay && phase(r) === "end") return `<article class="hc-bet over" style="--i:${Math.min(i || 0, 10)}"><div class="hc-what"><h3>${esc(r.pick)}</h3><p class="hc-game">${esc(String(r.ev).replace(/\.$/, ""))}. Finished; graded in the morning.</p></div></article>`;
     const right = inplay && lv.win != null ? ring(lv.win, lv.win >= BE ? "up" : "dn", "to win now") : ring(r.p);
     const ph = phase(r), blind = !inplay && ph !== "wait";   // started, but no score came through
     const mid = blind ? '<div class="hc-live"><span class="hc-clock">In progress</span></div>' : inplay ? `<div class="hc-live"><span class="hc-clock">${esc(lv.txt)}</span><b>${esc(lv.score)}</b>${lv.fair != null ? `<span class="hc-worth">Worth <b>$${lv.fair.toFixed(0)}</b> per $100 bet right now. Take a cash-out only above that.</span>` : ""}</div>` : "";
-    return `<article class="hc-bet${inplay ? " live" : ""}" style="--i:${Math.min(i || 0, 10)}">
+    return `<article class="hc-bet${inplay ? " live" : ""}"${tie(r)} style="--i:${Math.min(i || 0, 10)}">
       <div class="hc-what"><h3>${esc(r.pick)}</h3><p class="hc-game">${esc(r.ev)}</p>
         <p class="hc-price"><b>${esc(r.bk)} ${am(r.o)}</b>${r.limit && ph === "wait" ? `<span>${esc(r.limit)}</span>` : ""}</p></div>${right}
       ${mid}
@@ -124,7 +126,7 @@
         const all = mine.concat(refs), lives = all.filter(r => phase(r) === "on").length, n = mine.length, day = m.date ? dateTxt(m.date) : "";
         const head = `<header class="hc-head"><div><div class="kicker">${esc(day || dateTxt(etToday()))} · College hoops</div><h1>${n ? `${n} ${plural(n, "bet")} <em>${isToday ? "today" : dateTxt(m.date).split(",")[0]}</em>` : "No bets <em>today</em>"}</h1>
           <p class="lede">${n ? `One unit each, earliest game first. Take the number shown or better; past “good to”, skip it.${m.early ? " Made last night; the 5:15 AM email adds any other game that clears the bar." : ""}` : esc(m.emptyTxt)}</p></div>
-          <div class="hc-meta">${m.mode === "best" && m.date >= NEW_FROM && m.date <= "2026-12-29" ? '<a class="hc-new" href="#ncaab-how" data-go="ncaab-how">New: fewer, stronger bets</a>' : ""}${m.posted ? `<span><i class="dot" style="background:var(--win)"></i>Posted ${esc(m.posted)}</span>` : ""}${lives ? `<button class="hc-on" data-golive>${lives} live now</button>` : ""}${nx ? `<button class="hc-nx" data-gonext>${nx.recs.length} up for ${esc(dayWord(nx.d).replace("Tom", "tom"))}</button>` : ""}${n ? '<button class="ghost" data-copy>Copy list</button>' : ""}</div></header>`;
+          <div class="hc-meta">${m.mode === "best" && m.date >= NEW_FROM && m.date <= "2026-12-29" ? '<a class="hc-new" href="#ncaab-how" data-go="ncaab-how">New: fewer, stronger bets</a>' : ""}${m.posted ? `<span><i class="dot" style="background:var(--win)"></i>Posted ${esc(m.posted)}</span>` : ""}${lives ? `<button class="hc-on" data-golive>${lives} live now</button>` : ""}${nx ? `<button class="hc-nx" data-gonext>${nx.recs.length} up for ${esc(dayWord(nx.d).replace("Tom", "tom"))}</button>` : ""}${n ? '<button class="ghost" data-copy>Copy list</button>' : ""}${NCSUN.picture && mine.some(r => phase(r) === "wait") ? '<button class="ghost" data-pic="open:ncaab">Picture</button>' : ""}</div></header>`;
         const nxFirst = !mine.some(r => phase(r) !== "end"), nextSec = nx ? `<section class="hc-next" data-next><div class="hc-sech"><h2>${esc(dayWord(nx.d))}'s bets, <em>early</em></h2><span class="note">${esc(dateTxt(nx.d))}. Posted ${esc(nx.at)}. The 5:15 AM email adds any other game that clears the bar.</span></div>${track(nx.recs.slice().sort(byTip))}<button class="ghost" data-copynext>Copy list</button></section>` : "";
         const err = d.error ? `<div class="banner err"><b>Couldn't load</b><span>The card didn't load. Check your connection and refresh; nothing here should be read as "no bets".</span></div>` : "";
         const old = m.mode === "old" ? `<div class="banner"><b>Old card</b><span>The new model had no answer this morning, so today's bets come from the old rules.</span></div>` : "";
@@ -173,7 +175,7 @@
   }
   function dayList(rows) {
     const g = new Map(); rows.forEach(r => { if (!g.has(r.d)) g.set(r.d, []); g.get(r.d).push(r) }); const ks = [...g.keys()].sort().reverse();
-    const row = k => { const rs = g.get(k).slice().sort(byTip), s = NCSUN.stats(rs); return `<details class="hc-day"><summary><b>${esc(dateTxt(k))}</b><span class="hc-pips">${rs.map(r => `<i class="${r.r}"></i>`).join("")}</span><em>${rec(s)}</em><strong class="${sgn(s.u)}">${fmtU(s.u)}</strong></summary><ul>${rs.map(r => `<li class="${r.r}"><b>${RES[r.r] || r.r}</b><span><strong>${esc(r.pick)}</strong> ${esc(r.ev)}</span><small>${am(r.o)} · ${r.ref ? `${r.act} points` : esc(r.act || "")}${r.cl ? ` · got ${esc(r.cl.got)}, closed ${esc(r.cl.closed)}` : ""}</small><em class="${sgn(r.pl)}">${fmtU(r.pl || 0)}</em></li>`).join("")}</ul></details>` };
+    const row = k => { const rs = g.get(k).slice().sort(byTip), s = NCSUN.stats(rs); return `<details class="hc-day"><summary><b>${esc(dateTxt(k))}</b><span class="hc-pips">${rs.map(r => `<i class="${r.r}"></i>`).join("")}</span><em>${rec(s)}</em><strong class="${sgn(s.u)}">${fmtU(s.u)}</strong></summary><ul>${rs.map(r => `<li class="${r.r}"${tie(r)}><b>${RES[r.r] || r.r}</b><span><strong>${esc(r.pick)}</strong> ${esc(r.ev)}</span><small>${am(r.o)} · ${r.ref ? `${r.act} points` : esc(r.act || "")}${r.cl ? ` · got ${esc(r.cl.got)}, closed ${esc(r.cl.closed)}` : ""}</small><em class="${sgn(r.pl)}">${fmtU(r.pl || 0)}</em></li>`).join("")}</ul></details>` };
     return ks.slice(0, 10).map(row).join("") + (ks.length > 10 ? `<details class="more"><summary>Earlier days<span>${ks.length - 10} more</span></summary><div class="inner" style="gap:0">${ks.slice(10).map(row).join("")}</div></details>` : "");
   }
   function lastDays(d) {   // no bets today: how the last three days went
@@ -191,18 +193,18 @@
       const body = $("[data-s]", el), allR = d.live.filter(r => r.status === "graded").sort(NCSUN.byTime), cardR = allR.filter(r => !r.ref), refR = allR.filter(r => r.ref), newR = cardR.filter(r => r.d >= NEW_FROM && r.raw.wp != null);
       const SETS = refR.length ? [["all", "All bets", allR], ["card", "The card", cardR]] : [["all", "All bets", cardR]]; if (newR.length) SETS.push(["new", "Since the Dec 23 change", newR]); if (refR.length) SETS.push(["ref", "Referee bets", refR]); let cur = "all";
       if (!cardR.length) { body.innerHTML = '<div class="banner"><b>Boarding</b><span>No graded bets yet.</span></div>'; return }
-      body.innerHTML = `${SETS.length > 1 ? `<div class="viewtog hc-sets" role="group" aria-label="Which bets">${SETS.map(([k, n, r]) => `<button data-k="${k}" aria-pressed="${k === cur}">${esc(n)}<small>${r.length}</small></button>`).join("")}</div>` : ""}<div class="kpis" data-kp></div><p class="note" data-ln hidden style="margin:-6px 2px 0">Luck removed: what these bets would have won had both teams hit their threes and free throws at the usual rate. It settles about twice as fast as the record, so it is the better early test.</p><div class="panel"><div class="lab-head"><h2>The ride</h2><span class="note">units won, bet by bet</span></div><div data-ride></div></div>${versus(d.meta.vs)}
+      body.innerHTML = `${SETS.length > 1 ? `<div class="viewtog hc-sets" role="group" aria-label="Which bets">${SETS.map(([k, n, r]) => `<button data-k="${k}" aria-pressed="${k === cur}">${esc(n)}<small>${r.length}</small></button>`).join("")}</div>` : ""}<div class="kpis" data-kp></div><p class="note" data-ln hidden style="margin:-6px 2px 0">Luck removed: what these bets would have won had both teams hit their threes and free throws at the usual rate. It settles about twice as fast as the record, so it is the better early test.</p><div class="panel"><div class="lab-head"><h2>The ride</h2><span class="note">units won, bet by bet</span></div><div data-ride></div></div><div class="panel" data-hp></div>${versus(d.meta.vs)}
         <div class="hc-two"><div class="panel"><div class="lab-head"><h2>By week</h2></div><div data-wk></div></div><div class="panel"><div class="lab-head"><h2>Against the closing line</h2></div><div data-cl></div></div></div>
         <div class="panel"><div class="lab-head"><h2>Day by day</h2><span class="note">tap a day for its bets</span></div><div data-dy></div></div>
         <details class="more" data-lab><summary>Slice it yourself<span>by pick type, side, month, book and more, with the full bet log</span></summary><div class="inner"><div class="stack" data-lb></div></div></details>`;
       const draw = () => { const rows = SETS.find(s => s[0] === cur)[2], s = NCSUN.stats(rows), cv = NCSUN.clvStats(rows), xs = rows.filter(r => r.raw && r.raw.x != null), lf = xs.length >= Math.max(20, .8 * rows.length) ? xs.reduce((a, r) => a + r.raw.x, 0) / xs.length : null;
         $("[data-kp]", body).innerHTML = `<div><small>Record</small><b>${rec(s)}</b><span>${pct(s.wp)} wins</span></div><div><small>Units</small><b class="${s.u >= 0 ? "pos" : "neg"}">${fmtU(s.u)}</b><span>at one unit a bet</span></div><div><small>Return</small><b class="${s.roi >= 0 ? "pos" : "neg"}">${s.roi >= 0 ? "+" : "−"}${Math.abs(100 * s.roi).toFixed(1)}%</b><span>${s.n < 100 ? "small sample" : "per unit bet"}</span></div>${lf == null ? "<div><small>Break-even</small><b>52.4%</b><span>needed at -110</span></div>" : `<div><small>Luck removed</small><b>${(100 * lf).toFixed(1)}%</b><span>wins; 52.4% breaks even</span></div>`}`;
         $("[data-ln]", body).hidden = lf == null;
-        NCSUN.coaster($("[data-ride]", body), rows, sp); $("[data-wk]", body).innerHTML = weekBars(rows); $("[data-dy]", body).innerHTML = dayList(rows);
+        NCSUN.coaster($("[data-ride]", body), rows, sp); if (NCSUN.luck) { const old = $(".luck", body); if (old) old.remove(); NCSUN.luck($("[data-hp]", body) || $("[data-ride]", body).parentElement, rows, sp) } $("[data-wk]", body).innerHTML = weekBars(rows); $("[data-dy]", body).innerHTML = dayList(rows);
         $("[data-cl]", body).innerHTML = cv.n ? `<div class="hc-close"><div><b class="${sgn(cv.avg)}">${cv.avg > 0 ? "+" : ""}${cv.avg.toFixed(2)}</b><span>points better than the close, on average</span></div><div class="hc-split" role="img" aria-label="${cv.beat} better, ${cv.tied} same, ${cv.worse} worse"><i class="up" style="flex:${cv.beat}">${cv.beat}</i>${cv.tied ? `<i class="same" style="flex:${cv.tied}">${cv.tied}</i>` : ""}<i class="dn" style="flex:${cv.worse}">${cv.worse}</i></div><div class="hc-key"><span>better number</span><span>same</span><span>worse</span></div></div><p class="note">We bet in the morning and the line keeps moving until tip. Getting a better number than the last one, more often than not, is the best early sign that the model is seeing something real.</p>` : `<p class="note">The referee bets go in within an hour of tip, so there is no closing line to compare yet.</p>` };
       body.addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; cur = b.dataset.k; body.querySelectorAll("[data-k]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw() });
       $("[data-lab]", body).addEventListener("toggle", e => { const x = $("[data-lb]", body); if (e.target.open && !x.dataset.on) { x.dataset.on = 1; NCSUN.lab(x, cardR, "ncaab-lv", "2026-27", sp) } });
-      let nar = innerWidth < 600; addEventListener("resize", () => { const n2 = innerWidth < 600; if (n2 !== nar) { nar = n2; draw() } }); draw();
+      let nar = innerWidth < 600; addEventListener("resize", () => { const n2 = innerWidth < 600; if (n2 !== nar) { nar = n2; draw() } }); draw(); const hp = $("[data-hp]", body); if (NCSUN.paths) NCSUN.paths(hp, allR, false).catch(() => hp.remove()); else hp.remove();
     });
   }
 
@@ -210,6 +212,8 @@
     id: "ncaab", clvFront: true, clvUnit: " pts", icon: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M6 5.5c3 3.5 3 9.5 0 13M18 5.5c-3 3.5-3 9.5 0 13"/></svg>', name: "College hoops", short: "Hoops", tag: "Hoops", navName: "College hoops",
     defaultTime: "19:00", durationH: 2.5, seasonLabel: "2026-27", evInSub: false, tierOrder: TIERS.map(tn), finishedText: "Final · graded in the morning",
     minN: 75, defaultDim: "tier", searchHint: "Search a team", drawCard: drawToday, drawLive: drawSeason,
+    afterDoc(el) { const x = el.querySelector("[data-surf]"); if (x) NCSUN.surface ? NCSUN.surface(x).catch(e => { console.error("surface", e); x.remove() }) : x.remove() },
+    afterRecord(body, g) { const rd = body.querySelector(".kpis + .panel"); if (!NCSUN.paths || !rd) return; const x = document.createElement("div"); x.className = "panel"; rd.after(x); NCSUN.paths(x, g, true).catch(() => x.remove()) },
     watch: ["ncaab_today.json", "ncaab_refs.json", "ncaab_tomorrow.json"], scores, liveOf: homeLive, gameKey: r => r.raw.gid != null ? String(r.raw.gid) : null,
     clv: { fmt: c => c == null ? "–" : (c > 0 ? "+" : "") + c.toFixed(2), label: "avg points", title: "Average points vs the closing line" },
     car: '<circle cx="-12" cy="-19" r="5.5" fill="var(--ball)" stroke="var(--ink)" stroke-width="1.6"/>',
@@ -284,7 +288,7 @@
     </div></div>`,
     hood: `<div class="stack hc-doc"><div><div class="kicker">Under the hood · model specification</div><h1>The <em>engine</em> room</h1>
       <p class="lede">The math behind the card. Everything is computed point-in-time: a game's inputs use only what was known before 5:00 AM ET on game day.</p></div>
-
+    <div class="panel" data-surf></div>
     <div class="hood">
       <div class="panel eq"><h3>01 · Point-in-time features</h3>
         <p>Season-to-date team statistics are cumulative sums with the current game removed, so game <i>g</i> never sees its own box score.</p>

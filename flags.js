@@ -1,0 +1,13 @@
+/* Switches for what was added on the night of Dec 23-24, 2026. 1 = on, 0 = off. Nothing else needs to change to turn a part off:
+   flow  page changes that slide, the section tabs that stay in view, "next" at the end of a page, keyboard, swipe
+   dock  the live bar on every tab
+   sheet tap any bet, anywhere, for everything about it
+   ask   the search box that answers questions about the record
+   drag  the ride follows a finger or the mouse
+   dots  the Slice lab's "Dots" view
+   luck  "Skill or luck"
+   paths how a game went, minute by minute
+   share a picture of the open bets or a day's results
+   surf  the hoops win chance in 3D (Under the hood)
+   On the PC: python ncsun_site1224.py off <part>   (and "on", "status") */
+window.NCSUN_FLAGS = { flow: 1, dock: 1, sheet: 1, ask: 1, drag: 1, dots: 1, luck: 1, paths: 1, share: 1, surf: 1 };

@@ -9,11 +9,25 @@ Static site (GitHub Pages, deploy from `main` at `/`). No build step: `index.htm
 | `index.html` | the shell: styles, header (one mascot per ride), Home, and an empty container per model |
 | `app.js` | the engine. Normalizes every model's bets into one record, and renders everything from it: Home, the card, live record, backtest, Slice Lab, coaster chart, bet log, bet cards, routing |
 | `home.js` | the Home page (Dec 23, 2026): bets by start time with one card per game, live scores, results, every model's record. If it is missing or fails, the older Home inside `app.js` draws instead |
+| `flags.js` | switches for the four files below, one per feature. 0 turns a part off and nothing else has to change (Dec 24, 2026) |
+| `flow.js` | what ties the tabs together: page changes that slide, section tabs that stay in view, "next" at the end of a page, the live bar on every tab, keyboard and swipe, and the sheet that opens for any bet |
+| `viz.js` | the charts every tab shares: the ride you can drag, the Slice Lab's "Dots", "Skill or luck", and a hoops game minute by minute |
+| `ask.js` | "Ask the record": a question in plain words, matched in the browser to every graded bet. Nothing is sent anywhere. `#ask=unders%20in%20december` links to an answer |
+| `extra.js` | the picture of today's bets to share, and the hoops win chance as a surface in 3D |
 | `park.js`, `teams.json` | the pictures on Home (Dec 23, 2026): the park at the top, team flags, the score box and the "heading for" strip on live bets, the season pass. Home asks for each piece and is plain without this file. "Ride the season in 3D" fetches `ride3d.js` (150 KB compressed) on the first tap: a coaster in the browser's own 3D, drawn with three.js (MIT licence); its source and build line are in `ncsun\_home1223\ride_src` on the PC. `teams.json` holds abbreviations and colours (schools as the hoops card spells them, NFL by abbreviation) |
 | `sports/ncaab.js`, `ufc.js`, `nfl.js`, `cfb.js`, `mlb.js` | one adapter per model: how to read its files, its slicing dimensions, its "why" chart, its extras (UFC full card + DFS, NFL slate projections, CFB win totals), and its How-it-works / Under-the-hood text |
 | `activity.json`, `hub_status.json` | written by the hub (below): the Home page's activity log and the hub heartbeat |
 
 Every ride has the same stops: **Card · Live · Backtest (or All seasons) · How it works · Under the hood**, plus any extras the module declares. Hashes: `#ufc`, `#ufc-live`, `#nfl-record`, … Home is `#` or `#home`.
+
+## What every page gets without asking (Dec 24, 2026)
+
+- **A sheet for any bet.** Put `${NCSUN.tie(r)}` inside the opening tag of whatever stands for one bet (a row, a card) and a tap opens it: price, close, result, the module's own `cells` / `details` / `why`, and other bets on the same game. The bet log, Home's results and the hoops pages have it.
+- **Slice Lab dots.** Drawn from the module's `dims`: losses to the left, wins to the right. The solid wins are the profit (units divided by the average win), hollow ones are wins that are missing.
+- **Skill or luck** on the live page, from 20 graded bets on. "No edge" is every bet at its fair chance (`m` when the feed has it, else the price less half the usual margin); "as planned" is the return we plan on live (`PLAN` in `viz.js`), well under each backtest.
+- **Ask** knows a new model's bets from the same records; `dims` are not needed. Names come from the feed (`raw.tm/op`, `aw/hm/pk`, `away/home`, `pk/op`).
+- **The live bar** uses the module's `scores` / `liveOf`, like Home.
+- Keys: `/` ask, `1` to `6` pages of a tab, `[` and `]` tabs, `h` home, `?` the list.
 
 ## How a model shows up on Home
 
@@ -42,6 +56,8 @@ A final score counts as a result on Home right away (when `liveOf` gives `res`);
 | `ncaab_today.json`, `ncaab_live.json` | PC, `Basketball\ncsun\daily.py` → `publish_site.py` | 4:40 AM on game days |
 | `ncaab_refs.json` | PC, the referee tracker (`ncsun_refwatch.py` → `ncsun\ref_feed.py`) | when a referee bet appears, is called off, or is graded |
 | `ncaab_ingame.json` | in-game model (`ncsun\cashout`), read by the hoops page during games | when that model is refit |
+| `ncaab_flow.json` | PC, `ncsun\flow_feed.py` (called at the end of `daily.py`): the score every 30 seconds of every hoops game we bet, from the play-by-play we already keep | every morning after the card |
+| `ncaab_btflow.json` | made by hand in a Claude session with the backtest: the win chance every minute of each backtest bet. It carries a checksum of `ncaab_backtest.json`; a new backtest file needs a new one, otherwise the chart stays away | with the backtest |
 | `ncaab_backtest.json` | made by hand in a Claude session: the current card replayed on 2022-23 to 2025-26 | when the card's rule changes |
 | `ufc_today/live/backtest/status/paper/dfs.json` | `ufc_model\v2\ufcmodel\publish_site.py` | 9 AM and 5 PM ET |
 | `nfl_today/live/backtest/status.json` | `Basketball\nfl_model\publish_site.py` via `nfl_auto.py` | prep, each lock window, grade |
@@ -82,6 +98,12 @@ Then `python ncsun_hub_register.py` from the Basketball folder (once), and fill 
 - **Closing line**: every graded hoops and UFC card shows got / closed; hoops Live has a "Beating the close" panel; Home tiles and the trend strip show it. Home's combined track is models only (CFB hand picks shown apart).
 - **Guards**: `.git/hooks/pre-commit` (source: `Basketball\ncsun_ops\pre-commit`) refuses broken JSON, NaN and backup files; it is per-clone, so re-install it after a fresh clone with `python ncsun_ops_install.py`. `.github/workflows/watchdog.yml` opens an issue ("NCSUN laptop quiet") when `hub_status.json` is 100+ minutes old.
 - **Tab files have masters in the model folders**: `nfl_model\site\sports_nfl.js` → `sports/nfl.js`, `ufc_model\v2\site\sports_ufc.js` → `sports/ufc.js`. Edit the master, or the next model run puts the old one back.
+
+## Changes, Dec 24 2026 (every tab)
+
+- New: `flags.js`, `flow.js`, `viz.js`, `ask.js`, `extra.js`, `ncaab_flow.json`, `ncaab_btflow.json`. On the PC `python ncsun_site1224.py status | off | on`, or one part: `off dots`. Source copies and the list of small edits to the older files: `ncsun\_site1224`.
+- `app.js`: every tab and link goes through one function (`NCSUN.go`), live pages show the record and the ride first on every sport, the ride has less empty space, filters start folded.
+- `sports/cfb.js`: no empty "Wins" column on Win totals. College football pages have the same gap under the title as the others.
 
 ## Changes, Dec 23 2026 (Home)
 

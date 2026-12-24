@@ -20,7 +20,7 @@
   const NCSUN = window.NCSUN = { sports: [], byId: {} };
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const fmtU = v => (v > 0 ? "+" : "") + (v || 0).toFixed(1) + "u";
+  const fmtU = v => { const x = (v || 0).toFixed(1); return +x ? (v > 0 ? "+" : "") + x + "u" : "0.0u" };
   const pct = v => (v * 100).toFixed(1) + "%";
   const pct0 = v => v == null ? "–" : Math.round(v * 100) + "%";
   const sgn = v => v > 0 ? "pos" : (v < 0 ? "neg" : "");
@@ -81,6 +81,9 @@
     return "finished";
   }
   NCSUN.finish = finish;
+  const REG = []; NCSUN.ref = r => { if (r._k == null) { Object.defineProperty(r, "_k", { value: REG.length }); REG.push(r) } return r._k }; NCSUN.byRef = k => REG[k];
+  const tie = r => NCSUN.openBet ? ` data-bet="${NCSUN.ref(r)}"` : "";   // on a row or a square that stands for one bet
+  NCSUN.tie = tie;
 
   // ------------------------------------------------------------------ stats, grouping
   function stats(rows) {
@@ -101,7 +104,7 @@
   // ------------------------------------------------------------------ coaster chart (equity curve as the ride track)
   function coaster(el, rows, sp) {
     if (rows.length < 2) { el.innerHTML = '<p class="note">Not enough graded picks to draw the ride yet.</p>'; return }
-    const nar = innerWidth < 600, W = nar ? 360 : 760, H = nar ? 280 : 310, L = nar ? 40 : 50, R = nar ? 16 : 22, T = nar ? 70 : 76, B = nar ? 30 : 34, fs = nar ? 12 : 11, n = rows.length;
+    const nar = innerWidth < 600, W = nar ? 360 : 760, H = nar ? 236 : 262, L = nar ? 40 : 50, R = nar ? 22 : 30, T = nar ? 46 : 44, B = nar ? 30 : 34, fs = nar ? 12 : 11, n = rows.length;
     let c = 0; const ys = rows.map(r => (c += r.pl || 0));
     const ymin = Math.min(0, ...ys), ymax = Math.max(1, ...ys), span = ymax - ymin || 1, lines = nar ? 4 : 7, step = [1, 2, 5, 10, 20, 25, 50, 100, 200].find(x => span / x <= lines) || 500;
     const Y = [0].concat(ys), N = n + 1, x = i => L + i / (N - 1) * (W - L - R), y = v => T + (ymax - v) / span * (H - T - B);
@@ -126,7 +129,8 @@
      <g class="fx"></g>
      <text class="endlbl" x="${(end[0] - 8).toFixed(1)}" y="${Math.max(16, end[1] - (nar ? 40 : 46)).toFixed(1)}" text-anchor="end" font-size="${nar ? 15 : 17}" font-weight="800" fill="var(--ink)">${fmtU(last)}</text></svg>
      <button class="ghost replay" type="button" aria-label="Ride again">Ride again</button></div>`;
-    rideAnim(el, { W, H, L, R, n: N, ys: Y, x, y, sc, last, trough: dd >= 3 ? x(di1) : null, end });
+    const O = { W, H, L, R, T, B, n: N, ys: Y, x, y, sc, last, trough: dd >= 3 ? x(di1) : null, end };
+    rideAnim(el, O); if (NCSUN.drag) try { NCSUN.drag(el, rows, O) } catch (e) { console.error("viz.js", e) }
   }
   // the ride mascot: the header's rubber-hose character for this ride, cloned into the chart
   function mascotSVG(id) {
@@ -173,7 +177,7 @@
     };
     const start = () => { reset(); if (reduced() || !Ltot) { finish(); return } raf = requestAnimationFrame(step) };
     btn.onclick = start;
-    el.rideStart = start;
+    el.rideStart = start; el.rideEnd = () => finish(true); el.ridePlace = place;
     reset(); lbl.style.opacity = 0;
     const rk = el.id || ""; if (rk && ridden.has(rk)) { finish(true); return } if (rk) ridden.add(rk);
     if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(start, 120) } }, { threshold: 0.35 }); io.observe(svg) } else start();
@@ -235,7 +239,7 @@
   function kpis(el, s, label, sp, sim) {
     const clv = sp && sp.clv, big = s.n >= MINROI;
     el.innerHTML = `<div><small>Bets</small><b data-n="${s.n}" data-f="int">${s.n.toLocaleString()}</b><span>${sim ? '<i class="sim">Simulated</i> ' : ""}${esc(label)}</span></div><div><small>Record</small><b>${recTxt(s)}</b><span>${big ? pct(s.wp) + " win rate" : "small sample so far"}${s.v ? ` · ${s.v} void` : ""}</span></div>
-     <div><small>Units</small><b class="${s.u >= 0 ? "pos" : "neg"}" data-n="${s.u}" data-f="u">${fmtU(s.u)}</b><span>flat stakes, graded at the posted price</span></div>
+     <div><small>Units</small><b class="${s.u >= 0 ? "pos" : "neg"}" data-n="${s.u}" data-f="u">${fmtU(s.u)}</b><span>at the posted prices</span></div>
      <div><small>ROI</small>${big ? `<b class="${s.roi >= 0 ? "pos" : "neg"}" data-n="${s.roi * 100}" data-f="pct">${roiTxt(s.roi)}</b><span>per unit risked</span>` : `<b>–</b><span>shown after ${MINROI} graded bets</span>`}</div>
      ${clv ? `<div><small>Vs close</small><b>${clv.fmt(s.clv)}</b><span>${esc(clv.label)}</span></div>` : `<div><small>Break-even</small><b>52.4%</b><span>to beat -110</span></div>`}`;
     if (!el.dataset.counted) { el.dataset.counted = "1"; countUp(el) }
@@ -250,18 +254,18 @@
     root.innerHTML = `<div class="kpis" id="${idp}-k"></div>
     <div class="panel"><div class="lab-head"><h2>The ride</h2><span class="note" id="${idp}-sub"></span></div><div id="${idp}-chart"></div></div>
     <div class="panel lab"><div class="lab-head"><h2>Slice lab</h2><div class="active" id="${idp}-active"></div></div>
-     ${FILTERS.length ? `<details class="filters" ${matchMedia("(max-width:640px)").matches ? "" : "open"}><summary><h3>Filters</h3><span class="note">Tap chips to narrow every number on this page. Chips in the same group add together.</span></summary>
+     ${FILTERS.length ? `<details class="filters"><summary><h3>Filters</h3><span class="note">Tap chips to narrow every number on this page. Chips in the same group add together.</span></summary>
       <div class="fgrid">${FILTERS.map(d => `<div class="fgroup"><h4>${esc(DIMS[d].n)}</h4><div class="chips">${groupBy(all, DIMS[d]).map(([k, v]) => `<button class="chip" data-d="${d}" data-v="${esc(k)}" aria-pressed="false">${esc(k)}<small>${v.length}</small></button>`).join("")}</div></div>`).join("")}</div></details>` : ""}
      <div class="lab-controls">
        <label class="f" for="${idp}-a">Break down by<select id="${idp}-a">${opts}</select></label>
        <label class="f" for="${idp}-b">Then by<select id="${idp}-b"><option value="">Nothing</option>${opts}</select></label>
-       <div class="viewtog" role="group" aria-label="View"><button id="${idp}-vt" aria-pressed="true">Table</button><button id="${idp}-vh" aria-pressed="false">Heatmap</button></div>
+       <div class="viewtog" role="group" aria-label="View">${NCSUN.dots ? `<button id="${idp}-vd" aria-pressed="true">Dots</button>` : ""}<button id="${idp}-vt" aria-pressed="${!NCSUN.dots}">Table</button><button id="${idp}-vh" aria-pressed="false">Heatmap</button></div>
        <button class="ghost" id="${idp}-clear">Clear filters</button>
      </div>
      <div class="tbl" id="${idp}-out"></div><p class="note">Rows under ${minN} bets are marked small. Treat them as noise until they grow.</p></div>
     <div class="panel"><div class="lab-head"><h2>Bet log</h2><label class="f" for="${idp}-q">Search<input id="${idp}-q" type="search" placeholder="${esc(sp.searchHint || "Search a pick or game")}"></label></div><div class="tbl" id="${idp}-log"></div></div>`;
     const a = $(`#${idp}-a`, root), b = $(`#${idp}-b`, root), vt = $(`#${idp}-vt`, root), vh = $(`#${idp}-vh`, root), q = $(`#${idp}-q`, root);
-    a.value = sp.defaultDim && DIMS[sp.defaultDim] ? sp.defaultDim : Object.keys(DIMS)[0]; let heat = false, page = 0;
+    a.value = sp.defaultDim && DIMS[sp.defaultDim] ? sp.defaultDim : Object.keys(DIMS)[0]; if (FILTERS.length && !FILTERS.includes(a.value) && groupBy(all, DIMS[a.value]).length < 2) a.value = FILTERS[0]; let heat = false, dot = !!NCSUN.dots, page = 0; const vd = $(`#${idp}-vd`, root), press = () => { [[vd, dot], [vt, !dot && !heat], [vh, heat && !dot]].forEach(([x, on]) => x && x.setAttribute("aria-pressed", on)) };
     const filtered = () => all.filter(r => FILTERS.every(d => !F[d].size || F[d].has(DIMS[d].f(r.raw, r))));
     const clvCell = s => clv ? `<td>${clv.fmt(s.clv)}</td>` : "";
     function row(lbl, s, max, cls) {
@@ -284,14 +288,17 @@
     function log(rows) {
       const qq = q.value.trim().toLowerCase(); const f = rows.filter(r => !qq || [r.pick, r.ev, r.detail].some(t => t && String(t).toLowerCase().includes(qq))).slice().reverse();
       const PER = 30, pages = Math.max(1, Math.ceil(f.length / PER)); page = Math.min(page, pages - 1); const v = f.slice(page * PER, page * PER + PER);
-      $(`#${idp}-log`, root).innerHTML = `<table class="log"><thead><tr><th class="l">Date</th><th class="l">Pick</th><th class="l">Game</th><th>Price</th><th class="l">Book</th><th class="l">Tier</th><th class="l">Actual</th><th>Result</th><th>Units</th></tr></thead><tbody>${v.map(r => `<tr><td class="mono">${esc(r.d || r.season)}</td><td class="l"><b>${esc(r.pick)}</b></td><td class="l">${esc(r.ev)}</td><td class="mono">${am(r.o)}</td><td class="l">${esc(r.bk)}</td><td class="l">${esc(r.tier || r.mk)}</td><td class="l mono">${esc(r.act || "")}</td><td><span class="tag ${r.r === "W" ? "w" : r.r === "L" ? "l" : "small"}">${esc(r.r)}</span></td><td class="${sgn(r.pl)}">${fmtU(r.pl)}</td></tr>`).join("")}</tbody></table>
+      $(`#${idp}-log`, root).innerHTML = `<table class="log"><thead><tr><th class="l">Date</th><th class="l">Pick</th><th class="l">Game</th><th>Price</th><th class="l">Book</th><th class="l">Tier</th><th class="l">Actual</th><th>Result</th><th>Units</th></tr></thead><tbody>${v.map(r => `<tr${tie(r)}><td class="mono">${esc(r.d || r.season)}</td><td class="l"><b>${esc(r.pick)}</b></td><td class="l">${esc(r.ev)}</td><td class="mono">${am(r.o)}</td><td class="l">${esc(r.bk)}</td><td class="l">${esc(r.tier || r.mk)}</td><td class="l mono">${esc(r.act || "")}</td><td><span class="tag ${r.r === "W" ? "w" : r.r === "L" ? "l" : "small"}">${esc(r.r)}</span></td><td class="${sgn(r.pl)}">${fmtU(r.pl)}</td></tr>`).join("")}</tbody></table>
       <div class="pager"><button class="ghost" id="${idp}-pp" ${page <= 0 ? "disabled" : ""}>Newer</button><span class="note">Page ${page + 1} of ${pages} · ${f.length.toLocaleString()} bets</span><button class="ghost" id="${idp}-pn" ${page >= pages - 1 ? "disabled" : ""}>Older</button></div>`;
       $(`#${idp}-pp`, root).onclick = () => { page--; log(rows) }; $(`#${idp}-pn`, root).onclick = () => { page++; log(rows) };
     }
     function draw() {
       const rows = filtered(); kpis($(`#${idp}-k`, root), stats(rows), label, sp, /-bt$/.test(idp)); coaster($(`#${idp}-chart`, root), rows, sp);
       $(`#${idp}-sub`, root).textContent = rows.length === all.length ? "Every bet, in date order" : `${rows.length.toLocaleString()} of ${all.length.toLocaleString()} bets match your filters`;
-      $(`#${idp}-out`, root).innerHTML = breakdown(rows);
+      const out = $(`#${idp}-out`, root); out.classList.toggle("asdots", dot);
+      if (dot) { const A = a.value, Bd = b.value && b.value !== A ? b.value : "", g = groupBy(rows, DIMS[A]);
+        NCSUN.dots(out, Bd ? g.flatMap(([k, v]) => groupBy(v, DIMS[Bd]).map(([k2, v2]) => [`${k} · ${k2}`, v2])) : g, { sp, minN, dim: DIMS[A].n, clv, pick: F[A] && !Bd ? k => { F[A].has(k) ? F[A].delete(k) : F[A].add(k); draw() } : null }) }
+      else { out._dots = null; out.innerHTML = breakdown(rows) }
       const act = FILTERS.flatMap(d => [...F[d]].map(v => `<button class="pill" data-d="${d}" data-v="${esc(v)}" title="Remove this filter">${esc(DIMS[d].n)}: ${esc(v)}</button>`));
       $(`#${idp}-active`, root).innerHTML = act.length ? act.join("") : '<span class="note">No filters. Showing every bet.</span>';
       root.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", F[c.dataset.d].has(c.dataset.v))); page = 0; log(rows);
@@ -299,8 +306,9 @@
     root.addEventListener("click", e => { const c = e.target.closest(".chip,.pill"); if (!c || !F[c.dataset.d]) return; const d = c.dataset.d, v = c.dataset.v; F[d].has(v) ? F[d].delete(v) : F[d].add(v); draw() });
     $(`#${idp}-clear`, root).onclick = () => { FILTERS.forEach(d => F[d].clear()); draw() };
     [a, b].forEach(x => x.addEventListener("change", draw)); q.addEventListener("input", () => { page = 0; log(filtered()) });
-    vt.onclick = () => { heat = false; vt.setAttribute("aria-pressed", "true"); vh.setAttribute("aria-pressed", "false"); draw() };
-    vh.onclick = () => { heat = true; vh.setAttribute("aria-pressed", "true"); vt.setAttribute("aria-pressed", "false"); if (!b.value) b.value = Object.keys(DIMS).find(k => k !== a.value) || ""; draw() };
+    if (vd) vd.onclick = () => { dot = true; heat = false; press(); draw() };
+    vt.onclick = () => { heat = dot = false; press(); draw() };
+    vh.onclick = () => { heat = true; dot = false; press(); if (!b.value) b.value = Object.keys(DIMS).find(k => k !== a.value) || ""; draw() };
     let nar = innerWidth < 600; addEventListener("resize", () => { const n2 = innerWidth < 600; if (n2 !== nar) { nar = n2; coaster($(`#${idp}-chart`, root), filtered(), sp) } });
     draw();
   }
@@ -320,7 +328,7 @@
     const sp = NCSUN.byId[r.sport], res = r.r === "W" ? "w" : r.r === "L" ? "l" : "p";
     const px = sp.stub ? "" : `${am(r.o)}${r.bk ? " " + esc(r.bk) : ""}`;
     const cl = r.cl ? `got ${esc(r.cl.got)}, closed ${esc(r.cl.closed)}` : "", gm = r.ev && /^(Over|Under) \d/.test(r.pick) ? esc(r.ev) + (r.ref ? " (referee bet)" : "") : "";   // a bare "Over 146.5" needs its game
-    return `<div class="brow ${res}" style="--i:${Math.min(i, 12)}"><span class="res">${r.r === "W" ? "Won" : r.r === "L" ? "Lost" : r.r === "P" ? "Push" : esc(r.r)}</span><span class="bw"><b>${esc(r.pick)}</b><small>${[`<b>${esc(sp.short)}</b>`, gm, px, r.act ? esc(r.act) + (r.ref ? " points" : "") : "", cl].filter(Boolean).join(" · ")}</small></span>${r.cl ? `<span class="bclv ${sgn(r.clv)}" title="vs the closing line">${r.clv > 0 ? "beat close" : r.clv < 0 ? "missed close" : "matched close"}${r.cl.diff ? ` <b>${esc(r.cl.diff)}</b>` : ""}</span>` : ""}<b class="bu ${sgn(r.pl || 0)}">${fmtU(r.pl || 0)}</b></div>`;
+    return `<div class="brow ${res}"${tie(r)} style="--i:${Math.min(i, 12)}"><span class="res">${r.r === "W" ? "Won" : r.r === "L" ? "Lost" : r.r === "P" ? "Push" : esc(r.r)}</span><span class="bw"><b>${esc(r.pick)}</b><small>${[`<b>${esc(sp.short)}</b>`, gm, px, r.act ? esc(r.act) + (r.ref ? " points" : "") : "", cl].filter(Boolean).join(" · ")}</small></span>${r.cl ? `<span class="bclv ${sgn(r.clv)}" title="vs the closing line">${r.clv > 0 ? "beat close" : r.clv < 0 ? "missed close" : "matched close"}${r.cl.diff ? ` <b>${esc(r.cl.diff)}</b>` : ""}</span>` : ""}<b class="bu ${sgn(r.pl || 0)}">${fmtU(r.pl || 0)}</b></div>`;
   }
   function betCard(r, opt = {}) {
     const sp = NCSUN.byId[r.sport], st = r.status, badge = sp.badge ? sp.badge(r) : `<span class="tbadge">${esc(r.tier || r.mk)}</span>`;
@@ -420,21 +428,21 @@
       const was = picksOf(s.data); delete loaded[s.id]; const d = await NCSUN.data(s); hit.push({ s, picks: was !== picksOf(d) }) }));
     return hit };
   const recordLoaded = {};
-  NCSUN.record = sp => recordLoaded[sp.id] || (recordLoaded[sp.id] = Promise.resolve(sp.loadRecord ? sp.loadRecord() : []).then(rs => (rs || []).map(r => finish(r, sp))).catch(() => []));
+  NCSUN.record = sp => recordLoaded[sp.id] || (recordLoaded[sp.id] = Promise.resolve(sp.loadRecord ? sp.loadRecord() : []).then(rs => (rs || []).map(r => { const x = finish(r, sp); if (!sp.hand) x.sim = true; return x })).catch(() => []));
 
   function mount(sp) {
     const root = document.getElementById(sp.id); if (!root) return;
     const stops = sp.stops || STANDARD.slice(); const extras = sp.extras || {};
     const labelOf = s => (sp.labels && sp.labels[s]) || (extras[s] && extras[s].label) || STOP_LABEL[s] || cap(s);
     root.innerHTML = `<nav class="stops" role="tablist" aria-label="${esc(sp.name)} sections">${stops.map((s, i) => `<button role="tab" data-view="${s}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><i>${i + 1}</i><span data-lbl="${s}">${esc(labelOf(s))}</span></button>`).join("")}</nav>
-      ${stops.map(s => `<section class="view" data-view="${s}" ${s === stops[0] ? "" : "hidden"}><div id="${sp.id}-${s}"></div></section>`).join("")}`;
+      ${stops.map(s => `<section class="view" data-view="${s}" ${s === stops[0] ? "" : "hidden"}><div id="${sp.id}-${s}"></div>${NCSUN.nextUp ? NCSUN.nextUp(sp, stops, s, labelOf) : ""}</section>`).join("")}`;
     const head = (kicker, h1, lede, extraHTML = "") => `<div><div class="kicker" data-k>${kicker}</div><h1>${h1}</h1><p class="lede" data-lede>${lede}</p>${extraHTML}</div>`;
     const done = {};
     sp.show = v => { if (done[v]) return; done[v] = true; const el = $(`#${sp.id}-${v}`, root); if (!el) return;
       if (v === "card") (sp.drawCard || drawCard)(sp, el, head); else if (v === "live") (sp.drawLive || drawLive)(sp, el, head); else if (v === "record") drawRecord(sp, el, head);
-      else if (v === "how" || v === "hood") { const h = sp[v]; if (typeof h === "function") h(el); else el.innerHTML = h || "" }
+      else if (v === "how" || v === "hood") { const h = sp[v]; if (typeof h === "function") h(el); else el.innerHTML = h || ""; if (sp.afterDoc) sp.afterDoc(el, v) }
       else if (extras[v]) { el.innerHTML = head(extras[v].kicker || "", extras[v].h1 || esc(labelOf(v)), extras[v].lede || "") + `<div id="${sp.id}-${v}-body" class="stack"></div>`; extras[v].draw($(`#${sp.id}-${v}-body`, root)) } };
-    root.querySelectorAll("nav.stops button").forEach(b => b.addEventListener("click", () => show(sp.id, b.dataset.view, true)));
+    root.querySelectorAll("nav.stops button").forEach(b => b.addEventListener("click", () => go(sp.id, b.dataset.view)));
   }
   function drawCard(sp, el, head) {
     el.innerHTML = head(esc(sp.kicker || sp.name), sp.h1 || "Today's <em>card</em>", esc(sp.lede || "Every pick is 1 unit. Take the listed price or better. Posted picks stand and are graded at the price they locked."), `<div class="head-row" data-health></div>`) + `<div class="lab-controls" data-ctl hidden><div class="viewtog" role="group" aria-label="Group picks"></div><button class="ghost" data-copy>Copy card</button><span class="note" role="status" aria-live="polite"></span></div><div data-picks><p class="note">Loading…</p></div><div data-after class="stack"></div>`;
@@ -484,6 +492,7 @@
         body.innerHTML = `<div class="banner"><b>Boarding</b><span>No graded picks yet. ${esc(sp.liveEmpty || "The record starts with the first posted pick.")}${open ? ` ${open} ${plural(open, "pick is", "picks are")} posted and waiting.` : ""}</span></div>`;
       }
       if (sp.afterLive) sp.afterLive(body, d);
+      const lb = $("[data-lab]", body), k = lb && $(".kpis", lb), rd = k && k.nextElementSibling; if (rd && rd.classList.contains("panel")) { body.prepend(k, rd); if (NCSUN.luck) NCSUN.luck(rd, graded, sp) }
     });
   }
   function groupTable(el, rows, sp) {
@@ -498,7 +507,7 @@
     const R = sp.recordHead || {};
     el.innerHTML = head(esc(R.kicker || "Out-of-sample backtest"), R.h1 || "The <em>ride</em> so far", R.lede || "", R.extra || "") + `<div class="stack" data-rec><p class="note">Loading the graded record…</p></div>`;
     NCSUN.record(sp).then(rs => { const body = $("[data-rec]", el), g = rs.filter(r => r.status === "graded").sort(byTime);
-      if (g.length) { if (sp.recordDraw) sp.recordDraw(body, g); else lab(body, g, sp.id + "-bt", R.label || "all seasons", sp) }
+      if (g.length) { if (sp.recordDraw) sp.recordDraw(body, g); else lab(body, g, sp.id + "-bt", R.label || "all seasons", sp); if (sp.afterRecord) sp.afterRecord(body, g) }
       else body.innerHTML = '<div class="banner"><b>Loading</b><span>Record file not published yet.</span></div>' });
   }
   const byTime = (a, b) => (a.d || a.season || "") < (b.d || b.season || "") ? -1 : (a.d || a.season || "") > (b.d || b.season || "") ? 1 : ((a.t || "") < (b.t || "") ? -1 : (a.t || "") > (b.t || "") ? 1 : (a.ord || 0) - (b.ord || 0));
@@ -517,13 +526,20 @@
     if (sportId === "home") { nav(location.pathname + location.search); drawHome(); return }
     const sp = NCSUN.byId[sportId], root = document.getElementById(sportId), stops = [...root.querySelectorAll("nav.stops button")].map(b => b.dataset.view);
     view = stops.includes(view) ? view : stops[0]; curView[sportId] = view;
-    root.querySelectorAll("nav.stops button").forEach(b => { const on = b.dataset.view === view; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on && push) b.scrollIntoView({ block: "nearest", inline: "nearest" }) });
+    root.querySelectorAll("nav.stops button").forEach(b => { const on = b.dataset.view === view; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on) { const n = b.parentElement; if (n.scrollWidth > n.clientWidth) n.scrollTo({ left: b.offsetLeft - (n.clientWidth - b.offsetWidth) / 2, behavior: push && !reduced() ? "smooth" : "instant" }) } });
     root.querySelectorAll("section.view").forEach(s => { const on = s.dataset.view === view; if (on && s.hidden) { s.classList.remove("in"); void s.offsetWidth; s.classList.add("in") } s.hidden = !on });
     nav("#" + sportId + (view === stops[0] ? "" : "-" + view));
     sp.show(view);
     if (prev !== sportId && !push) { scrollTo(0, 0); requestAnimationFrame(() => scrollTo(0, 0)) }
   }
   NCSUN.show = show;
+  // every link and tab goes through here. flow.js animates the change; without that file the page just switches.
+  function go(s, v) {
+    const same = s === curSport, run = () => { show(s, v === undefined ? curView[s] : v, true);
+      const st = same && s !== "home" ? document.querySelector("#" + s + " nav.stops") : null, hd = $("header.top"), y = st ? Math.max(0, st.parentElement.getBoundingClientRect().top + scrollY - (getComputedStyle(hd).position === "sticky" ? hd.offsetHeight - 1 : 0)) : 0;
+      if (!same || scrollY > y) scrollTo({ top: same ? y : 0, behavior: "instant" }) };
+    if (NCSUN.transit) NCSUN.transit(run, { sport: s, view: v, same }); else run() }
+  NCSUN.go = go; NCSUN.at = () => [curSport, curView[curSport]];
   const TAG_HOME = "All rides";
   const ICON = { home: '<svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>', dot: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/></svg>', mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg>' };
   function mascot(id) {
@@ -652,18 +668,18 @@
     const seg = $(".seg"), order = NCSUN.sports.filter(s => !s.hidden);
     seg.innerHTML = `<button role="tab" data-model="home" aria-selected="true">Home</button>` + order.map(s => `<button role="tab" data-model="${s.id}" aria-selected="false" tabindex="-1">${esc(s.navName || s.name)}</button>`).join("");
     const bar = $(".tabbar"); if (bar) bar.innerHTML = `<button role="tab" data-model="home" aria-selected="true">${ICON.home}<span>Home</span></button>` + order.map(s => `<button role="tab" data-model="${s.id}" aria-selected="false" tabindex="-1">${s.icon || ICON.dot}<span>${esc(s.short)}</span></button>`).join("");
-    document.querySelectorAll(".seg button, .tabbar button").forEach(b => b.addEventListener("click", () => { show(b.dataset.model, curView[b.dataset.model], true); scrollTo({ top: 0 }) }));
+    document.querySelectorAll(".seg button, .tabbar button").forEach(b => b.addEventListener("click", () => { if (b.dataset.model === curSport) scrollTo({ top: 0, behavior: reduced() ? "instant" : "smooth" }); else go(b.dataset.model) }));
     document.querySelectorAll('[role="tablist"]').forEach(tl => tl.addEventListener("keydown", e => { const t = [...tl.querySelectorAll('[role="tab"]')], i = t.indexOf(document.activeElement); if (i < 0) return;
       const j = e.key === "ArrowRight" ? (i + 1) % t.length : e.key === "ArrowLeft" ? (i - 1 + t.length) % t.length : e.key === "Home" ? 0 : e.key === "End" ? t.length - 1 : -1; if (j < 0) return; e.preventDefault(); t[j].focus(); t[j].click() }));
-    document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (!g) return; e.preventDefault(); const [s, v] = g.dataset.go.split("-"); show(s, v, true); scrollTo({ top: 0 }) });
+    document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (!g) return; e.preventDefault(); const [s, v] = g.dataset.go.split("-"); go(s, v || null) });
     const hh = () => document.documentElement.style.setProperty("--toph", ($("header.top").offsetHeight - 1) + "px"); hh(); addEventListener("resize", hh);
     order.forEach(mount);
     try { history.scrollRestoration = "manual" } catch (e) { }
     addEventListener("hashchange", route); addEventListener("popstate", () => { if (!location.hash) route() }); route(); scrollTo(0, 0);
     if (location.hash) { const top = () => scrollTo(0, 0); addEventListener("load", () => { top(); setTimeout(top, 60); setTimeout(top, 400) }); if (document.readyState === "complete") { setTimeout(top, 60); setTimeout(top, 400) } }   // the hash names an element, so the browser tries to jump to it: a deep link should open at the top
     // hidden sports (a model that hasn't published yet) show up as soon as their files exist
-    NCSUN.sports.filter(s => s.hidden && s.probe).forEach(s => load(s.probe).then(x => { if (!x) return; s.hidden = false; seg.insertAdjacentHTML("beforeend", `<button role="tab" data-model="${s.id}" aria-selected="false" tabindex="-1">${esc(s.navName || s.name)}</button>`); seg.lastElementChild.addEventListener("click", () => show(s.id, null, true));
-      const bar = $(".tabbar"); if (bar) { bar.insertAdjacentHTML("beforeend", `<button role="tab" data-model="${s.id}" aria-selected="false" tabindex="-1">${s.icon || ICON.dot}<span>${esc(s.short)}</span></button>`); bar.lastElementChild.addEventListener("click", () => { show(s.id, null, true); scrollTo({ top: 0 }) }) } mount(s); homeDrawn = false; if (curSport === "home") drawHome() }));
+    NCSUN.sports.filter(s => s.hidden && s.probe).forEach(s => load(s.probe).then(x => { if (!x) return; s.hidden = false; seg.insertAdjacentHTML("beforeend", `<button role="tab" data-model="${s.id}" aria-selected="false" tabindex="-1">${esc(s.navName || s.name)}</button>`); seg.lastElementChild.addEventListener("click", () => go(s.id));
+      const bar = $(".tabbar"); if (bar) { bar.insertAdjacentHTML("beforeend", `<button role="tab" data-model="${s.id}" aria-selected="false" tabindex="-1">${s.icon || ICON.dot}<span>${esc(s.short)}</span></button>`); bar.lastElementChild.addEventListener("click", () => go(s.id)) } mount(s); homeDrawn = false; if (curSport === "home") drawHome() }));
   }
   NCSUN.boot = boot;   // index.html calls this after every sports/*.js has registered
 })();
