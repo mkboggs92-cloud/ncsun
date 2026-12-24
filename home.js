@@ -84,7 +84,7 @@
   // one card per game: its name (or the live score), then every bet we have on it
   function gameHTML(rs) {
     const r = rs.find(x => !x.ref) || rs[0], s = spOf(r), l = rs.map(x => stand(x)).find(x => x.ph === "live"), sc = l && l.l;
-    return `<article class="hm-game${l ? " live" : ""}">${(!l || sc) && gx("head", r.sport, clean(r.ev), sc, ico(s)) || `<header>${ico(s)}${l ? `<span class="hm-on">Live</span><span>${esc(sc ? sc.txt : "In progress")}</span><b>${esc(sc ? sc.score : clean(r.ev))}</b>` : `<span>${esc(clean(r.ev))}</span>`}</header>`}${rs.map(betHTML).join("")}</article>` }
+    return `<article class="hm-game${l ? " live" : ""}">${(!l || sc) && gx("head", r.sport, clean(r.ev), sc, ico(s), l && NCSUN.tvTag ? NCSUN.tvTag(r) : "") || `<header>${ico(s)}${l ? `<span class="hm-on">Live</span><span>${esc(sc ? sc.txt : "In progress")}</span><b>${esc(sc ? sc.score : clean(r.ev))}</b>` : `<span>${esc(clean(r.ev))}</span>`}</header>`}${rs.map(betHTML).join("")}${!l && NCSUN.tvTag ? NCSUN.tvTag(r) : ""}</article>` }
   function boardHTML(open, today) {
     const days = new Map(); open.forEach(r => { const d = r.d || "~"; if (!days.has(d)) days.set(d, new Map()); const T = days.get(d), t = r.t || "~"; if (!T.has(t)) T.set(t, new Map()); const G = T.get(t), k = key(r); if (!G.has(k)) G.set(k, []); G.get(k).push(r) });
     const name = d => d === "~" ? "This week" : d === today ? "Today" : d === addDays(today, 1) ? "Tomorrow" : d < today ? "Last night" : dateTxt(d), many = days.size > 1 || !days.has(today);

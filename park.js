@@ -113,10 +113,10 @@
   const flag = t => `<svg class="gx-fg" viewBox="0 0 46 20" aria-hidden="true"><path d="M1.2 1.2H44.6L38.6 10 44.6 18.8H1.2Z" fill="#${t[1]}"/><path d="M1.2 1.2H7V18.8H1.2Z" fill="#${t[2]}"/><path class="o" d="M1.2 1.2H44.6L38.6 10 44.6 18.8H1.2Z"/><text x="22.6" y="13.6" text-anchor="middle" fill="${lum(t[1]) > .36 ? "#0F1736" : "#fff"}">${esc(t[0])}</text></svg>`;
   const pair = ev => { const m = /^(.+?) (?:at|vs|@) (.+?)(?: · .*)?$/.exec(ev || ""); return m ? [m[1], m[2]] : null };
   // {html, live}: the top of a game's card; "" leaves the plain one
-  function head(sport, ev, sc, ico) {
+  function head(sport, ev, sc, ico, tv) {
     const p = pair(ev) || []; let f = p.map(n => team(sport, n)), q = sc && /^(.+) (\d+), (.+) (\d+)(?: · .*)?$/.exec(sc.score || "");
     if (!sc) return f[0] && f[1] ? `<header class="gx-hd">${f.map(flag).join("")}<span>${esc(f[0][3] ? `${f[0][3]} at ${f[1][3]}` : ev)}</span>${ico}</header>` : "";
-    const c = /^(.*?),? ?(\d+:\d\d|\d+\.\d)$/.exec(sc.txt || ""), side = `<aside><em>Live</em>${c ? `<b>${c[2]}</b><small>${esc(c[1])}</small>` : `<small>${esc(sc.txt || "In progress")}</small>`}</aside></header>`;
+    const c = /^(.*?),? ?(\d+:\d\d|\d+\.\d)$/.exec(sc.txt || ""), side = `<aside><em>Live</em>${c ? `<b>${c[2]}</b><small>${esc(c[1])}</small>` : `<small>${esc(sc.txt || "In progress")}</small>`}${tv || ""}</aside></header>`;
     if (!q) return `<header class="gx-sb"><div><p class="up">${ico}<span>${esc(sc.score || ev)}</span></p></div>${side}`;
     const sco = { [q[1]]: q[2], [q[3]]: q[4] }, two = p.every(n => n in sco) ? p.map(n => [n, sco[n]]) : [[q[1], q[2]], [q[3], q[4]]]; f = two.map(x => team(sport, x[0])); const hi = Math.max(+two[0][1], +two[1][1]);
     return `<header class="gx-sb"><div>${two.map((x, i) => `<p class="${+x[1] === hi ? "up" : ""}">${f[i] ? flag(f[i]) : ""}<span>${esc(f[i] && f[i][3] || x[0])}</span><b>${x[1]}</b></p>`).join("")}</div>${side}` }

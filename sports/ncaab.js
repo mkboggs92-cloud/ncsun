@@ -97,7 +97,7 @@
     const mid = blind ? '<div class="hc-live"><span class="hc-clock">In progress</span></div>' : inplay ? `<div class="hc-live"><span class="hc-clock">${esc(lv.txt)}</span><b>${esc(lv.score)}</b>${lv.fair != null ? `<span class="hc-worth">Worth <b>$${lv.fair.toFixed(0)}</b> per $100 bet right now. Take a cash-out only above that.</span>` : ""}</div>` : "";
     return `<article class="hc-bet${inplay ? " live" : ""}"${tie(r)} style="--i:${Math.min(i || 0, 10)}">
       <div class="hc-what"><h3>${esc(r.pick)}</h3><p class="hc-game">${esc(r.ev)}</p>
-        <p class="hc-price"><b>${esc(r.bk)} ${am(r.o)}</b>${r.limit && ph === "wait" ? `<span>${esc(r.limit)}</span>` : ""}${ph === "wait" && NCSUN.lineNow ? NCSUN.lineNow(r) : ""}</p></div>${right}
+        <p class="hc-price"><b>${esc(r.bk)} ${am(r.o)}</b>${r.limit && ph === "wait" ? `<span>${esc(r.limit)}</span>` : ""}${ph === "wait" && NCSUN.lineNow ? NCSUN.lineNow(r) : ""}${(ph === "wait" || ph === "on") && NCSUN.tvTag ? NCSUN.tvTag(r) : ""}</p></div>${right}
       ${mid}
       ${b ? `<p class="hc-why">${b.refs.map(esc).join(", ")}: this crew is worth ${b.sh} points toward the ${esc(b.side.toLowerCase())}.</p>` : why.length ? `<p class="hc-why">${esc(why.map((t, k) => k ? t : t[0].toUpperCase() + t.slice(1)).join("; "))}.</p>` : ""}
       ${ph === "wait" && !b && (x.bks || x.cr) ? `<p class="hc-foot">${bksTxt(x.bks)}${x.ev && r.d === etToday() ? '<span class="hc-tag">Made last night</span>' : ""}${crowd(x.cr)}</p>` : ""}</article>`;
