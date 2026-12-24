@@ -26,9 +26,10 @@
    season "The season in pictures": every bet so far, for all models or one of them, on a full screen
    tv    the channel of every game with a bet, and of the NFL games coming up
    pulse live bets on the NFL page: score, count so far, chance to win now
+   bowls the bowls still to come on the football tab: channels, lines, chances, the playoff bracket
    nflwin the chance to win now on NFL props while the game is on
    fifty every fight of the UFC card 50 times
    replay a finished day of hoops bets again in half a minute
    mine  "My bets": your own tickets, kept in your browser
    On the PC: python ncsun_site1224.py off <part>   (and "on", "status") */
-window.NCSUN_FLAGS = { flow: 1, dock: 1, sheet: 1, ask: 1, drag: 1, dots: 1, luck: 1, paths: 1, share: 1, surf: 1, board: 1, fit: 1, rule: 1, tale: 1, ways: 1, night: 1, road: 1, mine: 1, replay: 1, nflgame: 1, fifty: 1, nflwin: 1, lines: 1, moves: 1, why: 1, slate: 1, story: 1, season: 1, tv: 1, pulse: 1, news: 1 };
+window.NCSUN_FLAGS = { flow: 1, dock: 1, sheet: 1, ask: 1, drag: 1, dots: 1, luck: 1, paths: 1, share: 1, surf: 1, board: 1, fit: 1, rule: 1, tale: 1, ways: 1, night: 1, road: 1, mine: 1, replay: 1, nflgame: 1, fifty: 1, nflwin: 1, lines: 1, moves: 1, why: 1, slate: 1, story: 1, season: 1, tv: 1, pulse: 1, bowls: 1, news: 1 };
