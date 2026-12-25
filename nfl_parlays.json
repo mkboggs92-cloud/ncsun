@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 06:35",
+ "updated": "2026-12-25 07:41",
  "season": 2026,
  "week": 16,
  "this_week": [
@@ -40,7 +40,8 @@
      "dec": 1.78,
      "ph": 0.5962,
      "gm": "HOU @ PHI",
-     "dpick": true
+     "dpick": true,
+     "act": 9.0
     },
     {
      "pid": "00-0037130",
@@ -53,7 +54,8 @@
      "bk": "draftkings",
      "dec": 1.93,
      "ph": 0.5485,
-     "gm": "HOU @ PHI"
+     "gm": "HOU @ PHI",
+     "act": 7.0
     }
    ],
    "price": null,
@@ -70,8 +72,11 @@
    "qualifies": true,
    "posted": "2026-12-24 18:48",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 HOU @ PHI: Dallas Goedert U26.5 yds + Jake Hansen U7.5 tackles + assists (defense pick) + Reed Blankenship U5.5 tackles + assists \u00b7 Needs +315 before a 33% boost, +300 before 50%. DK est. +472.",
    "view": {
     "kind": "sgp",
@@ -9920,6 +9925,97 @@
    "season": 2026,
    "week": 16,
    "window": "2026_w16_20261225T0115Z",
+   "kind": "sgp",
+   "game_id": "2026_16_HOU_PHI",
+   "book": "draftkings",
+   "fill": 0,
+   "day": false,
+   "gm": "HOU @ PHI",
+   "legs": [
+    {
+     "pid": "00-0034351",
+     "pk": "Dallas Goedert",
+     "team": "PHI",
+     "game_id": "2026_16_HOU_PHI",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 26.5,
+     "bk": "draftkings",
+     "dec": 1.92,
+     "ph": 0.573,
+     "gm": "HOU @ PHI",
+     "act": 39.0
+    },
+    {
+     "pid": "00-0037457",
+     "pk": "Jake Hansen",
+     "team": "HOU",
+     "game_id": "2026_16_HOU_PHI",
+     "mk": "tackles",
+     "sd": "under",
+     "ln": 7.5,
+     "bk": "draftkings",
+     "dec": 1.78,
+     "ph": 0.5962,
+     "gm": "HOU @ PHI",
+     "dpick": true,
+     "act": 9.0
+    },
+    {
+     "pid": "00-0037130",
+     "pk": "Reed Blankenship",
+     "team": "HOU",
+     "game_id": "2026_16_HOU_PHI",
+     "mk": "tackles",
+     "sd": "under",
+     "ln": 5.5,
+     "bk": "draftkings",
+     "dec": 1.93,
+     "ph": 0.5485,
+     "gm": "HOU @ PHI",
+     "act": 7.0
+    }
+   ],
+   "price": null,
+   "est_price": 5.724,
+   "p_joint": 0.2022,
+   "p_indep": 0.1874,
+   "fair": 4.946,
+   "min0": 5.193,
+   "min33": 4.153,
+   "min50": 3.796,
+   "ev0": 0.1572,
+   "ev33": 0.4724,
+   "ev50": 0.6347,
+   "qualifies": true,
+   "posted": "2026-12-24 18:48",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 HOU @ PHI: Dallas Goedert U26.5 yds + Jake Hansen U7.5 tackles + assists (defense pick) + Reed Blankenship U5.5 tackles + assists \u00b7 Needs +315 before a 33% boost, +300 before 50%. DK est. +472.",
+   "view": {
+    "kind": "sgp",
+    "book": "DraftKings",
+    "head": "DraftKings, same game \u00b7 HOU @ PHI",
+    "legs": [
+     "Dallas Goedert under 26.5 receiving yards",
+     "Jake Hansen under 7.5 tackles + assists",
+     "Reed Blankenship under 5.5 tackles + assists"
+    ],
+    "needs": "Before the boost, take +315 or better with a 33% boost, +300 with 50%. Should show about +472.",
+    "min33": 315,
+    "min50": 300,
+    "est": 472,
+    "note": ""
+   }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261225T0115Z",
    "kind": "czr",
    "game_id": "2026_16_HOU_PHI",
    "book": "williamhill_us",
@@ -10030,12 +10126,12 @@
    "u50": 14.56
   },
   "sgp": {
-   "n": 60,
+   "n": 61,
    "w": 10,
-   "l": 50,
-   "u1": 2.04,
-   "u33": 19.22,
-   "u50": 28.07
+   "l": 51,
+   "u1": 1.04,
+   "u33": 18.22,
+   "u50": 27.07
   },
   "czr": {
    "n": 55,
@@ -10049,8 +10145,8 @@
  "record_shown": {
   "sgp": {
    "w": 5,
-   "l": 37,
-   "u33": -0.73
+   "l": 38,
+   "u33": -1.73
   },
   "czr": {
    "w": 9,
