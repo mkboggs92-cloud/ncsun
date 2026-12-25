@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 18:48",
+ "updated": "2026-12-24 23:53",
  "season": 2026,
  "week": 16,
  "this_week": [
@@ -273,7 +273,7 @@
    "u33": -1.0,
    "u50": -1.0,
    "got": 7.0,
-   "note": "Mark's real slip: +600, $25 with a bet reset (bonus bet back on a loss). Fields yards was 26.5 at Caesars (27.5 here).",
+   "note": "Real slip: +600 with a bet reset (bonus bet back on a loss). Fields yards was 26.5 at Caesars (27.5 here).",
    "txt": "Caesars same-game \u00b7 WAS @ NYG: Malachi Fields O2.5 rec + O27.5 yds; Darnell Mooney O1.5 rec + O13.5 yds \u00b7 Needs +487 before a 33% boost, +432 before 50%. Caesars est. +729."
   },
   {
@@ -287,7 +287,7 @@
    "gm": "WAS @ NYG",
    "qualifies": true,
    "manual": true,
-   "note": "Mark's real slip: +550 before a 30% boost (+715), $20. Likely's line was 49.5 (46.5 at the lock); probabilities are the lock's.",
+   "note": "Real slip: +550 before a 30% boost (+715). Likely's line was 49.5 (46.5 at the lock); probabilities are the lock's.",
    "legs": [
     {
      "pid": "00-0041040",
@@ -365,7 +365,7 @@
    "qualifies": true,
    "manual": true,
    "line_src": "DK",
-   "note": "Mark's real slip: three pairs, +1450 before a 33% boost, $50. Fields yards 26.5 and Burks yards 26.5 at Caesars (27.5 / 24.5 at the lock).",
+   "note": "Real slip: three pairs, +1450 before a 33% boost. Fields yards 26.5 and Burks yards 26.5 at Caesars (27.5 / 24.5 at the lock).",
    "legs": [
     {
      "pid": "00-0041042",
