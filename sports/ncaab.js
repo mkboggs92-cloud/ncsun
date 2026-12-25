@@ -94,7 +94,7 @@
     if (!inplay && phase(r) === "end") return `<article class="hc-bet over" style="--i:${Math.min(i || 0, 10)}"><div class="hc-what"><h3>${esc(r.pick)}</h3><p class="hc-game">${esc(String(r.ev).replace(/\.$/, ""))}. Finished; graded in the morning.</p></div></article>`;
     const right = inplay && lv.win != null ? ring(lv.win, lv.win >= BE ? "up" : "dn", "to win now") : ring(r.p);
     const ph = phase(r), blind = !inplay && ph !== "wait";   // started, but no score came through
-    const mid = blind ? '<div class="hc-live"><span class="hc-clock">In progress</span></div>' : inplay ? `<div class="hc-live"><span class="hc-clock">${esc(lv.txt)}</span><b>${esc(lv.score)}</b>${lv.fair != null ? `<span class="hc-worth">Worth <b>$${lv.fair.toFixed(0)}</b> per $100 bet right now. Take a cash-out only above that.</span>` : ""}</div>` : "";
+    const mid = blind ? '<div class="hc-live"><span class="hc-clock">In progress</span></div>' : inplay ? `<div class="hc-live"><span class="hc-clock">${esc(lv.txt)}</span><b>${esc(lv.score)}</b>${lv.fair != null ? `<span class="hc-worth">Worth <b>${(lv.fair / 100).toFixed(2)}u</b> per unit bet right now. Take a cash-out only above that.</span>` : ""}</div>` : "";
     return `<article class="hc-bet${inplay ? " live" : ""}"${tie(r)} style="--i:${Math.min(i || 0, 10)}">
       <div class="hc-what"><h3>${esc(r.pick)}</h3><p class="hc-game">${esc(r.ev)}</p>
         <p class="hc-price"><b>${esc(r.bk)} ${am(r.o)}</b>${r.limit && ph === "wait" ? `<span>${esc(r.limit)}</span>` : ""}${ph === "wait" && NCSUN.lineNow ? NCSUN.lineNow(r) : ""}${(ph === "wait" || ph === "on") && NCSUN.tvTag ? NCSUN.tvTag(r) : ""}</p></div>${right}
@@ -270,7 +270,7 @@
       <div class="panel stop"><h3>Keep the best</h3><p>At the usual price you need 52.4% to break even. A bet here needs 57.5%. It needs 56% when our older rules, built separately, land on the same side. That is one to four bets on most days and four to ten on a Saturday, never more than 8 (16 on Saturdays).</p></div>
       <div class="panel stop"><h3>Bet it early</h3><p>Most games have a number by 9 the evening before, and it is usually kinder than the one at 5 AM: bets made then won 61.6% in past seasons, against 59.1% for the same games at 5 AM. So tomorrow's bets go up about 9:05 PM and the morning adds the rest. Each is listed at the best of DraftKings, Caesars and FanDuel, with the last number still worth taking: two points away in the evening, one in the morning.</p></div>
       <div class="panel stop"><h3>Watch the refs</h3><p>Some referees call far more fouls than others. More fouls mean more free throws and more points. The three names go up about an hour before tip. When a crew moves the total enough, and the morning number doesn't argue, it's a bet, unless the card already has one on that game.</p></div>
-      <div class="panel stop"><h3>Know what it's worth</h3><p>During a game each open bet shows its chance of winning right now, from the score, the time left and the pregame line, and what a $100 ticket is worth. A cash-out offer above that number is a good one.</p></div>
+      <div class="panel stop"><h3>Know what it's worth</h3><p>During a game each open bet shows its chance of winning right now, from the score, the time left and the pregame line, and what each unit bet is worth. A cash-out offer above that number is a good one.</p></div>
       <div class="panel stop"><h3>Grade it in public</h3><p>Every bet is graded at the price shown when it went up, win or lose, and compared with where the line closed. Posted bets never change.</p></div>
     </div>
     <div class="panel"><div class="lab-head"><h2>Fewer bets, better <em>return</em></h2><span class="note">the card changed on December 23, 2026</span></div>
@@ -334,8 +334,8 @@
         <p class="note">2021-22 to 2025-26, at real prices inside the last hour: 1,754-1,216, +13.5%. Leaving out games the card already had a bet on changes nothing. Giving each game another game's crew from the same day wipes the edge out.</p></div>
 
       <div class="panel eq"><h3>09 · What a bet is worth mid-game</h3>
-        <p>For every 30 seconds of regulation, 15,325 games say how the rest of the game usually goes, given the pregame line, the score and the pace so far. That gives a win chance <i>P</i> and a push chance <i>P</i><sub>0</sub>, and a $100 bet that pays back <i>R</i> is worth:</p>
-        <div class="mbox"><math display="block"><mi>V</mi><mo>=</mo><mi>P</mi><mo>·</mo><mi>R</mi><mo>+</mo><msub><mi>P</mi><mn>0</mn></msub><mo>·</mo><mn>100</mn></math></div>
+        <p>For every 30 seconds of regulation, 15,325 games say how the rest of the game usually goes, given the pregame line, the score and the pace so far. That gives a win chance <i>P</i> and a push chance <i>P</i><sub>0</sub>, and a one-unit bet that pays back <i>R</i> units is worth:</p>
+        <div class="mbox"><math display="block"><mi>V</mi><mo>=</mo><mi>P</mi><mo>·</mo><mi>R</mi><mo>+</mo><msub><mi>P</mi><mn>0</mn></msub></math></div>
         <p class="note">Checked on a season it had not seen: bets it called 25%, 45% and 75% won 25%, 44% and 74%. It does not see foul trouble, injuries or who has the ball, and it stops at overtime. Scores come from ESPN.</p></div>
 
       <div class="panel eq"><h3>10 · Grading, closing line and luck</h3>
