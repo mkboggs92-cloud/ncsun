@@ -1,15 +1,17 @@
 /* NFL props: adapter for nfl_today.json, nfl_live.json, nfl_backtest.json, nfl_status.json, nfl_monitor.json, nfl_parlays.json
    (written by nfl_auto.py). [2026-12-24] one list: a receiving under and a DraftKings defense bet (sacks or tackles + assists) a game, a third only at 18% value.
+   [2026-12-25] In bad weather the best quarterback passing-yards under of the game joins (weather_bets.py, mk "pass").
    "This week" is drawn here (page below); the record, backtest and home cards use app.js. Phone first. */
 (function () {
   const U = NCSUN.u, { $, esc, pct0, am, dateTxt, timeTxt, load, sgn, copyText } = U;
   const DOW = U.DOW, MON = U.MON, toDec = U.toDec, plural = U.plural;
   const BOOK = { draftkings: "DraftKings", fanduel: "FanDuel", betmgm: "BetMGM", williamhill_us: "Caesars", betrivers: "BetRivers", espnbet: "ESPN Bet", fanatics: "Fanatics" };
-  const MKT = { rec: "Receptions", yds: "Receiving yards", tkl: "Tackles + assists", sack: "Sacks", td: "Anytime TD" };
-  const WORD = { rec: "receptions", yds: "receiving yards", tkl: "tackles + assists", sack: "sacks" };
-  const SHORT = { rec: "rec", yds: "yds", tkl: "tackles + assists", sack: "sacks" };
-  const FAM = r => r.mk === "td" ? "Anytime TD (paper)" : r.mk === "tkl" ? "Tackles" : r.mk === "sack" ? "Sacks" : "Receiving";
-  const POS = { WR: "Wide receivers", TE: "Tight ends", RB: "Running backs", FB: "Running backs", LB: "Linebackers", EDGE: "Edge rushers", DT: "Defensive tackles", CB: "Cornerbacks", S: "Safeties" };
+  const MKT = { rec: "Receptions", yds: "Receiving yards", tkl: "Tackles + assists", sack: "Sacks", pass: "Passing yards", td: "Anytime TD" };
+  const WORD = { rec: "receptions", yds: "receiving yards", tkl: "tackles + assists", sack: "sacks", pass: "passing yards" };
+  const SHORT = { rec: "rec", yds: "yds", tkl: "tackles + assists", sack: "sacks", pass: "pass yds" };
+  const FAMS = ["Receiving", "Tackles", "Sacks", "Bad weather"], FAM = r => r.mk === "td" ? "Anytime TD (paper)" : r.mk === "tkl" ? "Tackles" : r.mk === "sack" ? "Sacks" : r.mk === "pass" ? "Bad weather" : "Receiving";
+  const wxTxt = x => [x.r >= .03 ? x.t <= 33 ? "snow" : "rain" : "", `${x.t}°F`, x.w >= 8 ? `wind ${x.w} mph` : ""].filter(Boolean).join(", ");
+  const POS = { QB: "Quarterbacks", WR: "Wide receivers", TE: "Tight ends", RB: "Running backs", FB: "Running backs", LB: "Linebackers", EDGE: "Edge rushers", DT: "Defensive tackles", CB: "Cornerbacks", S: "Safeties" };
   const minus = s => String(s).replace(/^-/, "−"), odds = o => minus(am(o));
   const uTxt = x => x === 0.5 ? "½u" : x === 0.25 ? "¼u" : (+x).toString() + "u";
   const u2 = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v || 0).toFixed(2) + "u";
@@ -18,7 +20,7 @@
   const minPrice = (p, dec) => { const q = (p || 0) - 0.02; if (q <= 0) return null; const d = Math.min(1 / q, dec || Infinity); return d >= 2 ? Math.round((d - 1) * 100) : Math.round(-100 / (d - 1)) };
   const chance = R => R.ph ?? R.p, decOf = R => R.dec || toDec(R.o), value = R => chance(R) && decOf(R) ? 100 * (chance(R) * decOf(R) - 1) : null;
   const betTxt = R => R.mk === "td" ? "Anytime TD" : `${R.sd === "under" ? "Under" : "Over"} ${R.ln} ${WORD[R.mk]}`;
-  const actTxt = R => R.act == null ? null : R.mk === "td" ? (R.act > 0 ? "scored" : "no TD") : R.mk === "sack" ? (R.act === 1 ? "1 sack" : `${R.act || "no"} sacks`) : `${R.act} ${R.mk === "yds" ? "yds" : R.mk === "rec" ? (R.act === 1 ? "catch" : "catches") : R.act === 1 ? "tackle" : "tackles"}`;
+  const actTxt = R => R.act == null ? null : R.mk === "td" ? (R.act > 0 ? "scored" : "no TD") : R.mk === "sack" ? (R.act === 1 ? "1 sack" : `${R.act || "no"} sacks`) : `${R.act} ${R.mk === "yds" || R.mk === "pass" ? "yds" : R.mk === "rec" ? (R.act === 1 ? "catch" : "catches") : R.act === 1 ? "tackle" : "tackles"}`;
   let D = {};                    // what load() read, for the page
 
   // what the book closed at next to what we took, in the fields the other sports use ("got -114, closed -122"); a moved line shows the two lines instead
@@ -38,12 +40,14 @@
     let line = "";
     if (R.mk === "sack") line = c.mu != null ? `We project ${(+c.mu).toFixed(2)} sacks${c.sh ? ` on ${pct0(c.sh)} of the snaps` : ""}. ${R.ln < 0.5 ? "No sack wins, half a sack loses." : `${R.ln < 1 ? "One sack loses, half a sack wins." : ""}`}` : "";
     else if (R.mk === "tkl") line = c.mu != null ? `We project ${n1(c.mu)} tackles + assists${c.sh ? ` on ${pct0(c.sh)} of the snaps` : ""}${c.mm != null ? `. The line is priced for about ${n1(c.mm)}` : ""}.` : "";
+    else if (R.mk === "pass") { const x = (c.fl || []).find(x => x.k === "wx"); line = x ? `Bad weather: ${wxTxt(x)}. That usually costs a quarterback about ${x.d}% of his yards, and the books take off only a third of it.` : "" }
     else if (c.mu != null) line = `We project ${n1(c.mu)} ${R.mk === "rec" ? "catches" : "yards"}${c.mm != null ? `. The line is priced for about ${n1(c.mm)}` : ""}.`;
     const notes = [line].filter(Boolean);
     const fl = c.fl || [], old = fl.find(x => x.k === "age"), rep = fl.some(x => x.k === "listed"), form = fl.find(x => x.k === "form");      // the facts in the price
     if (old && rep) notes.push(`He is ${old.n} and on the injury report. Lines run high for both.`);
     else if (old) notes.push(`He is ${old.n}. Lines run high for receivers 30 and older.`);
     else if (rep) notes.push("He is on the injury report. Lines run high for players who are, even when they play.");
+    const wx = R.mk !== "pass" && fl.find(x => x.k === "wx"); if (wx) notes.push(`Bad weather: ${wxTxt(wx)}. Receivers' lines come down too little on days like this.`);
     if (form) notes.push(`He went over his line in ${form.o} of his last ${form.n} games. Lines run high after a run like that.`);
     if (R.note) notes.push(`News: ${R.note}`);
     if ((c.fl || []).some(x => x.k === "missed" || x.k === "exit")) notes.push("Coming off an injury: check that he is active and not limited.");
@@ -107,7 +111,7 @@
     if (T.notice) parts.push(`<div class="banner"><b>Note</b><span>${esc(T.notice)}</span></div>`);
     const wd = T.withdrawn || []; if (wd.length) parts.push(`<div class="banner err"><b>Withdrawn</b><span>Don't bet: ${wd.map(x => esc(`${x.pk} ${String(x.lab || "").toLowerCase()}`)).join("; ")}.${wd[0].why ? " " + esc(wd[0].why) : ""}</span></div>`);
     // record
-    const fams = ["Receiving", "Tackles", "Sacks"].map(f => [f, tally(run.filter(r => FAM(r.raw) === f))]).filter(x => x[1].n);
+    const fams = FAMS.map(f => [f, tally(run.filter(r => FAM(r.raw) === f))]).filter(x => x[1].n);
     if (tot.n) parts.push(`<section class="nf-score panel" aria-label="Record"><div class="big"><small>All bets since Week ${RS.week || 1}</small><b>${tot.w}-${tot.l}</b><em class="${sgn(tot.u)}">${u2(tot.u)}</em></div>${NCSUN.spark(run.slice(-80), 190, 56).replace('class="sl"', 'class="sl" pathLength="1"')}
       <div class="big wk"><small>Week ${T.week}</small><b>${wk.n ? `${wk.w}-${wk.l}` : "–"}</b><em class="${sgn(wk.u)}">${wk.n ? u2(wk.u) : "no results yet"}</em></div>${fams.length > 1 ? `<ul>${fams.map(([f, t]) => `<li>${f} <b>${t.w}-${t.l}</b> <i class="${sgn(t.u)}">${u2(t.u)}</i></li>`).join("")}</ul>` : ""}</section>`);
     // the list
@@ -202,7 +206,7 @@
 
   // ---------------------------------------------------------------- the record page: by kind of bet, boost slips, the earlier weeks
   function famTable(rows) {
-    const cv = NCSUN.clvStats ? NCSUN.clvStats(rows) : null, F = ["Receiving", "Tackles", "Sacks"].map(f => [f, tally(rows.filter(r => FAM(r.raw) === f))]).filter(x => x[1].n), t = tally(rows), row = ([f, s], c) => `<tr class="${c || ""}"><td class="l"><b>${f}</b></td><td class="mono">${s.w}-${s.l}</td><td class="${sgn(s.u)}">${u2(s.u)}</td><td class="${sgn(s.u)}">${s.k ? (s.u >= 0 ? "+" : "−") + Math.abs(100 * s.u / s.k).toFixed(0) + "%" : "–"}</td></tr>`;
+    const cv = NCSUN.clvStats ? NCSUN.clvStats(rows) : null, F = FAMS.map(f => [f, tally(rows.filter(r => FAM(r.raw) === f))]).filter(x => x[1].n), t = tally(rows), row = ([f, s], c) => `<tr class="${c || ""}"><td class="l"><b>${f}</b></td><td class="mono">${s.w}-${s.l}</td><td class="${sgn(s.u)}">${u2(s.u)}</td><td class="${sgn(s.u)}">${s.k ? (s.u >= 0 ? "+" : "−") + Math.abs(100 * s.u / s.k).toFixed(0) + "%" : "–"}</td></tr>`;
     return `<div class="panel nf-fam"><div class="lab-head"><h2>By kind of bet</h2><span class="note">since Week ${(D.T.record_from || {}).week || 1}, at the posted price and stake</span></div><div class="tbl"><table><thead><tr><th class="l">Bet</th><th>W-L</th><th>Units</th><th>Return</th></tr></thead><tbody>${F.map(x => row(x)).join("")}${F.length > 1 ? row(["All", t], "tot") : ""}</tbody></table></div>${cv && cv.n ? `<p class="note" style="margin:10px 0 0">By kickoff the price had moved our way on ${cv.beat} bets, against us on ${cv.worse}, and not at all on ${cv.tied}.</p>` : ""}</div>`;
   }
   function weeksHTML(rows) {
@@ -219,19 +223,19 @@
   const M = x => `<div class="mbox"><math display="block">${x}</math></div>`;
   NCSUN.register({
     id: "nfl", icon: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9.5" ry="6" transform="rotate(-35 12 12)"/><path d="M9 15l6-6M10 11.5l1.3 1.3M12.2 9.3l1.3 1.3M7.2 13.2l1.3 1.3"/></svg>', name: "NFL props", short: "NFL", tag: "NFL",
-    kicker: "NFL props", h1: "Under <em>the</em> lights", lede: "Receiving, tackles and sacks props. One receiver bet and one defense bet a game.",
+    kicker: "NFL props", h1: "Under <em>the</em> lights", lede: "Receiving, tackles and sacks props. One receiver bet and one defense bet a game, and a quarterback under when the weather is bad.",
     durationH: 3.5, seasonLabel: "2026", groupings: ["event"], defaultGroup: "event", groupName: "By game", minN: 30, defaultDim: "mk", searchHint: "Search a player or team",
     clvFront: true, clv: { fmt: c => c == null ? "–" : (c > 0 ? "+" : c < 0 ? "−" : "") + Math.abs(c * 100).toFixed(1) + "%", label: "our price against the closing one", title: "How much better the price we took was than the same book's price at kickoff" },
     car: '<ellipse cx="-12" cy="-19" rx="6.5" ry="4.6" fill="#6B3A1F" stroke="var(--ink)" stroke-width="1.6"/>',
     labels: { card: "This week", live: "2026 live", record: "Backtest" },
-    liveKicker: "Real bets since Week 10 of 2026", liveLede: "Every bet posted here, graded at the book, price and stake it had when it posted. Receiving bets from Week 10, tackles and sacks from Week 16. Nothing from the backtest is mixed in.",
+    liveKicker: "Real bets since Week 10 of 2026", liveLede: "Every bet posted here, graded at the book, price and stake it had when it posted. Receiving bets from Week 10, tackles, sacks and bad-weather quarterback bets from Week 16. Nothing from the backtest is mixed in.",
     finishedText: "Finished, waiting on the result", trendLabel: "All bets since Week 10", headline: r => r.raw.mk !== "td",
     liveEmpty: "The record starts with the first posted bet and grows every week.",
     recordHead: { kicker: "Backtest · 2023 to 2026 Week 14", label: "2023-2026",
-      lede: "What today's rule would have bet: the best receiving bet and the best defense bet of a game at 5% value or more, a third one at 18%, half a unit each, at prices that were really posted. Simulated, not a live record.",
-      extra: `<div class="panel flat prose" style="margin-top:14px"><h3>How much to believe</h3><p>Plan on about half of this at best. The rules were tuned on these seasons, and the small push for receivers 30 and older, for players on the injury report and for players coming off a run of overs was added on December 23, 2026 after looking at them (older lines show the same). The tackles and sacks models were built on 2023 and 2024 and held up on newer prices. Those prices start in the second half of 2023, and the sacks prices stop after 2025. About one week in five lost money.</p></div>` },
+      lede: "What today's rule would have bet: the best receiving bet and the best defense bet of a game at 5% value or more, a third one at 18%, and the best quarterback under when the weather is bad. Half a unit each, at prices that were really posted. Simulated, not a live record.",
+      extra: `<div class="panel flat prose" style="margin-top:14px"><h3>How much to believe</h3><p>Plan on about half of this at best. The rules were tuned on these seasons, and the small push for receivers 30 and older, for players on the injury report and for players coming off a run of overs was added on December 23, 2026 after looking at them (older lines show the same). The bad-weather bets were found on these same games on December 25, 2026. The tackles and sacks models were built on 2023 and 2024 and held up on newer prices. Those prices start in the second half of 2023, and the sacks prices stop after 2025. About one week in five lost money.</p></div>` },
     dims: {
-      mk: { n: "Bet", f: r => MKT[r.mk] || r.mk, order: ["Receptions", "Receiving yards", "Tackles + assists", "Sacks"] },
+      mk: { n: "Bet", f: r => MKT[r.mk] || r.mk, order: ["Receptions", "Receiving yards", "Tackles + assists", "Sacks", "Passing yards"] },
       sd: { n: "Side", f: r => r.sd === "over" ? "Over" : "Under", order: ["Under", "Over"] },
       season: { n: "Season", f: r => String(r.ses) },
       value: { n: "Value", f: r => { const v = value(r); return v == null ? "–" : v < 5 ? "Under 5%" : v < 8 ? "5 to 8%" : v < 12 ? "8 to 12%" : v < 18 ? "12 to 18%" : "18% or more" }, order: ["Under 5%", "5 to 8%", "8 to 12%", "12 to 18%", "18% or more"] },
@@ -271,6 +275,7 @@
       <div class="panel stop"><h3>Receiving unders</h3><p>Receptions and receiving yards for receivers, tight ends and backs. Books shade these lines toward the over, because that is what the public bets. Betting every under only breaks even, so the model looks for the players whose role, recent use, matchup and weather point below the line: cold rain takes about 12% off a receiver's catches, warm rain hardly anything. Three facts add a small extra push, because those lines run high: he is 30 or older, he is on the injury report, or he went over in most of his last five games.</p></div>
       <div class="panel stop"><h3>Tackles + assists</h3><p>DraftKings lines on defenders, over or under. The model estimates how many plays the defense will face, how many of them he will be on the field for, and how often he ends up in on the tackle.</p></div>
       <div class="panel stop"><h3>Sacks</h3><p>DraftKings lines, unders only: overs lost money in the tests. The model weighs his recent pressure and sacks, his snaps, and how often this quarterback goes down.</p></div>
+      <div class="panel stop"><h3>Bad weather</h3><p>Rain, wind and cold take 9 to 25% off a quarterback's yards, and the lines come down by only about a third of that. When a game is bad enough (8% or more), the better of the two quarterback passing-yards unders joins if it is worth 8%. It is one or two bets a week in winter and none on most days. Wide receivers' unders get a small push in the same games.</p></div>
       <div class="panel stop"><h3>Checked against the market</h3><p>No model is trusted on its own. Its number is mixed with the books' own price: 30% model for receiving, 50% for sacks, 80% for tackles. When the tackles model is far off a line, only part of the gap counts, because the line usually knows something then. Value is our win chance times the price, minus one.</p></div>
       <div class="panel stop"><h3>The list</h3><p>The best receiving under of a game, plus one defense bet: a sack under if one clears the bar, otherwise the tackles line with the biggest edge. Each needs 5% value; if one side has nothing, the game has one bet. Another defense line joins only at 18% value or more, about two a week. Five games a kickoff at most, half a unit each.</p></div>
       <div class="panel stop"><h3>Posted, then graded</h3><p>Bets post right after the inactives, about 80 minutes before kickoff, here and by email. They are graded at the posted price even if the line moves. A player who sits out voids the bet, as at the book.</p></div>
@@ -307,13 +312,13 @@
         ${M(`<mi>P</mi><mo>(</mo><mtext>under</mtext><mspace width=".3em"/><mn>0.25</mn><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>S</mi><mo>=</mo><mn>0</mn><mspace width=".3em"/><mo>|</mo><mspace width=".3em"/><mi>λ</mi><mo>)</mo>`)}</div>
       <div class="panel eq"><h3>07 · Mixing with the market</h3>
         ${M(`<mtext>logit</mtext><mspace width=".2em"/><mi>p</mi><mo>=</mo><mi>w</mi><mspace width=".2em"/><mtext>logit</mtext><mspace width=".2em"/><mi>q</mi><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo>)</mo><mspace width=".2em"/><mtext>logit</mtext><mspace width=".2em"/><mi>m</mi>`)}
-        <p class="note">q is the model, m the market. w = 0.30 for receptions and yards, 0.50 for sacks, 0.80 for tackles, where the gap logit q − logit m stops at ±0.6. Receiving also carries four small terms on the over: home +0.06, away −0.06; 30 or older −0.10; on the injury report −0.10 (tackles too); and −0.10 times the balance of his last n ≤ 5 lined games, (overs − unders) / (n + 2).</p></div>
+        <p class="note">q is the model, m the market. w = 0.30 for receptions and yards, 0.50 for sacks, 0.80 for tackles, where the gap logit q − logit m stops at ±0.6. Receiving also carries small terms on the over: home +0.06, away −0.06; 30 or older −0.10; on the injury report −0.10 (tackles too); −0.10 times the balance of his last n ≤ 5 lined games, (overs − unders) / (n + 2); and for wide receivers −1.0 times the share of the passing yards the weather costs.</p></div>
       <div class="panel eq"><h3>08 · Picking the bets</h3>
         ${M(`<mtext>value</mtext><mo>=</mo><mi>p</mi><mi>d</mi><mo>−</mo><mn>1</mn><mo>≥</mo><mn>.05</mn><mo>,</mo><mspace width=".6em"/><mtext>edge</mtext><mo>=</mo><mi>p</mi><mo>−</mo><mi>m</mi>`)}
-        <p class="note">One receiving under and one defense bet a game: a sack under first, otherwise the biggest edge in tackles. One more defense line, on another player, if its value is ≥ .18. Five games a kickoff at most. Each game locks after its own inactives.</p></div>
+        <p class="note">One receiving under and one defense bet a game: a sack under first, otherwise the biggest edge in tackles. One more defense line, on another player, if its value is ≥ .18. Five games a kickoff at most. Each game locks after its own inactives. In bad weather, with s the share of the passing yards it costs (.08 or more): the best quarterback under, logit p = logit m + 3s, if its value is ≥ .08.</p></div>
       <div class="panel eq"><h3>09 · Grading</h3>
         ${M(`<mi>π</mi><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mi>d</mi><mo>−</mo><mn>1</mn></mtd><mtd><mtext>win</mtext></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mtext>loss</mtext></mtd></mtr></mtable></mrow>`)}
-        <p class="note">Times the stake. Pushes and inactive players return the bet. Tackles and sacks use the league's official credits on defensive plays.</p></div>
+        <p class="note">Times the stake. Pushes and inactive players return the bet. Tackles and sacks use the league's official credits on defensive plays, passing yards the official box score.</p></div>
     </div>`,
   });
 })();
