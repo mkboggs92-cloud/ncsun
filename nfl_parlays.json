@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 00:43",
+ "updated": "2026-12-25 06:35",
  "season": 2026,
  "week": 16,
  "this_week": [
@@ -25,7 +25,8 @@
      "bk": "draftkings",
      "dec": 1.92,
      "ph": 0.573,
-     "gm": "HOU @ PHI"
+     "gm": "HOU @ PHI",
+     "act": 39.0
     },
     {
      "pid": "00-0037457",
@@ -111,7 +112,8 @@
      "bk": "williamhill_us",
      "dec": 2.08,
      "ph": 0.4605,
-     "gm": "HOU @ PHI"
+     "gm": "HOU @ PHI",
+     "act": 4.0
     },
     {
      "pid": "00-0040867",
@@ -124,7 +126,8 @@
      "bk": "williamhill_us",
      "dec": 1.89,
      "ph": 0.5307,
-     "gm": "HOU @ PHI"
+     "gm": "HOU @ PHI",
+     "act": 34.0
     },
     {
      "pid": "00-0036554",
@@ -137,7 +140,8 @@
      "bk": "williamhill_us",
      "dec": 1.98,
      "ph": 0.4606,
-     "gm": "HOU @ PHI"
+     "gm": "HOU @ PHI",
+     "act": 3.0
     },
     {
      "pid": "00-0036554",
@@ -150,7 +154,8 @@
      "bk": "williamhill_us",
      "dec": 1.88,
      "ph": 0.5172,
-     "gm": "HOU @ PHI"
+     "gm": "HOU @ PHI",
+     "act": 8.0
     }
    ],
    "price": null,
@@ -166,8 +171,11 @@
    "ev50": 0.4345,
    "posted": "2026-12-24 18:48",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "Caesars same-game \u00b7 HOU @ PHI: Makai Lemon O3.5 rec + O28.5 yds; Nico Collins O4.5 rec + O49.5 yds \u00b7 Needs +438 before a 33% boost, +389 before 50%. Caesars est. +556.",
    "view": {
     "kind": "czr",
@@ -9907,6 +9915,109 @@
    "u33": -1.0,
    "u50": -1.0,
    "txt": "Caesars same-game \u00b7 NE @ KC: Rashee Rice O3.5 rec + O35.5 yds; Xavier Worthy O1.5 rec + O14.5 yds \u00b7 Needs +423 before a 33% boost, +375 before 50%. Caesars est. +748."
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261225T0115Z",
+   "kind": "czr",
+   "game_id": "2026_16_HOU_PHI",
+   "book": "williamhill_us",
+   "day": false,
+   "gm": "HOU @ PHI",
+   "qualifies": true,
+   "line_src": "DK and FD",
+   "legs": [
+    {
+     "pid": "00-0040867",
+     "pk": "Makai Lemon",
+     "team": "PHI",
+     "game_id": "2026_16_HOU_PHI",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 3.5,
+     "bk": "williamhill_us",
+     "dec": 2.08,
+     "ph": 0.4605,
+     "gm": "HOU @ PHI",
+     "act": 4.0
+    },
+    {
+     "pid": "00-0040867",
+     "pk": "Makai Lemon",
+     "team": "PHI",
+     "game_id": "2026_16_HOU_PHI",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 28.5,
+     "bk": "williamhill_us",
+     "dec": 1.89,
+     "ph": 0.5307,
+     "gm": "HOU @ PHI",
+     "act": 34.0
+    },
+    {
+     "pid": "00-0036554",
+     "pk": "Nico Collins",
+     "team": "HOU",
+     "game_id": "2026_16_HOU_PHI",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 4.5,
+     "bk": "williamhill_us",
+     "dec": 1.98,
+     "ph": 0.4606,
+     "gm": "HOU @ PHI",
+     "act": 3.0
+    },
+    {
+     "pid": "00-0036554",
+     "pk": "Nico Collins",
+     "team": "HOU",
+     "game_id": "2026_16_HOU_PHI",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 49.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.5172,
+     "gm": "HOU @ PHI",
+     "act": 8.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.556,
+   "p_joint": 0.1537,
+   "p_indep": 0.0582,
+   "fair": 6.506,
+   "min0": 6.832,
+   "min33": 5.385,
+   "min50": 4.888,
+   "ev0": 0.0076,
+   "ev33": 0.2894,
+   "ev50": 0.4345,
+   "posted": "2026-12-24 18:48",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "Caesars same-game \u00b7 HOU @ PHI: Makai Lemon O3.5 rec + O28.5 yds; Nico Collins O4.5 rec + O49.5 yds \u00b7 Needs +438 before a 33% boost, +389 before 50%. Caesars est. +556.",
+   "view": {
+    "kind": "czr",
+    "book": "Caesars",
+    "head": "Caesars, same game \u00b7 HOU @ PHI",
+    "legs": [
+     "Makai Lemon over 3.5 rec + over 28.5 yds",
+     "Nico Collins over 4.5 rec + over 49.5 yds"
+    ],
+    "needs": "Before the boost, take +438 or better with a 33% boost, +389 with 50%. Should show about +556.",
+    "min33": 438,
+    "min50": 389,
+    "est": 556,
+    "note": "Lines are DK and FD's. A higher Caesars line on any leg: skip."
+   }
   }
  ],
  "record": {
@@ -9927,12 +10038,12 @@
    "u50": 28.07
   },
   "czr": {
-   "n": 54,
+   "n": 55,
    "w": 9,
-   "l": 45,
-   "u1": -5.03,
-   "u33": 8.17,
-   "u50": 14.96
+   "l": 46,
+   "u1": -6.03,
+   "u33": 7.17,
+   "u50": 13.96
   }
  },
  "record_shown": {
@@ -9943,8 +10054,8 @@
   },
   "czr": {
    "w": 9,
-   "l": 33,
-   "u33": 20.16
+   "l": 34,
+   "u33": 19.16
   }
  },
  "note": "Optional. Bet only with a 33% or 50% profit boost, at the stated price or better BEFORE the boost. DK same-game: three legs in one game, receiving unders and up to two tackles + assists lines. Caesars same-game: receptions over + yards over on two players, the one combination Caesars under-prices; the lines shown are DraftKings' (a higher Caesars line: skip). Different games: three unders at one book. At another book the same legs, lines and minimum apply. Not part of the card or its record. Results are 1u each at estimated prices unless the real price was recorded."
