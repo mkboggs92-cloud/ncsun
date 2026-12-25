@@ -1,5 +1,5 @@
 /* NFL props: adapter for nfl_today.json, nfl_live.json, nfl_backtest.json, nfl_status.json, nfl_monitor.json, nfl_parlays.json
-   (written by nfl_auto.py). [2026-12-23] one list: receiving unders, DraftKings sacks and tackles + assists, one or two bets a game.
+   (written by nfl_auto.py). [2026-12-24] one list: a receiving under and a DraftKings defense bet (sacks or tackles + assists) a game, a third only at 18% value.
    "This week" is drawn here (page below); the record, backtest and home cards use app.js. Phone first. */
 (function () {
   const U = NCSUN.u, { $, esc, pct0, am, dateTxt, timeTxt, load, sgn, copyText } = U;
@@ -86,10 +86,10 @@
   }
   // Mark's own slips, owner view only (open the site once with #owner)
   const REAL_SLIPS = [
-    { wk: 10, gm: "NE @ DET", bk: "Caesars", legs: "Sam LaPorta O4.5 rec + O42.5 yds; Jameson Williams O3.5 rec + O56.5 yds", am: 525, boost: 0.5, stake: 50, r: "L" },
-    { wk: 11, gm: "IND @ HOU", bk: "Caesars", legs: "Nico Collins O4.5 rec + O71.5 yds; Tank Dell O2.5 rec + O38.5 yds", am: 400, boost: 0.33, stake: 50, r: "L" },
+    { wk: 10, gm: "NE @ DET", bk: "Caesars", legs: "Sam LaPorta O4.5 rec + O42.5 yds; Jameson Williams O3.5 rec + O56.5 yds", am: 525, boost: 0.5, r: "L" },
+    { wk: 11, gm: "IND @ HOU", bk: "Caesars", legs: "Nico Collins O4.5 rec + O71.5 yds; Tank Dell O2.5 rec + O38.5 yds", am: 400, boost: 0.33, r: "L" },
   ];
-  const ownSlips = () => !NCSUN.owner || !REAL_SLIPS.length ? "" : `<p class="note"><b>Your own slips</b><br>${REAL_SLIPS.map(s => `Week ${s.wk}, ${esc(s.gm)}, ${esc(s.bk)} +${s.am} with a ${Math.round(s.boost * 100)}% boost, $${s.stake}: ${s.r === "W" ? "won" : "lost"}`).join("<br>")}</p>`;
+  const ownSlips = () => !NCSUN.owner || !REAL_SLIPS.length ? "" : `<p class="note"><b>Your own slips</b><br>${REAL_SLIPS.map(s => `Week ${s.wk}, ${esc(s.gm)}, ${esc(s.bk)} +${s.am} with a ${Math.round(s.boost * 100)}% boost: ${s.r === "W" ? "won" : "lost"}`).join("<br>")}</p>`;
   const kickMs = e => { const m = /_(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)Z$/.exec(e.window || ""); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : 0 };
   function slipRecord(P) {
     const s = P && P.record_shown; if (!s) return "";
@@ -219,7 +219,7 @@
   const M = x => `<div class="mbox"><math display="block">${x}</math></div>`;
   NCSUN.register({
     id: "nfl", icon: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9.5" ry="6" transform="rotate(-35 12 12)"/><path d="M9 15l6-6M10 11.5l1.3 1.3M12.2 9.3l1.3 1.3M7.2 13.2l1.3 1.3"/></svg>', name: "NFL props", short: "NFL", tag: "NFL",
-    kicker: "NFL props", h1: "Under <em>the</em> lights", lede: "Receiving, tackles and sacks props. Two bets a game at most.",
+    kicker: "NFL props", h1: "Under <em>the</em> lights", lede: "Receiving, tackles and sacks props. One receiver bet and one defense bet a game.",
     durationH: 3.5, seasonLabel: "2026", groupings: ["event"], defaultGroup: "event", groupName: "By game", minN: 30, defaultDim: "mk", searchHint: "Search a player or team",
     clvFront: true, clv: { fmt: c => c == null ? "–" : (c > 0 ? "+" : c < 0 ? "−" : "") + Math.abs(c * 100).toFixed(1) + "%", label: "our price against the closing one", title: "How much better the price we took was than the same book's price at kickoff" },
     car: '<ellipse cx="-12" cy="-19" rx="6.5" ry="4.6" fill="#6B3A1F" stroke="var(--ink)" stroke-width="1.6"/>',
@@ -228,7 +228,7 @@
     finishedText: "Finished, waiting on the result", trendLabel: "All bets since Week 10", headline: r => r.raw.mk !== "td",
     liveEmpty: "The record starts with the first posted bet and grows every week.",
     recordHead: { kicker: "Backtest · 2023 to 2026 Week 14", label: "2023-2026",
-      lede: "What today's rule would have bet: the best bet of a game at 5% value or more, a second one at 8%, half a unit each, at prices that were really posted. Simulated, not a live record.",
+      lede: "What today's rule would have bet: the best receiving bet and the best defense bet of a game at 5% value or more, a third one at 18%, half a unit each, at prices that were really posted. Simulated, not a live record.",
       extra: `<div class="panel flat prose" style="margin-top:14px"><h3>How much to believe</h3><p>Plan on about half of this at best. The rules were tuned on these seasons, and the small push for receivers 30 and older, for players on the injury report and for players coming off a run of overs was added on December 23, 2026 after looking at them (older lines show the same). The tackles and sacks models were built on 2023 and 2024 and held up on newer prices. Those prices start in the second half of 2023, and the sacks prices stop after 2025. About one week in five lost money.</p></div>` },
     dims: {
       mk: { n: "Bet", f: r => MKT[r.mk] || r.mk, order: ["Receptions", "Receiving yards", "Tackles + assists", "Sacks"] },
@@ -265,14 +265,14 @@
       const g = d.live.filter(r => r.r === "W" || r.r === "L"); if (g.length) el.insertAdjacentHTML("afterbegin", `<div class="grid2">${famTable(g)}${weeksHTML(d.live)}</div>`);
       const s = slipRecord(D.P); el.insertAdjacentHTML("beforeend", (s ? `<div class="panel flat prose"><h3>Boost slips</h3><p>${esc(s)} They are optional, need a profit boost, and are never part of the record above.</p></div>` : "") + archiveHTML(D.v1, D.RS));
     },
-    how: `<div><div class="kicker">How it works</div><h1>The best bet of a <em>game</em>, or none</h1>
-      <p class="lede">Three models price receiving lines, tackles and sacks. The best bet of each game makes the list if it is worth at least 5% at the posted price. A second one can join it. Everything else is passed.</p></div>
+    how: `<div><div class="kicker">How it works</div><h1>One receiver bet, one <em>defense</em> bet</h1>
+      <p class="lede">Three models price receiving lines, tackles and sacks. Each game gets its best receiving under and its best defense bet, as long as they are worth at least 5% at the posted price. A third bet joins only when it is unusually good. Everything else is passed.</p></div>
     <div class="ridemap">
-      <div class="panel stop"><h3>Receiving unders</h3><p>Receptions and receiving yards for receivers, tight ends and backs. Books shade these lines toward the over, because that is what the public bets. Betting every under only breaks even, so the model looks for the players whose role, recent use and matchup point below the line. Three facts add a small extra push, because those lines run high: he is 30 or older, he is on the injury report, or he went over in most of his last five games.</p></div>
+      <div class="panel stop"><h3>Receiving unders</h3><p>Receptions and receiving yards for receivers, tight ends and backs. Books shade these lines toward the over, because that is what the public bets. Betting every under only breaks even, so the model looks for the players whose role, recent use, matchup and weather point below the line: cold rain takes about 12% off a receiver's catches, warm rain hardly anything. Three facts add a small extra push, because those lines run high: he is 30 or older, he is on the injury report, or he went over in most of his last five games.</p></div>
       <div class="panel stop"><h3>Tackles + assists</h3><p>DraftKings lines on defenders, over or under. The model estimates how many plays the defense will face, how many of them he will be on the field for, and how often he ends up in on the tackle.</p></div>
       <div class="panel stop"><h3>Sacks</h3><p>DraftKings lines, unders only: overs lost money in the tests. The model weighs his recent pressure and sacks, his snaps, and how often this quarterback goes down.</p></div>
       <div class="panel stop"><h3>Checked against the market</h3><p>No model is trusted on its own. Its number is mixed with the books' own price: 30% model for receiving, 50% for sacks, 80% for tackles. When the tackles model is far off a line, only part of the gap counts, because the line usually knows something then. Value is our win chance times the price, minus one.</p></div>
-      <div class="panel stop"><h3>The list</h3><p>A sack under that clears 5% value goes first, otherwise the biggest edge over the market. A second bet in the same game has to be another kind, on another player, at 8% value or more. Five games a kickoff at most, half a unit each.</p></div>
+      <div class="panel stop"><h3>The list</h3><p>The best receiving under of a game, plus one defense bet: a sack under if one clears the bar, otherwise the tackles line with the biggest edge. Each needs 5% value; if one side has nothing, the game has one bet. Another defense line joins only at 18% value or more, about two a week. Five games a kickoff at most, half a unit each.</p></div>
       <div class="panel stop"><h3>Posted, then graded</h3><p>Bets post right after the inactives, about 80 minutes before kickoff, here and by email. They are graded at the posted price even if the line moves. A player who sits out voids the bet, as at the book.</p></div>
     </div>
     <div class="grid2">
@@ -280,10 +280,10 @@
         <li>Overs on receptions and yards, and overs on sacks.</li>
         <li>Lines with only one side posted.</li>
         <li>Any price from before the inactives are known.</li>
-        <li>A third bet in the same game, or two on the same player.</li></ul></div>
+        <li>A second receiving bet in the same game, or two bets on the same player.</li></ul></div>
       <div class="panel flat prose"><h3>Boost slips</h3><p>A same-game parlay is only worth it with a profit boost, because the book's fee eats the edge otherwise. Each kickoff shows at most one slip for DraftKings and one for Caesars, with the smallest price to take. They are tracked on paper and never count in the record.</p></div>
     </div>
-    <div class="panel flat prose"><h3>What to expect</h3><p>About twenty bets in a full week. The backtest made 19% a bet; plan on about half of that at best. Losing weeks are normal: one in five even in the backtest, and a month below .500 can happen with a real edge.</p></div>`,
+    <div class="panel flat prose"><h3>What to expect</h3><p>About 24 bets in a full week, ten of them on receivers. The backtest made 18% a bet; plan on about half of that at best. Losing weeks are normal: one in five even in the backtest, and a month below .500 can happen with a real edge.</p></div>`,
     hood: `<div><div class="kicker">Under the hood</div><h1>The <em>engine</em> room</h1>
       <p class="lede">The equations behind the list. Every input uses only games finished before the one being priced, and every backtest week was scored by a model that had never seen it.</p></div>
     <div class="hood">
@@ -310,7 +310,7 @@
         <p class="note">q is the model, m the market. w = 0.30 for receptions and yards, 0.50 for sacks, 0.80 for tackles, where the gap logit q − logit m stops at ±0.6. Receiving also carries four small terms on the over: home +0.06, away −0.06; 30 or older −0.10; on the injury report −0.10 (tackles too); and −0.10 times the balance of his last n ≤ 5 lined games, (overs − unders) / (n + 2).</p></div>
       <div class="panel eq"><h3>08 · Picking the bets</h3>
         ${M(`<mtext>value</mtext><mo>=</mo><mi>p</mi><mi>d</mi><mo>−</mo><mn>1</mn><mo>≥</mo><mn>.05</mn><mo>,</mo><mspace width=".6em"/><mtext>edge</mtext><mo>=</mo><mi>p</mi><mo>−</mo><mi>m</mi>`)}
-        <p class="note">First bet of a game: a sack under, otherwise the biggest edge. Second: another kind and player, value ≥ .08. Five games a kickoff at most. Each game locks after its own inactives.</p></div>
+        <p class="note">One receiving under and one defense bet a game: a sack under first, otherwise the biggest edge in tackles. One more defense line, on another player, if its value is ≥ .18. Five games a kickoff at most. Each game locks after its own inactives.</p></div>
       <div class="panel eq"><h3>09 · Grading</h3>
         ${M(`<mi>π</mi><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mi>d</mi><mo>−</mo><mn>1</mn></mtd><mtd><mtext>win</mtext></mtd></mtr><mtr><mtd><mo>−</mo><mn>1</mn></mtd><mtd><mtext>loss</mtext></mtd></mtr></mtable></mrow>`)}
         <p class="note">Times the stake. Pushes and inactive players return the bet. Tackles and sacks use the league's official credits on defensive plays.</p></div>
