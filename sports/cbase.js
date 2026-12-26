@@ -48,7 +48,7 @@
   .cbs-l i.neg::after{content:"";position:absolute;left:3px;right:3px;top:5.5px;height:2px;background:var(--panel)}
   </style>`);
   const U = NCSUN.u, { esc, am, sgn, pct0, timeTxt, dateTxt, stampTxt, etDate, etToday, addDays, plural, copyText } = U, fmtU = v => U.fmtU(Math.abs(v) < .05 ? 0 : v);     // no "-0.0u"
-  const RULE = {"bar": 28, "hold": 15, "cap": 8, "bets": 1049, "roi": 38, "dd": 5.8, "lose": 23, "rl": 37, "open": "Feb 19, 2027", "s0": "02-19", "s1": "06-28", "star": 40, "star_n": 331, "days": 196, "star_roi": 52, "rest_roi": 32, "beat": 57, "lost": 11, "chk": {"n": 5195, "won": 3039}};     // written by cbase_publish.py (card_rules.json, the backtest)
+  const RULE = {"bar": 28, "hold": 15, "cap": 8, "bets": 1058, "roi": 38, "dd": 6.1, "lose": 20, "rl": 35, "open": "Feb 19, 2027", "s0": "02-19", "s1": "06-28", "star": 40, "star_n": 330, "days": 202, "star_roi": 51, "rest_roi": 32, "beat": 59, "lost": 11, "chk": {"n": 5233, "won": 3075, "wind": {"2025": 0.14, "2026": 0.23}, "whatif": {"all": [894, 30.1], "half": [488, 31.9]}}};     // written by cbase_publish.py (card_rules.json, the backtest)
   const HOLD = RULE.hold / 100, CAP = RULE.cap, OPEN = RULE.open, WORD = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][CAP] || String(CAP), Word = WORD[0].toUpperCase() + WORD.slice(1);
   const gp = r => { const g = r.gp != null ? r.gp : (r.raw && r.raw.gp); return g == null ? "–" : g < 3 ? "Games 1-2" : g < 10 ? "Games 3-9" : g < 25 ? "Games 10-24" : "Games 25+" };
   const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -194,7 +194,7 @@
     <div class="ridemap">
       <div class="panel stop"><h3>Luck-free ratings</h3><p>Every team's offense and pitching, adjusted for opponents, parks and weather, and rebuilt each morning. Runs are rated on what a team's hits, walks and strikeouts should have produced, so one lucky inning barely moves it.</p></div>
       <div class="panel stop"><h3>The arms</h3><p>A rotation model picks the likely starter (right two times in three) and the game is priced across the three most likely ones; a news check looks for the announced starter before each pick. Then the bullpen: how good it is, how much it has thrown in three days, and whether the two best arms are used up.</p></div>
-      <div class="panel stop"><h3>The setting</h3><p>The park the game is really played in, and the forecast wind and temperature over the first two and a half hours, read through that park's own wind history. Also travel, the slot in the series, and the run rule, which ends about one game in eight early.</p></div>
+      <div class="panel stop"><h3>The setting</h3><p>The park the game is really played in, and the forecast wind (the average of six weather models) and temperature over the first three hours, read through that park's own wind history. Also travel, the slot in the series, and the run rule, which ends about one game in eight early.</p></div>
       <div class="panel stop"><h3>The pick</h3><p>Every half hour the model prices each game's total, moneyline and run line at three books. The first price with an edge of ${RULE.bar}% or better posts as a pick. One pick a game, ${WORD} a day at most, best first.</p></div>
     </div>
     <div class="grid2">
@@ -208,14 +208,14 @@
         <li><b>Mostly unders.</b> The market prices college totals high, most of all early in the season and in the cold.</li>
         <li><b>Losing days.</b> About one betting day in ${RULE.lose < 23 ? "five" : RULE.lose < 29 ? "four" : "three"} loses. The backtest's worst stretch was ${Math.round(RULE.dd)} units.</li>
         ${RULE.beat ? `<li><b>A quick answer on whether it works.</b> In the backtest ${RULE.beat}% of picks got a better number than the same book's last one and ${RULE.lost}% a worse one. Picking at random gives about a third each. Fifty live picks will show which it is, long before the win-loss record can.</li>` : ""}
-        <li><b>Less than the backtest.</b> It made ${RULE.roi}% a bet on seasons the rules were tuned on. Plan on something nearer 12% to 18%, and less if you miss the posted price.</li>
+        <li><b>Less than the backtest.</b> It made ${RULE.roi}% a bet on seasons the rules were tuned on. Plan on something like 15% to 30%, and less if you miss the posted price.</li>
       </ul></div>
     </div>`,
     hood: `<div><div class="kicker">Under the hood · model specification</div><h1>The <em>engine</em> room</h1>
       <p class="lede">What the model is built from and how it is checked. Everything is computed point-in-time: a game's inputs use only games played before that date and prices posted before first pitch.</p></div>
     <div class="hood">
       <div class="panel eq"><h3>01 · Data</h3>
-        <p>Play-by-play for every Division I game since 2019, rebuilt into plate appearances and pitcher lines; official box scores from 2024; rosters with one identity per player across transfers; MLB draft-prospect lists; archived weather forecasts for the hours of each game; the city and park of every neutral-site game; and about 24,000 odds snapshots across every book.</p></div>
+        <p>Play-by-play for every Division I game since 2019, rebuilt into plate appearances and pitcher lines and checked against the official box scores (hits, strikeouts, steals and the starter's runs agree in 99 team-games of 100); rosters with one identity per player across transfers; MLB draft-prospect lists; archived weather forecasts for the hours of each game; the city and park of every neutral-site game; and about 24,000 odds snapshots across every book.</p></div>
       <div class="panel eq"><h3>02 · Team ratings</h3>
         <p>Offense and run prevention are solved together by ridge regression against the opponents faced, as of each date. The season starts from last year's rating and a team's own games take over within about eight games. Park, wind and temperature are priced from earlier seasons and taken out first, so a team isn't credited for its ballpark.</p>
         <div class="mbox"><math display="block"><msub><mi>y</mi><mrow><mi>t</mi><mo>,</mo><mi>g</mi></mrow></msub><mo>=</mo><mi>μ</mi><mo>+</mo><msub><mtext>off</mtext><mi>t</mi></msub><mo>+</mo><msub><mtext>prev</mtext><mi>o</mi></msub><mo>+</mo><mi>h</mi><mo>·</mo><msub><mtext>home</mtext><mi>g</mi></msub><mo>+</mo><mi>ε</mi></math></div>
@@ -230,7 +230,7 @@
         <div class="mbox"><math display="block"><mtext>EV</mtext><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mtext>push</mtext></msub><mo>)</mo><mo>(</mo><mi>q</mi><mi>b</mi><mo>−</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>q</mi><mo>)</mo><mo>)</mo></math></div>
         <p class="note">A pick needs ${RULE.bar}% or more; that number is what the site calls the edge. DraftKings voids a total when the run rule ends a game before it is decided, so the chance of that comes off an under there and is added to an over.</p></div>
       <div class="panel eq"><h3>06 · Honesty checks</h3>
-        <p>Every input is rebuilt from data available before the game and compared with the backtest's value. The backtest uses predicted starters, not the ones who actually pitched, and replays the live loop on real odds history. An independent audit fixed sportsbook grading and odds matched to the wrong day. Checked against the raw odds snapshots, 99% of the replay's prices were still on the board when it took them. A stripped-down version that only knows final scores, the park and the weather made nearly as much per bet in the same replay, so the edge doesn't hang on one fancy input. The bar and the daily limit were chosen with 2025-26 in view, so live results should come in lower.</p></div>
+        <p>Every input is rebuilt from data available before the game and compared with the backtest's value. The backtest uses predicted starters, not the ones who actually pitched, and replays the live loop on real odds history. In December a second set of code, written from scratch, rebuilt the card from the raw odds files and final scores and got the same return; it also caught the replay reading prices 14 minutes old, which is fixed. Forty-seven game days of 2026 run through the live program gave the backtest's prices. A stripped-down version that only knows final scores, the park and the weather made nearly as much per bet, so the edge doesn't hang on one fancy input. The bar and the daily limit were chosen with 2025-26 in view, so live results should come in lower.</p></div>
     </div>`,
 
   });
@@ -319,12 +319,12 @@
     const c = rows.filter(r => r.clv != null), n = c.length; if (n < 10) return null; const b = c.filter(r => r.clv >= .005).length, w = c.filter(r => r.clv <= -.005).length, P = v => Math.round(100 * v / n), el = document.createElement("div"); el.className = "panel";
     el.innerHTML = `<div class="lab-head"><h2>Against the closing number</h2><span class="note">Same book, last price before first pitch</span></div><div class="cbc" role="img" aria-label="${P(b)}% beat the close, ${P(w)}% were worse"><i class="up" style="flex:${b}"></i><i class="eq" style="flex:${n - b - w}"></i><i class="dn" style="flex:${w}"></i></div><div class="cbg-k"><span><i class="cu"></i>Beat it <b>${P(b)}%</b></span><span><i class="ce"></i>Same <b>${100 - P(b) - P(w)}%</b></span><span><i class="cd"></i>Worse <b>${P(w)}%</b></span></div><p class="note" style="margin-top:10px">${txt(P(b), P(w), c.reduce((a, r) => a + r.clv, 0) / n, n)}</p>`; return el;
   }
-  const C0 = RULE.chk, base = C0 ? Math.round(100 * C0.won / C0.n) : 58;
+  const C0 = RULE.chk, base = C0 ? Math.round(100 * C0.won / C0.n) : 58, heldTxt = () => C0 && C0.wind ? Object.entries(C0.wind).map(([y, v]) => `${Math.round(100 * v)}% in ${y}`).join(" and ") : "";
   sp.afterLive = function (body, d) {
     const g = d.live.filter(r => r.status === "graded" || r.status === "void"), lab = body.querySelector("[data-lab]"); if (!g.length || !lab) return;
     const ride = lab.querySelector(".kpis + .panel"), st = stripPanel([[RULE.open.slice(-4) + " so far", g]], "Day by day", true), c = d.meta && d.meta.check; (ride || lab.firstElementChild).insertAdjacentElement("afterend", st);
     const cp = closePanel(g, (b, w, a, n) => `Our number was worth ${pctClv(a)} of the stake against where the same book closed, on average.${RULE.beat ? ` In the two-season test ${RULE.beat}% beat the close and ${RULE.lost}% were worse.` : ""}${n < 50 ? " Give it 50 picks." : ""}`); if (cp) st.insertAdjacentElement("afterend", cp);
-    if (c && c.n >= 20) (cp || st).insertAdjacentElement("afterend", checkPanel(c.n, c.won, `${c.won.toLocaleString()} of ${c.n.toLocaleString()} totals went the way the model leaned. In the two-season test it was ${base}%.${c.n < 500 ? " It takes about 500 games to tell a working model from luck." : ""}`));
+    if (c && c.n >= 20) (cp || st).insertAdjacentElement("afterend", checkPanel(c.n, c.won, `${c.won.toLocaleString()} of ${c.n.toLocaleString()} totals went the way the model leaned. In the two-season test it was ${base}%.${c.n < 500 ? " It takes about 500 games to tell a working model from luck." : ""}${c.wind && heldTxt() ? ` The books' first totals of the day now hold ${Math.round(100 * c.wind.share)}% of what the wind does to scoring (${heldTxt()}). The higher that goes, the fewer picks there are.` : ""}`));
   };
 
   // ---------------------------------------------------------------- backtest: say what it is before the numbers
@@ -332,10 +332,11 @@
     const s = NCSUN.stats(g), days = new Map(); g.forEach(r => days.set(r.d, (days.get(r.d) || 0) + (r.pl || 0)));
     let c = 0, pk = 0, dd = 0; g.forEach(r => { c += r.pl || 0; pk = Math.max(pk, c); dd = Math.max(dd, pk - c) });
     const lose = [...days.values()].filter(v => v < 0).length, nd = days.size, tot = s.n + s.p, Y = [...new Set(g.map(r => r.d.slice(0, 4)))].sort();
-    body.innerHTML = `<div class="banner"><b>Simulated</b><span>${tot.toLocaleString()} bets nobody placed. The rules were chosen with these two seasons in view, so expect less live: something like +12% to +18% a bet, not ${(s.roi * 100).toFixed(0)}%.</span></div><div class="stack" data-l></div>
+    body.innerHTML = `<div class="banner"><b>Simulated</b><span>${tot.toLocaleString()} bets nobody placed. The rules were chosen with these two seasons in view, so expect less live: something like +15% to +30% a bet, not ${(s.roi * 100).toFixed(0)}%.</span></div><div class="stack" data-l></div>
       <details class="more"><summary>How to read this <span>prices, bad runs, repeat matchups</span></summary><div class="inner prose"><ul>
         <li><b>The price is the catch.</b> Every bet is graded at the price on the board when the rule took it. Limits are low and lines move, so you will miss some and get worse numbers on others.</li>
-        <li><b>It is bumpy.</b> ${lose} of ${nd} betting days lost (about ${Math.round(lose / nd * 100)}%), and the worst run gave back ${dd.toFixed(1)} units.</li>
+${C0 && C0.whatif ? `        <li><b>The books are learning.</b> Their first totals of the day held ${heldTxt()} of what the wind does to scoring. With all of it in, this test would still have made ${C0.whatif.all[1] > 0 ? "+" : ""}${C0.whatif.all[1].toFixed(0)}% a bet on ${C0.whatif.all[0].toLocaleString()} bets. With their totals halfway to the model's, ${C0.whatif.half[0].toLocaleString()} bets. Sharper books mean fewer picks first, not losing ones.</li>
+` : ""}        <li><b>It is bumpy.</b> ${lose} of ${nd} betting days lost (about ${Math.round(lose / nd * 100)}%), and the worst run gave back ${dd.toFixed(1)} units.</li>
         <li><b>One bet a game.</b> The same teams meet Friday, Saturday and Sunday, and the model often likes the same side each day. A doubleheader is two games; those rows say which one.</li>
         <li><b>Scores read away team first.</b></li></ul></div></details>`;
     const L = body.querySelector("[data-l]"); NCSUN.lab(L, g, "cbase-bt", (sp.recordHead || {}).label || "2025-2026", sp);
