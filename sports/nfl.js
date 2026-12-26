@@ -93,6 +93,8 @@
     { wk: 10, gm: "NE @ DET", bk: "Caesars", legs: "Sam LaPorta O4.5 rec + O42.5 yds; Jameson Williams O3.5 rec + O56.5 yds", am: 525, boost: 0.5, r: "L" },
     { wk: 11, gm: "IND @ HOU", bk: "Caesars", legs: "Nico Collins O4.5 rec + O71.5 yds; Tank Dell O2.5 rec + O38.5 yds", am: 400, boost: 0.33, r: "L" },
   ];
+  // [Dec 26, 2026] nflverse counts the playoffs as weeks 19 to 22
+  const ROUND = { 19: ["Wild-card round", "WC"], 20: ["Divisional round", "DIV"], 21: ["Championship round", "CONF"], 22: ["Super Bowl", "SB"] }, wkn = (w, short) => ROUND[w] ? ROUND[w][short ? 1 : 0] : `Week ${w}`;
   const ownSlips = () => !NCSUN.owner || !REAL_SLIPS.length ? "" : `<p class="note"><b>Your own slips</b><br>${REAL_SLIPS.map(s => `Week ${s.wk}, ${esc(s.gm)}, ${esc(s.bk)} +${s.am} with a ${Math.round(s.boost * 100)}% boost: ${s.r === "W" ? "won" : "lost"}`).join("<br>")}</p>`;
   const kickMs = e => { const m = /_(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)Z$/.exec(e.window || ""); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]) : 0 };
   function slipRecord(P) {
@@ -105,15 +107,15 @@
     const ahead = W.filter(w => w.st === "ahead" || w.st === "locking"), nx = ahead[0], over = W.length && !ahead.length && !open.length, wk = tally(done), run = d.live.filter(r => r.r === "W" || r.r === "L").sort(NCSUN.byTime), tot = tally(run), RS = T.record_from || {};
     const parts = [];
     // headline
-    const lead = d.error ? "" : open.length ? `<b>${open.length} open ${plural(open.length, "bet")}</b>${nx ? `. Next bets ${esc(nx.lockTxt)}.` : "."}` : over ? `Week ${T.week} is done${wk.n ? `: ${recU(wk)}` : ""}. Week ${T.week + 1} posts Wednesday morning.` : nx ? `${wk.n ? `${recU(wk)} so far. ` : ""}Next bets: <b>${esc(nx.lockTxt)}</b>, ${esc(nx.what)}.` : "The next slate posts Wednesday morning.";
-    parts.push(`<div class="nf-head"><div class="kicker">${esc(T.week ? `${T.season} · Week ${T.week}` : "NFL props")}</div><h1>Under <em>the</em> lights</h1><p class="lede">${lead}</p></div>`);
+    const lead = d.error ? "" : open.length ? `<b>${open.length} open ${plural(open.length, "bet")}</b>${nx ? `. Next bets ${esc(nx.lockTxt)}.` : "."}` : over ? `${T.week >= 19 ? "The " + wkn(T.week).replace("Wild", "wild").replace("Div", "div").replace("Champ", "champ") : wkn(T.week)} is done${wk.n ? `: ${recU(wk)}` : ""}.${T.week >= 22 ? " That was the last game of the season." : T.week >= 18 ? ` Next: the ${wkn(T.week + 1).replace("Wild", "wild").replace("Div", "div").replace("Champ", "champ")}.` : ` Week ${T.week + 1} posts Wednesday morning.`}` : nx ? `${wk.n ? `${recU(wk)} so far. ` : ""}Next bets: <b>${esc(nx.lockTxt)}</b>, ${esc(nx.what)}.` : "The next slate posts Wednesday morning.";
+    parts.push(`<div class="nf-head"><div class="kicker">${esc(T.week ? `${T.season} · ${wkn(T.week)}` : "NFL props")}</div><h1>Under <em>the</em> lights</h1><p class="lede">${lead}</p></div>`);
     if (d.error) parts.push('<div class="banner err"><b>Couldn\'t load</b><span>The bets didn\'t load. Check your connection and refresh; nothing here should be read as "no bets".</span></div>');
     if (T.notice) parts.push(`<div class="banner"><b>Note</b><span>${esc(T.notice)}</span></div>`);
     const wd = T.withdrawn || []; if (wd.length) parts.push(`<div class="banner err"><b>Withdrawn</b><span>Don't bet: ${wd.map(x => esc(`${x.pk} ${String(x.lab || "").toLowerCase()}`)).join("; ")}.${wd[0].why ? " " + esc(wd[0].why) : ""}</span></div>`);
     // record
     const fams = FAMS.map(f => [f, tally(run.filter(r => FAM(r.raw) === f))]).filter(x => x[1].n);
     if (tot.n) parts.push(`<section class="nf-score panel" aria-label="Record"><div class="big"><small>All bets since Week ${RS.week || 1}</small><b>${tot.w}-${tot.l}</b><em class="${sgn(tot.u)}">${u2(tot.u)}</em></div>${NCSUN.spark(run.slice(-80), 190, 56).replace('class="sl"', 'class="sl" pathLength="1"')}
-      <div class="big wk"><small>Week ${T.week}</small><b>${wk.n ? `${wk.w}-${wk.l}` : "–"}</b><em class="${sgn(wk.u)}">${wk.n ? u2(wk.u) : "no results yet"}</em></div>${fams.length > 1 ? `<ul>${fams.map(([f, t]) => `<li>${f} <b>${t.w}-${t.l}</b> <i class="${sgn(t.u)}">${u2(t.u)}</i></li>`).join("")}</ul>` : ""}</section>`);
+      <div class="big wk"><small>${wkn(T.week)}</small><b>${wk.n ? `${wk.w}-${wk.l}` : "–"}</b><em class="${sgn(wk.u)}">${wk.n ? u2(wk.u) : "no results yet"}</em></div>${fams.length > 1 ? `<ul>${fams.map(([f, t]) => `<li>${f} <b>${t.w}-${t.l}</b> <i class="${sgn(t.u)}">${u2(t.u)}</i></li>`).join("")}</ul>` : ""}</section>`);
     // the list
     if (open.length) {
       const g = new Map(); open.forEach(r => { const k = r.d + " " + r.t; if (!g.has(k)) g.set(k, []); g.get(k).push(r) });
@@ -201,7 +203,7 @@
       [...el.children].forEach(x => { if (x.matches(".nf-list,.nf-next,.nf-done")) L.appendChild(x); else if (x.matches(".nf-score,.nf-slips,.nf-proj")) R.appendChild(x) }); el.insertBefore(L, foot); el.insertBefore(R, foot);
     }
     if (!first) el.querySelectorAll("details").forEach((x, i) => { if (keep.has(i)) x.open = true });
-    const b = $("[data-nfcopy]", el); if (b) b.onclick = () => copyText([`NFL Week ${D.T.week}`].concat(d.today.filter(r => !r.r && r.raw.mk !== "td").sort(NCSUN.byTime).map(r => `${uTxt(r.stake)} ${r.raw.pk} ${betTxt(r.raw).toLowerCase()} · ${r.bk} ${am(r.o)}${r.worst != null ? ` (good to ${am(r.worst)})` : ""} · ${r.ev} ${kickTxt(r.d, r.t)}`)).join("\n"), b, "Copy");
+    const b = $("[data-nfcopy]", el); if (b) b.onclick = () => copyText([`NFL ${wkn(D.T.week)}`].concat(d.today.filter(r => !r.r && r.raw.mk !== "td").sort(NCSUN.byTime).map(r => `${uTxt(r.stake)} ${r.raw.pk} ${betTxt(r.raw).toLowerCase()} · ${r.bk} ${am(r.o)}${r.worst != null ? ` (good to ${am(r.worst)})` : ""} · ${r.ev} ${kickTxt(r.d, r.t)}`)).join("\n"), b, "Copy");
   }
 
   // ---------------------------------------------------------------- the record page: by kind of bet, boost slips, the earlier weeks
@@ -211,7 +213,7 @@
   }
   function weeksHTML(rows) {
     const g = new Map(); rows.forEach(r => { const k = r.season + "|" + String(r.raw.wk).padStart(2, "0"); if (!g.has(k)) g.set(k, []); g.get(k).push(r) });
-    return `<div class="panel nf-weeks"><div class="lab-head"><h2>Week by week</h2></div>${[...g.keys()].sort().reverse().map(k => { const x = g.get(k).sort(NCSUN.byTime), t = tally(x); return `<div class="wk"><b>Week ${x[0].raw.wk}</b><span class="sq">${x.map(r => `<i class="${r.r === "W" ? "w" : r.r === "L" ? "l" : ""}" title="${esc(r.pick)}: ${r.r === "W" ? "won" : r.r === "L" ? "lost" : "no action"}"></i>`).join("")}</span><span class="mono">${t.w}-${t.l}</span><em class="${sgn(t.u)}">${u2(t.u)}</em></div>` }).join("")}</div>`;
+    return `<div class="panel nf-weeks"><div class="lab-head"><h2>Week by week</h2></div>${[...g.keys()].sort().reverse().map(k => { const x = g.get(k).sort(NCSUN.byTime), t = tally(x); return `<div class="wk"><b>${wkn(x[0].raw.wk, 1)}</b><span class="sq">${x.map(r => `<i class="${r.r === "W" ? "w" : r.r === "L" ? "l" : ""}" title="${esc(r.pick)}: ${r.r === "W" ? "won" : r.r === "L" ? "lost" : "no action"}"></i>`).join("")}</span><span class="mono">${t.w}-${t.l}</span><em class="${sgn(t.u)}">${u2(t.u)}</em></div>` }).join("")}</div>`;
   }
   function archiveHTML(v1, RS) {
     const g = (v1 || []).filter(r => r.r === "W" || r.r === "L"); if (!RS || !g.length) return "";

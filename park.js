@@ -122,7 +122,10 @@
     return `<header class="gx-sb"><div>${two.map((x, i) => `<p class="${+x[1] === hi ? "up" : ""}">${f[i] ? flag(f[i]) : ""}<span>${esc(f[i] && f[i][3] || x[0])}</span><b>${x[1]}</b></p>`).join("")}</div>${side}` }
 
   // ---------------------------------------------------------------- live bets: where the game is heading against our number
+  // [Dec 26, 2026] the bar is also used on the sport pages and the live board, where Home's styles are not loaded: it brings its own
+  const stripCss = () => { if (!document.getElementById("gx-st-css")) document.head.insertAdjacentHTML("beforeend", `<style id="gx-st-css">${CSS.split("\n").filter(l => l.startsWith(".gx-st")).join("\n")}</style>`) };
   function strip(r, l) {
+    stripCss();
     const x = r.raw || {}, g = l.rng; if (g) {
       const tot = x.mk === "Total", under = x.side === "Under", T = tot ? x.ln : -x.ln, m = Math.round(g[1]), lo = Math.min(g[0], T) - 2.5, hi = Math.max(g[2], T) + 2.5, w = hi - lo, P = v => r1((v - lo) / w * 100), good = l.win >= 11 / 21, an = /^(8|11|18|8\d)$/.test(Math.abs(m)) ? "an" : "a";
       const need = tot ? under ? `needs ${Math.ceil(T) - 1} or fewer` : `needs ${Math.floor(T) + 1} or more` : T > 0 ? `needs to win by ${Math.floor(T) + 1}` : T > -1 ? "needs a win" : `can lose by ${Math.ceil(-T) - 1}`, by = Math.abs(m), to = tot ? `<b>${m}</b> points` : m === 0 ? "a <b>tie</b>" : `${an} <b>${by}</b>-point ${m > 0 ? "win" : "loss"}`;
