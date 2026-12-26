@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26 12:19",
+ "updated": "2026-12-26 12:29",
  "season": 2026,
  "week": 16,
  "this_week": [
@@ -11365,5 +11365,5 @@
    "u33": 16.16
   }
  },
- "note": "Optional. Bet only with a profit boost, any size, when the slip shows the stated price or better AFTER the boost. DK same-game: three legs in one game, receiving unders and up to two tackles + assists lines. FanDuel same-game: three receiving unders at FanDuel's lines. Caesars same-game: receptions over + yards over on two players, the one combination Caesars under-prices; the lines shown are DraftKings' (a higher Caesars line: skip). Not part of the card or its record. Results are 1u each at estimated prices unless the real price was recorded."
+ "note": "Optional. Bet only with a profit boost, any size, when the slip shows the stated price or better AFTER the boost. DK same-game: three legs in one game, receiving unders and up to two tackles + assists lines. FanDuel same-game: three receiving unders at FanDuel's lines. Caesars same-game: receptions over + yards over on two players, the one combination Caesars under-prices, at Caesars' own lines (DraftKings' when our feed has none: then a higher Caesars line means skip). Not part of the card or its record. Results are 1u each at estimated prices unless the real price was recorded."
 }
