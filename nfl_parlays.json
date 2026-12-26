@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 18:57",
+ "updated": "2026-12-26 06:36",
  "season": 2026,
  "week": 16,
  "this_week": [
@@ -220,7 +220,8 @@
      "dec": 1.91,
      "ph": 0.5983,
      "gm": "GB @ CHI",
-     "card": true
+     "card": true,
+     "act": 105.0
     },
     {
      "pid": "00-0038124",
@@ -233,7 +234,8 @@
      "bk": "draftkings",
      "dec": 2.17,
      "ph": 0.5188,
-     "gm": "GB @ CHI"
+     "gm": "GB @ CHI",
+     "act": 4.0
     },
     {
      "pid": "00-0035700",
@@ -246,7 +248,8 @@
      "bk": "draftkings",
      "dec": 2.08,
      "ph": 0.5197,
-     "gm": "GB @ CHI"
+     "gm": "GB @ CHI",
+     "act": 2.0
     }
    ],
    "price": null,
@@ -263,8 +266,11 @@
    "qualifies": true,
    "posted": "2026-12-25 11:32",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 GB @ CHI: Savion Williams U35.5 yds (card pick) + Christian Watson U4.5 rec + Josh Jacobs U2.5 rec \u00b7 Needs +444 before a 33% boost, +394 before 50%. DK est. +695.",
    "view": {
     "kind": "sgp",
@@ -305,7 +311,8 @@
      "bk": "williamhill_us",
      "dec": 2.22,
      "ph": 0.451,
-     "gm": "GB @ CHI"
+     "gm": "GB @ CHI",
+     "act": 3.0
     },
     {
      "pid": "00-0040126",
@@ -318,7 +325,8 @@
      "bk": "williamhill_us",
      "dec": 1.88,
      "ph": 0.5063,
-     "gm": "GB @ CHI"
+     "gm": "GB @ CHI",
+     "act": 22.0
     },
     {
      "pid": "00-0036275",
@@ -331,7 +339,8 @@
      "bk": "williamhill_us",
      "dec": 1.9,
      "ph": 0.4833,
-     "gm": "GB @ CHI"
+     "gm": "GB @ CHI",
+     "act": 2.0
     },
     {
      "pid": "00-0036275",
@@ -344,7 +353,8 @@
      "bk": "williamhill_us",
      "dec": 1.92,
      "ph": 0.4942,
-     "gm": "GB @ CHI"
+     "gm": "GB @ CHI",
+     "act": 17.0
     }
    ],
    "price": null,
@@ -360,8 +370,11 @@
    "ev50": 0.446,
    "posted": "2026-12-25 11:32",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "Caesars same-game \u00b7 GB @ CHI: Colston Loveland O3.5 rec + O27.5 yds; D'Andre Swift O2.5 rec + O16.5 yds \u00b7 Needs +456 before a 33% boost, +404 before 50%. Caesars est. +582.",
    "view": {
     "kind": "czr",
@@ -401,7 +414,8 @@
      "dec": 1.91,
      "ph": 0.5588,
      "gm": "BUF @ DEN",
-     "card": true
+     "card": true,
+     "act": 131.0
     },
     {
      "pid": "00-0038933",
@@ -414,7 +428,8 @@
      "bk": "draftkings",
      "dec": 1.88,
      "ph": 0.561,
-     "gm": "BUF @ DEN"
+     "gm": "BUF @ DEN",
+     "act": 51.0
     },
     {
      "pid": "00-0036428",
@@ -487,7 +502,8 @@
      "bk": "williamhill_us",
      "dec": 1.75,
      "ph": 0.5598,
-     "gm": "BUF @ DEN"
+     "gm": "BUF @ DEN",
+     "act": 1.0
     },
     {
      "pid": "00-0039901",
@@ -500,7 +516,8 @@
      "bk": "williamhill_us",
      "dec": 1.91,
      "ph": 0.5232,
-     "gm": "BUF @ DEN"
+     "gm": "BUF @ DEN",
+     "act": 12.0
     },
     {
      "pid": "00-0033881",
@@ -513,7 +530,8 @@
      "bk": "williamhill_us",
      "dec": 1.66,
      "ph": 0.5973,
-     "gm": "BUF @ DEN"
+     "gm": "BUF @ DEN",
+     "act": 0.0
     },
     {
      "pid": "00-0033881",
@@ -526,7 +544,8 @@
      "bk": "williamhill_us",
      "dec": 1.89,
      "ph": 0.5014,
-     "gm": "BUF @ DEN"
+     "gm": "BUF @ DEN",
+     "act": 0.0
     }
    ],
    "price": null,
@@ -542,8 +561,11 @@
    "ev50": 0.296,
    "posted": "2026-12-25 15:12",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "Caesars same-game \u00b7 BUF @ DEN: Keon Coleman O1.5 rec + O20.5 yds; Evan Engram O1.5 rec + O15.5 yds \u00b7 Needs +324 before a 33% boost, +300 before 50%. Caesars est. +370.",
    "view": {
     "kind": "czr",
@@ -583,7 +605,8 @@
      "dec": 2.21,
      "ph": 0.5064,
      "gm": "LA @ SEA",
-     "card": true
+     "card": true,
+     "act": 2.0
     },
     {
      "pid": "00-0038359",
@@ -596,7 +619,8 @@
      "bk": "draftkings",
      "dec": 2.1,
      "ph": 0.5255,
-     "gm": "LA @ SEA"
+     "gm": "LA @ SEA",
+     "act": 1.0
     },
     {
      "pid": "00-0041510",
@@ -609,7 +633,8 @@
      "bk": "draftkings",
      "dec": 1.91,
      "ph": 0.5566,
-     "gm": "LA @ SEA"
+     "gm": "LA @ SEA",
+     "act": 0.0
     }
    ],
    "price": null,
@@ -626,8 +651,11 @@
    "qualifies": true,
    "posted": "2026-12-25 18:57",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 LA @ SEA: Tyler Higbee U2.5 rec (card pick) + Xavier Smith U0.5 rec + Max Klare U10.5 yds \u00b7 Needs +490 before a 33% boost, +435 before 50%. DK est. +717.",
    "view": {
     "kind": "sgp",
@@ -668,7 +696,8 @@
      "bk": "williamhill_us",
      "dec": 2.0,
      "ph": 0.5033,
-     "gm": "LA @ SEA"
+     "gm": "LA @ SEA",
+     "act": 3.0
     },
     {
      "pid": "00-0039793",
@@ -681,7 +710,8 @@
      "bk": "williamhill_us",
      "dec": 1.89,
      "ph": 0.5615,
-     "gm": "LA @ SEA"
+     "gm": "LA @ SEA",
+     "act": 12.0
     },
     {
      "pid": "00-0037545",
@@ -694,7 +724,8 @@
      "bk": "williamhill_us",
      "dec": 1.73,
      "ph": 0.5436,
-     "gm": "LA @ SEA"
+     "gm": "LA @ SEA",
+     "act": 2.0
     },
     {
      "pid": "00-0037545",
@@ -707,7 +738,8 @@
      "bk": "williamhill_us",
      "dec": 1.93,
      "ph": 0.514,
-     "gm": "LA @ SEA"
+     "gm": "LA @ SEA",
+     "act": 11.0
     }
    ],
    "price": null,
@@ -723,8 +755,11 @@
    "ev50": 0.4911,
    "posted": "2026-12-25 18:57",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "Caesars same-game \u00b7 LA @ SEA: AJ Barner O2.5 rec + O18.5 yds; Rashid Shaheed O1.5 rec + O17.5 yds \u00b7 Needs +347 before a 33% boost, +308 before 50%. Caesars est. +465.",
    "view": {
     "kind": "czr",
@@ -10658,6 +10693,497 @@
     "est": 556,
     "note": "Lines are DK and FD's. A higher Caesars line on any leg: skip."
    }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261225T1800Z",
+   "kind": "sgp",
+   "game_id": "2026_16_GB_CHI",
+   "book": "draftkings",
+   "fill": 0,
+   "day": false,
+   "gm": "GB @ CHI",
+   "legs": [
+    {
+     "pid": "00-0040009",
+     "pk": "Savion Williams",
+     "team": "GB",
+     "game_id": "2026_16_GB_CHI",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 35.5,
+     "bk": "draftkings",
+     "dec": 1.91,
+     "ph": 0.5983,
+     "gm": "GB @ CHI",
+     "card": true,
+     "act": 105.0
+    },
+    {
+     "pid": "00-0038124",
+     "pk": "Christian Watson",
+     "team": "GB",
+     "game_id": "2026_16_GB_CHI",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 4.5,
+     "bk": "draftkings",
+     "dec": 2.17,
+     "ph": 0.5188,
+     "gm": "GB @ CHI",
+     "act": 4.0
+    },
+    {
+     "pid": "00-0035700",
+     "pk": "Josh Jacobs",
+     "team": "GB",
+     "game_id": "2026_16_GB_CHI",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 2.5,
+     "bk": "draftkings",
+     "dec": 2.08,
+     "ph": 0.5197,
+     "gm": "GB @ CHI",
+     "act": 2.0
+    }
+   ],
+   "price": null,
+   "est_price": 7.946,
+   "p_joint": 0.152,
+   "p_indep": 0.1613,
+   "fair": 6.579,
+   "min0": 6.908,
+   "min33": 5.442,
+   "min50": 4.938,
+   "ev0": 0.2078,
+   "ev33": 0.5562,
+   "ev50": 0.7357,
+   "qualifies": true,
+   "posted": "2026-12-25 11:32",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 GB @ CHI: Savion Williams U35.5 yds (card pick) + Christian Watson U4.5 rec + Josh Jacobs U2.5 rec \u00b7 Needs +444 before a 33% boost, +394 before 50%. DK est. +695.",
+   "view": {
+    "kind": "sgp",
+    "book": "DraftKings",
+    "head": "DraftKings, same game \u00b7 GB @ CHI",
+    "legs": [
+     "Savion Williams under 35.5 receiving yards",
+     "Christian Watson under 4.5 receptions",
+     "Josh Jacobs under 2.5 receptions"
+    ],
+    "needs": "Before the boost, take +444 or better with a 33% boost, +394 with 50%. Should show about +695.",
+    "min33": 444,
+    "min50": 394,
+    "est": 695,
+    "note": ""
+   }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261225T1800Z",
+   "kind": "czr",
+   "game_id": "2026_16_GB_CHI",
+   "book": "williamhill_us",
+   "day": false,
+   "gm": "GB @ CHI",
+   "qualifies": true,
+   "line_src": "DK",
+   "legs": [
+    {
+     "pid": "00-0040126",
+     "pk": "Colston Loveland",
+     "team": "CHI",
+     "game_id": "2026_16_GB_CHI",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 3.5,
+     "bk": "williamhill_us",
+     "dec": 2.22,
+     "ph": 0.451,
+     "gm": "GB @ CHI",
+     "act": 3.0
+    },
+    {
+     "pid": "00-0040126",
+     "pk": "Colston Loveland",
+     "team": "CHI",
+     "game_id": "2026_16_GB_CHI",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 27.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.5063,
+     "gm": "GB @ CHI",
+     "act": 22.0
+    },
+    {
+     "pid": "00-0036275",
+     "pk": "D'Andre Swift",
+     "team": "CHI",
+     "game_id": "2026_16_GB_CHI",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 1.9,
+     "ph": 0.4833,
+     "gm": "GB @ CHI",
+     "act": 2.0
+    },
+    {
+     "pid": "00-0036275",
+     "pk": "D'Andre Swift",
+     "team": "CHI",
+     "game_id": "2026_16_GB_CHI",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 16.5,
+     "bk": "williamhill_us",
+     "dec": 1.92,
+     "ph": 0.4942,
+     "gm": "GB @ CHI",
+     "act": 17.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.821,
+   "p_joint": 0.1486,
+   "p_indep": 0.0545,
+   "fair": 6.73,
+   "min0": 7.066,
+   "min33": 5.561,
+   "min50": 5.044,
+   "ev0": 0.0136,
+   "ev33": 0.299,
+   "ev50": 0.446,
+   "posted": "2026-12-25 11:32",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "Caesars same-game \u00b7 GB @ CHI: Colston Loveland O3.5 rec + O27.5 yds; D'Andre Swift O2.5 rec + O16.5 yds \u00b7 Needs +456 before a 33% boost, +404 before 50%. Caesars est. +582.",
+   "view": {
+    "kind": "czr",
+    "book": "Caesars",
+    "head": "Caesars, same game \u00b7 GB @ CHI",
+    "legs": [
+     "Colston Loveland over 3.5 rec + over 27.5 yds",
+     "D'Andre Swift over 2.5 rec + over 16.5 yds"
+    ],
+    "needs": "Before the boost, take +456 or better with a 33% boost, +404 with 50%. Should show about +582.",
+    "min33": 456,
+    "min50": 404,
+    "est": 582,
+    "note": "Lines are DK's. A higher Caesars line on any leg: skip."
+   }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261225T2130Z",
+   "kind": "czr",
+   "game_id": "2026_16_BUF_DEN",
+   "book": "williamhill_us",
+   "day": false,
+   "gm": "BUF @ DEN",
+   "qualifies": true,
+   "line_src": "DK",
+   "legs": [
+    {
+     "pid": "00-0039901",
+     "pk": "Keon Coleman",
+     "team": "BUF",
+     "game_id": "2026_16_BUF_DEN",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 1.5,
+     "bk": "williamhill_us",
+     "dec": 1.75,
+     "ph": 0.5598,
+     "gm": "BUF @ DEN",
+     "act": 1.0
+    },
+    {
+     "pid": "00-0039901",
+     "pk": "Keon Coleman",
+     "team": "BUF",
+     "game_id": "2026_16_BUF_DEN",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 20.5,
+     "bk": "williamhill_us",
+     "dec": 1.91,
+     "ph": 0.5232,
+     "gm": "BUF @ DEN",
+     "act": 12.0
+    },
+    {
+     "pid": "00-0033881",
+     "pk": "Evan Engram",
+     "team": "DEN",
+     "game_id": "2026_16_BUF_DEN",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 1.5,
+     "bk": "williamhill_us",
+     "dec": 1.66,
+     "ph": 0.5973,
+     "gm": "BUF @ DEN",
+     "act": 0.0
+    },
+    {
+     "pid": "00-0033881",
+     "pk": "Evan Engram",
+     "team": "DEN",
+     "game_id": "2026_16_BUF_DEN",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 15.5,
+     "bk": "williamhill_us",
+     "dec": 1.89,
+     "ph": 0.5014,
+     "gm": "BUF @ DEN",
+     "act": 0.0
+    }
+   ],
+   "price": null,
+   "est_price": 4.698,
+   "p_joint": 0.198,
+   "p_indep": 0.0877,
+   "fair": 5.052,
+   "min0": 5.304,
+   "min33": 4.236,
+   "min50": 3.869,
+   "ev0": -0.07,
+   "ev33": 0.1716,
+   "ev50": 0.296,
+   "posted": "2026-12-25 15:12",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "Caesars same-game \u00b7 BUF @ DEN: Keon Coleman O1.5 rec + O20.5 yds; Evan Engram O1.5 rec + O15.5 yds \u00b7 Needs +324 before a 33% boost, +300 before 50%. Caesars est. +370.",
+   "view": {
+    "kind": "czr",
+    "book": "Caesars",
+    "head": "Caesars, same game \u00b7 BUF @ DEN",
+    "legs": [
+     "Keon Coleman over 1.5 rec + over 20.5 yds",
+     "Evan Engram over 1.5 rec + over 15.5 yds"
+    ],
+    "needs": "Before the boost, take +324 or better with a 33% boost, +300 with 50%. Should show about +370.",
+    "min33": 324,
+    "min50": 300,
+    "est": 370,
+    "note": "Lines are DK's. A higher Caesars line on any leg: skip."
+   }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261226T0115Z",
+   "kind": "sgp",
+   "game_id": "2026_16_LA_SEA",
+   "book": "draftkings",
+   "fill": 0,
+   "day": false,
+   "gm": "LA @ SEA",
+   "legs": [
+    {
+     "pid": "00-0033110",
+     "pk": "Tyler Higbee",
+     "team": "LA",
+     "game_id": "2026_16_LA_SEA",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 2.5,
+     "bk": "draftkings",
+     "dec": 2.21,
+     "ph": 0.5064,
+     "gm": "LA @ SEA",
+     "card": true,
+     "act": 2.0
+    },
+    {
+     "pid": "00-0038359",
+     "pk": "Xavier Smith",
+     "team": "LA",
+     "game_id": "2026_16_LA_SEA",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 0.5,
+     "bk": "draftkings",
+     "dec": 2.1,
+     "ph": 0.5255,
+     "gm": "LA @ SEA",
+     "act": 1.0
+    },
+    {
+     "pid": "00-0041510",
+     "pk": "Max Klare",
+     "team": "LA",
+     "game_id": "2026_16_LA_SEA",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 10.5,
+     "bk": "draftkings",
+     "dec": 1.91,
+     "ph": 0.5566,
+     "gm": "LA @ SEA",
+     "act": 0.0
+    }
+   ],
+   "price": null,
+   "est_price": 8.17,
+   "p_joint": 0.1396,
+   "p_indep": 0.1481,
+   "fair": 7.165,
+   "min0": 7.523,
+   "min33": 5.905,
+   "min50": 5.349,
+   "ev0": 0.1403,
+   "ev33": 0.4705,
+   "ev50": 0.6406,
+   "qualifies": true,
+   "posted": "2026-12-25 18:57",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 LA @ SEA: Tyler Higbee U2.5 rec (card pick) + Xavier Smith U0.5 rec + Max Klare U10.5 yds \u00b7 Needs +490 before a 33% boost, +435 before 50%. DK est. +717.",
+   "view": {
+    "kind": "sgp",
+    "book": "DraftKings",
+    "head": "DraftKings, same game \u00b7 LA @ SEA",
+    "legs": [
+     "Tyler Higbee under 2.5 receptions",
+     "Xavier Smith under 0.5 receptions",
+     "Max Klare under 10.5 receiving yards"
+    ],
+    "needs": "Before the boost, take +490 or better with a 33% boost, +435 with 50%. Should show about +717.",
+    "min33": 490,
+    "min50": 435,
+    "est": 717,
+    "note": ""
+   }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261226T0115Z",
+   "kind": "czr",
+   "game_id": "2026_16_LA_SEA",
+   "book": "williamhill_us",
+   "day": false,
+   "gm": "LA @ SEA",
+   "qualifies": true,
+   "line_src": "DK",
+   "legs": [
+    {
+     "pid": "00-0039793",
+     "pk": "AJ Barner",
+     "team": "SEA",
+     "game_id": "2026_16_LA_SEA",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 2.0,
+     "ph": 0.5033,
+     "gm": "LA @ SEA",
+     "act": 3.0
+    },
+    {
+     "pid": "00-0039793",
+     "pk": "AJ Barner",
+     "team": "SEA",
+     "game_id": "2026_16_LA_SEA",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 18.5,
+     "bk": "williamhill_us",
+     "dec": 1.89,
+     "ph": 0.5615,
+     "gm": "LA @ SEA",
+     "act": 12.0
+    },
+    {
+     "pid": "00-0037545",
+     "pk": "Rashid Shaheed",
+     "team": "SEA",
+     "game_id": "2026_16_LA_SEA",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 1.5,
+     "bk": "williamhill_us",
+     "dec": 1.73,
+     "ph": 0.5436,
+     "gm": "LA @ SEA",
+     "act": 2.0
+    },
+    {
+     "pid": "00-0037545",
+     "pk": "Rashid Shaheed",
+     "team": "SEA",
+     "game_id": "2026_16_LA_SEA",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 17.5,
+     "bk": "williamhill_us",
+     "dec": 1.93,
+     "ph": 0.514,
+     "gm": "LA @ SEA",
+     "act": 11.0
+    }
+   ],
+   "price": null,
+   "est_price": 5.654,
+   "p_joint": 0.1868,
+   "p_indep": 0.079,
+   "fair": 5.353,
+   "min0": 5.62,
+   "min33": 4.474,
+   "min50": 4.08,
+   "ev0": 0.0563,
+   "ev33": 0.3432,
+   "ev50": 0.4911,
+   "posted": "2026-12-25 18:57",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "Caesars same-game \u00b7 LA @ SEA: AJ Barner O2.5 rec + O18.5 yds; Rashid Shaheed O1.5 rec + O17.5 yds \u00b7 Needs +347 before a 33% boost, +308 before 50%. Caesars est. +465.",
+   "view": {
+    "kind": "czr",
+    "book": "Caesars",
+    "head": "Caesars, same game \u00b7 LA @ SEA",
+    "legs": [
+     "AJ Barner over 2.5 rec + over 18.5 yds",
+     "Rashid Shaheed over 1.5 rec + over 17.5 yds"
+    ],
+    "needs": "Before the boost, take +347 or better with a 33% boost, +308 with 50%. Should show about +465.",
+    "min33": 347,
+    "min50": 308,
+    "est": 465,
+    "note": "Lines are DK's. A higher Caesars line on any leg: skip."
+   }
   }
  ],
  "record": {
@@ -10670,32 +11196,32 @@
    "u50": 14.56
   },
   "sgp": {
-   "n": 61,
+   "n": 63,
    "w": 10,
-   "l": 51,
-   "u1": 1.04,
-   "u33": 18.22,
-   "u50": 27.07
+   "l": 53,
+   "u1": -0.96,
+   "u33": 16.22,
+   "u50": 25.07
   },
   "czr": {
-   "n": 55,
+   "n": 58,
    "w": 9,
-   "l": 46,
-   "u1": -6.03,
-   "u33": 7.17,
-   "u50": 13.96
+   "l": 49,
+   "u1": -9.03,
+   "u33": 4.17,
+   "u50": 10.96
   }
  },
  "record_shown": {
   "sgp": {
    "w": 5,
-   "l": 38,
-   "u33": -1.73
+   "l": 40,
+   "u33": -3.73
   },
   "czr": {
    "w": 9,
-   "l": 34,
-   "u33": 19.16
+   "l": 37,
+   "u33": 16.16
   }
  },
  "note": "Optional. Bet only with a 33% or 50% profit boost, at the stated price or better BEFORE the boost. DK same-game: three legs in one game, receiving unders and up to two tackles + assists lines. Caesars same-game: receptions over + yards over on two players, the one combination Caesars under-prices; the lines shown are DraftKings' (a higher Caesars line: skip). Different games: three unders at one book. At another book the same legs, lines and minimum apply. Not part of the card or its record. Results are 1u each at estimated prices unless the real price was recorded."
