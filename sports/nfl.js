@@ -83,10 +83,10 @@
       <p class="note">${uTxt(r.stake)} at ${esc(r.bk)} ${odds(R.o)}. Posted ${esc(U.stampTxt(R.locked))} ET and graded at this price.</p></div></details>`;
   }
   function slipHTML(e) {
-    const v = e.view || {}, res = e.result === "W" ? "Won" : e.result === "L" ? "Lost" : e.result ? "Void" : "", n = x => x == null ? "–" : minus(x > 0 ? "+" + x : String(x));
+    const v = e.view || {}, res = e.result === "W" ? "Won" : e.result === "L" ? "Lost" : e.result ? "Void" : "", n = x => x == null ? "–" : minus(x > 0 ? "+" + x : String(x)), need = v.need != null ? v.need : e.min0 > 2 ? Math.round((e.min0 - 1) * 100) : null;
     return `<article class="nf-slip${res ? " " + res.toLowerCase() : ""}"><header><b>${esc(v.book || BOOK[e.book] || "")}</b><span>${esc(e.kind === "cross" ? "different games" : e.gm || "")}</span>${res ? `<em class="tag ${res === "Won" ? "w" : res === "Lost" ? "l" : "small"}">${res}</em>` : ""}</header>
       <ol>${(v.legs || []).map(x => `<li>${esc(x)}</li>`).join("")}</ol>
-      <div class="take"><div><small>Min. with 33%</small><b>${n(v.min33)}</b></div><div><small>Min. with 50%</small><b>${n(v.min50)}</b></div><div><small>Should show</small><b>${n(v.est)}</b></div></div>${v.note ? `<p class="note">${esc(v.note)}</p>` : ""}</article>`;
+      <div class="take"><div><small>Needed with the boost</small><b>${n(need)}</b></div>${v.est != null ? `<div><small>Before the boost, about</small><b>${n(v.est)}</b></div>` : ""}</div>${v.note ? `<p class="note">${esc(v.note)}</p>` : ""}</article>`;
   }
   // Mark's own slips, owner view only (open the site once with #owner)
   const REAL_SLIPS = [
@@ -100,7 +100,7 @@
   function slipRecord(P) {
     const s = P && P.record_shown; if (!s) return "";
     const one = (k, name) => s[k] && s[k].w + s[k].l ? `${name} ${s[k].w}-${s[k].l} (${minus((s[k].u33 >= 0 ? "+" : "") + (+s[k].u33).toFixed(1))}u with a 33% boost)` : "";
-    const p = [one("sgp", "DraftKings"), one("czr", "Caesars")].filter(Boolean); return p.length ? `On paper since Week 10, one unit a slip: ${p.join(", ")}.` : "";
+    const p = [one("sgp", "DraftKings"), one("fd", "FanDuel (since Week 16)"), one("czr", "Caesars")].filter(Boolean); return p.length ? `On paper since Week 10, one unit a slip: ${p.join(", ")}.` : "";
   }
   function page(d) {
     const { T, P, W } = D, M = d.meta || {}, now = etNow(), all = d.today.filter(r => r.raw.mk !== "td"), open = all.filter(r => !r.r).sort(NCSUN.byTime), done = all.filter(r => r.r).sort(NCSUN.byTime);
@@ -123,7 +123,7 @@
     }
     // boost slips
     const tw = ((P && P.this_week) || []).filter(e => e.top), so = tw.filter(e => !e.result && kickMs(e) > Date.now() - 4 * 36e5), sd = tw.filter(e => e.result), sr = slipRecord(P);
-    const slips = so.length || sd.length || sr ? `<section class="nf-slips"><div class="nf-sec"><h2>Boost ${plural(so.length || 2, "slip")}</h2></div><p class="note">Only with a profit boost, and only if the price before the boost is at least the minimum for your boost. No boost, skip it.</p>${so.map(slipHTML).join("")}${sd.length ? `<details class="more"><summary>Graded this week<span>${sd.filter(e => e.result === "W").length}-${sd.filter(e => e.result === "L").length} on paper</span></summary><div class="inner">${sd.map(slipHTML).join("")}</div></details>` : ""}${sr ? `<p class="note">${esc(sr)}</p>` : ""}${ownSlips()}</section>` : "";
+    const slips = so.length || sd.length || sr ? `<section class="nf-slips"><div class="nf-sec"><h2>Boost ${plural(so.length || 2, "slip")}</h2></div><p class="note">Only with a profit boost, any size. Turn the boost on: the slip has to show the price below or better. No boost, skip it.</p>${so.map(slipHTML).join("")}${sd.length ? `<details class="more"><summary>Graded this week<span>${sd.filter(e => e.result === "W").length}-${sd.filter(e => e.result === "L").length} on paper</span></summary><div class="inner">${sd.map(slipHTML).join("")}</div></details>` : ""}${sr ? `<p class="note">${esc(sr)}</p>` : ""}${ownSlips()}</section>` : "";
     if (so.length) parts.push(slips);
     // what is next
     if (ahead.length) parts.push(`<section class="nf-next"><div class="nf-sec"><h2>Coming up</h2></div><div class="nf-rows flat">${ahead.map((w, i) => `<div class="nf-line${i ? "" : " first"}"><b>${esc(w.name)}</b><span>${esc(w.what)}</span><em>${w.st === "locking" ? "posting now" : `bets ${esc(w.lockTxt.replace(/^\w+ /, ""))}`}</em></div>`).join("")}</div><p class="note">Bets post here and by email right after a game's inactives, about 80 minutes before kickoff.</p></section>`);
@@ -176,7 +176,7 @@
 #nfl-card .nf-slip.lost,#nfl-card .nf-slip.void{border-color:var(--line)}#nfl-card .nf-slip.won{border-color:var(--win)}
 #nfl-card .nf-slip header{display:flex;gap:8px;align-items:baseline}#nfl-card .nf-slip header b{font:800 16px/1.2 var(--body)}#nfl-card .nf-slip header span{color:var(--ink2);font-size:14px}#nfl-card .nf-slip header em{margin-left:auto;font-style:normal}
 #nfl-card .nf-slip ol{margin:0;padding:0;list-style:none;display:grid;gap:3px;font-size:15.5px;line-height:1.35}
-#nfl-card .nf-slip .take{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px dashed var(--line);padding-top:9px}
+#nfl-card .nf-slip .take{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border-top:1px dashed var(--line);padding-top:9px}
 #nfl-card .nf-slip .take div{display:grid;gap:1px}#nfl-card .nf-slip .take small{font-size:12px;line-height:1.3;color:var(--ink2)}#nfl-card .nf-slip .take b{font:500 18px/1.2 var(--mono)}#nfl-card .nf-slip .note{margin:0}
 #nfl-card .nf-slips details.more{margin-top:12px}
 #nfl-card .nf-done>details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;cursor:pointer;list-style:none;margin-bottom:8px}#nfl-card .nf-done>details>summary::-webkit-details-marker{display:none}
@@ -288,7 +288,7 @@
         <li>Lines with only one side posted.</li>
         <li>Any price from before the inactives are known.</li>
         <li>A second receiving bet in the same game, or two bets on the same player.</li></ul></div>
-      <div class="panel flat prose"><h3>Boost slips</h3><p>A same-game parlay is only worth it with a profit boost, because the book's fee eats the edge otherwise. Each kickoff shows at most one slip for DraftKings and one for Caesars, with the smallest price to take. They are tracked on paper and never count in the record.</p></div>
+      <div class="panel flat prose"><h3>Boost slips</h3><p>A same-game parlay is only worth it with a profit boost, because the book's fee eats the edge otherwise. Each kickoff shows at most one slip for DraftKings, one for FanDuel and one for Caesars, with one price to take. It is the price after the boost, so it is the same for a boost of any size. They are tracked on paper and never count in the record.</p></div>
     </div>
     <div class="panel flat prose"><h3>What to expect</h3><p>About 28 bets in a full week, ten of them on receivers. The backtest made 19% a bet; plan on about half of that at best. Losing weeks are normal: one in six even in the backtest, and a month below .500 can happen with a real edge.</p></div>`,
     hood: `<div><div class="kicker">Under the hood</div><h1>The <em>engine</em> room</h1>
