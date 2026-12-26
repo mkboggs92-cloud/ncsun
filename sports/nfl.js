@@ -86,7 +86,7 @@
     const v = e.view || {}, res = e.result === "W" ? "Won" : e.result === "L" ? "Lost" : e.result ? "Void" : "", n = x => x == null ? "–" : minus(x > 0 ? "+" + x : String(x)), need = v.need != null ? v.need : e.min0 > 2 ? Math.round((e.min0 - 1) * 100) : null;
     return `<article class="nf-slip${res ? " " + res.toLowerCase() : ""}"><header><b>${esc(v.book || BOOK[e.book] || "")}</b><span>${esc(e.kind === "cross" ? "different games" : e.gm || "")}</span>${res ? `<em class="tag ${res === "Won" ? "w" : res === "Lost" ? "l" : "small"}">${res}</em>` : ""}</header>
       <ol>${(v.legs || []).map(x => `<li>${esc(x)}</li>`).join("")}</ol>
-      <div class="take"><div><small>Needed with the boost</small><b>${n(need)}</b></div>${v.est != null ? `<div><small>Before the boost, about</small><b>${n(v.est)}</b></div>` : ""}</div>${v.note ? `<p class="note">${esc(v.note)}</p>` : ""}</article>`;
+      <div class="take"><small>With the boost on</small><b>${n(need)} or better</b></div>${v.note ? `<p class="note">${esc(v.note)}</p>` : ""}</article>`;
   }
   // Mark's own slips, owner view only (open the site once with #owner)
   const REAL_SLIPS = [
@@ -176,8 +176,8 @@
 #nfl-card .nf-slip.lost,#nfl-card .nf-slip.void{border-color:var(--line)}#nfl-card .nf-slip.won{border-color:var(--win)}
 #nfl-card .nf-slip header{display:flex;gap:8px;align-items:baseline}#nfl-card .nf-slip header b{font:800 16px/1.2 var(--body)}#nfl-card .nf-slip header span{color:var(--ink2);font-size:14px}#nfl-card .nf-slip header em{margin-left:auto;font-style:normal}
 #nfl-card .nf-slip ol{margin:0;padding:0;list-style:none;display:grid;gap:3px;font-size:15.5px;line-height:1.35}
-#nfl-card .nf-slip .take{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border-top:1px dashed var(--line);padding-top:9px}
-#nfl-card .nf-slip .take div{display:grid;gap:1px}#nfl-card .nf-slip .take small{font-size:12px;line-height:1.3;color:var(--ink2)}#nfl-card .nf-slip .take b{font:500 18px/1.2 var(--mono)}#nfl-card .nf-slip .note{margin:0}
+#nfl-card .nf-slip .take{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;border-top:1px dashed var(--line);padding-top:9px}
+#nfl-card .nf-slip .take small{font-size:14px;line-height:1.3;color:var(--ink2)}#nfl-card .nf-slip .take b{font:500 18px/1.2 var(--mono)}#nfl-card .nf-slip .note{margin:0}
 #nfl-card .nf-slips details.more{margin-top:12px}
 #nfl-card .nf-done>details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;cursor:pointer;list-style:none;margin-bottom:8px}#nfl-card .nf-done>details>summary::-webkit-details-marker{display:none}
 #nfl-card .nf-done>details>summary span{font:700 15px/1.2 var(--body)}#nfl-card .nf-done>details>summary span::after{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);margin-left:10px;color:var(--ink2);font:700 14px/1 var(--body)}#nfl-card .nf-done>details[open]>summary span::after{content:"−"}

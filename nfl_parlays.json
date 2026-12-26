@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26 15:05",
+ "updated": "2026-12-26 16:05",
  "season": 2026,
  "week": 16,
  "this_week": [
@@ -88,11 +88,11 @@
      "Reed Blankenship under 5.5 tackles + assists"
     ],
     "needs": "Take +419 or better with the boost on.",
-    "hint": "Before the boost it should show about +472.",
+    "hint": "",
     "need": 419,
     "min33": 315,
     "min50": 300,
-    "est": 472,
+    "est": null,
     "note": ""
    }
   },
@@ -193,11 +193,11 @@
      "Nico Collins over 4.5 rec + over 49.5 yds"
     ],
     "needs": "Take +583 or better with the boost on.",
-    "hint": "Before the boost it should show about +556.",
+    "hint": "",
     "need": 583,
     "min33": 438,
     "min50": 389,
-    "est": 556,
+    "est": null,
     "note": "Lines are DK and FD's. A higher Caesars line on any leg: skip."
    }
   },
@@ -286,11 +286,11 @@
      "Josh Jacobs under 2.5 receptions"
     ],
     "needs": "Take +591 or better with the boost on.",
-    "hint": "Before the boost it should show about +695.",
+    "hint": "",
     "need": 591,
     "min33": 444,
     "min50": 394,
-    "est": 695,
+    "est": null,
     "note": ""
    }
   },
@@ -391,11 +391,11 @@
      "D'Andre Swift over 2.5 rec + over 16.5 yds"
     ],
     "needs": "Take +607 or better with the boost on.",
-    "hint": "Before the boost it should show about +582.",
+    "hint": "",
     "need": 607,
     "min33": 456,
     "min50": 404,
-    "est": 582,
+    "est": null,
     "note": "Lines are DK's. A higher Caesars line on any leg: skip."
    }
   },
@@ -485,11 +485,11 @@
      "Justin Strnad under 6.5 tackles + assists"
     ],
     "needs": "Take +479 or better with the boost on.",
-    "hint": "Before the boost it should show about +500.",
+    "hint": "",
     "need": 479,
     "min33": 360,
     "min50": 319,
-    "est": 500,
+    "est": null,
     "note": ""
    }
   },
@@ -590,11 +590,11 @@
      "Evan Engram over 1.5 rec + over 15.5 yds"
     ],
     "needs": "Take +430 or better with the boost on.",
-    "hint": "Before the boost it should show about +370.",
+    "hint": "",
     "need": 430,
     "min33": 324,
     "min50": 300,
-    "est": 370,
+    "est": null,
     "note": "Lines are DK's. A higher Caesars line on any leg: skip."
    }
   },
@@ -683,11 +683,11 @@
      "Max Klare under 10.5 receiving yards"
     ],
     "needs": "Take +652 or better with the boost on.",
-    "hint": "Before the boost it should show about +717.",
+    "hint": "",
     "need": 652,
     "min33": 490,
     "min50": 435,
-    "est": 717,
+    "est": null,
     "note": ""
    }
   },
@@ -788,11 +788,11 @@
      "Rashid Shaheed over 1.5 rec + over 17.5 yds"
     ],
     "needs": "Take +462 or better with the boost on.",
-    "hint": "Before the boost it should show about +465.",
+    "hint": "",
     "need": 462,
     "min33": 347,
     "min50": 308,
-    "est": 465,
+    "est": null,
     "note": "Lines are DK's. A higher Caesars line on any leg: skip."
    }
   },
@@ -876,11 +876,11 @@
      "Bryce Boettcher under 7.5 tackles + assists"
     ],
     "needs": "Take +551 or better with the boost on.",
-    "hint": "Before the boost it should show about +519.",
+    "hint": "",
     "need": 551,
     "min33": 415,
     "min50": 368,
-    "est": 519,
+    "est": null,
     "note": ""
    }
   },
@@ -974,11 +974,11 @@
      "Jonathan Taylor over 3.5 rec + over 24.5 yds"
     ],
     "needs": "Take +659 or better with the boost on.",
-    "hint": "Before the boost it should show about +678.",
+    "hint": "",
     "need": 659,
     "min33": 496,
     "min50": 439,
-    "est": 678,
+    "est": null,
     "note": ""
    }
   }
@@ -10791,11 +10791,11 @@
      "Reed Blankenship under 5.5 tackles + assists"
     ],
     "needs": "Take +419 or better with the boost on.",
-    "hint": "Before the boost it should show about +472.",
+    "hint": "",
     "need": 419,
     "min33": 315,
     "min50": 300,
-    "est": 472,
+    "est": null,
     "note": ""
    }
   },
@@ -10896,11 +10896,11 @@
      "Nico Collins over 4.5 rec + over 49.5 yds"
     ],
     "needs": "Take +583 or better with the boost on.",
-    "hint": "Before the boost it should show about +556.",
+    "hint": "",
     "need": 583,
     "min33": 438,
     "min50": 389,
-    "est": 556,
+    "est": null,
     "note": "Lines are DK and FD's. A higher Caesars line on any leg: skip."
    }
   },
@@ -10989,11 +10989,11 @@
      "Josh Jacobs under 2.5 receptions"
     ],
     "needs": "Take +591 or better with the boost on.",
-    "hint": "Before the boost it should show about +695.",
+    "hint": "",
     "need": 591,
     "min33": 444,
     "min50": 394,
-    "est": 695,
+    "est": null,
     "note": ""
    }
   },
@@ -11094,11 +11094,11 @@
      "D'Andre Swift over 2.5 rec + over 16.5 yds"
     ],
     "needs": "Take +607 or better with the boost on.",
-    "hint": "Before the boost it should show about +582.",
+    "hint": "",
     "need": 607,
     "min33": 456,
     "min50": 404,
-    "est": 582,
+    "est": null,
     "note": "Lines are DK's. A higher Caesars line on any leg: skip."
    }
   },
@@ -11188,11 +11188,11 @@
      "Justin Strnad under 6.5 tackles + assists"
     ],
     "needs": "Take +479 or better with the boost on.",
-    "hint": "Before the boost it should show about +500.",
+    "hint": "",
     "need": 479,
     "min33": 360,
     "min50": 319,
-    "est": 500,
+    "est": null,
     "note": ""
    }
   },
@@ -11293,11 +11293,11 @@
      "Evan Engram over 1.5 rec + over 15.5 yds"
     ],
     "needs": "Take +430 or better with the boost on.",
-    "hint": "Before the boost it should show about +370.",
+    "hint": "",
     "need": 430,
     "min33": 324,
     "min50": 300,
-    "est": 370,
+    "est": null,
     "note": "Lines are DK's. A higher Caesars line on any leg: skip."
    }
   },
@@ -11386,11 +11386,11 @@
      "Max Klare under 10.5 receiving yards"
     ],
     "needs": "Take +652 or better with the boost on.",
-    "hint": "Before the boost it should show about +717.",
+    "hint": "",
     "need": 652,
     "min33": 490,
     "min50": 435,
-    "est": 717,
+    "est": null,
     "note": ""
    }
   },
@@ -11491,11 +11491,11 @@
      "Rashid Shaheed over 1.5 rec + over 17.5 yds"
     ],
     "needs": "Take +462 or better with the boost on.",
-    "hint": "Before the boost it should show about +465.",
+    "hint": "",
     "need": 462,
     "min33": 347,
     "min50": 308,
-    "est": 465,
+    "est": null,
     "note": "Lines are DK's. A higher Caesars line on any leg: skip."
    }
   }
