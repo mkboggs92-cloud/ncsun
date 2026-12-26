@@ -187,7 +187,7 @@
     const head = `<h3>Goes the distance ${on ? "" : `<span class="badge">Trial, not bet</span>`}</h3>`, name = r => { const t = String(r.op || "").split(" vs "); return t.length === 2 ? `${esc(short(t[0]))} v ${esc(short(t[1]))}` : esc(r.op) };
     if (posted.length) return `<div class="distbox">${head}<div class="slots">${posted.map(r => `<div class="slot on"><small>${on ? "Pick" : "Trial"} · yes</small><b>${name(r)}</b><span class="mono">${am(r.o)} ${esc(BOOK[r.bk] || r.bk)}</span></div>`).join("")}</div></div>`;
     const c = D.filter(f => f.o <= Math.round(100 * (R.max_dec - 1))).slice(0, 2);
-    return `<div class="distbox">${head}<p class="note">${c.length ? `Closest: ${c.map(f => `<b>${vs(f)}</b> ${am(f.o)}, value ${pctS(f.ev, 0)}`).join("; ")}. ` : ""}${daysTo(e.d) <= 0 && D.length ? "Nothing reached" : "Posts in the last " + R.hours + " hours before the card, at"} +${p1(R.min_ev)}${daysTo(e.d) <= 0 && D.length ? " today." : " or more."}</p></div>`;
+    return `<div class="distbox">${head}<p class="note">${c.length ? `Closest: ${c.map(f => `<b>${vs(f)}</b> ${am(f.o)}, value ${pctS(f.ev, 0)}`).join("; ")}. ` : ""}${daysTo(e.d) <= 0 && D.length ? "Nothing reached" : "Posts the day before the card, at"} +${p1(R.min_ev)}${daysTo(e.d) <= 0 && D.length ? " today." : " or more."}</p></div>`;
   }
   function nextCard(evs, picks) {
     const e = evs[0]; if (!e) return "";
@@ -375,11 +375,15 @@
     const u = g.reduce((a, r) => a + (r.u || 0), 0), q = Math.sqrt(g.length); let cum = 0, pk = 0, dd = 0; g.forEach(r => { cum += r.u || 0; pk = Math.max(pk, cum); dd = Math.max(dd, pk - cum) });
     const T = [];
     T.push(["Closing line", clvTxt(m), n < 20 ? "g" : (n >= 40 && m < 0) || m < -0.01 ? "r" : m < 0 ? "a" : "g", n < 20 ? `Too early (${n} of 20 picks).` : "", "Review below zero after 20 picks. Stop below −1% after 20, or below zero after 40."]);
-    T.push(["Units", fmtU(u), g.length && u < -1.65 * q && !(m > 0) ? "r" : g.length && u < -1.15 * q ? "a" : "g", "", `Review below ${(-1.15 * q).toFixed(1)}u at ${g.length} picks. Stop below ${(-1.65 * q).toFixed(1)}u if the closing line isn't positive either.`]);
+    T.push(["Units", fmtU(u), g.length && u < -1.65 * q && !(m > 0) ? "r" : g.length && u < -1.15 * q ? "a" : "g", "", `Review below ${(-1.15 * q).toFixed(1)}u at ${g.length} ${g.length === 1 ? "pick" : "picks"}. Stop below ${(-1.65 * q).toFixed(1)}u if the closing line isn't positive either.`]);
     T.push(["Drop from the peak", dd ? `−${dd.toFixed(1)}u` : "0u", dd >= 25 ? "r" : dd >= 15 ? "a" : "g", "", "Review at 15 units, stop at 25."]);
+    if (DR().staked) {      // the distance bet: only results can judge it. With a real 10% edge a 15-unit drop comes about once in 14 first seasons (simulated Dec 26 2026)
+      const h = rows.filter(r => isDist(r) && isGraded(r)).sort(bydate); let c2 = 0, p2 = 0, d2 = 0; h.forEach(r => { c2 += r.u || 0; p2 = Math.max(p2, c2); d2 = Math.max(d2, p2 - c2) });
+      T.push(["Distance bets", d2 ? `−${d2.toFixed(1)}u` : "0u", d2 >= 25 ? "r" : d2 >= 15 ? "a" : "g", h.length ? `Drop from their own peak, ${h.length} graded.` : "Drop from their own peak, none graded yet.", "About 8 units is normal in a year. Review at 15, stop at 25."]);
+    }
     const W = T.some(t => t[2] === "r") ? "r" : T.some(t => t[2] === "a") ? "a" : "g", L = { g: "OK", a: "Review", r: "Stop" };
     return labTile("safety", "Safety checks", { g: "All clear", a: "Review", r: "Stop" }[W], `${T.length} limits on the live record, ${g.length} ${g.length === 1 ? "pick" : "picks"} in`,
-      lead("Limits written down before the results came in, so a bad run can't talk anyone into or out of anything. They count moneylines posted since Oct 19.")
+      lead(`Limits written down before the results came in, so a bad run can't talk anyone into or out of anything. They count moneylines posted since Oct 19${DR().staked ? "; the distance bets have a limit of their own, because the closing line can't judge them" : ""}.`)
       + `<div class="chk">${T.map(t => `<div><b>${t[0]}</b><span class="mono">${esc(t[1])}</span>${pill(t[2], L[t[2]])}<p class="note">${esc([t[3], t[4]].filter(Boolean).join(" "))}</p></div>`).join("")}</div>`, W === "g" ? "" : "neg");
   }
 
@@ -431,7 +435,7 @@
     const w = g.filter(r => r.r === "W").length, u = g.reduce((a, r) => a + (r.u || 0), 0), Y = B.years || [], F = (DIST.fights || []).slice(0, 14), c = DIST.climate;
     const mood = c == null ? "" : Math.abs(c) < 0.02 ? "Lately fights have gone as long as the model expects." : `Lately fights have gone the distance ${c > 0 ? "more" : "less"} often than the model expects (${pts(100 * c)} points), so the number is ${c > 0 ? "raised" : "lowered"} a little.`;
     return labTile("distance", "Goes the distance", g.length ? `${w}-${g.length - w}` : on ? "Live" : "Trial", g.length ? `${fmtU(u)}${on ? "" : " if they had been bet"}` : `${B.n || 0} bets in the replay, ${fmtU(B.u || 0)}`,
-      lead(`Books price long fights too low. Since 2021 FanDuel gave the average UFC fight a ${pct0(DIST.priced)} chance of going the distance, and ${pct0(DIST.went)} did, most likely because people like to bet on finishes. This ${on ? "bet" : "trial"} takes "yes" at FanDuel when its price, the finish model and the last few cards agree that it is worth ${p1(R.min_ev)} or more. At most ${num(R.per_card)} a card, ${am(Math.round(100 * (R.max_dec - 1)))} or shorter, posted in the last ${R.hours} hours, when the price is usually best.`)
+      lead(`Books price long fights too low. Since 2021 FanDuel gave the average UFC fight a ${pct0(DIST.priced)} chance of going the distance, and ${pct0(DIST.went)} did, most likely because people like to bet on finishes. This ${on ? "bet" : "trial"} takes "yes" at FanDuel when its price, the finish model and the last few cards agree that it is worth ${p1(R.min_ev)} or more. At most ${num(R.per_card)} a card, ${am(Math.round(100 * (R.max_dec - 1)))} or shorter, posted the day before the card. The price hardly moves after that.`)
       + (Y.length ? `<div class="tbl"><table><thead><tr><th class="l">Replay</th><th>Bets</th><th>Won</th><th>Units</th></tr></thead><tbody>${Y.map(y => `<tr><td class="l"><b>${y[0]}</b></td><td>${y[1]}</td><td>${y[2]}</td><td class="${sgn(y[3])}">${fmtU(y[3])}</td></tr>`).join("")}<tr><td class="l"><b>All</b></td><td>${B.n}</td><td>${B.w}</td><td class="${sgn(B.u)}"><b>${fmtU(B.u)}</b></td></tr></tbody></table></div>` : "")
       + lead(`Every year uses only what was known before it, at FanDuel's closing price: ${pctS(B.roi, 0)} a bet, give or take ${Math.round(100 * (B.se || 0))}, and the worst drop was ${Math.abs(B.dd || 0).toFixed(1)} units. Plan on 5 to 15%. Most of these lose: they win about ${pct0(B.said)} and need ${pct0(B.need)}. ${mood}`)
       + (F.length ? `<div class="tbl"><table><thead><tr><th class="l">Coming up</th><th>FanDuel yes</th><th>Our chance</th><th>Value</th></tr></thead><tbody>${F.map(f => `<tr><td class="l"><b>${vs(f)}</b></td><td class="mono">${am(f.o)}</td><td class="mono">${pct0(f.p)}</td><td class="mono ${f.ev > 0 ? "pos" : ""}">${pctS(f.ev, 0)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="note">FanDuel posts these prices about three days before a card.</p>`)
@@ -456,15 +460,21 @@
   function btSummary(S) {
     if (!S || !S.ml || !S.ml.n) return "";
     const A = S.ml, E = S.expect || { lo: 0.02, hi: 0.05 }, yr = e => (S.years || []).find(y => Math.abs(y.edge - e) < 1e-9) || {}, y3 = yr(0.03), n = S.bets_per_year;
-    const top = Math.max(A.roi, A.roi_clv, E.hi) * 1.04, W = v => (100 * Math.max(0, v) / top).toFixed(1);
+    const D = S.distance && S.distance.n ? S.distance : null;      // the distance bet's replay (distance.py), in the bet list as well
+    const top = Math.max(A.roi, A.roi_clv, E.hi, D ? D.roi : 0) * 1.04, W = v => (100 * Math.max(0, v) / top).toFixed(1);
     const row = (lab, sub, a, b, col, txt) => `<div><dt>${lab}<small>${sub}</small></dt><dd class="b"><div class="bar"><i style="left:${W(a)}%;width:${(W(b) - W(a)).toFixed(1)}%;background:${col}"></i></div></dd><dd class="v">${txt}</dd></div>`;
     const band = b => !b || !b.n ? "" : `<tr><td class="l" ${WRAP}><b>${esc(b.lab)}</b></td><td>${b.n}</td><td class="mono ${sgn(b.u)}">${fmtU(b.u)}</td><td class="mono ${sgn(b.roi)}">${pctS(b.roi)}</td><td class="mono">${pctS(b.roi_clv)}</td><td class="mono">${pct0(b.hit)} v ${pct0(b.hit_close)}</td></tr>`;
+    const sub = t => D ? `<h3 class="subh" style="margin:0">${t}</h3>` : "";
+    const dist = !D ? "" : `${sub("Goes the distance")}
+      <dl class="expb">${row("The backtest", "luck included", 0, D.roi, "var(--cobalt)", pctS(D.roi, 0))}${row("Plan on this", "live, per pick", 0.05, 0.15, "var(--coral)", "5-15%")}</dl>
+      <ul class="facts"><li>These won <b>${pct0(D.w / D.n)}</b> of the time where the price needs ${pct0(D.need)}. Most of them lose; the winners pay long.</li>
+        <li>The closing line can't judge this bet, because the closing price is what is off. Only results can. At about 35 picks a year, a drop of 8 units at some point is normal even with a real edge.</li></ul>`;
     return `<div class="panel" id="ufc-btsum" style="display:grid;gap:16px">${head2("What to <em>expect</em>", "return per bet")}
-      <dl class="expb">${row("The backtest", "luck included", 0, A.roi, "var(--cobalt)", pctS(A.roi, 0))}${row("The closing line", "what the same prices were worth", 0, A.roi_clv, "var(--win)", pctS(A.roi_clv))}${row("Plan on this", "live, per pick", E.lo, E.hi, "var(--coral)", `${Math.round(100 * E.lo)}-${Math.round(100 * E.hi)}%`)}</dl>
+      ${sub("Moneylines")}<dl class="expb">${row("The backtest", "luck included", 0, A.roi, "var(--cobalt)", pctS(A.roi, 0))}${row("The closing line", "what the same prices were worth", 0, A.roi_clv, "var(--win)", pctS(A.roi_clv))}${row("Plan on this", "live, per pick", E.lo, E.hi, "var(--coral)", `${Math.round(100 * E.lo)}-${Math.round(100 * E.hi)}%`)}</dl>
       <ul class="facts"><li>The picks won <b>${pct0(A.hit)}</b> of the time where the closing price said ${pct0(A.hit_close)}. Part of that gap is luck, and the rule was chosen on some of these years.</li>
         ${n && y3.sd ? `<li>At about <b>${n} picks a year</b>, a real 3% edge is worth ${fmtU(y3.u)} a season, give or take ${y3.sd.toFixed(0)}u. About ${Math.round(10 * y3.p_lose)} seasons in 10 lose money, so judge the live record by the closing line.</li>` : ""}
-        </ul>
-      <div class="tbl"><table class="bands" style="min-width:560px"><thead><tr><th class="l">Price</th><th>Bets</th><th>Units</th><th>ROI</th><th>Closing line</th><th>Won v expected</th></tr></thead><tbody>${(S.bands || []).map(band).join("")}${band(Object.assign({}, A, { lab: "All picks" }))}</tbody></table></div></div>`;
+        </ul>${dist}
+      <div class="tbl"><table class="bands" style="min-width:560px"><thead><tr><th class="l">${D ? "Bet" : "Price"}</th><th>Bets</th><th>Units</th><th>ROI</th><th>Closing line</th><th>Won v expected</th></tr></thead><tbody>${(S.bands || []).map(band).join("")}${band(Object.assign({}, A, { lab: D ? "All moneylines" : "All picks" }))}${D ? band({ n: D.n, u: D.u, roi: D.roi, roi_clv: null, hit: D.w / D.n, hit_close: D.need, lab: "Goes the distance" }) : ""}</tbody></table></div></div>`;
   }
 
   // status steps the pipeline flags stale (age_h over its own limit); the engine's health line shows failed steps and an old "updated" stamp.
@@ -490,7 +500,7 @@
       <div class="panel stop"><h3>The pick</h3><p>When a price pays ${barPct()} over fair and the card has room, it posts. The pick says how far the price can drop before you skip it. Bet it the same day: prices usually hold for hours, not days.</p></div>
       <div class="panel stop"><h3>Picks stand</h3><p>Every pick is graded at its posted price, whatever the line does next. Only a cancelled fight or a new opponent takes one down.</p></div>
     </div>
-    ${DR().staked ? `<div class="panel flat prose" style="max-width:none"><h3>The second bet: goes the distance</h3><p style="max-width:86ch">Books price long fights too low, most likely because people like to bet on finishes. A separate model takes "yes" at FanDuel when that is worth ${p1(DR().min_ev)} or more: at most ${num(DR().per_card)} a card, 1 unit, posted in the last ${DR().hours} hours. Most of these lose, the winners pay long. Numbers and record: Live record, Model lab.</p></div>` : ""}
+    ${DR().staked ? `<div class="panel flat prose" style="max-width:none"><h3>The second bet: goes the distance</h3><p style="max-width:86ch">Books price long fights too low, most likely because people like to bet on finishes. A separate model takes "yes" at FanDuel when that is worth ${p1(DR().min_ev)} or more: at most ${num(DR().per_card)} a card, 1 unit, posted the day before the card. The price hardly moves after that, so any time before the first fight is fine. Most of these lose; the winners pay long. Record and replay: Live record and Backtest.</p></div>` : ""}
     <div class="grid2">
       <div class="panel flat prose"><h3>What it leaves alone</h3><ul>
         <li>Debuts, and fighters with one UFC fight. There is too little to go on.</li>
@@ -561,7 +571,7 @@
     </div></div>`;
   }
   const withModel = f => el => { el.innerHTML = '<p class="note">Loading…</p>'; load("ufc_backtest.json").then(b => { const S = (b && b.summary) || {}; if (S.rule) { Object.assign(RULE, S.rule); if (S.rule.gtd) DIST = { ...DIST, rule: S.rule.gtd }; } el.innerHTML = f(S.model || {}, S) }, () => { el.innerHTML = f({}, {}) }) };
-  const ledeTxt = () => DR().staked ? `Two kinds of pick, ${RULE.stake} unit each: moneylines worth ${barPct()} or more, at most ${num(RULE.per_card)} a card, which post weeks ahead, and "goes the distance" at FanDuel, which posts in the last ${DR().hours} hours. Take a moneyline the same day.`
+  const ledeTxt = () => DR().staked ? `Two kinds of pick, ${RULE.stake} unit each: moneylines worth ${barPct()} or more, at most ${num(RULE.per_card)} a card, which post weeks ahead, and "goes the distance" at FanDuel, which posts the day before a card. Take a moneyline the same day.`
     : `One kind of pick: a moneyline for ${RULE.stake} unit, at most ${num(RULE.per_card)} a card. It posts when a book pays at least ${barPct()} more than the fair price. Take it the same day: prices usually hold for hours, not days.`;
 
   NCSUN.register({
@@ -576,7 +586,7 @@
     liveKicker: "Since October 2026 · real picks only", liveLede: "Every pick posted here, graded at the price shown when it posted. October includes eight props.",
     liveGroup: { label: "Card by card", col: "Card", key: r => r.d + "|" + r.ev, name: r => `${evShort(r.ev)} · ${dateTxt(r.d).replace(/^\w+, /, "").replace(" ", "\u00a0")}`, short: r => (isDist(r.raw) ? names2(r.raw).replace(" v ", "-") + " distance" : r.raw.tier === "GTD" ? "Distance" : short(String(r.raw.pk).replace(/ by (decision|submission|ko\/tko)$/i, "")) + (isProp(r.raw) ? " dec" : "")) },
     liveEmpty: "The record starts with the first posted pick and grows after each event.",
-    recordHead: { kicker: "Simulated · 2023 to 2026", label: "2023-2026", lede: "Today's rule replayed on past cards. Each year is predicted by models trained only on earlier fights and graded at the real opening price. A simulation, not a live record." },
+    recordHead: { kicker: "Simulated · 2022 to 2026", label: "2022-2026", lede: "Today's rules replayed on past cards: moneylines since 2023 at the real opening price, distance bets since mid-2022 at FanDuel's closing price. Each year is predicted by models trained only on earlier fights. A simulation, not a live record." },
     dims: {
       season: { n: "Season", f: r => r.d.slice(0, 4) },
       tier: { n: "Bet type", f: r => TIER[tierOf(r)] || tierOf(r), order: ["Moneyline", "Decision · KO fade", "Decision", "Goes the distance"] },
@@ -632,7 +642,7 @@
       btSum = bt && !Array.isArray(bt) ? bt.summary : null;
       return rows.filter(r => !isWithdrawn(r)).map(r => toRec(r, false)) },
     recordDraw(body, rows) {
-      NCSUN.lab(body, rows, "ufc-bt", "2023-2026", NCSUN.byId.ufc);
+      NCSUN.lab(body, rows, "ufc-bt", "2022-2026", NCSUN.byId.ufc);
       const P = [...body.children].filter(x => x.classList.contains("panel")), h = btSummary(btSum);      // the ride, slice lab, bet log
       if (h && P[0]) P[0].insertAdjacentHTML("afterend", h);
       const f = body.querySelector("details.filters"); if (f) f.open = false;
