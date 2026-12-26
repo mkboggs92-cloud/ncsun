@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26 09:47",
+ "updated": "2026-12-26 12:08",
  "season": 2026,
  "week": 16,
  "this_week": [
@@ -77,7 +77,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 HOU @ PHI: Dallas Goedert U26.5 yds + Jake Hansen U7.5 tackles + assists (defense pick) + Reed Blankenship U5.5 tackles + assists \u00b7 Needs +315 before a 33% boost, +300 before 50%. DK est. +472.",
+   "txt": "DK same-game \u00b7 HOU @ PHI: Dallas Goedert U26.5 yds + Jake Hansen U7.5 tackles + assists (defense pick) + Reed Blankenship U5.5 tackles + assists \u00b7 Needs +419 after the boost, any size. DK est. +472 before it.",
    "view": {
     "kind": "sgp",
     "book": "DraftKings",
@@ -87,7 +87,9 @@
      "Jake Hansen under 7.5 tackles + assists",
      "Reed Blankenship under 5.5 tackles + assists"
     ],
-    "needs": "Before the boost, take +315 or better with a 33% boost, +300 with 50%. Should show about +472.",
+    "needs": "Take +419 or better with the boost on.",
+    "hint": "Before the boost it should show about +472.",
+    "need": 419,
     "min33": 315,
     "min50": 300,
     "est": 472,
@@ -181,7 +183,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 HOU @ PHI: Makai Lemon O3.5 rec + O28.5 yds; Nico Collins O4.5 rec + O49.5 yds \u00b7 Needs +438 before a 33% boost, +389 before 50%. Caesars est. +556.",
+   "txt": "Caesars same-game \u00b7 HOU @ PHI: Makai Lemon O3.5 rec + O28.5 yds; Nico Collins O4.5 rec + O49.5 yds \u00b7 Needs +583 after the boost, any size. Caesars est. +556 before it.",
    "view": {
     "kind": "czr",
     "book": "Caesars",
@@ -190,7 +192,9 @@
      "Makai Lemon over 3.5 rec + over 28.5 yds",
      "Nico Collins over 4.5 rec + over 49.5 yds"
     ],
-    "needs": "Before the boost, take +438 or better with a 33% boost, +389 with 50%. Should show about +556.",
+    "needs": "Take +583 or better with the boost on.",
+    "hint": "Before the boost it should show about +556.",
+    "need": 583,
     "min33": 438,
     "min50": 389,
     "est": 556,
@@ -271,7 +275,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 GB @ CHI: Savion Williams U35.5 yds (card pick) + Christian Watson U4.5 rec + Josh Jacobs U2.5 rec \u00b7 Needs +444 before a 33% boost, +394 before 50%. DK est. +695.",
+   "txt": "DK same-game \u00b7 GB @ CHI: Savion Williams U35.5 yds (card pick) + Christian Watson U4.5 rec + Josh Jacobs U2.5 rec \u00b7 Needs +591 after the boost, any size. DK est. +695 before it.",
    "view": {
     "kind": "sgp",
     "book": "DraftKings",
@@ -281,7 +285,9 @@
      "Christian Watson under 4.5 receptions",
      "Josh Jacobs under 2.5 receptions"
     ],
-    "needs": "Before the boost, take +444 or better with a 33% boost, +394 with 50%. Should show about +695.",
+    "needs": "Take +591 or better with the boost on.",
+    "hint": "Before the boost it should show about +695.",
+    "need": 591,
     "min33": 444,
     "min50": 394,
     "est": 695,
@@ -375,7 +381,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 GB @ CHI: Colston Loveland O3.5 rec + O27.5 yds; D'Andre Swift O2.5 rec + O16.5 yds \u00b7 Needs +456 before a 33% boost, +404 before 50%. Caesars est. +582.",
+   "txt": "Caesars same-game \u00b7 GB @ CHI: Colston Loveland O3.5 rec + O27.5 yds; D'Andre Swift O2.5 rec + O16.5 yds \u00b7 Needs +607 after the boost, any size. Caesars est. +582 before it.",
    "view": {
     "kind": "czr",
     "book": "Caesars",
@@ -384,7 +390,9 @@
      "Colston Loveland over 3.5 rec + over 27.5 yds",
      "D'Andre Swift over 2.5 rec + over 16.5 yds"
     ],
-    "needs": "Before the boost, take +456 or better with a 33% boost, +404 with 50%. Should show about +582.",
+    "needs": "Take +607 or better with the boost on.",
+    "hint": "Before the boost it should show about +582.",
+    "need": 607,
     "min33": 456,
     "min50": 404,
     "est": 582,
@@ -466,7 +474,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 BUF @ DEN: Pat Bryant U60.5 yds (card pick) + Dalton Kincaid U42.5 yds + Justin Strnad U6.5 tackles + assists (defense pick) \u00b7 Needs +360 before a 33% boost, +319 before 50%. DK est. +500.",
+   "txt": "DK same-game \u00b7 BUF @ DEN: Pat Bryant U60.5 yds (card pick) + Dalton Kincaid U42.5 yds + Justin Strnad U6.5 tackles + assists (defense pick) \u00b7 Needs +479 after the boost, any size. DK est. +500 before it.",
    "view": {
     "kind": "sgp",
     "book": "DraftKings",
@@ -476,7 +484,9 @@
      "Dalton Kincaid under 42.5 receiving yards",
      "Justin Strnad under 6.5 tackles + assists"
     ],
-    "needs": "Before the boost, take +360 or better with a 33% boost, +319 with 50%. Should show about +500.",
+    "needs": "Take +479 or better with the boost on.",
+    "hint": "Before the boost it should show about +500.",
+    "need": 479,
     "min33": 360,
     "min50": 319,
     "est": 500,
@@ -570,7 +580,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 BUF @ DEN: Keon Coleman O1.5 rec + O20.5 yds; Evan Engram O1.5 rec + O15.5 yds \u00b7 Needs +324 before a 33% boost, +300 before 50%. Caesars est. +370.",
+   "txt": "Caesars same-game \u00b7 BUF @ DEN: Keon Coleman O1.5 rec + O20.5 yds; Evan Engram O1.5 rec + O15.5 yds \u00b7 Needs +430 after the boost, any size. Caesars est. +370 before it.",
    "view": {
     "kind": "czr",
     "book": "Caesars",
@@ -579,7 +589,9 @@
      "Keon Coleman over 1.5 rec + over 20.5 yds",
      "Evan Engram over 1.5 rec + over 15.5 yds"
     ],
-    "needs": "Before the boost, take +324 or better with a 33% boost, +300 with 50%. Should show about +370.",
+    "needs": "Take +430 or better with the boost on.",
+    "hint": "Before the boost it should show about +370.",
+    "need": 430,
     "min33": 324,
     "min50": 300,
     "est": 370,
@@ -660,7 +672,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 LA @ SEA: Tyler Higbee U2.5 rec (card pick) + Xavier Smith U0.5 rec + Max Klare U10.5 yds \u00b7 Needs +490 before a 33% boost, +435 before 50%. DK est. +717.",
+   "txt": "DK same-game \u00b7 LA @ SEA: Tyler Higbee U2.5 rec (card pick) + Xavier Smith U0.5 rec + Max Klare U10.5 yds \u00b7 Needs +652 after the boost, any size. DK est. +717 before it.",
    "view": {
     "kind": "sgp",
     "book": "DraftKings",
@@ -670,7 +682,9 @@
      "Xavier Smith under 0.5 receptions",
      "Max Klare under 10.5 receiving yards"
     ],
-    "needs": "Before the boost, take +490 or better with a 33% boost, +435 with 50%. Should show about +717.",
+    "needs": "Take +652 or better with the boost on.",
+    "hint": "Before the boost it should show about +717.",
+    "need": 652,
     "min33": 490,
     "min50": 435,
     "est": 717,
@@ -764,7 +778,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 LA @ SEA: AJ Barner O2.5 rec + O18.5 yds; Rashid Shaheed O1.5 rec + O17.5 yds \u00b7 Needs +347 before a 33% boost, +308 before 50%. Caesars est. +465.",
+   "txt": "Caesars same-game \u00b7 LA @ SEA: AJ Barner O2.5 rec + O18.5 yds; Rashid Shaheed O1.5 rec + O17.5 yds \u00b7 Needs +462 after the boost, any size. Caesars est. +465 before it.",
    "view": {
     "kind": "czr",
     "book": "Caesars",
@@ -773,7 +787,9 @@
      "AJ Barner over 2.5 rec + over 18.5 yds",
      "Rashid Shaheed over 1.5 rec + over 17.5 yds"
     ],
-    "needs": "Before the boost, take +347 or better with a 33% boost, +308 with 50%. Should show about +465.",
+    "needs": "Take +462 or better with the boost on.",
+    "hint": "Before the boost it should show about +465.",
+    "need": 462,
     "min33": 347,
     "min50": 308,
     "est": 465,
@@ -870,7 +886,7 @@
    "u50": -1.0,
    "got": 7.0,
    "note": "Real slip: +600 with a bet reset (bonus bet back on a loss). Fields yards was 26.5 at Caesars (27.5 here).",
-   "txt": "Caesars same-game \u00b7 WAS @ NYG: Malachi Fields O2.5 rec + O27.5 yds; Darnell Mooney O1.5 rec + O13.5 yds \u00b7 Needs +487 before a 33% boost, +432 before 50%. Caesars est. +729."
+   "txt": "Caesars same-game \u00b7 WAS @ NYG: Malachi Fields O2.5 rec + O27.5 yds; Darnell Mooney O1.5 rec + O13.5 yds \u00b7 Needs +648 after the boost, any size. Caesars est. +729 before it."
   },
   {
    "season": 2026,
@@ -947,7 +963,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 WAS @ NYG: Antonio Williams U3.5 rec + Chig Okonkwo U37.5 yds + Isaiah Likely U49.5 yds \u00b7 Needs +466 before a 33% boost, +413 before 50%. DK est. +578."
+   "txt": "DK same-game \u00b7 WAS @ NYG: Antonio Williams U3.5 rec + Chig Okonkwo U37.5 yds + Isaiah Likely U49.5 yds \u00b7 Needs +620 after the boost, any size. DK est. +578 before it."
   },
   {
    "season": 2026,
@@ -1070,7 +1086,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 WAS @ NYG: Malachi Fields O2.5 rec + O26.5 yds \u00b7 Needs +1213 before a 33% boost, +1075 before 50%. Caesars est. +1450."
+   "txt": "Caesars same-game \u00b7 WAS @ NYG: Malachi Fields O2.5 rec + O26.5 yds \u00b7 Needs +1613 after the boost, any size. Caesars est. +1450 before it."
   },
   {
    "season": 2026,
@@ -1146,7 +1162,7 @@
    "price_graded": 4.878,
    "u33": 5.158,
    "u50": 5.817,
-   "txt": "DK same-game \u00b7 NE @ DET: Rhamondre Stevenson U3.5 rec (card pick) + Hunter Henry U38.5 yds + DeMario Douglas U3.5 rec \u00b7 Needs +309 before a 33% boost, +300 before 50%. DK est. +388."
+   "txt": "DK same-game \u00b7 NE @ DET: Rhamondre Stevenson U3.5 rec (card pick) + Hunter Henry U38.5 yds + DeMario Douglas U3.5 rec \u00b7 Needs +411 after the boost, any size. DK est. +388 before it."
   },
   {
    "season": 2026,
@@ -1235,7 +1251,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 NE @ DET: Sam LaPorta O4.5 rec + O43.5 yds; Jameson Williams O3.5 rec + O56.5 yds \u00b7 Needs +363 before a 33% boost, +322 before 50%. Caesars est. +490."
+   "txt": "Caesars same-game \u00b7 NE @ DET: Sam LaPorta O4.5 rec + O43.5 yds; Jameson Williams O3.5 rec + O56.5 yds \u00b7 Needs +483 after the boost, any size. Caesars est. +490 before it."
   },
   {
    "season": 2026,
@@ -1304,7 +1320,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK, three different games (first choice if the boost allows it): Anthony Gould U1.5 rec (MIA@IND, card pick) + Emmett Johnson U3.5 rec (KC@ATL) + DJ Moore U48.5 yds (BUF@NYJ, card pick) \u00b7 Needs +369 before a 33% boost, +327 before 50%. DK now +635."
+   "txt": "DK, three different games (first choice if the boost allows it): Anthony Gould U1.5 rec (MIA@IND, card pick) + Emmett Johnson U3.5 rec (KC@ATL) + DJ Moore U48.5 yds (BUF@NYJ, card pick) \u00b7 Needs +491 after the boost, any size. DK now +635."
   },
   {
    "season": 2026,
@@ -1379,7 +1395,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 MIA @ IND: Anthony Gould U1.5 rec (card pick) + Kevin Coleman Jr. U1.5 rec + Ollie Gordon II U1.5 rec \u00b7 Needs +406 before a 33% boost, +360 before 50%. DK est. +657."
+   "txt": "DK same-game \u00b7 MIA @ IND: Anthony Gould U1.5 rec (card pick) + Kevin Coleman Jr. U1.5 rec + Ollie Gordon II U1.5 rec \u00b7 Needs +540 after the boost, any size. DK est. +657 before it."
   },
   {
    "season": 2026,
@@ -1453,7 +1469,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 CAR @ NO: Jalen Coker U4.5 rec + Jordyn Tyson U3.5 rec + Xavier Legette U1.5 rec \u00b7 Needs +449 before a 33% boost, +398 before 50%. DK est. +554."
+   "txt": "DK same-game \u00b7 CAR @ NO: Jalen Coker U4.5 rec + Jordyn Tyson U3.5 rec + Xavier Legette U1.5 rec \u00b7 Needs +597 after the boost, any size. DK est. +554 before it."
   },
   {
    "season": 2026,
@@ -1528,7 +1544,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 BUF @ NYJ: DJ Moore U48.5 yds (card pick) + Dalton Kincaid U42.5 yds + Ty Johnson U1.5 rec \u00b7 Needs +532 before a 33% boost, +472 before 50%. DK est. +652."
+   "txt": "DK same-game \u00b7 BUF @ NYJ: DJ Moore U48.5 yds (card pick) + Dalton Kincaid U42.5 yds + Ty Johnson U1.5 rec \u00b7 Needs +708 after the boost, any size. DK est. +652 before it."
   },
   {
    "season": 2026,
@@ -1616,7 +1632,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 MIA @ IND: Ashton Dulin O1.5 rec + O14.5 yds; Caleb Douglas O3.5 rec + O41.5 yds \u00b7 Needs +372 before a 33% boost, +330 before 50%. Caesars est. +594."
+   "txt": "Caesars same-game \u00b7 MIA @ IND: Ashton Dulin O1.5 rec + O14.5 yds; Caleb Douglas O3.5 rec + O41.5 yds \u00b7 Needs +495 after the boost, any size. Caesars est. +594 before it."
   },
   {
    "season": 2026,
@@ -1704,7 +1720,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 BUF @ NYJ: Omar Cooper Jr. O3.5 rec + O37.5 yds; Keon Coleman O2.5 rec + O27.5 yds \u00b7 Needs +483 before a 33% boost, +428 before 50%. Caesars est. +652."
+   "txt": "Caesars same-game \u00b7 BUF @ NYJ: Omar Cooper Jr. O3.5 rec + O37.5 yds; Keon Coleman O2.5 rec + O27.5 yds \u00b7 Needs +643 after the boost, any size. Caesars est. +652 before it."
   },
   {
    "season": 2026,
@@ -1779,7 +1795,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 SEA @ LV: Jaxon Smith-Njigba U7.5 rec + Rashid Shaheed U2.5 rec (card pick) + Zach Charbonnet U1.5 rec \u00b7 Needs +366 before a 33% boost, +324 before 50%. DK est. +404."
+   "txt": "DK same-game \u00b7 SEA @ LV: Jaxon Smith-Njigba U7.5 rec + Rashid Shaheed U2.5 rec (card pick) + Zach Charbonnet U1.5 rec \u00b7 Needs +486 after the boost, any size. DK est. +404 before it."
   },
   {
    "season": 2026,
@@ -1854,7 +1870,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 LA @ ARI: Tyler Higbee U3.5 rec (card pick) + Davis Allen U11.5 yds + CJ Daniels U1.5 rec \u00b7 Needs +395 before a 33% boost, +350 before 50%. DK est. +426."
+   "txt": "DK same-game \u00b7 LA @ ARI: Tyler Higbee U3.5 rec (card pick) + Davis Allen U11.5 yds + CJ Daniels U1.5 rec \u00b7 Needs +525 after the boost, any size. DK est. +426 before it."
   },
   {
    "season": 2026,
@@ -1942,7 +1958,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 SEA @ LV: Tre Tucker O2.5 rec + O28.5 yds; Brock Bowers O5.5 rec + O59.5 yds \u00b7 Needs +342 before a 33% boost, +303 before 50%. Caesars est. +502."
+   "txt": "Caesars same-game \u00b7 SEA @ LV: Tre Tucker O2.5 rec + O28.5 yds; Brock Bowers O5.5 rec + O59.5 yds \u00b7 Needs +455 after the boost, any size. Caesars est. +502 before it."
   },
   {
    "season": 2026,
@@ -2030,7 +2046,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 LA @ ARI: Trey McBride O6.5 rec + O57.5 yds; Tutu Atwell O2.5 rec + O27.5 yds \u00b7 Needs +439 before a 33% boost, +389 before 50%. Caesars est. +604."
+   "txt": "Caesars same-game \u00b7 LA @ ARI: Trey McBride O6.5 rec + O57.5 yds; Tutu Atwell O2.5 rec + O27.5 yds \u00b7 Needs +584 after the boost, any size. Caesars est. +604 before it."
   },
   {
    "season": 2026,
@@ -2105,7 +2121,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 SF @ DAL: Demarcus Robinson U31.5 yds (card pick) + Deebo Samuel Sr. U37.5 yds + Jordan Watkins U23.5 yds \u00b7 Needs +434 before a 33% boost, +385 before 50%. DK est. +522."
+   "txt": "DK same-game \u00b7 SF @ DAL: Demarcus Robinson U31.5 yds (card pick) + Deebo Samuel Sr. U37.5 yds + Jordan Watkins U23.5 yds \u00b7 Needs +577 after the boost, any size. DK est. +522 before it."
   },
   {
    "season": 2026,
@@ -2193,7 +2209,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 SF @ DAL: Ryan Flournoy O3.5 rec + O36.5 yds; CeeDee Lamb O7.5 rec + O90.5 yds \u00b7 Needs +359 before a 33% boost, +318 before 50%. Caesars est. +594."
+   "txt": "Caesars same-game \u00b7 SF @ DAL: Ryan Flournoy O3.5 rec + O36.5 yds; CeeDee Lamb O7.5 rec + O90.5 yds \u00b7 Needs +477 after the boost, any size. Caesars est. +594 before it."
   },
   {
    "season": 2026,
@@ -2268,7 +2284,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 PIT @ CIN: Germie Bernard U48.5 yds (card pick) + DK Metcalf U55.5 yds + Jaylen Warren U23.5 yds \u00b7 Needs +454 before a 33% boost, +402 before 50%. DK est. +522."
+   "txt": "DK same-game \u00b7 PIT @ CIN: Germie Bernard U48.5 yds (card pick) + DK Metcalf U55.5 yds + Jaylen Warren U23.5 yds \u00b7 Needs +603 after the boost, any size. DK est. +522 before it."
   },
   {
    "season": 2026,
@@ -2356,7 +2372,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 PIT @ CIN: Mike Gesicki O2.5 rec + O24.5 yds; Ja'Marr Chase O7.5 rec + O89.5 yds \u00b7 Needs +412 before a 33% boost, +365 before 50%. Caesars est. +485."
+   "txt": "Caesars same-game \u00b7 PIT @ CIN: Mike Gesicki O2.5 rec + O24.5 yds; Ja'Marr Chase O7.5 rec + O89.5 yds \u00b7 Needs +548 after the boost, any size. Caesars est. +485 before it."
   },
   {
    "season": 2026,
@@ -2431,7 +2447,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 LAC @ BAL: Keaton Mitchell U2.5 rec (card pick) + Kimani Vidal U1.5 rec + Zay Flowers U5.5 rec \u00b7 Needs +346 before a 33% boost, +307 before 50%. DK est. +432."
+   "txt": "DK same-game \u00b7 LAC @ BAL: Keaton Mitchell U2.5 rec (card pick) + Kimani Vidal U1.5 rec + Zay Flowers U5.5 rec \u00b7 Needs +460 after the boost, any size. DK est. +432 before it."
   },
   {
    "season": 2026,
@@ -2519,7 +2535,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 LAC @ BAL: Quentin Johnston O2.5 rec + O33.5 yds; Mark Andrews O2.5 rec + O22.5 yds \u00b7 Needs +402 before a 33% boost, +356 before 50%. Caesars est. +440."
+   "txt": "Caesars same-game \u00b7 LAC @ BAL: Quentin Johnston O2.5 rec + O33.5 yds; Mark Andrews O2.5 rec + O22.5 yds \u00b7 Needs +534 after the boost, any size. Caesars est. +440 before it."
   },
   {
    "season": 2026,
@@ -2594,7 +2610,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 IND @ HOU: Anthony Gould U2.5 rec (card pick) + David Montgomery U1.5 rec + Jonathan Taylor U3.5 rec \u00b7 Needs +300 before the boost (the boost minimum). DK est. +370."
+   "txt": "DK same-game \u00b7 IND @ HOU: Anthony Gould U2.5 rec (card pick) + David Montgomery U1.5 rec + Jonathan Taylor U3.5 rec \u00b7 Needs +351 after the boost, any size. DK est. +370 before it."
   },
   {
    "season": 2026,
@@ -2682,7 +2698,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 IND @ HOU: Tank Dell O2.5 rec + O39.5 yds; Nico Collins O4.5 rec + O72.5 yds \u00b7 Needs +303 before a 33% boost, +300 before 50%. Caesars est. +367."
+   "txt": "Caesars same-game \u00b7 IND @ HOU: Tank Dell O2.5 rec + O39.5 yds; Nico Collins O4.5 rec + O72.5 yds \u00b7 Needs +402 after the boost, any size. Caesars est. +367 before it."
   },
   {
    "season": 2026,
@@ -2753,7 +2769,7 @@
    "price_graded": 7.944,
    "u33": 9.235,
    "u50": 10.416,
-   "txt": "DK, three different games (first choice if the boost allows it): Ollie Gordon II U2.5 rec (MIA@BUF, card pick) + Ja'Kobi Lane U2.5 rec (BAL@CAR, card pick) + Tony Pollard U3.5 rec (TEN@DAL, card pick) \u00b7 Needs +370 before a 33% boost, +328 before 50%. DK now +694."
+   "txt": "DK, three different games (first choice if the boost allows it): Ollie Gordon II U2.5 rec (MIA@BUF, card pick) + Ja'Kobi Lane U2.5 rec (BAL@CAR, card pick) + Tony Pollard U3.5 rec (TEN@DAL, card pick) \u00b7 Needs +493 after the boost, any size. DK now +694."
   },
   {
    "season": 2026,
@@ -2829,7 +2845,7 @@
    "price_graded": 6.992,
    "u33": 7.969,
    "u50": 8.988,
-   "txt": "DK same-game \u00b7 MIA @ BUF: Ollie Gordon II U2.5 rec (card pick) + Greg Dulcich U26.5 yds + Malik Washington U3.5 rec \u00b7 Needs +416 before a 33% boost, +369 before 50%. DK est. +599."
+   "txt": "DK same-game \u00b7 MIA @ BUF: Ollie Gordon II U2.5 rec (card pick) + Greg Dulcich U26.5 yds + Malik Washington U3.5 rec \u00b7 Needs +554 after the boost, any size. DK est. +599 before it."
   },
   {
    "season": 2026,
@@ -2905,7 +2921,7 @@
    "price_graded": 5.864,
    "u33": 6.469,
    "u50": 7.296,
-   "txt": "DK same-game \u00b7 BAL @ CAR: Ja'Kobi Lane U2.5 rec (card pick) + Mark Andrews U4.5 rec + Josh Cuevas U10.5 yds \u00b7 Needs +356 before a 33% boost, +316 before 50%. DK est. +486."
+   "txt": "DK same-game \u00b7 BAL @ CAR: Ja'Kobi Lane U2.5 rec (card pick) + Mark Andrews U4.5 rec + Josh Cuevas U10.5 yds \u00b7 Needs +474 after the boost, any size. DK est. +486 before it."
   },
   {
    "season": 2026,
@@ -2981,7 +2997,7 @@
    "price_graded": 5.739,
    "u33": 6.303,
    "u50": 7.108,
-   "txt": "DK same-game \u00b7 TEN @ DAL: Tony Pollard U3.5 rec (card pick) + Elic Ayomanor U3.5 rec + Carnell Tate U67.5 yds \u00b7 Needs +406 before a 33% boost, +360 before 50%. DK est. +474."
+   "txt": "DK same-game \u00b7 TEN @ DAL: Tony Pollard U3.5 rec (card pick) + Elic Ayomanor U3.5 rec + Carnell Tate U67.5 yds \u00b7 Needs +540 after the boost, any size. DK est. +474 before it."
   },
   {
    "season": 2026,
@@ -3069,7 +3085,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 MIA @ BUF: Khalil Shakir O3.5 rec + O37.5 yds; Dawson Knox O2.5 rec + O21.5 yds \u00b7 Needs +419 before a 33% boost, +372 before 50%. Caesars est. +700."
+   "txt": "Caesars same-game \u00b7 MIA @ BUF: Khalil Shakir O3.5 rec + O37.5 yds; Dawson Knox O2.5 rec + O21.5 yds \u00b7 Needs +557 after the boost, any size. Caesars est. +700 before it."
   },
   {
    "season": 2026,
@@ -3157,7 +3173,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 JAX @ NYG: Malachi Fields O2.5 rec + O29.5 yds; Darnell Mooney O1.5 rec + O15.5 yds \u00b7 Needs +370 before a 33% boost, +328 before 50%. Caesars est. +580."
+   "txt": "Caesars same-game \u00b7 JAX @ NYG: Malachi Fields O2.5 rec + O29.5 yds; Darnell Mooney O1.5 rec + O15.5 yds \u00b7 Needs +493 after the boost, any size. Caesars est. +580 before it."
   },
   {
    "season": 2026,
@@ -3232,7 +3248,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 NYJ @ LAC: Kenyon Sadiq U25.5 yds (card pick) + Breece Hall U21.5 yds + Garrett Wilson U5.5 rec \u00b7 Needs +467 before a 33% boost, +414 before 50%. DK est. +596."
+   "txt": "DK same-game \u00b7 NYJ @ LAC: Kenyon Sadiq U25.5 yds (card pick) + Breece Hall U21.5 yds + Garrett Wilson U5.5 rec \u00b7 Needs +622 after the boost, any size. DK est. +596 before it."
   },
   {
    "season": 2026,
@@ -3320,7 +3336,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 NYJ @ LAC: Quentin Johnston O2.5 rec + O24.5 yds; Mason Taylor O2.5 rec + O20.5 yds \u00b7 Needs +454 before a 33% boost, +403 before 50%. Caesars est. +588."
+   "txt": "Caesars same-game \u00b7 NYJ @ LAC: Quentin Johnston O2.5 rec + O24.5 yds; Mason Taylor O2.5 rec + O20.5 yds \u00b7 Needs +604 after the boost, any size. Caesars est. +588 before it."
   },
   {
    "season": 2026,
@@ -3394,7 +3410,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 LV @ DEN: Jaylen Waddle U44.5 yds + Ashton Jeanty U29.5 yds + Michael Mayer U34.5 yds \u00b7 Needs +419 before a 33% boost, +372 before 50%. DK est. +522."
+   "txt": "DK same-game \u00b7 LV @ DEN: Jaylen Waddle U44.5 yds + Ashton Jeanty U29.5 yds + Michael Mayer U34.5 yds \u00b7 Needs +557 after the boost, any size. DK est. +522 before it."
   },
   {
    "season": 2026,
@@ -3482,7 +3498,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 LV @ DEN: Pat Bryant O2.5 rec + O27.5 yds; Courtland Sutton O3.5 rec + O32.5 yds \u00b7 Needs +458 before a 33% boost, +406 before 50%. Caesars est. +621."
+   "txt": "Caesars same-game \u00b7 LV @ DEN: Pat Bryant O2.5 rec + O27.5 yds; Courtland Sutton O3.5 rec + O32.5 yds \u00b7 Needs +609 after the boost, any size. Caesars est. +621 before it."
   },
   {
    "season": 2026,
@@ -3556,7 +3572,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 MIN @ SF: Justin Jefferson U84.5 yds + T.J. Hockenson U44.5 yds + Mike Evans U3.5 rec \u00b7 Needs +420 before a 33% boost, +373 before 50%. DK est. +583."
+   "txt": "DK same-game \u00b7 MIN @ SF: Justin Jefferson U84.5 yds + T.J. Hockenson U44.5 yds + Mike Evans U3.5 rec \u00b7 Needs +559 after the boost, any size. DK est. +583 before it."
   },
   {
    "season": 2026,
@@ -3644,7 +3660,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 MIN @ SF: George Kittle O4.5 rec + O48.5 yds; Keenan Allen O2.5 rec + O26.5 yds \u00b7 Needs +436 before a 33% boost, +386 before 50%. Caesars est. +537."
+   "txt": "Caesars same-game \u00b7 MIN @ SF: George Kittle O4.5 rec + O48.5 yds; Keenan Allen O2.5 rec + O26.5 yds \u00b7 Needs +580 after the boost, any size. Caesars est. +537 before it."
   },
   {
    "season": 2026,
@@ -3719,7 +3735,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 CIN @ WAS: Ja'Marr Chase U103.5 yds (card pick) + Drew Sample U6.5 yds + Tee Higgins U76.5 yds \u00b7 Needs +450 before a 33% boost, +399 before 50%. DK est. +545."
+   "txt": "DK same-game \u00b7 CIN @ WAS: Ja'Marr Chase U103.5 yds (card pick) + Drew Sample U6.5 yds + Tee Higgins U76.5 yds \u00b7 Needs +599 after the boost, any size. DK est. +545 before it."
   },
   {
    "season": 2026,
@@ -3807,7 +3823,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 CIN @ WAS: Antonio Williams O3.5 rec + O38.5 yds; Treylon Burks O2.5 rec + O29.5 yds \u00b7 Needs +523 before a 33% boost, +464 before 50%. Caesars est. +624."
+   "txt": "Caesars same-game \u00b7 CIN @ WAS: Antonio Williams O3.5 rec + O38.5 yds; Treylon Burks O2.5 rec + O29.5 yds \u00b7 Needs +696 after the boost, any size. Caesars est. +624 before it."
   },
   {
    "season": 2026,
@@ -3883,7 +3899,7 @@
    "price_graded": 7.785,
    "u33": 9.024,
    "u50": 10.178,
-   "txt": "DK same-game \u00b7 GB @ LA: Savion Williams U1.5 rec (card pick) + Christian Watson U72.5 yds + Matthew Golden U5.5 rec \u00b7 Needs +559 before a 33% boost, +495 before 50%. DK est. +678."
+   "txt": "DK same-game \u00b7 GB @ LA: Savion Williams U1.5 rec (card pick) + Christian Watson U72.5 yds + Matthew Golden U5.5 rec \u00b7 Needs +743 after the boost, any size. DK est. +678 before it."
   },
   {
    "season": 2026,
@@ -3971,7 +3987,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 GB @ LA: Colby Parkinson O2.5 rec + O17.5 yds; Tyler Higbee O3.5 rec + O29.5 yds \u00b7 Needs +381 before a 33% boost, +338 before 50%. Caesars est. +512."
+   "txt": "Caesars same-game \u00b7 GB @ LA: Colby Parkinson O2.5 rec + O17.5 yds; Tyler Higbee O3.5 rec + O29.5 yds \u00b7 Needs +507 after the boost, any size. Caesars est. +512 before it."
   },
   {
    "season": 2026,
@@ -4046,7 +4062,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 CHI @ DET: Sam Roush U8.5 yds (card pick) + Kalif Raymond U2.5 rec + D'Andre Swift U15.5 yds \u00b7 Needs +481 before a 33% boost, +427 before 50%. DK est. +559."
+   "txt": "DK same-game \u00b7 CHI @ DET: Sam Roush U8.5 yds (card pick) + Kalif Raymond U2.5 rec + D'Andre Swift U15.5 yds \u00b7 Needs +640 after the boost, any size. DK est. +559 before it."
   },
   {
    "season": 2026,
@@ -4134,7 +4150,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 CHI @ DET: Jameson Williams O3.5 rec + O57.5 yds; Sam LaPorta O4.5 rec + O47.5 yds \u00b7 Needs +374 before a 33% boost, +332 before 50%. Caesars est. +466."
+   "txt": "Caesars same-game \u00b7 CHI @ DET: Jameson Williams O3.5 rec + O57.5 yds; Sam LaPorta O4.5 rec + O47.5 yds \u00b7 Needs +498 after the boost, any size. Caesars est. +466 before it."
   },
   {
    "season": 2026,
@@ -4209,7 +4225,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 PHI @ DAL: Darius Cooper U2.5 rec (card pick) + DeVonta Smith U68.5 yds + Will Shipley U6.5 yds \u00b7 Needs +383 before a 33% boost, +340 before 50%. DK est. +496."
+   "txt": "DK same-game \u00b7 PHI @ DAL: Darius Cooper U2.5 rec (card pick) + DeVonta Smith U68.5 yds + Will Shipley U6.5 yds \u00b7 Needs +510 after the boost, any size. DK est. +496 before it."
   },
   {
    "season": 2026,
@@ -4297,7 +4313,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 PHI @ DAL: George Pickens O5.5 rec + O71.5 yds; Ryan Flournoy O2.5 rec + O30.5 yds \u00b7 Needs +377 before a 33% boost, +334 before 50%. Caesars est. +477."
+   "txt": "Caesars same-game \u00b7 PHI @ DAL: George Pickens O5.5 rec + O71.5 yds; Ryan Flournoy O2.5 rec + O30.5 yds \u00b7 Needs +501 after the boost, any size. Caesars est. +477 before it."
   },
   {
    "season": 2026,
@@ -4371,7 +4387,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 KC @ BUF: Cyrus Allen U12.5 yds + Josh Downs U3.5 rec + Travis Kelce U4.5 rec \u00b7 Needs +303 before a 33% boost, +300 before 50%. DK est. +364."
+   "txt": "DK same-game \u00b7 KC @ BUF: Cyrus Allen U12.5 yds + Josh Downs U3.5 rec + Travis Kelce U4.5 rec \u00b7 Needs +403 after the boost, any size. DK est. +364 before it."
   },
   {
    "season": 2026,
@@ -4459,7 +4475,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 KC @ BUF: Khalil Shakir O3.5 rec + O37.5 yds; Xavier Worthy O2.5 rec + O21.5 yds \u00b7 Needs +432 before a 33% boost, +383 before 50%. Caesars est. +558."
+   "txt": "Caesars same-game \u00b7 KC @ BUF: Khalil Shakir O3.5 rec + O37.5 yds; Xavier Worthy O2.5 rec + O21.5 yds \u00b7 Needs +574 after the boost, any size. Caesars est. +558 before it."
   },
   {
    "season": 2026,
@@ -4534,7 +4550,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 DEN @ PIT: Jaylen Waddle U3.5 rec (card pick) + Courtland Sutton U2.5 rec + Adam Trautman U0.5 rec \u00b7 Needs +649 before a 33% boost, +576 before 50%. DK est. +858."
+   "txt": "DK same-game \u00b7 DEN @ PIT: Jaylen Waddle U3.5 rec (card pick) + Courtland Sutton U2.5 rec + Adam Trautman U0.5 rec \u00b7 Needs +863 after the boost, any size. DK est. +858 before it."
   },
   {
    "season": 2026,
@@ -4622,7 +4638,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 DEN @ PIT: Germie Bernard O2.5 rec + O22.5 yds; DK Metcalf O2.5 rec + O27.5 yds \u00b7 Needs +308 before a 33% boost, +300 before 50%. Caesars est. +386."
+   "txt": "Caesars same-game \u00b7 DEN @ PIT: Germie Bernard O2.5 rec + O22.5 yds; DK Metcalf O2.5 rec + O27.5 yds \u00b7 Needs +409 after the boost, any size. Caesars est. +386 before it."
   },
   {
    "season": 2026,
@@ -4692,7 +4708,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "FD, three different games (first choice if the boost allows it): Derrick Henry U2.5 rec (BAL@HOU, card pick) + Tony Pollard U2.5 rec (TEN@JAX, card pick) + Isaiah Likely U4.5 rec (NYG@IND, card pick) \u00b7 Needs +471 before a 33% boost, +418 before 50%. FD now +693."
+   "txt": "FD, three different games (first choice if the boost allows it): Derrick Henry U2.5 rec (BAL@HOU, card pick) + Tony Pollard U2.5 rec (TEN@JAX, card pick) + Isaiah Likely U4.5 rec (NYG@IND, card pick) \u00b7 Needs +627 after the boost, any size. FD now +693."
   },
   {
    "season": 2026,
@@ -4767,7 +4783,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 ATL @ MIN: Justin Jefferson U7.5 rec (card pick) + T.J. Hockenson U4.5 rec + Beaux Collins U0.5 rec \u00b7 Needs +486 before a 33% boost, +431 before 50%. DK est. +659."
+   "txt": "DK same-game \u00b7 ATL @ MIN: Justin Jefferson U7.5 rec (card pick) + T.J. Hockenson U4.5 rec + Beaux Collins U0.5 rec \u00b7 Needs +646 after the boost, any size. DK est. +659 before it."
   },
   {
    "season": 2026,
@@ -4842,7 +4858,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 NYJ @ MIA: Adonai Mitchell U39.5 yds (card pick) + Ollie Gordon II U2.5 rec + Breece Hall U19.5 yds \u00b7 Needs +354 before a 33% boost, +314 before 50%. DK est. +428."
+   "txt": "DK same-game \u00b7 NYJ @ MIA: Adonai Mitchell U39.5 yds (card pick) + Ollie Gordon II U2.5 rec + Breece Hall U19.5 yds \u00b7 Needs +470 after the boost, any size. DK est. +428 before it."
   },
   {
    "season": 2026,
@@ -4916,7 +4932,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 NO @ CIN: Travis Etienne U2.5 rec + Jordyn Tyson U4.5 rec + Mike Gesicki U39.5 yds \u00b7 Needs +320 before a 33% boost, +300 before 50%. DK est. +388."
+   "txt": "DK same-game \u00b7 NO @ CIN: Travis Etienne U2.5 rec + Jordyn Tyson U4.5 rec + Mike Gesicki U39.5 yds \u00b7 Needs +426 after the boost, any size. DK est. +388 before it."
   },
   {
    "season": 2026,
@@ -5004,7 +5020,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 NYJ @ MIA: Chris Bell O1.5 rec + O14.5 yds; Malik Washington O3.5 rec + O27.5 yds \u00b7 Needs +407 before a 33% boost, +361 before 50%. Caesars est. +640."
+   "txt": "Caesars same-game \u00b7 NYJ @ MIA: Chris Bell O1.5 rec + O14.5 yds; Malik Washington O3.5 rec + O27.5 yds \u00b7 Needs +541 after the boost, any size. Caesars est. +640 before it."
   },
   {
    "season": 2026,
@@ -5092,7 +5108,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 NYG @ IND: Tyler Warren O3.5 rec + O28.5 yds; Laquon Treadwell O1.5 rec + O20.5 yds \u00b7 Needs +317 before a 33% boost, +300 before 50%. Caesars est. +445."
+   "txt": "Caesars same-game \u00b7 NYG @ IND: Tyler Warren O3.5 rec + O28.5 yds; Laquon Treadwell O1.5 rec + O20.5 yds \u00b7 Needs +421 after the boost, any size. Caesars est. +445 before it."
   },
   {
    "season": 2026,
@@ -5167,7 +5183,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 NE @ LAC: Rhamondre Stevenson U2.5 rec (card pick) + Efton Chism III U13.5 yds + Hunter Henry U26.5 yds \u00b7 Needs +467 before a 33% boost, +414 before 50%. DK est. +502."
+   "txt": "DK same-game \u00b7 NE @ LAC: Rhamondre Stevenson U2.5 rec (card pick) + Efton Chism III U13.5 yds + Hunter Henry U26.5 yds \u00b7 Needs +621 after the boost, any size. DK est. +502 before it."
   },
   {
    "season": 2026,
@@ -5255,7 +5271,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 NE @ LAC: Quentin Johnston O1.5 rec + O17.5 yds; Tre Harris O2.5 rec + O25.5 yds \u00b7 Needs +320 before a 33% boost, +300 before 50%. Caesars est. +451."
+   "txt": "Caesars same-game \u00b7 NE @ LAC: Quentin Johnston O1.5 rec + O17.5 yds; Tre Harris O2.5 rec + O25.5 yds \u00b7 Needs +426 after the boost, any size. Caesars est. +451 before it."
   },
   {
    "season": 2026,
@@ -5331,7 +5347,7 @@
    "price_graded": 8.107,
    "u33": 9.452,
    "u50": 10.66,
-   "txt": "DK same-game \u00b7 SEA @ SF: Jaxon Smith-Njigba U7.5 rec (card pick) + Mike Evans U3.5 rec + Rashid Shaheed U1.5 rec \u00b7 Needs +559 before a 33% boost, +496 before 50%. DK est. +711."
+   "txt": "DK same-game \u00b7 SEA @ SF: Jaxon Smith-Njigba U7.5 rec (card pick) + Mike Evans U3.5 rec + Rashid Shaheed U1.5 rec \u00b7 Needs +743 after the boost, any size. DK est. +711 before it."
   },
   {
    "season": 2026,
@@ -5406,7 +5422,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 WAS @ ARI: Jacory Croskey-Merritt U0.5 rec (card pick) + Stefon Diggs U4.5 rec + Chig Okonkwo U3.5 rec \u00b7 Needs +734 before a 33% boost, +651 before 50%. DK est. +885."
+   "txt": "DK same-game \u00b7 WAS @ ARI: Jacory Croskey-Merritt U0.5 rec (card pick) + Stefon Diggs U4.5 rec + Chig Okonkwo U3.5 rec \u00b7 Needs +976 after the boost, any size. DK est. +885 before it."
   },
   {
    "season": 2026,
@@ -5494,7 +5510,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 WAS @ ARI: Harrison Wallace III O2.5 rec + O27.5 yds; Trey McBride O7.5 rec + O63.5 yds \u00b7 Needs +387 before a 33% boost, +343 before 50%. Caesars est. +543."
+   "txt": "Caesars same-game \u00b7 WAS @ ARI: Harrison Wallace III O2.5 rec + O27.5 yds; Trey McBride O7.5 rec + O63.5 yds \u00b7 Needs +514 after the boost, any size. Caesars est. +543 before it."
   },
   {
    "season": 2026,
@@ -5582,7 +5598,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 SEA @ SF: Deebo Samuel Sr. O2.5 rec + O21.5 yds; Keenan Allen O2.5 rec + O26.5 yds \u00b7 Needs +352 before a 33% boost, +312 before 50%. Caesars est. +405."
+   "txt": "Caesars same-game \u00b7 SEA @ SF: Deebo Samuel Sr. O2.5 rec + O21.5 yds; Keenan Allen O2.5 rec + O26.5 yds \u00b7 Needs +468 after the boost, any size. Caesars est. +405 before it."
   },
   {
    "season": 2026,
@@ -5657,7 +5673,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 LV @ CLE: Jack Bech U2.5 rec (card pick) + Ashton Jeanty U30.5 yds + Michael Mayer U27.5 yds \u00b7 Needs +590 before a 33% boost, +524 before 50%. DK est. +643."
+   "txt": "DK same-game \u00b7 LV @ CLE: Jack Bech U2.5 rec (card pick) + Ashton Jeanty U30.5 yds + Michael Mayer U27.5 yds \u00b7 Needs +785 after the boost, any size. DK est. +643 before it."
   },
   {
    "season": 2026,
@@ -5746,7 +5762,7 @@
    "price_graded": 4.319,
    "u33": 4.414,
    "u50": 4.979,
-   "txt": "Caesars same-game \u00b7 LV @ CLE: KC Concepcion O3.5 rec + O43.5 yds; Dylan Sampson O2.5 rec + O19.5 yds \u00b7 Needs +303 before a 33% boost, +300 before 50%. Caesars est. +332."
+   "txt": "Caesars same-game \u00b7 LV @ CLE: KC Concepcion O3.5 rec + O43.5 yds; Dylan Sampson O2.5 rec + O19.5 yds \u00b7 Needs +404 after the boost, any size. Caesars est. +332 before it."
   },
   {
    "season": 2026,
@@ -5821,7 +5837,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 CAR @ TB: Tommy Tremble U21.5 yds (card pick) + Tetairoa McMillan U4.5 rec + Jalen Coker U3.5 rec \u00b7 Needs +532 before a 33% boost, +471 before 50%. DK est. +639."
+   "txt": "DK same-game \u00b7 CAR @ TB: Tommy Tremble U21.5 yds (card pick) + Tetairoa McMillan U4.5 rec + Jalen Coker U3.5 rec \u00b7 Needs +707 after the boost, any size. DK est. +639 before it."
   },
   {
    "season": 2026,
@@ -5910,7 +5926,7 @@
    "price_graded": 5.1,
    "u33": 5.453,
    "u50": 6.15,
-   "txt": "Caesars same-game \u00b7 CAR @ TB: Chris Godwin Jr. O2.5 rec + O24.5 yds; Cade Otton O2.5 rec + O23.5 yds \u00b7 Needs +300 before the boost (the boost minimum). Caesars est. +410."
+   "txt": "Caesars same-game \u00b7 CAR @ TB: Chris Godwin Jr. O2.5 rec + O24.5 yds; Cade Otton O2.5 rec + O23.5 yds \u00b7 Needs +375 after the boost, any size. Caesars est. +410 before it."
   },
   {
    "season": 2026,
@@ -5985,7 +6001,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 KC @ LA: Josh Downs U3.5 rec (card pick) + Cyrus Allen U12.5 yds + Max Klare U0.5 rec \u00b7 Needs +540 before a 33% boost, +479 before 50%. DK est. +710."
+   "txt": "DK same-game \u00b7 KC @ LA: Josh Downs U3.5 rec (card pick) + Cyrus Allen U12.5 yds + Max Klare U0.5 rec \u00b7 Needs +718 after the boost, any size. DK est. +710 before it."
   },
   {
    "season": 2026,
@@ -6074,7 +6090,7 @@
    "price_graded": 4.684,
    "u33": 4.9,
    "u50": 5.526,
-   "txt": "Caesars same-game \u00b7 KC @ LA: Xavier Worthy O1.5 rec + O17.5 yds; Colby Parkinson O2.5 rec + O20.5 yds \u00b7 Needs +305 before a 33% boost, +300 before 50%. Caesars est. +368."
+   "txt": "Caesars same-game \u00b7 KC @ LA: Xavier Worthy O1.5 rec + O17.5 yds; Colby Parkinson O2.5 rec + O20.5 yds \u00b7 Needs +405 after the boost, any size. Caesars est. +368 before it."
   },
   {
    "season": 2026,
@@ -6144,7 +6160,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK, three different games (first choice if the boost allows it): Josh Jacobs U2.5 rec (GB@NO, card pick) + Keaton Mitchell U1.5 rec (LAC@TB, card pick) + Jacory Croskey-Merritt U1.5 rec (WAS@TEN, card pick) \u00b7 Needs +341 before a 33% boost, +303 before 50%. DK now +571."
+   "txt": "DK, three different games (first choice if the boost allows it): Josh Jacobs U2.5 rec (GB@NO, card pick) + Keaton Mitchell U1.5 rec (LAC@TB, card pick) + Jacory Croskey-Merritt U1.5 rec (WAS@TEN, card pick) \u00b7 Needs +454 after the boost, any size. DK now +571."
   },
   {
    "season": 2026,
@@ -6219,7 +6235,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 GB @ NO: Josh Jacobs U2.5 rec (card pick) + Christian Watson U74.5 yds + Matthew Golden U5.5 rec \u00b7 Needs +371 before a 33% boost, +329 before 50%. DK est. +514."
+   "txt": "DK same-game \u00b7 GB @ NO: Josh Jacobs U2.5 rec (card pick) + Christian Watson U74.5 yds + Matthew Golden U5.5 rec \u00b7 Needs +493 after the boost, any size. DK est. +514 before it."
   },
   {
    "season": 2026,
@@ -6294,7 +6310,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 WAS @ TEN: Jacory Croskey-Merritt U1.5 rec (card pick) + Xavier Restrepo U12.5 yds + Stefon Diggs U4.5 rec \u00b7 Needs +350 before a 33% boost, +310 before 50%. DK est. +467."
+   "txt": "DK same-game \u00b7 WAS @ TEN: Jacory Croskey-Merritt U1.5 rec (card pick) + Xavier Restrepo U12.5 yds + Stefon Diggs U4.5 rec \u00b7 Needs +465 after the boost, any size. DK est. +467 before it."
   },
   {
    "season": 2026,
@@ -6370,7 +6386,7 @@
    "price_graded": 6.286,
    "u33": 7.03,
    "u50": 7.929,
-   "txt": "DK same-game \u00b7 LAC @ TB: Keaton Mitchell U1.5 rec (card pick) + Tre Harris U34.5 yds + Charlie Kolar U1.5 rec \u00b7 Needs +439 before a 33% boost, +389 before 50%. DK est. +529."
+   "txt": "DK same-game \u00b7 LAC @ TB: Keaton Mitchell U1.5 rec (card pick) + Tre Harris U34.5 yds + Charlie Kolar U1.5 rec \u00b7 Needs +584 after the boost, any size. DK est. +529 before it."
   },
   {
    "season": 2026,
@@ -6458,7 +6474,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 JAX @ CHI: Rome Odunze O3.5 rec + O47.5 yds; Brian Thomas Jr. O1.5 rec + O18.5 yds \u00b7 Needs +323 before a 33% boost, +300 before 50%. Caesars est. +494."
+   "txt": "Caesars same-game \u00b7 JAX @ CHI: Rome Odunze O3.5 rec + O47.5 yds; Brian Thomas Jr. O1.5 rec + O18.5 yds \u00b7 Needs +430 after the boost, any size. Caesars est. +494 before it."
   },
   {
    "season": 2026,
@@ -6546,7 +6562,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 SF @ NYG: Malik Nabers O5.5 rec + O62.5 yds; Malachi Fields O3.5 rec + O45.5 yds \u00b7 Needs +455 before a 33% boost, +403 before 50%. Caesars est. +675."
+   "txt": "Caesars same-game \u00b7 SF @ NYG: Malik Nabers O5.5 rec + O62.5 yds; Malachi Fields O3.5 rec + O45.5 yds \u00b7 Needs +605 after the boost, any size. Caesars est. +675 before it."
   },
   {
    "season": 2026,
@@ -6621,7 +6637,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 PHI @ ARI: Elijah Moore U7.5 yds (card pick) + Saquon Barkley U5.5 yds + DeVonta Smith U72.5 yds \u00b7 Needs +409 before a 33% boost, +362 before 50%. DK est. +516."
+   "txt": "DK same-game \u00b7 PHI @ ARI: Elijah Moore U7.5 yds (card pick) + Saquon Barkley U5.5 yds + DeVonta Smith U72.5 yds \u00b7 Needs +544 after the boost, any size. DK est. +516 before it."
   },
   {
    "season": 2026,
@@ -6696,7 +6712,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 MIA @ DEN: Ollie Gordon II U2.5 rec (card pick) + Greg Dulcich U3.5 rec + Caleb Douglas U3.5 rec \u00b7 Needs +351 before a 33% boost, +311 before 50%. DK est. +429."
+   "txt": "DK same-game \u00b7 MIA @ DEN: Ollie Gordon II U2.5 rec (card pick) + Greg Dulcich U3.5 rec + Caleb Douglas U3.5 rec \u00b7 Needs +467 after the boost, any size. DK est. +429 before it."
   },
   {
    "season": 2026,
@@ -6784,7 +6800,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 MIA @ DEN: Jonah Coleman O2.5 rec + O16.5 yds; Pat Bryant O2.5 rec + O24.5 yds \u00b7 Needs +365 before a 33% boost, +324 before 50%. Caesars est. +525."
+   "txt": "Caesars same-game \u00b7 MIA @ DEN: Jonah Coleman O2.5 rec + O16.5 yds; Pat Bryant O2.5 rec + O24.5 yds \u00b7 Needs +485 after the boost, any size. Caesars est. +525 before it."
   },
   {
    "season": 2026,
@@ -6872,7 +6888,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 PHI @ ARI: Trey McBride O6.5 rec + O53.5 yds; Harrison Wallace III O2.5 rec + O23.5 yds \u00b7 Needs +366 before a 33% boost, +324 before 50%. Caesars est. +520."
+   "txt": "Caesars same-game \u00b7 PHI @ ARI: Trey McBride O6.5 rec + O53.5 yds; Harrison Wallace III O2.5 rec + O23.5 yds \u00b7 Needs +486 after the boost, any size. Caesars est. +520 before it."
   },
   {
    "season": 2026,
@@ -6947,7 +6963,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 CAR @ MIN: Justin Jefferson U6.5 rec (card pick) + Tommy Tremble U18.5 yds + Jalen Coker U48.5 yds \u00b7 Needs +457 before a 33% boost, +406 before 50%. DK est. +607."
+   "txt": "DK same-game \u00b7 CAR @ MIN: Justin Jefferson U6.5 rec (card pick) + Tommy Tremble U18.5 yds + Jalen Coker U48.5 yds \u00b7 Needs +609 after the boost, any size. DK est. +607 before it."
   },
   {
    "season": 2026,
@@ -7022,7 +7038,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 BUF @ NE: DJ Moore U57.5 yds (card pick) + Dalton Kincaid U39.5 yds + Rhamondre Stevenson U3.5 rec \u00b7 Needs +369 before a 33% boost, +327 before 50%. DK est. +483."
+   "txt": "DK same-game \u00b7 BUF @ NE: DJ Moore U57.5 yds (card pick) + Dalton Kincaid U39.5 yds + Rhamondre Stevenson U3.5 rec \u00b7 Needs +491 after the boost, any size. DK est. +483 before it."
   },
   {
    "season": 2026,
@@ -7110,7 +7126,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 BUF @ NE: Mack Hollins O2.5 rec + O27.5 yds; Eli Raridon O2.5 rec + O20.5 yds \u00b7 Needs +398 before a 33% boost, +353 before 50%. Caesars est. +552."
+   "txt": "Caesars same-game \u00b7 BUF @ NE: Mack Hollins O2.5 rec + O27.5 yds; Eli Raridon O2.5 rec + O20.5 yds \u00b7 Needs +529 after the boost, any size. Caesars est. +552 before it."
   },
   {
    "season": 2026,
@@ -7185,7 +7201,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 HOU @ PIT: Tank Dell U2.5 rec (card pick) + David Montgomery U1.5 rec + Xavier Hutchinson U2.5 rec \u00b7 Needs +450 before a 33% boost, +399 before 50%. DK est. +548."
+   "txt": "DK same-game \u00b7 HOU @ PIT: Tank Dell U2.5 rec (card pick) + David Montgomery U1.5 rec + Xavier Hutchinson U2.5 rec \u00b7 Needs +599 after the boost, any size. DK est. +548 before it."
   },
   {
    "season": 2026,
@@ -7273,7 +7289,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 HOU @ PIT: Germie Bernard O2.5 rec + O22.5 yds; Pat Freiermuth O1.5 rec + O15.5 yds \u00b7 Needs +303 before a 33% boost, +300 before 50%. Caesars est. +366."
+   "txt": "Caesars same-game \u00b7 HOU @ PIT: Germie Bernard O2.5 rec + O22.5 yds; Pat Freiermuth O1.5 rec + O15.5 yds \u00b7 Needs +403 after the boost, any size. Caesars est. +366 before it."
   },
   {
    "season": 2026,
@@ -7349,7 +7365,7 @@
    "price_graded": 4.509,
    "u33": 4.667,
    "u50": 5.264,
-   "txt": "DK same-game \u00b7 DAL @ SEA: Brevyn Spann-Ford U2.5 rec + CeeDee Lamb U7.5 rec + Jaxon Smith-Njigba U114.5 yds (card pick) \u00b7 Needs +300 before the boost (the boost minimum). DK est. +351."
+   "txt": "DK same-game \u00b7 DAL @ SEA: Brevyn Spann-Ford U2.5 rec + CeeDee Lamb U7.5 rec + Jaxon Smith-Njigba U114.5 yds (card pick) \u00b7 Needs +385 after the boost, any size. DK est. +351 before it."
   },
   {
    "season": 2026,
@@ -7437,7 +7453,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 DAL @ SEA: Cooper Kupp O2.5 rec + O26.5 yds; AJ Barner O2.5 rec + O25.5 yds \u00b7 Needs +330 before a 33% boost, +300 before 50%. Caesars est. +407."
+   "txt": "Caesars same-game \u00b7 DAL @ SEA: Cooper Kupp O2.5 rec + O26.5 yds; AJ Barner O2.5 rec + O25.5 yds \u00b7 Needs +439 after the boost, any size. Caesars est. +407 before it."
   },
   {
    "season": 2026,
@@ -7512,7 +7528,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 MIN @ NE: Jordan Addison U41.5 yds (card pick) + Gavin Bartholomew U4.5 yds + Jordan Mason U0.5 rec \u00b7 Needs +539 before a 33% boost, +478 before 50%. DK est. +691."
+   "txt": "DK same-game \u00b7 MIN @ NE: Jordan Addison U41.5 yds (card pick) + Gavin Bartholomew U4.5 yds + Jordan Mason U0.5 rec \u00b7 Needs +717 after the boost, any size. DK est. +691 before it."
   },
   {
    "season": 2026,
@@ -7601,7 +7617,7 @@
    "price_graded": 5.074,
    "u33": 5.418,
    "u50": 6.111,
-   "txt": "Caesars same-game \u00b7 MIN @ NE: DeMario Douglas O2.5 rec + O24.5 yds; Hunter Henry O2.5 rec + O22.5 yds \u00b7 Needs +328 before a 33% boost, +300 before 50%. Caesars est. +407."
+   "txt": "Caesars same-game \u00b7 MIN @ NE: DeMario Douglas O2.5 rec + O24.5 yds; Hunter Henry O2.5 rec + O22.5 yds \u00b7 Needs +437 after the boost, any size. Caesars est. +407 before it."
   },
   {
    "season": 2026,
@@ -7671,7 +7687,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK, three different games (first choice if the boost allows it): Xavier Restrepo U3.5 rec (TEN@DET, card pick) + Ja'Kobi Lane U2.5 rec (TB@BAL, card pick) + Josh Downs U4.5 rec (KC@CIN, card pick) \u00b7 Needs +300 before the boost (the boost minimum). DK now +442."
+   "txt": "DK, three different games (first choice if the boost allows it): Xavier Restrepo U3.5 rec (TEN@DET, card pick) + Ja'Kobi Lane U2.5 rec (TB@BAL, card pick) + Josh Downs U4.5 rec (KC@CIN, card pick) \u00b7 Needs +355 after the boost, any size. DK now +442."
   },
   {
    "season": 2026,
@@ -7746,7 +7762,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 TEN @ DET: Xavier Restrepo U3.5 rec (card pick) + Tony Pollard U3.5 rec + Daniel Bellinger U1.5 rec \u00b7 Needs +396 before a 33% boost, +351 before 50%. DK est. +549."
+   "txt": "DK same-game \u00b7 TEN @ DET: Xavier Restrepo U3.5 rec (card pick) + Tony Pollard U3.5 rec + Daniel Bellinger U1.5 rec \u00b7 Needs +526 after the boost, any size. DK est. +549 before it."
   },
   {
    "season": 2026,
@@ -7821,7 +7837,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 DEN @ NYJ: Courtland Sutton U22.5 yds (card pick) + Omar Cooper Jr. U33.5 yds + RJ Harvey U3.5 rec \u00b7 Needs +328 before a 33% boost, +300 before 50%. DK est. +451."
+   "txt": "DK same-game \u00b7 DEN @ NYJ: Courtland Sutton U22.5 yds (card pick) + Omar Cooper Jr. U33.5 yds + RJ Harvey U3.5 rec \u00b7 Needs +436 after the boost, any size. DK est. +451 before it."
   },
   {
    "season": 2026,
@@ -7896,7 +7912,7 @@
    "price_graded": 4.893,
    "u33": 5.178,
    "u50": 5.839,
-   "txt": "DK same-game \u00b7 HOU @ WAS: Marlin Klein U13.5 yds + Jacory Croskey-Merritt U1.5 rec + Van Jefferson U1.5 rec \u00b7 Needs +314 before a 33% boost, +300 before 50%. DK est. +389."
+   "txt": "DK same-game \u00b7 HOU @ WAS: Marlin Klein U13.5 yds + Jacory Croskey-Merritt U1.5 rec + Van Jefferson U1.5 rec \u00b7 Needs +418 after the boost, any size. DK est. +389 before it."
   },
   {
    "season": 2026,
@@ -7985,7 +8001,7 @@
    "price_graded": 6.503,
    "u33": 7.319,
    "u50": 8.255,
-   "txt": "Caesars same-game \u00b7 ATL @ CLE: Jerry Jeudy O1.5 rec + O14.5 yds; KC Concepcion O3.5 rec + O35.5 yds \u00b7 Needs +327 before a 33% boost, +300 before 50%. Caesars est. +550."
+   "txt": "Caesars same-game \u00b7 ATL @ CLE: Jerry Jeudy O1.5 rec + O14.5 yds; KC Concepcion O3.5 rec + O35.5 yds \u00b7 Needs +435 after the boost, any size. Caesars est. +550 before it."
   },
   {
    "season": 2026,
@@ -8073,7 +8089,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 IND @ PHI: Makai Lemon O3.5 rec + O36.5 yds; DeVonta Smith O5.5 rec + O67.5 yds \u00b7 Needs +409 before a 33% boost, +362 before 50%. Caesars est. +574."
+   "txt": "Caesars same-game \u00b7 IND @ PHI: Makai Lemon O3.5 rec + O36.5 yds; DeVonta Smith O5.5 rec + O67.5 yds \u00b7 Needs +543 after the boost, any size. Caesars est. +574 before it."
   },
   {
    "season": 2026,
@@ -8162,7 +8178,7 @@
    "price_graded": 4.885,
    "u33": 5.167,
    "u50": 5.827,
-   "txt": "Caesars same-game \u00b7 LAC @ LV: Jack Bech O1.5 rec + O12.5 yds; Quentin Johnston O1.5 rec + O22.5 yds \u00b7 Needs +310 before a 33% boost, +300 before 50%. Caesars est. +388."
+   "txt": "Caesars same-game \u00b7 LAC @ LV: Jack Bech O1.5 rec + O12.5 yds; Quentin Johnston O1.5 rec + O22.5 yds \u00b7 Needs +412 after the boost, any size. Caesars est. +388 before it."
   },
   {
    "season": 2026,
@@ -8237,7 +8253,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 NYG @ SEA: Isaiah Likely U46.5 yds (card pick) + Malik Nabers U5.5 rec + Zach Charbonnet U2.5 rec \u00b7 Needs +300 before the boost (the boost minimum). DK est. +409."
+   "txt": "DK same-game \u00b7 NYG @ SEA: Isaiah Likely U46.5 yds (card pick) + Malik Nabers U5.5 rec + Zach Charbonnet U2.5 rec \u00b7 Needs +396 after the boost, any size. DK est. +409 before it."
   },
   {
    "season": 2026,
@@ -8312,7 +8328,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 LA @ SF: Konata Mumpfield U51.5 yds (card pick) + Max Klare U1.5 rec + CJ Daniels U0.5 rec \u00b7 Needs +399 before a 33% boost, +354 before 50%. DK est. +537."
+   "txt": "DK same-game \u00b7 LA @ SF: Konata Mumpfield U51.5 yds (card pick) + Max Klare U1.5 rec + CJ Daniels U0.5 rec \u00b7 Needs +531 after the boost, any size. DK est. +537 before it."
   },
   {
    "season": 2026,
@@ -8400,7 +8416,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 NYG @ SEA: AJ Barner O2.5 rec + O22.5 yds; Rashid Shaheed O1.5 rec + O19.5 yds \u00b7 Needs +327 before a 33% boost, +300 before 50%. Caesars est. +375."
+   "txt": "Caesars same-game \u00b7 NYG @ SEA: AJ Barner O2.5 rec + O22.5 yds; Rashid Shaheed O1.5 rec + O19.5 yds \u00b7 Needs +435 after the boost, any size. Caesars est. +375 before it."
   },
   {
    "season": 2026,
@@ -8488,7 +8504,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 LA @ SF: George Kittle O3.5 rec + O49.5 yds; Keenan Allen O2.5 rec + O30.5 yds \u00b7 Needs +310 before a 33% boost, +300 before 50%. Caesars est. +334."
+   "txt": "Caesars same-game \u00b7 LA @ SF: George Kittle O3.5 rec + O49.5 yds; Keenan Allen O2.5 rec + O30.5 yds \u00b7 Needs +412 after the boost, any size. Caesars est. +334 before it."
   },
   {
    "season": 2026,
@@ -8563,7 +8579,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 BUF @ GB: DJ Moore U52.5 yds (card pick) + Christian Watson U75.5 yds + Ty Johnson U15.5 yds \u00b7 Needs +397 before a 33% boost, +352 before 50%. DK est. +516."
+   "txt": "DK same-game \u00b7 BUF @ GB: DJ Moore U52.5 yds (card pick) + Christian Watson U75.5 yds + Ty Johnson U15.5 yds \u00b7 Needs +528 after the boost, any size. DK est. +516 before it."
   },
   {
    "season": 2026,
@@ -8652,7 +8668,7 @@
    "price_graded": 5.952,
    "u33": 6.586,
    "u50": 7.428,
-   "txt": "Caesars same-game \u00b7 BUF @ GB: Tucker Kraft O3.5 rec + O31.5 yds; Savion Williams O1.5 rec + O13.5 yds \u00b7 Needs +367 before a 33% boost, +325 before 50%. Caesars est. +495."
+   "txt": "Caesars same-game \u00b7 BUF @ GB: Tucker Kraft O3.5 rec + O31.5 yds; Savion Williams O1.5 rec + O13.5 yds \u00b7 Needs +488 after the boost, any size. Caesars est. +495 before it."
   },
   {
    "season": 2026,
@@ -8727,7 +8743,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 PIT @ JAX: Rico Dowdle U6.5 yds (card pick) + Jaylen Warren U17.5 yds + Michael Pittman U12.5 yds \u00b7 Needs +452 before a 33% boost, +401 before 50%. DK est. +535."
+   "txt": "DK same-game \u00b7 PIT @ JAX: Rico Dowdle U6.5 yds (card pick) + Jaylen Warren U17.5 yds + Michael Pittman U12.5 yds \u00b7 Needs +602 after the boost, any size. DK est. +535 before it."
   },
   {
    "season": 2026,
@@ -8815,7 +8831,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 PIT @ JAX: Brian Thomas Jr. O1.5 rec + O15.5 yds; Germie Bernard O2.5 rec + O19.5 yds \u00b7 Needs +392 before a 33% boost, +348 before 50%. Caesars est. +579."
+   "txt": "Caesars same-game \u00b7 PIT @ JAX: Brian Thomas Jr. O1.5 rec + O15.5 yds; Germie Bernard O2.5 rec + O19.5 yds \u00b7 Needs +522 after the boost, any size. Caesars est. +579 before it."
   },
   {
    "season": 2026,
@@ -8890,7 +8906,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 SF @ LAC: Mike Evans U52.5 yds (card pick) + Deebo Samuel Sr. U3.5 rec + George Kittle U57.5 yds \u00b7 Needs +427 before a 33% boost, +379 before 50%. DK est. +516."
+   "txt": "DK same-game \u00b7 SF @ LAC: Mike Evans U52.5 yds (card pick) + Deebo Samuel Sr. U3.5 rec + George Kittle U57.5 yds \u00b7 Needs +568 after the boost, any size. DK est. +516 before it."
   },
   {
    "season": 2026,
@@ -8965,7 +8981,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 SEA @ PHI: Emanuel Wilson U2.5 yds (card pick) + Elijah Moore U11.5 yds + Jaxon Smith-Njigba U6.5 rec \u00b7 Needs +460 before a 33% boost, +408 before 50%. DK est. +608."
+   "txt": "DK same-game \u00b7 SEA @ PHI: Emanuel Wilson U2.5 yds (card pick) + Elijah Moore U11.5 yds + Jaxon Smith-Njigba U6.5 rec \u00b7 Needs +612 after the boost, any size. DK est. +608 before it."
   },
   {
    "season": 2026,
@@ -9054,7 +9070,7 @@
    "price_graded": 6.088,
    "u33": 6.767,
    "u50": 7.632,
-   "txt": "Caesars same-game \u00b7 SEA @ PHI: Makai Lemon O3.5 rec + O26.5 yds; Cooper Kupp O1.5 rec + O15.5 yds \u00b7 Needs +378 before a 33% boost, +336 before 50%. Caesars est. +509."
+   "txt": "Caesars same-game \u00b7 SEA @ PHI: Makai Lemon O3.5 rec + O26.5 yds; Cooper Kupp O1.5 rec + O15.5 yds \u00b7 Needs +503 after the boost, any size. Caesars est. +509 before it."
   },
   {
    "season": 2026,
@@ -9129,7 +9145,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 CHI @ BUF: Kalif Raymond U3.5 rec (card pick) + DJ Moore U63.5 yds + D'Andre Swift U17.5 yds \u00b7 Needs +330 before a 33% boost, +300 before 50%. DK est. +439."
+   "txt": "DK same-game \u00b7 CHI @ BUF: Kalif Raymond U3.5 rec (card pick) + DJ Moore U63.5 yds + D'Andre Swift U17.5 yds \u00b7 Needs +439 after the boost, any size. DK est. +439 before it."
   },
   {
    "season": 2026,
@@ -9218,7 +9234,7 @@
    "price_graded": 6.369,
    "u33": 7.141,
    "u50": 8.053,
-   "txt": "Caesars same-game \u00b7 CHI @ BUF: Keon Coleman O1.5 rec + O18.5 yds; Khalil Shakir O4.5 rec + O56.5 yds \u00b7 Needs +358 before a 33% boost, +317 before 50%. Caesars est. +537."
+   "txt": "Caesars same-game \u00b7 CHI @ BUF: Keon Coleman O1.5 rec + O18.5 yds; Khalil Shakir O4.5 rec + O56.5 yds \u00b7 Needs +475 after the boost, any size. Caesars est. +537 before it."
   },
   {
    "season": 2026,
@@ -9289,7 +9305,7 @@
    "price_graded": 6.431,
    "u33": 7.223,
    "u50": 8.146,
-   "txt": "DK, three different games (first choice if the boost allows it): Zay Flowers U81.5 yds (BAL@PIT, card pick) + Anthony Gould U2.5 rec (IND@TEN, card pick) + Sean Tucker U7.5 yds (NO@TB, card pick) \u00b7 Needs +329 before a 33% boost, +300 before 50%. DK now +543."
+   "txt": "DK, three different games (first choice if the boost allows it): Zay Flowers U81.5 yds (BAL@PIT, card pick) + Anthony Gould U2.5 rec (IND@TEN, card pick) + Sean Tucker U7.5 yds (NO@TB, card pick) \u00b7 Needs +438 after the boost, any size. DK now +543."
   },
   {
    "season": 2026,
@@ -9364,7 +9380,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 BAL @ PIT: Zay Flowers U81.5 yds (card pick) + Josh Cuevas U1.5 rec + Derrick Henry U1.5 rec \u00b7 Needs +398 before a 33% boost, +353 before 50%. DK est. +533."
+   "txt": "DK same-game \u00b7 BAL @ PIT: Zay Flowers U81.5 yds (card pick) + Josh Cuevas U1.5 rec + Derrick Henry U1.5 rec \u00b7 Needs +529 after the boost, any size. DK est. +533 before it."
   },
   {
    "season": 2026,
@@ -9439,7 +9455,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 NO @ TB: Sean Tucker U7.5 yds (card pick) + Chris Olave U72.5 yds + Audric Estime U0.5 yds \u00b7 Needs +354 before a 33% boost, +314 before 50%. DK est. +463."
+   "txt": "DK same-game \u00b7 NO @ TB: Sean Tucker U7.5 yds (card pick) + Chris Olave U72.5 yds + Audric Estime U0.5 yds \u00b7 Needs +471 after the boost, any size. DK est. +463 before it."
   },
   {
    "season": 2026,
@@ -9515,7 +9531,7 @@
    "price_graded": 6.991,
    "u33": 7.968,
    "u50": 8.986,
-   "txt": "DK same-game \u00b7 MIA @ GB: Caleb Douglas U3.5 rec (card pick) + Christian Watson U80.5 yds + Matthew Golden U5.5 rec \u00b7 Needs +475 before a 33% boost, +421 before 50%. DK est. +599."
+   "txt": "DK same-game \u00b7 MIA @ GB: Caleb Douglas U3.5 rec (card pick) + Christian Watson U80.5 yds + Matthew Golden U5.5 rec \u00b7 Needs +632 after the boost, any size. DK est. +599 before it."
   },
   {
    "season": 2026,
@@ -9603,7 +9619,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 BAL @ PIT: Germie Bernard O2.5 rec + O19.5 yds; Darnell Washington O1.5 rec + O14.5 yds \u00b7 Needs +362 before a 33% boost, +321 before 50%. Caesars est. +599."
+   "txt": "Caesars same-game \u00b7 BAL @ PIT: Germie Bernard O2.5 rec + O19.5 yds; Darnell Washington O1.5 rec + O14.5 yds \u00b7 Needs +481 after the boost, any size. Caesars est. +599 before it."
   },
   {
    "season": 2026,
@@ -9691,7 +9707,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 NO @ TB: Cade Otton O3.5 rec + O31.5 yds; Emeka Egbuka O4.5 rec + O44.5 yds \u00b7 Needs +400 before a 33% boost, +354 before 50%. Caesars est. +653."
+   "txt": "Caesars same-game \u00b7 NO @ TB: Cade Otton O3.5 rec + O31.5 yds; Emeka Egbuka O4.5 rec + O44.5 yds \u00b7 Needs +531 after the boost, any size. Caesars est. +653 before it."
   },
   {
    "season": 2026,
@@ -9765,7 +9781,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 NYJ @ ARI: Breece Hall U20.5 yds + Simi Fehoko U2.5 rec + Braelon Allen U1.5 rec \u00b7 Needs +301 before a 33% boost, +300 before 50%. DK est. +388."
+   "txt": "DK same-game \u00b7 NYJ @ ARI: Breece Hall U20.5 yds + Simi Fehoko U2.5 rec + Braelon Allen U1.5 rec \u00b7 Needs +400 after the boost, any size. DK est. +388 before it."
   },
   {
    "season": 2026,
@@ -9853,7 +9869,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 NYJ @ ARI: Harrison Wallace III O3.5 rec + O46.5 yds; Trey McBride O6.5 rec + O61.5 yds \u00b7 Needs +357 before a 33% boost, +316 before 50%. Caesars est. +405."
+   "txt": "Caesars same-game \u00b7 NYJ @ ARI: Harrison Wallace III O3.5 rec + O46.5 yds; Trey McBride O6.5 rec + O61.5 yds \u00b7 Needs +474 after the boost, any size. Caesars est. +405 before it."
   },
   {
    "season": 2026,
@@ -9927,7 +9943,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 DAL @ LA: CeeDee Lamb U91.5 yds + Blake Corum U1.5 rec + Max Klare U0.5 rec \u00b7 Needs +669 before a 33% boost, +593 before 50%. DK est. +942."
+   "txt": "DK same-game \u00b7 DAL @ LA: CeeDee Lamb U91.5 yds + Blake Corum U1.5 rec + Max Klare U0.5 rec \u00b7 Needs +890 after the boost, any size. DK est. +942 before it."
   },
   {
    "season": 2026,
@@ -10001,7 +10017,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 DEN @ LV: Adam Trautman U8.5 yds + Evan Engram U21.5 yds + RJ Harvey U3.5 rec \u00b7 Needs +467 before a 33% boost, +414 before 50%. DK est. +555."
+   "txt": "DK same-game \u00b7 DEN @ LV: Adam Trautman U8.5 yds + Evan Engram U21.5 yds + RJ Harvey U3.5 rec \u00b7 Needs +621 after the boost, any size. DK est. +555 before it."
   },
   {
    "season": 2026,
@@ -10089,7 +10105,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 DEN @ LV: Tre Tucker O2.5 rec + O31.5 yds; Michael Mayer O2.5 rec + O22.5 yds \u00b7 Needs +323 before a 33% boost, +300 before 50%. Caesars est. +472."
+   "txt": "Caesars same-game \u00b7 DEN @ LV: Tre Tucker O2.5 rec + O31.5 yds; Michael Mayer O2.5 rec + O22.5 yds \u00b7 Needs +430 after the boost, any size. Caesars est. +472 before it."
   },
   {
    "season": 2026,
@@ -10177,7 +10193,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 DAL @ LA: Tutu Atwell O1.5 rec + O19.5 yds; Kyren Williams O2.5 rec + O17.5 yds \u00b7 Needs +393 before a 33% boost, +349 before 50%. Caesars est. +530."
+   "txt": "Caesars same-game \u00b7 DAL @ LA: Tutu Atwell O1.5 rec + O19.5 yds; Kyren Williams O2.5 rec + O17.5 yds \u00b7 Needs +523 after the boost, any size. Caesars est. +530 before it."
   },
   {
    "season": 2026,
@@ -10251,7 +10267,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 DET @ MIN: Ben Yurosek U6.5 yds + Amon-Ra St. Brown U7.5 rec + Jordan Addison U45.5 yds \u00b7 Needs +439 before a 33% boost, +389 before 50%. DK est. +482."
+   "txt": "DK same-game \u00b7 DET @ MIN: Ben Yurosek U6.5 yds + Amon-Ra St. Brown U7.5 rec + Jordan Addison U45.5 yds \u00b7 Needs +584 after the boost, any size. DK est. +482 before it."
   },
   {
    "season": 2026,
@@ -10339,7 +10355,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 DET @ MIN: Jameson Williams O3.5 rec + O48.5 yds; Sam LaPorta O3.5 rec + O38.5 yds \u00b7 Needs +378 before a 33% boost, +335 before 50%. Caesars est. +447."
+   "txt": "Caesars same-game \u00b7 DET @ MIN: Jameson Williams O3.5 rec + O48.5 yds; Sam LaPorta O3.5 rec + O38.5 yds \u00b7 Needs +503 after the boost, any size. Caesars est. +447 before it."
   },
   {
    "season": 2026,
@@ -10414,7 +10430,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 NE @ KC: Rhamondre Stevenson U3.5 rec (card pick) + Romeo Doubs U2.5 rec + Josh Downs U4.5 rec \u00b7 Needs +300 before the boost (the boost minimum). DK est. +413."
+   "txt": "DK same-game \u00b7 NE @ KC: Rhamondre Stevenson U3.5 rec (card pick) + Romeo Doubs U2.5 rec + Josh Downs U4.5 rec \u00b7 Needs +345 after the boost, any size. DK est. +413 before it."
   },
   {
    "season": 2026,
@@ -10502,7 +10518,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 NE @ KC: Rashee Rice O3.5 rec + O35.5 yds; Xavier Worthy O1.5 rec + O14.5 yds \u00b7 Needs +423 before a 33% boost, +375 before 50%. Caesars est. +748."
+   "txt": "Caesars same-game \u00b7 NE @ KC: Rashee Rice O3.5 rec + O35.5 yds; Xavier Worthy O1.5 rec + O14.5 yds \u00b7 Needs +563 after the boost, any size. Caesars est. +748 before it."
   },
   {
    "season": 2026,
@@ -10578,7 +10594,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 HOU @ PHI: Dallas Goedert U26.5 yds + Jake Hansen U7.5 tackles + assists (defense pick) + Reed Blankenship U5.5 tackles + assists \u00b7 Needs +315 before a 33% boost, +300 before 50%. DK est. +472.",
+   "txt": "DK same-game \u00b7 HOU @ PHI: Dallas Goedert U26.5 yds + Jake Hansen U7.5 tackles + assists (defense pick) + Reed Blankenship U5.5 tackles + assists \u00b7 Needs +419 after the boost, any size. DK est. +472 before it.",
    "view": {
     "kind": "sgp",
     "book": "DraftKings",
@@ -10588,7 +10604,9 @@
      "Jake Hansen under 7.5 tackles + assists",
      "Reed Blankenship under 5.5 tackles + assists"
     ],
-    "needs": "Before the boost, take +315 or better with a 33% boost, +300 with 50%. Should show about +472.",
+    "needs": "Take +419 or better with the boost on.",
+    "hint": "Before the boost it should show about +472.",
+    "need": 419,
     "min33": 315,
     "min50": 300,
     "est": 472,
@@ -10682,7 +10700,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 HOU @ PHI: Makai Lemon O3.5 rec + O28.5 yds; Nico Collins O4.5 rec + O49.5 yds \u00b7 Needs +438 before a 33% boost, +389 before 50%. Caesars est. +556.",
+   "txt": "Caesars same-game \u00b7 HOU @ PHI: Makai Lemon O3.5 rec + O28.5 yds; Nico Collins O4.5 rec + O49.5 yds \u00b7 Needs +583 after the boost, any size. Caesars est. +556 before it.",
    "view": {
     "kind": "czr",
     "book": "Caesars",
@@ -10691,7 +10709,9 @@
      "Makai Lemon over 3.5 rec + over 28.5 yds",
      "Nico Collins over 4.5 rec + over 49.5 yds"
     ],
-    "needs": "Before the boost, take +438 or better with a 33% boost, +389 with 50%. Should show about +556.",
+    "needs": "Take +583 or better with the boost on.",
+    "hint": "Before the boost it should show about +556.",
+    "need": 583,
     "min33": 438,
     "min50": 389,
     "est": 556,
@@ -10772,7 +10792,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 GB @ CHI: Savion Williams U35.5 yds (card pick) + Christian Watson U4.5 rec + Josh Jacobs U2.5 rec \u00b7 Needs +444 before a 33% boost, +394 before 50%. DK est. +695.",
+   "txt": "DK same-game \u00b7 GB @ CHI: Savion Williams U35.5 yds (card pick) + Christian Watson U4.5 rec + Josh Jacobs U2.5 rec \u00b7 Needs +591 after the boost, any size. DK est. +695 before it.",
    "view": {
     "kind": "sgp",
     "book": "DraftKings",
@@ -10782,7 +10802,9 @@
      "Christian Watson under 4.5 receptions",
      "Josh Jacobs under 2.5 receptions"
     ],
-    "needs": "Before the boost, take +444 or better with a 33% boost, +394 with 50%. Should show about +695.",
+    "needs": "Take +591 or better with the boost on.",
+    "hint": "Before the boost it should show about +695.",
+    "need": 591,
     "min33": 444,
     "min50": 394,
     "est": 695,
@@ -10876,7 +10898,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 GB @ CHI: Colston Loveland O3.5 rec + O27.5 yds; D'Andre Swift O2.5 rec + O16.5 yds \u00b7 Needs +456 before a 33% boost, +404 before 50%. Caesars est. +582.",
+   "txt": "Caesars same-game \u00b7 GB @ CHI: Colston Loveland O3.5 rec + O27.5 yds; D'Andre Swift O2.5 rec + O16.5 yds \u00b7 Needs +607 after the boost, any size. Caesars est. +582 before it.",
    "view": {
     "kind": "czr",
     "book": "Caesars",
@@ -10885,7 +10907,9 @@
      "Colston Loveland over 3.5 rec + over 27.5 yds",
      "D'Andre Swift over 2.5 rec + over 16.5 yds"
     ],
-    "needs": "Before the boost, take +456 or better with a 33% boost, +404 with 50%. Should show about +582.",
+    "needs": "Take +607 or better with the boost on.",
+    "hint": "Before the boost it should show about +582.",
+    "need": 607,
     "min33": 456,
     "min50": 404,
     "est": 582,
@@ -10967,7 +10991,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 BUF @ DEN: Pat Bryant U60.5 yds (card pick) + Dalton Kincaid U42.5 yds + Justin Strnad U6.5 tackles + assists (defense pick) \u00b7 Needs +360 before a 33% boost, +319 before 50%. DK est. +500.",
+   "txt": "DK same-game \u00b7 BUF @ DEN: Pat Bryant U60.5 yds (card pick) + Dalton Kincaid U42.5 yds + Justin Strnad U6.5 tackles + assists (defense pick) \u00b7 Needs +479 after the boost, any size. DK est. +500 before it.",
    "view": {
     "kind": "sgp",
     "book": "DraftKings",
@@ -10977,7 +11001,9 @@
      "Dalton Kincaid under 42.5 receiving yards",
      "Justin Strnad under 6.5 tackles + assists"
     ],
-    "needs": "Before the boost, take +360 or better with a 33% boost, +319 with 50%. Should show about +500.",
+    "needs": "Take +479 or better with the boost on.",
+    "hint": "Before the boost it should show about +500.",
+    "need": 479,
     "min33": 360,
     "min50": 319,
     "est": 500,
@@ -11071,7 +11097,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 BUF @ DEN: Keon Coleman O1.5 rec + O20.5 yds; Evan Engram O1.5 rec + O15.5 yds \u00b7 Needs +324 before a 33% boost, +300 before 50%. Caesars est. +370.",
+   "txt": "Caesars same-game \u00b7 BUF @ DEN: Keon Coleman O1.5 rec + O20.5 yds; Evan Engram O1.5 rec + O15.5 yds \u00b7 Needs +430 after the boost, any size. Caesars est. +370 before it.",
    "view": {
     "kind": "czr",
     "book": "Caesars",
@@ -11080,7 +11106,9 @@
      "Keon Coleman over 1.5 rec + over 20.5 yds",
      "Evan Engram over 1.5 rec + over 15.5 yds"
     ],
-    "needs": "Before the boost, take +324 or better with a 33% boost, +300 with 50%. Should show about +370.",
+    "needs": "Take +430 or better with the boost on.",
+    "hint": "Before the boost it should show about +370.",
+    "need": 430,
     "min33": 324,
     "min50": 300,
     "est": 370,
@@ -11161,7 +11189,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "DK same-game \u00b7 LA @ SEA: Tyler Higbee U2.5 rec (card pick) + Xavier Smith U0.5 rec + Max Klare U10.5 yds \u00b7 Needs +490 before a 33% boost, +435 before 50%. DK est. +717.",
+   "txt": "DK same-game \u00b7 LA @ SEA: Tyler Higbee U2.5 rec (card pick) + Xavier Smith U0.5 rec + Max Klare U10.5 yds \u00b7 Needs +652 after the boost, any size. DK est. +717 before it.",
    "view": {
     "kind": "sgp",
     "book": "DraftKings",
@@ -11171,7 +11199,9 @@
      "Xavier Smith under 0.5 receptions",
      "Max Klare under 10.5 receiving yards"
     ],
-    "needs": "Before the boost, take +490 or better with a 33% boost, +435 with 50%. Should show about +717.",
+    "needs": "Take +652 or better with the boost on.",
+    "hint": "Before the boost it should show about +717.",
+    "need": 652,
     "min33": 490,
     "min50": 435,
     "est": 717,
@@ -11265,7 +11295,7 @@
    "u1": -1.0,
    "u33": -1.0,
    "u50": -1.0,
-   "txt": "Caesars same-game \u00b7 LA @ SEA: AJ Barner O2.5 rec + O18.5 yds; Rashid Shaheed O1.5 rec + O17.5 yds \u00b7 Needs +347 before a 33% boost, +308 before 50%. Caesars est. +465.",
+   "txt": "Caesars same-game \u00b7 LA @ SEA: AJ Barner O2.5 rec + O18.5 yds; Rashid Shaheed O1.5 rec + O17.5 yds \u00b7 Needs +462 after the boost, any size. Caesars est. +465 before it.",
    "view": {
     "kind": "czr",
     "book": "Caesars",
@@ -11274,7 +11304,9 @@
      "AJ Barner over 2.5 rec + over 18.5 yds",
      "Rashid Shaheed over 1.5 rec + over 17.5 yds"
     ],
-    "needs": "Before the boost, take +347 or better with a 33% boost, +308 with 50%. Should show about +465.",
+    "needs": "Take +462 or better with the boost on.",
+    "hint": "Before the boost it should show about +465.",
+    "need": 462,
     "min33": 347,
     "min50": 308,
     "est": 465,
@@ -11299,6 +11331,14 @@
    "u33": 15.22,
    "u50": 24.07
   },
+  "fd": {
+   "n": 0,
+   "w": 0,
+   "l": 0,
+   "u1": 0,
+   "u33": 0,
+   "u50": 0
+  },
   "czr": {
    "n": 58,
    "w": 9,
@@ -11314,11 +11354,16 @@
    "l": 41,
    "u33": -4.73
   },
+  "fd": {
+   "w": 0,
+   "l": 0,
+   "u33": 0
+  },
   "czr": {
    "w": 9,
    "l": 37,
    "u33": 16.16
   }
  },
- "note": "Optional. Bet only with a 33% or 50% profit boost, at the stated price or better BEFORE the boost. DK same-game: three legs in one game, receiving unders and up to two tackles + assists lines. Caesars same-game: receptions over + yards over on two players, the one combination Caesars under-prices; the lines shown are DraftKings' (a higher Caesars line: skip). Different games: three unders at one book. At another book the same legs, lines and minimum apply. Not part of the card or its record. Results are 1u each at estimated prices unless the real price was recorded."
+ "note": "Optional. Bet only with a profit boost, any size, when the slip shows the stated price or better AFTER the boost. DK same-game: three legs in one game, receiving unders and up to two tackles + assists lines. FanDuel same-game: three receiving unders at FanDuel's lines. Caesars same-game: receptions over + yards over on two players, the one combination Caesars under-prices; the lines shown are DraftKings' (a higher Caesars line: skip). Not part of the card or its record. Results are 1u each at estimated prices unless the real price was recorded."
 }
