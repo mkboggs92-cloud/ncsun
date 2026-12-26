@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26 07:41",
+ "updated": "2026-12-26 09:47",
  "season": 2026,
  "week": 16,
  "this_week": [
@@ -443,7 +443,8 @@
      "dec": 1.83,
      "ph": 0.5557,
      "gm": "BUF @ DEN",
-     "dpick": true
+     "dpick": true,
+     "act": 6.0
     }
    ],
    "price": null,
@@ -460,8 +461,11 @@
    "qualifies": true,
    "posted": "2026-12-25 15:12",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 BUF @ DEN: Pat Bryant U60.5 yds (card pick) + Dalton Kincaid U42.5 yds + Justin Strnad U6.5 tackles + assists (defense pick) \u00b7 Needs +360 before a 33% boost, +319 before 50%. DK est. +500.",
    "view": {
     "kind": "sgp",
@@ -10892,6 +10896,98 @@
    "season": 2026,
    "week": 16,
    "window": "2026_w16_20261225T2130Z",
+   "kind": "sgp",
+   "game_id": "2026_16_BUF_DEN",
+   "book": "draftkings",
+   "fill": 0,
+   "day": false,
+   "gm": "BUF @ DEN",
+   "legs": [
+    {
+     "pid": "00-0040134",
+     "pk": "Pat Bryant",
+     "team": "DEN",
+     "game_id": "2026_16_BUF_DEN",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 60.5,
+     "bk": "draftkings",
+     "dec": 1.91,
+     "ph": 0.5588,
+     "gm": "BUF @ DEN",
+     "card": true,
+     "act": 131.0
+    },
+    {
+     "pid": "00-0038933",
+     "pk": "Dalton Kincaid",
+     "team": "BUF",
+     "game_id": "2026_16_BUF_DEN",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 42.5,
+     "bk": "draftkings",
+     "dec": 1.88,
+     "ph": 0.561,
+     "gm": "BUF @ DEN",
+     "act": 51.0
+    },
+    {
+     "pid": "00-0036428",
+     "pk": "Justin Strnad",
+     "team": "DEN",
+     "game_id": "2026_16_BUF_DEN",
+     "mk": "tackles",
+     "sd": "under",
+     "ln": 6.5,
+     "bk": "draftkings",
+     "dec": 1.83,
+     "ph": 0.5557,
+     "gm": "BUF @ DEN",
+     "dpick": true,
+     "act": 6.0
+    }
+   ],
+   "price": null,
+   "est_price": 5.996,
+   "p_joint": 0.1814,
+   "p_indep": 0.1742,
+   "fair": 5.511,
+   "min0": 5.787,
+   "min33": 4.599,
+   "min50": 4.191,
+   "ev0": 0.088,
+   "ev33": 0.3871,
+   "ev50": 0.5412,
+   "qualifies": true,
+   "posted": "2026-12-25 15:12",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 BUF @ DEN: Pat Bryant U60.5 yds (card pick) + Dalton Kincaid U42.5 yds + Justin Strnad U6.5 tackles + assists (defense pick) \u00b7 Needs +360 before a 33% boost, +319 before 50%. DK est. +500.",
+   "view": {
+    "kind": "sgp",
+    "book": "DraftKings",
+    "head": "DraftKings, same game \u00b7 BUF @ DEN",
+    "legs": [
+     "Pat Bryant under 60.5 receiving yards",
+     "Dalton Kincaid under 42.5 receiving yards",
+     "Justin Strnad under 6.5 tackles + assists"
+    ],
+    "needs": "Before the boost, take +360 or better with a 33% boost, +319 with 50%. Should show about +500.",
+    "min33": 360,
+    "min50": 319,
+    "est": 500,
+    "note": ""
+   }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261225T2130Z",
    "kind": "czr",
    "game_id": "2026_16_BUF_DEN",
    "book": "williamhill_us",
@@ -11196,12 +11292,12 @@
    "u50": 14.56
   },
   "sgp": {
-   "n": 63,
+   "n": 64,
    "w": 10,
-   "l": 53,
-   "u1": -0.96,
-   "u33": 16.22,
-   "u50": 25.07
+   "l": 54,
+   "u1": -1.96,
+   "u33": 15.22,
+   "u50": 24.07
   },
   "czr": {
    "n": 58,
@@ -11215,8 +11311,8 @@
  "record_shown": {
   "sgp": {
    "w": 5,
-   "l": 40,
-   "u33": -3.73
+   "l": 41,
+   "u33": -4.73
   },
   "czr": {
    "w": 9,
