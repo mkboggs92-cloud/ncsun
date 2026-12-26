@@ -1,15 +1,21 @@
 /* UFC — adapter for ufc_today.json, ufc_live.json, ufc_backtest.json, ufc_status.json, ufc_paper.json, ufc_dfs.json, ufc_shadow.json,
    ufc_public.json (written by the UFC model's 9 AM / 5 PM runs). Rebuilt 2026-12-23: one kind of pick, one number (10%), at most two a
    card; everything that is tracked but never bet sits in one "Model lab". The rule and the model's settings are read from the data files
-   ("rule" in ufc_today.json, summary.rule / summary.model in ufc_backtest.json), so the text follows the code. */
+   ("rule" in ufc_today.json, summary.rule / summary.model in ufc_backtest.json), so the text follows the code. 2026-12-26: the distance
+   bet (distance.py, "distance" in ufc_today.json) runs as a trial; it turns into a second kind of pick when its rule says staked. */
 (function () {
   const U = NCSUN.u, { $, esc, fmtU, pct, pct0, sgn, am, toDec, fair, dateTxt, daysTo, whenTxt, addDays, cap, load, copyText } = U;
   const BOOK = { FD: "FanDuel", DK: "DraftKings", CZR: "Caesars", MGM: "BetMGM", DraftKings: "DraftKings", Caesars: "Caesars", BetRivers: "BetRivers", best: "Best book" };
   const MK = { ML: "Moneyline", GTD: "Goes the distance", A_DEC: "Wins by decision", B_DEC: "Wins by decision", "O2.5": "Over 2.5 rounds", "O4.5": "Over 4.5 rounds", A_SUB: "Wins by submission", B_SUB: "Wins by submission" };
-  const TIER = { ML: "Moneyline", DEC_A: "Decision · KO fade", DEC_B: "Decision", A_DEC: "Decision", B_DEC: "Decision", GTD: "Goes the distance", "O4.5": "Over 4.5 rounds", A_SUB: "Submission", B_SUB: "Submission" };
+  const TIER = { ML: "Moneyline", DEC_A: "Decision · KO fade", DEC_B: "Decision", A_DEC: "Decision", B_DEC: "Decision", GTD: "Goes the distance", PAPER_DIST: "Distance trial", "O4.5": "Over 4.5 rounds", A_SUB: "Submission", B_SUB: "Submission" };
   const BADGE = { ML: "ml", DEC_A: "fade", DEC_B: "dec", A_DEC: "dec", B_DEC: "dec", GTD: "gtd" };
   // The bet rule. These are only defaults: ufc_today.json carries the model's own numbers (live.bet_rule) and overwrites them.
   const RULE = { min_ev: 0.10, take_ev: 0.07, max_dec: 5, min_fights: 2, per_card: 2, stake: 1, since: "2026-12-23" };
+  // The distance bet: "distance" in ufc_today.json (rule, fit, backtest and every coming fight FanDuel has priced). null until it loads.
+  let DIST = null;
+  const DR = () => ({ min_ev: 0.15, take_ev: 0.10, max_dec: 5, per_card: 2, hours: 24, staked: false, ...((DIST || {}).rule || {}) });
+  const isDist = r => r.mk === "GTD" && (r.rv || "") >= "2026-12-26";
+  const p1 = v => +(100 * v).toFixed(1) + "%";
   const barPct = () => +(100 * RULE.min_ev).toFixed(1) + "%", maxPrice = () => am(Math.round((RULE.max_dec - 1) * 100));
   const NUM = ["no", "one", "two", "three", "four", "five"], num = n => NUM[n] || String(n);
   const tierOf = r => r.tier || ((r.mk || "ML") === "ML" ? "ML" : r.mk);
@@ -17,12 +23,13 @@
   const isWithdrawn = r => r.mth === "superseded";
   const evOf = r => r.p != null && r.dec ? r.p * r.dec - 1 : null;       // expected value at the posted price
   // "Take X or better": the longest-odds favourite price that is still worth it. Moneylines: expected value of RULE.take_ev (a pick posts at
-  // RULE.min_ev, then has a little room); paper props a 5-point edge. Never better than the price the pick was posted at.
-  function worstOf(r) { if (!r.p) return null; const w = isProp(r) ? fair(r.p - 0.05) : fair(r.p / (1 + RULE.take_ev)); return r.o != null && w != null && toDec(w) > toDec(r.o) ? r.o : w }
+  // RULE.min_ev, then has a little room); the distance bet its own two numbers; older props a 5-point edge. Never better than the price the
+  // pick was posted at.
+  function worstOf(r) { if (!r.p) return null; const w = isDist(r) ? fair(r.p / (1 + DR().take_ev)) : isProp(r) ? fair(r.p - 0.05) : fair(r.p / (1 + RULE.take_ev)); return r.o != null && w != null && toDec(w) > toDec(r.o) ? r.o : w }
   const MON = U.MON, capD = s => cap(s).replace(/'S\b/g, "'s");       // "Women's Flyweight", not "Women'S"
   const LIGHT = ["flyweight", "bantamweight", "featherweight", "women's strawweight", "women's flyweight", "women's bantamweight", "women's featherweight"];
   const pts = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
-  const pctS = (v, d = 1) => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(100 * v).toFixed(d) + "%";
+  const pctS = (v, d = 1) => { if (v == null) return "–"; const t = Math.abs(100 * v).toFixed(d); return (+t === 0 ? "" : v > 0 ? "+" : "−") + t + "%"; };
   const evShort = ev => String(ev || "UFC").replace(/^UFC Fight Night:\s*/i, "");       // "Adesanya vs. Magomedov"; numbered cards keep their number
   const money = v => v == null ? "–" : "$" + Math.round(v).toLocaleString("en-US");
   const BK3 = [["FD", "fd"], ["DK", "dk"], ["CZR", "czr"]];
@@ -40,12 +47,14 @@
     const live = cells.filter(c => c.o != null), good = live.filter(c => c.ok).sort((a, b) => toDec(b.o) - toDec(a.o));
     return { cells, best: good[0] || null, gone: live.length > 0 && !good.length, worst };
   }
+  const names2 = r => { const t = String(r.op || "").split(" vs "); return t.length === 2 ? `${short(t[0])} v ${short(t[1])}` : "" };      // a distance bet's two fighters
+  const distName = r => names2(r) ? `${names2(r)} to go the distance` : r.lab || r.pk;                                                  // the emails use the same words
   function toRec(r, paper) {
     const t = tierOf(r), worst = worstOf(r), bn = paper || r.r ? null : booksNow(r), ev = evOf(r);
     const gone = !!(bn && bn.gone), ex = [];
     if (!r.r && ev != null) ex.push(`Value <b style="color:var(--win)">${pctS(ev, 0)}</b>`);
     if (bn && bn.best && bn.best.k !== r.bk && toDec(bn.best.o) > toDec(r.o) + 1e-9) ex.push(`Best now <b>${esc(BOOK[bn.best.k])} ${am(bn.best.o)}</b>`);
-    return { d: r.d, ev: r.ev || "UFC", pick: r.lab || r.pk, detail: `${isProp(r) ? esc(r.op) : "vs " + esc(r.op)}${r.div ? " · " + esc(capD(r.div)) : ""}`, mk: MK[r.mk || "ML"] || r.mk, tier: TIER[t] || t,
+    return { d: r.d, ev: r.ev || "UFC", pick: isDist(r) ? distName(r) : r.lab || r.pk, detail: `${isProp(r) ? esc(r.op) : "vs " + esc(r.op)}${r.div ? " · " + esc(capD(r.div)) : ""}`, mk: MK[r.mk || "ML"] || r.mk, tier: TIER[t] || t,
       o: r.o, bk: BOOK[r.bk] || r.bk, stake: r.su || 1, p: r.p, m: r.m, e: null, r: r.r || null, pl: r.r ? (r.u || 0) : null, act: r.mth ? `${r.mth}${r.rnd ? " R" + r.rnd : ""}` : null, clv: isProp(r) ? null : r.clv ?? null,   // CLV on moneylines only (prop CLV starts ~-10% from the vig)
       posted: r.posted || null, paper: !!paper, id: paper ? ["ufc", "paper", r.d, r.lab || r.pk, r.mk, r.bk].join("|") : undefined, limit: gone ? `Price moved past ${am(bn.worst)} everywhere · pick stands at ${am(r.o)}` : worst != null ? `Take ${am(worst)} or better` : null, limitGone: gone, worst, extra: ex.join(" · "), raw: r, cl: closeOf(r) };
   }
@@ -78,6 +87,8 @@
 #ufc .slot small{font:800 10px/1.1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
 #ufc .slot b{font:400 15px/1.15 var(--display);text-transform:uppercase;color:var(--ink2);overflow-wrap:anywhere}
 #ufc .slot.on{border:2px solid var(--ink);background:var(--panel)} #ufc .slot.on b{color:var(--ink)}
+#ufc .distbox{border-top:2px dashed var(--line);padding-top:12px;display:grid;gap:8px} #ufc .distbox h3{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#ufc .distbox h3 .badge{font-size:10.5px}
 #ufc .near{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 #ufc .near li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:baseline}
 #ufc .near b{font-weight:800;font-size:15px;line-height:1.2} #ufc .near small{display:block;font-size:12px;color:var(--ink2)}
@@ -161,21 +172,32 @@
     return { series: m.length > 1 ? m[0].trim() : "UFC", html: s.length === 2 ? `${esc(s[0])} <em>vs</em> ${esc(s[1])}` : esc(t) } };
   // best side of every fight the rule could bet, by expected value at the best of the three books (ufc_today.json fights[].a/b.best)
   function nearest(evs, picks, n = 3) {
-    const out = [], full = d => picks.filter(p => p.d === d).length >= RULE.per_card;       // a full card can't take another pick
+    const out = [], full = d => picks.filter(p => p.d === d && !isProp(p.raw)).length >= RULE.per_card;       // a full card can't take another pick
     evs.filter(e => !full(e.d)).forEach(e => (e.fights || []).forEach(f => { if (f.block || f.a.pick || f.b.pick) return;
       const c = [[f.a, f.b], [f.b, f.a]].filter(([s]) => s.best).sort((x, y) => y[0].best.ev - x[0].best.ev)[0];
       if (c) out.push({ d: e.d, n: c[0].n, opp: c[1].n, bk: c[0].best.bk, o: c[0].best.o, v: c[0].best.ev }) }));
     return out.sort((a, b) => b.v - a.v).slice(0, n);
   }
+  let DPAPER = [];      // the distance trial's rows of ufc_paper.json
+  // the distance bet on the next card: what posted, else who is closest once FanDuel has prices, else when to look
+  const vs = f => `${esc(short(f.a))} v ${esc(short(f.b))}`;
+  function distNext(e, picks) {
+    if (!DIST) return ""; const R = DR(), on = R.staked, D = (DIST.fights || []).filter(f => f.d === e.d);
+    const posted = on ? picks.filter(p => p.d === e.d && isDist(p.raw)).map(p => p.raw) : DPAPER.filter(r => r.d === e.d && !r.r);
+    const head = `<h3>Goes the distance ${on ? "" : `<span class="badge">Trial, not bet</span>`}</h3>`, name = r => { const t = String(r.op || "").split(" vs "); return t.length === 2 ? `${esc(short(t[0]))} v ${esc(short(t[1]))}` : esc(r.op) };
+    if (posted.length) return `<div class="distbox">${head}<div class="slots">${posted.map(r => `<div class="slot on"><small>${on ? "Pick" : "Trial"} · yes</small><b>${name(r)}</b><span class="mono">${am(r.o)} ${esc(BOOK[r.bk] || r.bk)}</span></div>`).join("")}</div></div>`;
+    const c = D.filter(f => f.o <= Math.round(100 * (R.max_dec - 1))).slice(0, 2);
+    return `<div class="distbox">${head}<p class="note">${c.length ? `Closest: ${c.map(f => `<b>${vs(f)}</b> ${am(f.o)}, value ${pctS(f.ev, 0)}`).join("; ")}. ` : ""}${daysTo(e.d) <= 0 && D.length ? "Nothing reached" : "Posts in the last " + R.hours + " hours before the card, at"} +${p1(R.min_ev)}${daysTo(e.d) <= 0 && D.length ? " today." : " or more."}</p></div>`;
+  }
   function nextCard(evs, picks) {
     const e = evs[0]; if (!e) return "";
-    const n = daysTo(e.d), t = nameParts(e.ev), mine = picks.filter(p => p.d === e.d), near = nearest(evs, picks), nf = (e.fights || []).length;
+    const n = daysTo(e.d), t = nameParts(e.ev), mine = picks.filter(p => p.d === e.d && !isProp(p.raw)), near = nearest(evs, picks), nf = (e.fights || []).length;
     const slots = Array.from({ length: Math.max(RULE.per_card, mine.length) }, (_, i) => mine[i]);
     return `<div class="nextup"><span class="nt t"></span><span class="nt b"></span>
       <div class="nu-stub">${n <= 0 ? `<small>Fight day</small><b class="w">Today</b>` : n === 1 ? `<small>Next card</small><b class="w">Tomor&shy;row</b>` : `<small>Next card in</small><b>${n}</b><small>days</small>`}</div>
       <div class="nu-main"><div><div class="kicker" style="margin-bottom:8px">${esc(t.series)}</div><h2>${t.html}</h2></div>
         <p class="note">${esc(dateTxt(e.d))} · ${nf} fight${nf === 1 ? "" : "s"} with a line so far</p>
-        <div class="slots">${slots.map((p, i) => p ? `<div class="slot on"><small>Pick ${i + 1}</small><b>${esc(p.pick)}</b><span class="mono">${am(p.o)} ${esc(p.bk)}</span></div>` : `<div class="slot"><small>Pick ${i + 1}</small><b>Open</b></div>`).join("")}</div></div>
+        <div class="slots">${slots.map((p, i) => p ? `<div class="slot on"><small>Pick ${i + 1}</small><b>${esc(p.pick)}</b><span class="mono">${am(p.o)} ${esc(p.bk)}</span></div>` : `<div class="slot"><small>Pick ${i + 1}</small><b>Open</b></div>`).join("")}</div>${distNext(e, picks)}</div>
       <div class="nu-near"><h3>Closest to a pick</h3>
         ${near.length ? `<ul class="near">${near.map(x => `<li><span><b>${esc(x.n)}</b><small>vs ${esc(x.opp)} · ${am(x.o)} ${esc(BOOK[x.bk] || x.bk)} · ${esc(dateTxt(x.d).replace(/^\w+, /, ""))}</small></span><span class="v ${x.v > 0 ? "pos" : ""}">${pctS(x.v)}</span>
           <span class="gauge${x.v < 0 ? " neg" : ""}" role="img" aria-label="Expected value ${pctS(x.v)}; a pick needs +${barPct()}"><i style="width:${gx(x.v)}%"></i><em style="left:${gx(RULE.min_ev)}%"></em></span></li>`).join("")}</ul>
@@ -317,10 +339,6 @@
   const isV2 = r => String(r.mk || "").startsWith("V2_");
   const isGraded = r => r.r === "W" || r.r === "L";
   const bydate = (a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0;
-  // paper prop tiers (the prop rule's one prop per fight is logged as PAPER_<tier>; debut fights get _DEBUT)
-  const TT = { PAPER_GTD: "Goes the distance", PAPER_DEC_A: "Decision", PAPER_DEC_B: "Decision" };
-  const ttOf = t => { t = String(t || ""); return TT[t.replace(/_DEBUT$/, "")] || null };
-  const propKind = r => { const k = String(r.mk || ""); return /SUB/.test(k) ? "Submission" : /DEC/.test(k) ? "Decision" : /GTD/.test(k) ? "Goes the distance" : ttOf(r.tier) || TIER[tierOf(r)] || MK[r.mk] || k };
   // status pill in the engine's .tag style: g = fine, a = review, r = stop, n = collecting
   const pill = (s, txt) => `<span class="tag${s === "g" ? " w" : s === "r" ? " l" : s === "n" ? " small" : ""}"${s === "a" ? ' style="color:var(--coral-ink)"' : ""}>${esc(txt)}</span>`;
   const WRAP = 'style="white-space:normal;min-width:104px"';
@@ -360,7 +378,7 @@
     T.push(["Units", fmtU(u), g.length && u < -1.65 * q && !(m > 0) ? "r" : g.length && u < -1.15 * q ? "a" : "g", "", `Review below ${(-1.15 * q).toFixed(1)}u at ${g.length} picks. Stop below ${(-1.65 * q).toFixed(1)}u if the closing line isn't positive either.`]);
     T.push(["Drop from the peak", dd ? `−${dd.toFixed(1)}u` : "0u", dd >= 25 ? "r" : dd >= 15 ? "a" : "g", "", "Review at 15 units, stop at 25."]);
     const W = T.some(t => t[2] === "r") ? "r" : T.some(t => t[2] === "a") ? "a" : "g", L = { g: "OK", a: "Review", r: "Stop" };
-    return labTile("safety", "Safety checks", { g: "All clear", a: "Review", r: "Stop" }[W], `${T.length} limits on the live record, ${g.length} picks in`,
+    return labTile("safety", "Safety checks", { g: "All clear", a: "Review", r: "Stop" }[W], `${T.length} limits on the live record, ${g.length} ${g.length === 1 ? "pick" : "picks"} in`,
       lead("Limits written down before the results came in, so a bad run can't talk anyone into or out of anything. They count moneylines posted since Oct 19.")
       + `<div class="chk">${T.map(t => `<div><b>${t[0]}</b><span class="mono">${esc(t[1])}</span>${pill(t[2], L[t[2]])}<p class="note">${esc([t[3], t[4]].filter(Boolean).join(" "))}</p></div>`).join("")}</div>`, W === "g" ? "" : "neg");
   }
@@ -407,19 +425,24 @@
       <div class="tbl"><table><thead><tr><th class="l">Backing</th><th>W-L</th><th>Won</th><th>Close said</th><th>ROI</th></tr></thead><tbody>${rowB("Side with most bets", B.tickets)}${rowB("Side with most money", B.money)}${rowB("Money ahead of bets by 10+", B.sharp)}${rowB("Bets ahead of money by 10+", B.square)}${rowB("Against a 70%+ crowd", B.fade70)}${rowB("Every favorite", B.fav)}</tbody></table></div>`);
   }
 
-  // Props since Nov 9: logged and graded at 1 unit, never bet. A kind comes back only after >= 250 graded picks show same-book CLV >= 0 AND outcome
-  // log loss no worse than the closing fair line (props.py PROP_REENTRY_*).
-  function propTile(paper) {
-    const one = new Set(), bare = r => String(r.lab || r.pk).replace(/ \[v2.*?\]/, "");       // two prop models can log the same prop: count it once
-    const all = (paper || []).filter(r => !isWithdrawn(r) && (isProp(r) || isV2(r))).sort((x, y) => isV2(x) - isV2(y)).filter(r => { const k = [r.d, bare(r), r.op].join("|"); return one.has(k) ? false : one.add(k) }).sort(bydate).reverse(), g = all.filter(isGraded), w = g.filter(r => r.r === "W").length, u = g.reduce((a, r) => a + (r.u || 0), 0);
-    if (!all.length) return "";
-    const by = new Map(); g.forEach(r => { const k = propKind(r); by.set(k, (by.get(k) || []).concat(r)) });
-    return labTile("props", "Props on paper", g.length ? `${w}-${g.length - w}` : "None yet", g.length ? `${fmtU(u)} if they had been bet` : "nothing graded yet",
-      lead("Props were bet until Nov 9 and got worse prices than the close, so now they are only logged. A kind of prop comes back after 250 graded picks, and only if it beats its own book's closing price and predicts results at least as well as the close.")
-      + `<div class="tbl"><table><thead><tr><th class="l">Kind</th><th>W-L</th><th>Units</th><th>Vs same book's close</th></tr></thead><tbody>${[...by.entries()].sort((a, b) => b[1].length - a[1].length).map(([k, v]) => { const c = mse(v.map(r => r.cb)), x = v.filter(r => r.r === "W").length, y = v.reduce((a, r) => a + (r.u || 0), 0); return `<tr><td class="l"><b>${esc(k)}</b></td><td class="mono">${x}-${v.length - x}</td><td class="${sgn(y)}">${fmtU(y)}</td><td class="mono">${c ? clvTxt(c.m) : "–"}</td></tr>` }).join("")}</tbody></table></div>`
-      + small(all.slice(0, 15).map(r => smRow(r, bare(r), esc(r.op), r.r ? fmtU(r.u || 0) : "–", sgn(r.u || 0))).join(""), "Result"), sgn(u));
+  // The distance bet (distance.py): rule, backtest by year, what it logged, and FanDuel's prices for the coming card.
+  function distTile(paper, live) {
+    if (!DIST) return ""; const R = DR(), B = DIST.bt || {}, on = R.staked, all = (on ? live : (paper || []).filter(r => r.tier === "PAPER_DIST")).filter(r => !isWithdrawn(r) && isDist(r)).sort(bydate).reverse(), g = all.filter(isGraded);
+    const w = g.filter(r => r.r === "W").length, u = g.reduce((a, r) => a + (r.u || 0), 0), Y = B.years || [], F = (DIST.fights || []).slice(0, 14), c = DIST.climate;
+    const mood = c == null ? "" : Math.abs(c) < 0.02 ? "Lately fights have gone as long as the model expects." : `Lately fights have gone the distance ${c > 0 ? "more" : "less"} often than the model expects (${pts(100 * c)} points), so the number is ${c > 0 ? "raised" : "lowered"} a little.`;
+    return labTile("distance", "Goes the distance", g.length ? `${w}-${g.length - w}` : on ? "Live" : "Trial", g.length ? `${fmtU(u)}${on ? "" : " if they had been bet"}` : `${B.n || 0} bets in the replay, ${fmtU(B.u || 0)}`,
+      lead(`Books price long fights too low. Since 2021 FanDuel gave the average UFC fight a ${pct0(DIST.priced)} chance of going the distance, and ${pct0(DIST.went)} did, most likely because people like to bet on finishes. This ${on ? "bet" : "trial"} takes "yes" at FanDuel when its price, the finish model and the last few cards agree that it is worth ${p1(R.min_ev)} or more. At most ${num(R.per_card)} a card, ${am(Math.round(100 * (R.max_dec - 1)))} or shorter, posted in the last ${R.hours} hours, when the price is usually best.`)
+      + (Y.length ? `<div class="tbl"><table><thead><tr><th class="l">Replay</th><th>Bets</th><th>Won</th><th>Units</th></tr></thead><tbody>${Y.map(y => `<tr><td class="l"><b>${y[0]}</b></td><td>${y[1]}</td><td>${y[2]}</td><td class="${sgn(y[3])}">${fmtU(y[3])}</td></tr>`).join("")}<tr><td class="l"><b>All</b></td><td>${B.n}</td><td>${B.w}</td><td class="${sgn(B.u)}"><b>${fmtU(B.u)}</b></td></tr></tbody></table></div>` : "")
+      + lead(`Every year uses only what was known before it, at FanDuel's closing price: ${pctS(B.roi, 0)} a bet, give or take ${Math.round(100 * (B.se || 0))}, and the worst drop was ${Math.abs(B.dd || 0).toFixed(1)} units. Plan on 5 to 15%. Most of these lose: they win about ${pct0(B.said)} and need ${pct0(B.need)}. ${mood}`)
+      + (F.length ? `<div class="tbl"><table><thead><tr><th class="l">Coming up</th><th>FanDuel yes</th><th>Our chance</th><th>Value</th></tr></thead><tbody>${F.map(f => `<tr><td class="l"><b>${vs(f)}</b></td><td class="mono">${am(f.o)}</td><td class="mono">${pct0(f.p)}</td><td class="mono ${f.ev > 0 ? "pos" : ""}">${pctS(f.ev, 0)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="note">FanDuel posts these prices about three days before a card.</p>`)
+      + (all.length ? small(all.slice(0, 20).map(r => smRow(r, "Goes the distance", esc(r.op), r.r ? fmtU(r.u || 0) : "–", sgn(r.u || 0))).join(""), "Result") : "") + oldProps(paper), g.length ? sgn(u) : "");
   }
-
+  // one line for the prop ideas logged from November to December 2026 (props.py, stopped 2026-12-26)
+  function oldProps(paper) {
+    const one = new Set(), bare = r => String(r.lab || r.pk).replace(/ \[v2.*?\]/, ""), g = (paper || []).filter(r => !isWithdrawn(r) && r.tier !== "PAPER_DIST" && (isProp(r) || isV2(r)) && isGraded(r)).filter(r => { const k = [r.d, bare(r), r.op].join("|"); return one.has(k) ? false : one.add(k) });
+    if (!g.length) return ""; const w = g.filter(r => r.r === "W").length;
+    return `<p class="note">Older prop ideas (submissions, decisions, over 4.5 rounds) went ${w}-${g.length - w} on paper and were dropped on Dec 26.</p>`;
+  }
   // Mark's own bets (output/my_bets.csv): the price actually taken next to the posted one. Only when something is logged.
   function mineTile(rows) {
     rows = rows.filter(r => r.my).sort(bydate).reverse(); if (!rows.length) return "";
@@ -458,7 +481,7 @@
   function howHTML(M, S) {
     return `<div class="page"><div><div class="kicker">The idea</div><h1>Beat the <em>opener</em></h1>
       <p class="lede">A UFC line is at its softest the day a book first posts it. The model prices the fight that day, checks FanDuel, DraftKings and Caesars, and posts a pick only when one of them pays at least ${barPct()} more than the fair price.</p></div>
-    <div class="rulecard" role="group" aria-label="The rule"><div><b>${barPct()}</b><span>expected value or better at one of the three books</span></div><div><b>${RULE.per_card} a card</b><span>at most, first to qualify gets the spot</span></div><div><b>${RULE.stake} unit</b><span>on every pick, moneylines only</span></div><div><b>${RULE.min_fights}+ fights</b><span>in the UFC for both fighters, and a price of ${maxPrice()} or shorter</span></div></div>
+    <div class="rulecard" role="group" aria-label="The rule"><div><b>${barPct()}</b><span>expected value or better at one of the three books</span></div><div><b>${RULE.per_card} a card</b><span>at most, first to qualify gets the spot</span></div><div><b>${RULE.stake} unit</b><span>on every pick${DR().staked ? "" : ", moneylines only"}</span></div><div><b>${RULE.min_fights}+ fights</b><span>in the UFC for both fighters, and a price of ${maxPrice()} or shorter</span></div></div>
     <div class="ridemap">
       <div class="panel stop"><h3>Everything on record</h3><p>Round-by-round stats from UFC fights since 1994, full pro records from regional shows, rankings going into each fight, missed weights, short-notice swaps and past closing lines. A fight is priced only with what was known before it.</p></div>
       <div class="panel stop"><h3>One number per fighter</h3><p>How the market priced past fights, how each round went and how good the opponents were, rolled into one strength rating. Old fights fade, and a win grows in value when that opponent keeps winning.</p></div>
@@ -467,11 +490,12 @@
       <div class="panel stop"><h3>The pick</h3><p>When a price pays ${barPct()} over fair and the card has room, it posts. The pick says how far the price can drop before you skip it. Bet it the same day: prices usually hold for hours, not days.</p></div>
       <div class="panel stop"><h3>Picks stand</h3><p>Every pick is graded at its posted price, whatever the line does next. Only a cancelled fight or a new opponent takes one down.</p></div>
     </div>
+    ${DR().staked ? `<div class="panel flat prose" style="max-width:none"><h3>The second bet: goes the distance</h3><p style="max-width:86ch">Books price long fights too low, most likely because people like to bet on finishes. A separate model takes "yes" at FanDuel when that is worth ${p1(DR().min_ev)} or more: at most ${num(DR().per_card)} a card, 1 unit, posted in the last ${DR().hours} hours. Most of these lose, the winners pay long. Numbers and record: Live record, Model lab.</p></div>` : ""}
     <div class="grid2">
       <div class="panel flat prose"><h3>What it leaves alone</h3><ul>
         <li>Debuts, and fighters with one UFC fight. There is too little to go on.</li>
         <li>Prices worth less than ${barPct()}. The bar was 5% until December 2026. In a replay of 2023 to 2026, picks worth 5% to 7% only matched the closing line, while those above 10% beat it by about 5%.</li>
-        <li>Props. They got worse prices than the close when they were bet, so they are only logged.</li>
+        <li>${DR().staked ? `Other props. They got worse prices than the close when they were bet.` : `Props. They got worse prices than the close when they were bet. One idea runs as a trial: "goes the distance" at long prices (Live record, Model lab).`}</li>
         <li>Ideas that added nothing once tested: style matchups, the official rankings, public betting splits, gyms, travel, altitude, cage size, home crowds and earlier line moves.</li></ul></div>
       <div class="panel flat prose"><h3>How the backtest stays honest</h3><ul>
         <li>Each year is predicted by models trained only on earlier fights. Blends and corrections are fitted on earlier years too.</li>
@@ -533,23 +557,24 @@
 
       <div class="panel eq"><h3>08 · Method model</h3>
         <p>A second pair of models gives each fighter's chance to win by knockout, submission or decision, and when the fight ends.</p>
-        <p class="note">It drives the DraftKings projections, the method splits on the fight card and the paper props. No pick uses it.</p></div>
+        <p class="note">It drives the DraftKings projections, the method splits on the fight card and ${DR().staked ? "the distance bet" : "the distance trial"}. Moneylines don't use it.</p></div>
     </div></div>`;
   }
-  const withModel = f => el => { el.innerHTML = '<p class="note">Loading…</p>'; load("ufc_backtest.json").then(b => { const S = (b && b.summary) || {}; if (S.rule) Object.assign(RULE, S.rule); el.innerHTML = f(S.model || {}, S) }, () => { el.innerHTML = f({}, {}) }) };
-  const ledeTxt = () => `One kind of pick: a moneyline for ${RULE.stake} unit, at most ${num(RULE.per_card)} a card. It posts when a book pays at least ${barPct()} more than the fair price. Take it the same day: prices usually hold for hours, not days.`;
+  const withModel = f => el => { el.innerHTML = '<p class="note">Loading…</p>'; load("ufc_backtest.json").then(b => { const S = (b && b.summary) || {}; if (S.rule) { Object.assign(RULE, S.rule); if (S.rule.gtd) DIST = { ...DIST, rule: S.rule.gtd }; } el.innerHTML = f(S.model || {}, S) }, () => { el.innerHTML = f({}, {}) }) };
+  const ledeTxt = () => DR().staked ? `Two kinds of pick, ${RULE.stake} unit each: moneylines worth ${barPct()} or more, at most ${num(RULE.per_card)} a card, which post weeks ahead, and "goes the distance" at FanDuel, which posts in the last ${DR().hours} hours. Take a moneyline the same day.`
+    : `One kind of pick: a moneyline for ${RULE.stake} unit, at most ${num(RULE.per_card)} a card. It posts when a book pays at least ${barPct()} more than the fair price. Take it the same day: prices usually hold for hours, not days.`;
 
   NCSUN.register({
     id: "ufc", clvFront: true, icon: '<svg viewBox="0 0 24 24"><path d="M8.5 3h7l5 5v8l-5 5h-7l-5-5V8z"/><path d="M9 14.5c0-2 1.3-3 3-3s3 1 3 3v2H9z"/><path d="M12 8.5v3"/></svg>', name: "UFC", short: "UFC", tag: "Fights",
-    kicker: "UFC moneylines", h1: "Fight <em>night</em>", lede: ledeTxt(),
+    kicker: "UFC picks", h1: "Fight <em>night</em>", lede: ledeTxt(),
     defaultTime: "18:00", durationH: 7, seasonLabel: "2026-27",
     groupings: ["event"], defaultGroup: "event", groupName: "By card", tierOrder: ["Moneyline", "Decision · KO fade", "Decision", "Goes the distance"],
     minN: 30, defaultDim: "season", searchHint: "Search a fighter",
     clv: { fmt: c => c == null ? "–" : (c > 0 ? "+" : "") + (c * 100).toFixed(1) + "%", label: "moneylines, avg vs close", title: "Average fair closing probability times price taken, minus 1" },
     car: '<circle cx="-12" cy="-19" r="5.5" fill="#F4DDB8" stroke="var(--ink)" stroke-width="1.6"/><path d="M-17 -21 Q-12 -24 -7 -21" fill="none" stroke="var(--coral)" stroke-width="1.6"/>',
     labels: { card: "Fight card", live: "Live record", record: "Backtest" }, stops: ["card", "live", "record", "dfs", "how", "hood"],
-    liveKicker: "Since October 2026 · real picks only", liveLede: "Every pick posted here, graded at the price shown when it posted. October includes eight props; everything since is moneylines.",
-    liveGroup: { label: "Card by card", col: "Card", key: r => r.d + "|" + r.ev, name: r => `${evShort(r.ev)} · ${dateTxt(r.d).replace(/^\w+, /, "").replace(" ", "\u00a0")}`, short: r => (r.raw.tier === "GTD" ? "Distance" : short(String(r.raw.pk).replace(/ by (decision|submission|ko\/tko)$/i, "")) + (isProp(r.raw) ? " dec" : "")) },
+    liveKicker: "Since October 2026 · real picks only", liveLede: "Every pick posted here, graded at the price shown when it posted. October includes eight props.",
+    liveGroup: { label: "Card by card", col: "Card", key: r => r.d + "|" + r.ev, name: r => `${evShort(r.ev)} · ${dateTxt(r.d).replace(/^\w+, /, "").replace(" ", "\u00a0")}`, short: r => (isDist(r.raw) ? names2(r.raw).replace(" v ", "-") + " distance" : r.raw.tier === "GTD" ? "Distance" : short(String(r.raw.pk).replace(/ by (decision|submission|ko\/tko)$/i, "")) + (isProp(r.raw) ? " dec" : "")) },
     liveEmpty: "The record starts with the first posted pick and grows after each event.",
     recordHead: { kicker: "Simulated · 2023 to 2026", label: "2023-2026", lede: "Today's rule replayed on past cards. Each year is predicted by models trained only on earlier fights and graded at the real opening price. A simulation, not a live record." },
     dims: {
@@ -570,7 +595,7 @@
     },
     filters: ["tier", "season", "side", "price", "value", "gender", "weight", "rounds", "exp", "ending", "book"],
     badge: r => r.paper ? `<span class="tbadge paper">Paper · ${esc(r.tier)}</span>` : `<span class="tbadge ${BADGE[tierOf(r.raw)] || ""}">${esc(r.tier)}</span>`,
-    cells: r => { const v = evOf(r.raw); return [["Bet at", am(r.o), r.bk], ["Fair price", r.p ? am(fair(r.p)) : "–", r.p ? pct0(r.p) + " to win" : "not priced"], ["Value", pctS(v), "per unit", (v || 0) > 0 ? "pos" : ""], ["Market", r.m != null ? am(fair(r.m)) : "–", r.m != null ? pct0(r.m) + " fair" : "no fair line"], ["Good to", r.worst != null ? am(r.worst) : "–", "worst price"]] },
+    cells: r => { const v = evOf(r.raw); return [["Bet at", am(r.o), r.bk], ["Fair price", r.p ? am(fair(r.p)) : "–", r.p ? pct0(r.p) + (isProp(r.raw) ? " chance" : " to win") : "not priced"], ["Value", pctS(v), "per unit", (v || 0) > 0 ? "pos" : ""], ["Market", r.m != null ? am(fair(r.m)) : "–", r.m != null ? pct0(r.m) + " fair" : "no fair line"], ["Good to", r.worst != null ? am(r.worst) : "–", "worst price"]] },
     details: r => { const bn = r.r || r.paper ? null : booksNow(r.raw); let h = r.raw.pub ? `<p class="pubsplit">${pubTxt(r.raw.pub, true)}</p>` : "";
       if (bn) h += `<div class="booksnow"><span class="subh">Prices at the last run</span><div class="bk3">${bn.cells.map(c => `<div class="${c.o == null ? "" : c.ok ? "ok" : "past"}${BOOK[c.k] === r.bk ? " mine" : ""}"><small>${esc(BOOK[c.k])}</small><b>${am(c.o)}</b><span>${c.o == null ? "no line" : c.ok ? "still good" : "too short"}${BOOK[c.k] === r.bk ? " · posted here" : ""}</span></div>`).join("")}</div></div>`;
       return h },
@@ -580,12 +605,13 @@
       if (r.p != null && r.raw.dec) foot += ` · Blended <b>${pct0(r.p)}</b>, and the price needs ${pct0(1 / r.raw.dec)}`;
       if (dec && w.ko != null) foot += `<br>Model KO chance <b>${pct0(w.ko)}</b>`;
       return { head: "Why the model likes it", sub: "points for / against", items: w.items.map(x => ({ label: x.label, v: x.v, pts: x.pts, txt: pts(x.pts) })), foot } },
-    groupHead: (r, rs) => { const d = r.d, n = rs.filter(x => !x.paper && !isProp(x.raw)).length;
-      return `<div class="slip-ev"><h2>${esc(evShort(r.ev))}</h2><span class="note">${esc([dateTxt(d) + (whenTxt(d) ? " · " + whenTxt(d) : ""), `${n} of ${RULE.per_card} picks`].join(" · "))}</span></div>` },
+    groupHead: (r, rs) => { const d = r.d, n = rs.filter(x => !x.paper && !isProp(x.raw)).length, k = rs.filter(x => !x.paper && isDist(x.raw)).length;
+      return `<div class="slip-ev"><h2>${esc(evShort(r.ev))}</h2><span class="note">${esc([dateTxt(d) + (whenTxt(d) ? " · " + whenTxt(d) : ""), k ? `${n} of ${RULE.per_card} moneylines, ${k} to go the distance` : `${n} of ${RULE.per_card} picks`].join(" · "))}</span></div>` },
     async load() {
       const [today, live, status, paper] = await Promise.all([load("ufc_today.json"), load("ufc_live.json"), load("ufc_status.json"), load("ufc_paper.json")]);
       const T = today || { events: [], picks: [] }, evs = (T.events || []).slice().sort((a, b) => a.d < b.d ? -1 : 1);
       if (T.rule) Object.assign(RULE, T.rule);
+      DIST = T.distance || null; DPAPER = (paper || []).filter(r => r.tier === "PAPER_DIST" && !isWithdrawn(r));
       sideOf = new Map(); evs.forEach(e => (e.fights || []).forEach(f => { sideOf.set(e.d + "|" + f.a.n, f.a); sideOf.set(e.d + "|" + f.b.n, f.b) }));
       const picks = (T.picks || []).filter(r => !isWithdrawn(r)).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : (a.posted || "") < (b.posted || "") ? -1 : 1).map(r => toRec(r, false));       // soonest card first
       const openPaper = (paper || []).filter(r => !r.r && !isWithdrawn(r)).map(r => toRec(r, true));
@@ -632,7 +658,7 @@
         const s = $("select", L); if (s && [...s.options].some(o => o.value === "tier")) { s.value = "tier"; s.dispatchEvent(new Event("change")) }
         const log = fold(P[2], "Every pick", `${raw.filter(isGraded).length} graded, newest first`), lab = fold(P[1], "Slice lab", "split the record by price, division, book and more"); if (log && lab) lab.before(log);
       }
-      el.insertAdjacentHTML("beforeend", `<div class="panel" id="ufc-modlab" style="display:grid;gap:14px">${head2("Model <em>lab</em>", "tracked and graded, never bet")}<div class="labgrid">${checkTile(d.meta.check)}${safety(raw)}${thirdPick(paper)}<span data-shadow hidden></span><span data-public hidden></span>${propTile(paper)}${mineTile(raw.concat(d.meta.openRaw || []))}</div></div>`);
+      el.insertAdjacentHTML("beforeend", `<div class="panel" id="ufc-modlab" style="display:grid;gap:14px">${head2("Model <em>lab</em>", DR().staked ? "how the picks are checked" : "tracked and graded, never bet")}<div class="labgrid">${checkTile(d.meta.check)}${safety(raw)}${thirdPick(paper)}<span data-shadow hidden></span><span data-public hidden></span>${distTile(paper, raw.concat(d.meta.openRaw || []))}${mineTile(raw.concat(d.meta.openRaw || []))}</div></div>`);
       const put = (sel, f) => x => { const s = $(sel, el), h = f(x); if (s) h ? s.outerHTML = h : s.remove() };
       load("ufc_shadow.json").then(put("[data-shadow]", shadowTile), () => {}); load("ufc_public.json").then(put("[data-public]", publicTile), () => {});
     },
