@@ -87,6 +87,7 @@ A final score counts as a result on Home right away (when `liveOf` gives `res`);
 | `ncaab_slate.json` | PC, `ncsun\slate_feed.py` (end of `daily.py`): the win chance of every game the model scored on the last hoops day, and which became bets | every morning with games |
 | `ncaab_btflow.json` | made by hand in a Claude session with the backtest: the win chance every minute of each backtest bet. It carries a checksum of `ncaab_backtest.json`; a new backtest file needs a new one, otherwise the chart stays away | with the backtest |
 | `ncaab_backtest.json` | made by hand in a Claude session: the current card replayed on 2022-23 to 2025-26 | when the card's rule changes |
+| `ncaab_backtest_czr.json`, `ncaab_btflow_czr.json` | the same two files at Caesars' own numbers, used while the switch `czr` in `flags.js` is 1 (since Dec 26, 2026 the bets are made at Caesars) | with the two above |
 | `ufc_today/live/backtest/status/paper/dfs.json` | `ufc_model\v2\ufcmodel\publish_site.py` | 9 AM and 5 PM ET |
 | `nfl_today/live/backtest/status.json` | `Basketball\nfl_model\publish_site.py` via `nfl_auto.py` | prep, each lock window, grade |
 | `cfb_picks.json`, `cfb_totals.json` | `Basketball\cfb_sync.py` from the "Nothing Can Stop Us Now Bets" Google Sheet | when the sheet changes |
