@@ -17,7 +17,7 @@
   const N = { games: new Map(), box: new Map(), at: 0 }, ESPN = "https://site.api.espn.com/apis/site/v2/sports/", API = ESPN + "football/nfl/";
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null), abb = x => ({ WSH: "WAS", LAR: "LA" })[x] || x;
   const plain = s => String(s || "").normalize("NFD").toLowerCase().replace(/[^a-z ]/g, "").replace(/ (jr|sr|ii|iii|iv|v)$/, "").trim();
-  const STAT = { rec: ["receiving", "receptions", "catch", "catches"], yds: ["receiving", "receivingYards", "yard", "yards"], tkl: ["defensive", "totalTackles", "tackle", "tackles"], sack: ["defensive", "sacks", "sack", "sacks"] };
+  const STAT = { rec: ["receiving", "receptions", "catch", "catches"], yds: ["receiving", "receivingYards", "yard", "yards"], tkl: ["defensive", "totalTackles", "tackle", "tackles"], sack: ["defensive", "sacks", "sack", "sacks"], pass: ["passing", "passingYards", "yard", "yards"] };
   async function nflScores(rs) {
     const key = r => r.d + "|" + r.ev, open = rs.filter(r => STAT[r.raw.mk] && r.start && Date.now() > r.start.getTime() - 6e4 && r.d >= addDays(etToday(), -1));
     const need = open.filter(r => { const g = N.games.get(key(r)); return !g || !g.done || !(N.box.get(g.id) || {}).done }); if (!need.length || Date.now() - N.at < 4e4) return N.at;
