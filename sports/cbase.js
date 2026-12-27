@@ -48,7 +48,7 @@
   .cbs-l i.neg::after{content:"";position:absolute;left:3px;right:3px;top:5.5px;height:2px;background:var(--panel)}
   </style>`);
   const U = NCSUN.u, { esc, am, sgn, pct0, timeTxt, dateTxt, stampTxt, etDate, etToday, addDays, plural, copyText } = U, fmtU = v => U.fmtU(Math.abs(v) < .05 ? 0 : v);     // no "-0.0u"
-  const RULE = {"bar": 28, "hold": 15, "cap": 8, "bets": 1060, "roi": 39, "dd": 5.0, "lose": 23, "rl": 40, "open": "Feb 19, 2027", "s0": "02-19", "s1": "06-28", "star": 40, "star_n": 368, "days": 197, "star_roi": 50, "rest_roi": 32, "beat": 60, "lost": 11, "chk": {"n": 5236, "won": 3095, "wind": {"2025": 0.14, "2026": 0.25}, "whatif": {"all": [876, 28.0], "half": [512, 27.2]}}};     // written by cbase_publish.py (card_rules.json, the backtest)
+  const RULE = {"bar": 28, "hold": 15, "cap": 8, "bets": 1060, "roi": 40, "dd": 7.0, "lose": 21, "rl": 40, "open": "Feb 19, 2027", "s0": "02-19", "s1": "06-28", "star": 40, "star_n": 380, "days": 198, "star_roi": 53, "rest_roi": 33, "beat": 59, "lost": 11, "chk": {"n": 5235, "won": 3100, "wind": {"2025": 0.14, "2026": 0.25}, "whatif": {"all": [867, 30.2], "half": [522, 31.6]}}};     // written by cbase_publish.py (card_rules.json, the backtest)
   const HOLD = RULE.hold / 100, CAP = RULE.cap, OPEN = RULE.open, WORD = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][CAP] || String(CAP), Word = WORD[0].toUpperCase() + WORD.slice(1);
   const gp = r => { const g = r.gp != null ? r.gp : (r.raw && r.raw.gp); return g == null ? "–" : g < 3 ? "Games 1-2" : g < 10 ? "Games 3-9" : g < 25 ? "Games 10-24" : "Games 25+" };
   const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
