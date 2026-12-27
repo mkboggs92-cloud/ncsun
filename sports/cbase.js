@@ -48,7 +48,7 @@
   .cbs-l i.neg::after{content:"";position:absolute;left:3px;right:3px;top:5.5px;height:2px;background:var(--panel)}
   </style>`);
   const U = NCSUN.u, { esc, am, sgn, pct0, timeTxt, dateTxt, stampTxt, etDate, etToday, addDays, plural, copyText } = U, fmtU = v => U.fmtU(Math.abs(v) < .05 ? 0 : v);     // no "-0.0u"
-  const RULE = {"bar": 28, "hold": 15, "cap": 8, "bets": 1040, "roi": 40, "dd": 5.1, "lose": 21, "rl": 38, "open": "Feb 19, 2027", "s0": "02-19", "s1": "06-28", "star": 40, "star_n": 346, "days": 197, "star_roi": 54, "rest_roi": 33, "beat": 59, "lost": 12, "chk": {"n": 5230, "won": 3074, "wind": {"2025": 0.14, "2026": 0.23}, "whatif": {"all": [892, 29.9], "half": [517, 29.1]}}};     // written by cbase_publish.py (card_rules.json, the backtest)
+  const RULE = {"bar": 28, "hold": 15, "cap": 8, "bets": 1060, "roi": 39, "dd": 5.0, "lose": 23, "rl": 40, "open": "Feb 19, 2027", "s0": "02-19", "s1": "06-28", "star": 40, "star_n": 368, "days": 197, "star_roi": 50, "rest_roi": 32, "beat": 60, "lost": 11, "chk": {"n": 5236, "won": 3095, "wind": {"2025": 0.14, "2026": 0.25}, "whatif": {"all": [876, 28.0], "half": [512, 27.2]}}};     // written by cbase_publish.py (card_rules.json, the backtest)
   const HOLD = RULE.hold / 100, CAP = RULE.cap, OPEN = RULE.open, WORD = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][CAP] || String(CAP), Word = WORD[0].toUpperCase() + WORD.slice(1);
   const gp = r => { const g = r.gp != null ? r.gp : (r.raw && r.raw.gp); return g == null ? "–" : g < 3 ? "Games 1-2" : g < 10 ? "Games 3-9" : g < 25 ? "Games 10-24" : "Games 25+" };
   const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -194,7 +194,7 @@
     <div class="ridemap">
       <div class="panel stop"><h3>Luck-free ratings</h3><p>Every team's offense and pitching, adjusted for opponents, parks and weather, and rebuilt each morning. Runs are rated on what a team's hits, walks and strikeouts should have produced, so one lucky inning barely moves it.</p></div>
       <div class="panel stop"><h3>The arms</h3><p>A rotation model picks the likely starter (right two times in three) and the game is priced across the three most likely ones; a news check looks for the announced starter before each pick. Then the bullpen: how good it is, how much it has thrown in three days, and whether the two best arms are used up.</p></div>
-      <div class="panel stop"><h3>The setting</h3><p>The park the game is really played in, and the forecast wind (the average of six weather models), temperature and air pressure over the first three hours, with the wind read through that park's own history. Also travel, the slot in the series, and the run rule, which ends about one game in eight early.</p></div>
+      <div class="panel stop"><h3>The setting</h3><p>The park the game is really played in, and the forecast wind (the average of six weather models), temperature and air pressure over the first three hours, with the wind read by the way each field faces (from maps) and that park's own history. Also travel, the slot in the series, and the run rule, which ends about one game in eight early.</p></div>
       <div class="panel stop"><h3>The pick</h3><p>Every half hour the model prices each game's total, moneyline and run line at three books. The first price with an edge of ${RULE.bar}% or better posts as a pick. One pick a game, ${WORD} a day at most, best first.</p></div>
     </div>
     <div class="grid2">
