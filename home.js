@@ -18,6 +18,13 @@
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null), abb = x => ({ WSH: "WAS", LAR: "LA" })[x] || x;
   const plain = s => String(s || "").normalize("NFD").toLowerCase().replace(/[^a-z ]/g, "").replace(/ (jr|sr|ii|iii|iv|v)$/, "").trim();
   const STAT = { rec: ["receiving", "receptions", "catch", "catches"], yds: ["receiving", "receivingYards", "yard", "yards"], tkl: ["defensive", "totalTackles", "tackle", "tackles"], sack: ["defensive", "sacks", "sack", "sacks"], pass: ["passing", "passingYards", "yard", "yards"] };
+  // Who is who in ESPN's box score: his ESPN id, else the name, else last name and first letter in his team (ESPN has Joshua Metellus and Cam Bynum, the bets have Josh and Camryn).
+  const last = n => n.split(" ").slice(1).join(" ");
+  const people = ps => ps.flatMap(t => (t.statistics || []).flatMap(s => (s.athletes || []).map(p => { const a = p.athlete || {}; return { g: s.name, id: String(a.id || ""), n: plain(a.displayName), tm: abb((t.team || {}).abbreviation), v: Object.fromEntries((s.keys || []).map((k, i) => [k, parseFloat(p.stats[i])])) } })));
+  const him = (b, x, g) => { const n = plain(x.pk), L = b.m.filter(p => !x.tm || p.tm === x.tm), z = [...new Map(L.filter(p => p.n[0] === n[0] && last(p.n) === last(n)).map(p => [p.id, p])).values()], w = x.eid && b.m.find(p => p.id === String(x.eid)) || L.find(p => p.n === n) || (z.length === 1 ? z[0] : null); return { w, p: w && b.m.find(p => p.id === w.id && p.g === g) } };
+  // ESPN's tackles include kicks and punts, DraftKings' do not. They are in the play list: "M.Price to MIN 24 for 21 yards (J.Magee; C.Yankoff)."
+  const onKicks = d => { const seen = new Set(), o = []; [...((d || {}).previous || []), (d || {}).current].forEach(z => ((z || {}).plays || []).forEach(p => { const t = String(p.text || "").split("REVERSED.").pop(); if (seen.has(p.id) || !/\b(kicks|punts) (onside )?-?\d+ yard|\b(punt|field goal) is\b/i.test(t) || /- No Play/i.test(t)) return; seen.add(p.id); for (const m of t.matchAll(/for (?:-?\d+ yards?|no gain) \(([^()]+)\)/g)) o.push(...m[1].split(/[;,]/)) })); return o };
+  const kicksOf = (b, w) => b.k.filter(x => { const m = /^\s*([A-Za-z]+)\.\s?(.+)$/.exec(x); return m && m[1][0].toLowerCase() === w.n[0] && plain(m[2]) === last(w.n) }).length;
   async function nflScores(rs) {
     const key = r => r.d + "|" + r.ev, open = rs.filter(r => STAT[r.raw.mk] && r.start && Date.now() > r.start.getTime() - 6e4 && r.d >= addDays(etToday(), -1));
     const need = open.filter(r => { const g = N.games.get(key(r)); return !g || !g.done || !(N.box.get(g.id) || {}).done }); if (!need.length || Date.now() - N.at < 4e4) return N.at;
@@ -25,16 +32,15 @@
     js.forEach((j, i) => ((j && j.events) || []).forEach(e => { const c = (e.competitions || [])[0], s = e.status || {}, ty = s.type || {}; if (!c) return; const t = w => c.competitors.find(x => x.homeAway === w), h = t("home"), a = t("away"); if (!h || !a) return;
       const H = abb(h.team.abbreviation), A = abb(a.team.abbreviation); N.games.set(`${days[i]}|${A} @ ${H}`, { id: e.id, state: ty.state, done: !!ty.completed, half: /HALF/.test(ty.name || ""), per: s.period || 1, clock: s.displayClock || "", score: `${A} ${+a.score || 0}, ${H} ${+h.score || 0}` }) }));
     const gs = new Map(need.map(r => N.games.get(key(r))).filter(g => g && g.state !== "pre").map(g => [g.id, g]));
-    await Promise.all([...gs.values()].map(async g => { const b = N.box.get(g.id); if (b && (b.done || !g.done && Date.now() - b.at < 11e4)) return; const j = await get(`${API}summary?event=${g.id}`), ps = j && j.boxscore && j.boxscore.players; if (!ps) return; const m = new Map();
-      ps.forEach(t => (t.statistics || []).forEach(s => (s.athletes || []).forEach(p => (s.keys || []).forEach((k, i) => m.set([s.name, k, plain(p.athlete && p.athlete.displayName)].join("|"), parseFloat(p.stats[i]))))));
-      N.box.set(g.id, { done: g.done, at: Date.now(), m }) }));
+    await Promise.all([...gs.values()].map(async g => { const b = N.box.get(g.id); if (b && (b.done || !g.done && Date.now() - b.at < 11e4)) return; const j = await get(`${API}summary?event=${g.id}`), ps = j && j.boxscore && j.boxscore.players; if (!ps) return;
+      N.box.set(g.id, { done: g.done, at: Date.now(), m: people(ps), k: onKicks(j.drives) }) }));
     return N.at = Date.now() }
   function nflLive(r) {
     const x = r.raw, g = N.games.get(r.d + "|" + r.ev), S = STAT[x.mk]; if (!g || !S) return null; if (g.state === "pre") return { pre: true };
     const o = { fin: g.done, txt: g.done ? "Final" : g.half ? "Halftime" : g.per > 4 ? `Overtime ${g.clock}` : `${["1st", "2nd", "3rd", "4th"][g.per - 1]} quarter ${g.clock}`, score: g.score };
     const ck = /(\d+):(\d+)/.exec(g.clock || ""); o.el = g.done || g.per > 4 ? 1 : g.half ? .5 : Math.min(1, ((g.per - 1) * 900 + 900 - (ck ? +ck[1] * 60 + +ck[2] : 900)) / 3600);      // share of the game gone
-    const b = N.box.get(g.id); if (!b || g.done && !b.done) return o; const v = b.m.get([S[0], S[1], plain(x.pk)].join("|"));
-    if (v == null || isNaN(v)) { if (!g.done) o.now = `0 ${S[3]}`; return o }      // not in the box score: nothing yet, or he sat out. After the game that is for the official grade.
+    const b = N.box.get(g.id); if (!b || g.done && !b.done) return o; const { w, p } = him(b, x, S[0]); let v = p ? p.v[S[1]] : null; if (v > 0 && x.mk === "tkl" && x.bk !== "fanduel") v = Math.max(0, v - kicksOf(b, w));
+    if (v == null || isNaN(v)) { if (!g.done && (w || x.eid)) o.now = `0 ${S[3]}`; return o }      // not in the box score: nothing yet, or he sat out. After the game that is for the official grade.
     o.now = `${v} ${v === 1 ? S[2] : S[3]}`; const over = x.sd === "over"; if (v > x.ln) o.res = over ? "W" : "L"; else if (g.done) o.res = v === x.ln ? "P" : over ? "L" : "W"; return o }
   if (NCSUN.byId.nfl && !NCSUN.byId.nfl.liveOf) Object.assign(NCSUN.byId.nfl, { scores: nflScores, liveOf: nflLive });
 
