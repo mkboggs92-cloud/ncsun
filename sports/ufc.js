@@ -12,7 +12,7 @@
   // The bet rule. These are only defaults: ufc_today.json carries the model's own numbers (live.bet_rule) and overwrites them.
   const RULE = { min_ev: 0.10, take_ev: 0.07, max_dec: 5, min_fights: 2, per_card: 2, stake: 1, since: "2026-12-23" };
   // The distance bet: "distance" in ufc_today.json (rule, fit, backtest and every coming fight FanDuel has priced). null until it loads.
-  let DIST = null;
+  let DIST = null, BOOST = null;
   const DR = () => ({ min_ev: 0.15, take_ev: 0.10, max_dec: 5, per_card: 2, hours: 24, staked: false, ...((DIST || {}).rule || {}) });
   const isDist = r => r.mk === "GTD" && (r.rv || "") >= "2026-12-26";
   const p1 = v => +(100 * v).toFixed(1) + "%";
@@ -89,6 +89,7 @@
 #ufc .slot.on{border:2px solid var(--ink);background:var(--panel)} #ufc .slot.on b{color:var(--ink)}
 #ufc .distbox{border-top:2px dashed var(--line);padding-top:12px;display:grid;gap:8px} #ufc .distbox h3{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 #ufc .distbox h3 .badge{font-size:10.5px}
+#ufc .boost .legs{list-style:none;margin:0;padding:0;display:grid;gap:4px} #ufc .boost .legs li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding:3px 0;font-size:15px}
 #ufc .near{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 #ufc .near li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:baseline}
 #ufc .near b{font-weight:800;font-size:15px;line-height:1.2} #ufc .near small{display:block;font-size:12px;color:var(--ink2)}
@@ -153,7 +154,7 @@
 @media (max-width:640px){
  #ufc .ridemap{grid-template-columns:1fr} #ufc .panel.stop{padding-top:34px}
  #ufc [data-lg] :is(th,td){padding-inline:6px} #ufc .bands{min-width:0!important} #ufc .bands :is(th,td){padding-inline:5px} #ufc .bands th{white-space:normal;font-size:10px;letter-spacing:.06em} #ufc .bands :is(th,td):is(:nth-child(3),:nth-child(6)){display:none}
- #ufc .nextup{grid-template-columns:92px minmax(0,1fr);box-shadow:3px 3px 0 var(--ink)} #ufc .nu-stub{padding:14px 6px} #ufc .nu-stub b{font-size:40px} #ufc .nu-stub small{font-size:9.5px;letter-spacing:.1em}
+ #ufc .nextup{grid-template-columns:92px minmax(0,1fr);box-shadow:3px 3px 0 var(--ink)} #ufc .nu-stub{padding:14px 6px} #ufc .nu-stub b{font-size:40px} #ufc .nu-stub b.w{font-size:19px} #ufc .nu-stub small{font-size:9.5px;letter-spacing:.1em}
  #ufc .nu-main,#ufc .nu-near{padding:14px} #ufc .slots{grid-template-columns:1fr;gap:8px} #ufc .slot{padding:8px 10px;grid-template-columns:52px minmax(0,1fr);align-items:baseline} #ufc .slot b{font-size:14px} #ufc .slot .mono{grid-column:2}
  #ufc .tp{padding:2px 8px} #ufc .tp>div{grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);gap:0 8px} #ufc .tp small{font-size:9.5px;letter-spacing:.04em} #ufc .tp .l,#ufc .tp .r{font-size:13px} #ufc .tp5{gap:2px} #ufc .tp5 i{width:17px;height:17px;font-size:9px}
  #ufc .labgrid{gap:10px} #ufc .labt>summary{min-height:0} #ufc .labt table:not(.log) :is(th,td){padding-inline:5px;font-size:12.5px} #ufc .labt table:not(.log) th{font-size:9.5px;letter-spacing:.05em;white-space:normal} #ufc .labt .tbl{background:none}
@@ -189,9 +190,20 @@
     const c = D.filter(f => f.o <= Math.round(100 * (R.max_dec - 1))).slice(0, 2);
     return `<div class="distbox">${head}<p class="note">${c.length ? `Closest: ${c.map(f => `<b>${vs(f)}</b> ${am(f.o)}, value ${pctS(f.ev, 0)}`).join("; ")}. ` : ""}${daysTo(e.d) <= 0 && D.length ? "Nothing reached" : "Posts the day before the card, at"} +${p1(R.min_ev)}${daysTo(e.d) <= 0 && D.length ? " today." : " or more."}</p></div>`;
   }
+  // where a sportsbook's profit boost is worth most on this card (ufc_today.json "boost", boost.py): shows from the evening before, never a pick
+  const legTxt = l => l.mk === "GTD" ? (t => t.length === 2 ? `<b>${esc(short(t[0]))} v ${esc(short(t[1]))}</b> to go the distance` : `<b>${esc(l.n)}</b>`)(String(l.n || "").split(" vs ")) : `<b>${esc(l.n)}</b> to win`;
+  function boostNext(e) {
+    const c = BOOST && BOOST.card; if (!c || c.d !== e.d) return "";
+    const R = BOOST.rec || [0, 0, 0], pct = Math.round(100 * BOOST.pct), o = c.one;
+    return `<div class="distbox boost"><h3>Got a profit boost? <span class="badge">Only with a token</span></h3>
+      <p class="note">FanDuel's ${pct}% boost is for one parlay of three or more legs. The best three here:</p>
+      <ul class="legs">${c.legs.map(l => `<li><span>${legTxt(l)}</span><span class="mono">${am(l.o)}</span></li>`).join("")}</ul>
+      <p class="note">Pays <b>${am(c.o)}</b>, with the boost <b>${am(c.ob)}</b>. Hits about 1 time in ${Math.round(1 / c.p)}, and is worth about <b>${pctS(c.ev_b, 0)}</b> of the stake. Without a token, skip it.${o ? ` A token for a single bet goes on ${legTxt(o)}.` : ""}</p>
+      ${R[0] ? `<p class="note">So far ${R[1]} of ${R[0]} hit, ${R[2] >= 0 ? "+" : "−"}${Math.abs(R[2]).toFixed(1)}u. Not part of the record.</p>` : ""}</div>`;
+  }
   function nextCard(evs, picks) {
     const e = evs[0]; if (!e) return "";
-    const n = daysTo(e.d), t = nameParts(e.ev), mine = picks.filter(p => p.d === e.d && !isProp(p.raw)), near = nearest(evs, picks), nf = (e.fights || []).length;
+    const n = daysTo(e.d), t = nameParts(e.ev), mine = picks.filter(p => p.d === e.d && !isProp(p.raw)).sort((a, b) => (a.raw.posted || "") < (b.raw.posted || "") ? -1 : 1), near = nearest(evs, picks), nf = (e.fights || []).length;
     const slots = Array.from({ length: Math.max(RULE.per_card, mine.length) }, (_, i) => mine[i]);
     return `<div class="nextup"><span class="nt t"></span><span class="nt b"></span>
       <div class="nu-stub">${n <= 0 ? `<small>Fight day</small><b class="w">Today</b>` : n === 1 ? `<small>Next card</small><b class="w">Tomor&shy;row</b>` : `<small>Next card in</small><b>${n}</b><small>days</small>`}</div>
@@ -201,7 +213,7 @@
       <div class="nu-near"><h3>Closest to a pick</h3>
         ${near.length ? `<ul class="near">${near.map(x => `<li><span><b>${esc(x.n)}</b><small>vs ${esc(x.opp)} · ${am(x.o)} ${esc(BOOK[x.bk] || x.bk)} · ${esc(dateTxt(x.d).replace(/^\w+, /, ""))}</small></span><span class="v ${x.v > 0 ? "pos" : ""}">${pctS(x.v)}</span>
           <span class="gauge${x.v < 0 ? " neg" : ""}" role="img" aria-label="Expected value ${pctS(x.v)}; a pick needs +${barPct()}"><i style="width:${gx(x.v)}%"></i><em style="left:${gx(RULE.min_ev)}%"></em></span></li>`).join("")}</ul>
-        <p class="gkey"><i></i>Expected value at today's best price. A pick posts at +${barPct()}.</p>` : `<p class="note">${mine.length >= RULE.per_card ? `The spots on this card are taken. Anything else that qualifies is logged under "A third pick?" in the Model lab.` : "No fight with prices the rule can use yet. Books usually post most of a card two to three weeks out."}</p>`}</div></div>`;
+        <p class="gkey"><i></i>Expected value at today's best price. A pick posts at +${barPct()}.</p>` : `<p class="note">${mine.length >= RULE.per_card ? `The spots on this card are taken. Anything else that qualifies is logged under "A third pick?" in the Model lab.` : "No fight with prices the rule can use yet. Books usually post most of a card two to three weeks out."}</p>`}${boostNext(e)}</div></div>`;
   }
 
   // ---------------------------------------------------------------- fight rows (full card)
@@ -489,6 +501,7 @@
   // ---------------------------------------------------------------- how it works / under the hood (numbers from the data files where they exist)
   const n0 = v => v == null ? "" : (+v).toLocaleString("en-US");
   function howHTML(M, S) {
+    const BR = { pct: 0.3, fav: 0.03, ml: 0.10, dist: 0.31, sober: 0.35, ...((BOOST || {}).replay || {}) };      // boost.py REPLAY
     return `<div class="page"><div><div class="kicker">The idea</div><h1>Beat the <em>opener</em></h1>
       <p class="lede">A UFC line is at its softest the day a book first posts it. The model prices the fight that day, checks FanDuel, DraftKings and Caesars, and posts a pick only when one of them pays at least ${barPct()} more than the fair price.</p></div>
     <div class="rulecard" role="group" aria-label="The rule"><div><b>${barPct()}</b><span>expected value or better at one of the three books</span></div><div><b>${RULE.per_card} a card</b><span>at most, first to qualify gets the spot</span></div><div><b>${RULE.stake} unit</b><span>on every pick${DR().staked ? "" : ", moneylines only"}</span></div><div><b>${RULE.min_fights}+ fights</b><span>in the UFC for both fighters, and a price of ${maxPrice()} or shorter</span></div></div>
@@ -501,6 +514,7 @@
       <div class="panel stop"><h3>Picks stand</h3><p>Every pick is graded at its posted price, whatever the line does next. Only a cancelled fight or a new opponent takes one down.</p></div>
     </div>
     ${DR().staked ? `<div class="panel flat prose" style="max-width:none"><h3>The second bet: goes the distance</h3><p style="max-width:86ch">Books price long fights too low, most likely because people like to bet on finishes. A separate model takes "yes" at FanDuel when that is worth ${p1(DR().min_ev)} or more: at most ${num(DR().per_card)} a card, 1 unit, posted the day before the card. The price hardly moves after that, so any time before the first fight is fine. Most of these lose; the winners pay long. Record and replay: Live record and Backtest.</p></div>` : ""}
+    ${`<div class="panel flat prose" style="max-width:none"><h3>Got a profit boost?</h3><p style="max-width:86ch">A ${Math.round(100 * BR.pct)}% boost is worth more than any edge here, if it goes on the right bet. With it, a big favorite is worth about ${pct0(BR.fav)} of the stake, our best moneyline ${pct0(BR.ml)}, a "goes the distance" bet ${pct0(BR.dist)}, and three of our legs in one parlay ${pct0(BR.sober)}. FanDuel often gives one on numbered cards, for a parlay of three or more legs. The best three legs show on the Fight card from the evening before. Without a boost, skip the parlay.</p></div>`}
     <div class="grid2">
       <div class="panel flat prose"><h3>What it leaves alone</h3><ul>
         <li>Debuts, and fighters with one UFC fight. There is too little to go on.</li>
@@ -621,9 +635,10 @@
       const [today, live, status, paper] = await Promise.all([load("ufc_today.json"), load("ufc_live.json"), load("ufc_status.json"), load("ufc_paper.json")]);
       const T = today || { events: [], picks: [] }, evs = (T.events || []).slice().sort((a, b) => a.d < b.d ? -1 : 1);
       if (T.rule) Object.assign(RULE, T.rule);
-      DIST = T.distance || null; DPAPER = (paper || []).filter(r => r.tier === "PAPER_DIST" && !isWithdrawn(r));
+      DIST = T.distance || null; BOOST = T.boost || null; DPAPER = (paper || []).filter(r => r.tier === "PAPER_DIST" && !isWithdrawn(r));
       sideOf = new Map(); evs.forEach(e => (e.fights || []).forEach(f => { sideOf.set(e.d + "|" + f.a.n, f.a); sideOf.set(e.d + "|" + f.b.n, f.b) }));
-      const picks = (T.picks || []).filter(r => !isWithdrawn(r)).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : (a.posted || "") < (b.posted || "") ? -1 : 1).map(r => toRec(r, false));       // soonest card first
+      const bout = r => { const e = evs.find(x => x.d === r.d), nm = r.mk === "GTD" ? String(r.op || "").split(" vs ")[0] : r.pk, i = e ? (e.fights || []).findIndex(f => f.a.n === nm || f.b.n === nm) : -1; return i < 0 ? 99 : -i };      // a card lists its main event first
+      const picks = (T.picks || []).filter(r => !isWithdrawn(r)).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : bout(a) - bout(b) || ((a.posted || "") < (b.posted || "") ? -1 : 1)).map(r => toRec(r, false));       // soonest card first, then the first fight of the night
       const openPaper = (paper || []).filter(r => !r.r && !isWithdrawn(r)).map(r => toRec(r, true));
       const lv = (live || []).filter(r => !isWithdrawn(r) && ["W", "L", "D", "NC", "Void"].includes(r.r)).map(r => toRec(r, false));
       const nx = evs[0];
