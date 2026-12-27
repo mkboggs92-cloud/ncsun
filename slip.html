@@ -44,7 +44,7 @@
   var BOOKS = {
     dk: { name: "DraftKings", ok: /^[0-9A-Za-z~_.\-]{4,90}$/, self: true,
       app: function (x) { return "dksb://sb/addbet/" + x.map(function (y) { return enc(y.replace(/~/g, "#")) }).join("+") },
-      web: function (x) { return "https://sportsbook.draftkings.com/?outcomes=" + x.map(function (y) { return enc(y.replace(/~/g, "#")) }).join("%2B") } },
+      web: function (x) { return "https://sportsbook.draftkings.com/?outcomes=" + x.map(function (y) { return enc(y.replace(/~/g, "#")) }).join("+") } },
     fd: { name: "FanDuel", ok: /^[0-9.]{3,30}:[0-9]{1,20}$/, self: true,
       app: function (x) { return "fanduelsportsbook://va.sportsbook.fanduel.com/addToBetslip?" + fd(x) },
       web: function (x) { return "https://va.sportsbook.fanduel.com/addToBetslip?" + fd(x) } },
