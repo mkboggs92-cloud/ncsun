@@ -74,10 +74,12 @@
   // ---------------------------------------------------------------- "This week"
   const tally = rows => { let w = 0, l = 0, u = 0, k = 0; rows.forEach(r => { if (r.r === "W") w++; else if (r.r === "L") l++; u += r.pl || 0; if (r.r === "W" || r.r === "L") k += r.stake || 0 }); return { w, l, u, k, n: w + l } };
   const recU = t => `${t.w}-${t.l}, ${u2(t.u)}`;
+  // [Dec 26, 2026] the book's own link: opens its app with the bet (or all legs of a boost slip) on the slip. Gone at kickoff.
+  const goLink = (u, label, cls) => /^https:\/\/sportsbook\.(draftkings|fanduel|caesars)\.com\//.test(u || "") ? `<a class="go${cls || ""}" href="${esc(u)}" rel="noopener">${esc(label)}</a>` : "";
   function betHTML(r) {
     const R = r.raw, live = r.status === "live", fin = r.status === "finished", cells = cellsOf(r), why = NCSUN.whyChart(whyOf(R)), res = r.r === "W" ? "w" : r.r === "L" ? "l" : r.r ? "p" : live ? "live" : fin ? "fin" : "open";
     const right = r.r ? `<b class="${res === "w" ? "pos" : res === "l" ? "neg" : ""}">${r.r === "W" ? "Won" : r.r === "L" ? "Lost" : r.r === "P" ? "Push" : "Void"}</b><span>${esc(r.act || "")}</span><small>${u2(r.pl)}</small>`
-      : `<b class="mono">${odds(R.o)}</b><span>${esc(r.bk)}</span><small>${r.worst != null ? `good to ${odds(r.worst)}` : ""}</small>`;
+      : `<b class="mono">${odds(R.o)}</b>${!live && !fin && goLink(R.lk, r.bk) || `<span>${esc(r.bk)}</span>`}<small>${r.worst != null ? `good to ${odds(r.worst)}` : ""}</small>`;
     return `<details class="nf-bet ${res}"><summary><span class="who"><b>${esc(R.pk)}</b><span>${esc(betTxt(R))}</span><small>${esc(R.gm)}${live ? ' · <i class="on">in progress</i>' : fin ? " · waiting on the result" : r.r ? ` · ${esc(kickTxt(R.d, R.kick))}` : ""}</small></span><span class="px">${right}</span></summary>
       <div class="body"><div class="nf-nums">${cells.map(c => `<div><small>${esc(c[0])}</small><b class="${c[3] || ""}">${esc(c[1])}</b><span>${esc(c[2])}</span></div>`).join("")}</div>${why}
       <p class="note">${uTxt(r.stake)} at ${esc(r.bk)} ${odds(R.o)}. Posted ${esc(U.stampTxt(R.locked))} ET and graded at this price.</p></div></details>`;
@@ -86,7 +88,7 @@
     const v = e.view || {}, res = e.result === "W" ? "Won" : e.result === "L" ? "Lost" : e.result ? "Void" : "", n = x => x == null ? "–" : minus(x > 0 ? "+" + x : String(x)), need = v.need != null ? v.need : e.min0 > 2 ? Math.round((e.min0 - 1) * 100) : null;
     return `<article class="nf-slip${res ? " " + res.toLowerCase() : ""}"><header><b>${esc(v.book || BOOK[e.book] || "")}</b><span>${esc(e.kind === "cross" ? "different games" : e.gm || "")}</span>${res ? `<em class="tag ${res === "Won" ? "w" : res === "Lost" ? "l" : "small"}">${res}</em>` : ""}</header>
       <ol>${(v.legs || []).map(x => `<li>${esc(x)}</li>`).join("")}</ol>
-      <div class="take"><small>With the boost on</small><b>${n(need)} or better</b></div>${v.note ? `<p class="note">${esc(v.note)}</p>` : ""}</article>`;
+      <div class="take"><small>With the boost on</small><b>${n(need)} or better</b></div>${v.note ? `<p class="note">${esc(v.note)}</p>` : ""}${!res && kickMs(e) > Date.now() ? goLink(v.lk, `Open this slip in ${v.book || BOOK[e.book] || "the app"}`, " wide") : ""}</article>`;
   }
   // Mark's own slips, owner view only (open the site once with #owner)
   const REAL_SLIPS = [
@@ -119,7 +121,7 @@
     // the list
     if (open.length) {
       const g = new Map(); open.forEach(r => { const k = r.d + " " + r.t; if (!g.has(k)) g.set(k, []); g.get(k).push(r) });
-      parts.push(`<section class="nf-list"><div class="nf-sec"><h2>Bets</h2><button class="ghost" data-nfcopy>Copy</button></div>${[...g.values()].map(rs => `<div class="nf-win"><h3>${esc(kickTxt(rs[0].d, rs[0].t))}<span>${rs.length} ${plural(rs.length, "bet")} · ${uTxt(rs[0].stake)}${rs.length > 1 ? " each" : ""}</span></h3><div class="nf-rows">${rs.map(betHTML).join("")}</div></div>`).join("")}</section>`);
+      parts.push(`<section class="nf-list"><div class="nf-sec"><h2>Bets</h2><button class="ghost" data-nfcopy>Copy</button></div>${open.some(r => r.status !== "live" && r.status !== "finished" && r.raw.lk) ? '<p class="note">Tap the book to open its app with the bet on the slip.</p>' : ""}${[...g.values()].map(rs => `<div class="nf-win"><h3>${esc(kickTxt(rs[0].d, rs[0].t))}<span>${rs.length} ${plural(rs.length, "bet")} · ${uTxt(rs[0].stake)}${rs.length > 1 ? " each" : ""}</span></h3><div class="nf-rows">${rs.map(betHTML).join("")}</div></div>`).join("")}</section>`);
     }
     // boost slips
     const tw = ((P && P.this_week) || []).filter(e => e.top), fresh = e => !e.result && kickMs(e) > Date.now() - 4 * 36e5, so = tw.filter(fresh), sm = ((P && P.this_week) || []).filter(e => !e.top && e.view && e.kind !== "cross" && fresh(e)), sd = tw.filter(e => e.result), sr = slipRecord(P);
@@ -164,6 +166,7 @@
 #nfl-card .nf-bet .who b{font:800 17px/1.25 var(--body)}#nfl-card .nf-bet .who span{font-size:15.5px;line-height:1.35}
 #nfl-card .nf-bet small{font-size:13px;line-height:1.4;color:var(--ink2)}#nfl-card .nf-bet .on{font-style:normal;font-weight:700;color:var(--coral-ink)}
 #nfl-card .nf-bet .px{text-align:right;white-space:nowrap}#nfl-card .nf-bet .px b{font:800 17px/1.25 var(--body)}#nfl-card .nf-bet .px b.mono{font:500 20px/1.06 var(--mono)}#nfl-card .nf-bet .px span{font-size:14px;line-height:1.5}
+#nfl-card a.go{display:block;justify-self:end;margin:3px 0 1px;padding:15px 14px 14px;border-radius:9px;background:var(--cobalt);color:var(--cobalt-ink);font:700 15px/1 var(--body);text-align:center;text-decoration:none}#nfl-card a.go.wide{justify-self:stretch;padding:15px 14px 14px}#nfl-card a.go:active{opacity:.75}
 #nfl-card .nf-bet .body{display:grid;gap:12px;padding:2px 14px 14px 20px}
 @media (hover:hover){#nfl-card .nf-bet summary:hover{background:var(--panel2)}}
 #nfl-card .nf-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--panel2);border-radius:10px;padding:10px 12px}
@@ -171,7 +174,7 @@
 #nfl-card .nf-line{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;padding:10px 14px;border-top:1px solid var(--line);font-size:14.5px}
 #nfl-card .nf-line:first-child{border-top:0}#nfl-card .nf-line b{font-weight:700}#nfl-card .nf-line span{color:var(--ink2)}#nfl-card .nf-line em{font-style:normal;color:var(--ink2);white-space:nowrap}
 #nfl-card .nf-line.first{background:var(--panel2)}#nfl-card .nf-line.first em{color:var(--ink);font-weight:700}
-#nfl-card .nf-next .note,#nfl-card .nf-slips>.note{margin:8px 2px 0;font-size:13.5px}#nfl-card .nf-slips>.nf-sec+.note{margin:0 2px 4px}
+#nfl-card .nf-next .note,#nfl-card .nf-slips>.note{margin:8px 2px 0;font-size:13.5px}#nfl-card .nf-slips>.nf-sec+.note{margin:0 2px 4px}#nfl-card .nf-list>.nf-sec+.note{margin:0 2px 10px;font-size:13.5px}
 #nfl-card .nf-slip{margin-top:12px;border:2px dashed var(--sun);border-radius:var(--r);background:var(--panel);padding:13px 16px;display:grid;gap:8px}
 #nfl-card .nf-slip.lost,#nfl-card .nf-slip.void{border-color:var(--line)}#nfl-card .nf-slip.won{border-color:var(--win)}
 #nfl-card .nf-slip header{display:flex;gap:8px;align-items:baseline}#nfl-card .nf-slip header b{font:800 16px/1.2 var(--body)}#nfl-card .nf-slip header span{color:var(--ink2);font-size:14px}#nfl-card .nf-slip header em{margin-left:auto;font-style:normal}
@@ -280,7 +283,7 @@
       <div class="panel stop"><h3>Bad weather</h3><p>Rain, wind and cold take 9 to 25% off a quarterback's yards, and the lines come down by only about a third of that. When a game is bad enough (8% or more), the better of the two quarterback passing-yards unders joins if it is worth 8%. It is one or two bets a week in winter and none on most days. Wide receivers' unders get a small push in the same games.</p></div>
       <div class="panel stop"><h3>Checked against the market</h3><p>No model is trusted on its own. Its number is mixed with the books' own price: 30% model for receiving, 50% for sacks, 80% for tackles. When the tackles model is far off a line, only part of the gap counts, because the line usually knows something then. Value is our win chance times the price, minus one.</p></div>
       <div class="panel stop"><h3>The list</h3><p>The best receiving under of a game, plus one defense bet: a sack under if one clears the bar, otherwise the tackles line with the biggest edge. Each needs 5% value; if one side has nothing, the game has one bet. Another defense line joins only at 18% value or more, about two a week. When a game is on by itself, its next best defense lines worth 10% join too, up to four bets. Five games a kickoff at most, half a unit each.</p></div>
-      <div class="panel stop"><h3>Posted, then graded</h3><p>Bets post right after the inactives, about 80 minutes before kickoff, here and by email. They are graded at the posted price even if the line moves. A player who sits out voids the bet, as at the book.</p></div>
+      <div class="panel stop"><h3>Posted, then graded</h3><p>Bets post right after the inactives, about 80 minutes before kickoff, here and by email. Each has a button that opens the book's app with the bet on the slip. They are graded at the posted price even if the line moves. A player who sits out voids the bet, as at the book.</p></div>
     </div>
     <div class="grid2">
       <div class="panel flat prose"><h3>What it leaves alone</h3><ul>
