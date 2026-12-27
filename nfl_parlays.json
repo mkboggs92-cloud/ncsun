@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26 23:13",
+ "updated": "2026-12-27 06:36",
  "season": 2026,
  "week": 16,
  "this_week": [
@@ -826,7 +826,8 @@
      "bk": "draftkings",
      "dec": 1.8,
      "ph": 0.5516,
-     "gm": "CIN @ IND"
+     "gm": "CIN @ IND",
+     "act": 5.0
     },
     {
      "pid": "00-0036629",
@@ -840,7 +841,8 @@
      "dec": 1.74,
      "ph": 0.5976,
      "gm": "CIN @ IND",
-     "dpick": true
+     "dpick": true,
+     "act": 3.0
     },
     {
      "pid": "00-0041518",
@@ -854,7 +856,8 @@
      "dec": 2.1,
      "ph": 0.4914,
      "gm": "CIN @ IND",
-     "dpick": true
+     "dpick": true,
+     "act": 10.0
     }
    ],
    "price": null,
@@ -871,8 +874,11 @@
    "qualifies": true,
    "posted": "2026-12-26 15:05",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 CIN @ IND: Anthony Gould U2.5 rec + Camryn Bynum U5.5 tackles + assists (defense pick) + Bryce Boettcher U7.5 tackles + assists (defense pick) \u00b7 Needs +551 after the boost, any size. DK est. +519 before it.",
    "view": {
     "kind": "sgp",
@@ -916,7 +922,8 @@
      "bk": "williamhill_us",
      "dec": 2.28,
      "ph": 0.4292,
-     "gm": "CIN @ IND"
+     "gm": "CIN @ IND",
+     "act": 2.0
     },
     {
      "pid": "00-0035021",
@@ -929,7 +936,8 @@
      "bk": "williamhill_us",
      "dec": 1.88,
      "ph": 0.5089,
-     "gm": "CIN @ IND"
+     "gm": "CIN @ IND",
+     "act": 23.0
     },
     {
      "pid": "00-0036223",
@@ -942,7 +950,8 @@
      "bk": "williamhill_us",
      "dec": 2.12,
      "ph": 0.4473,
-     "gm": "CIN @ IND"
+     "gm": "CIN @ IND",
+     "act": 1.0
     },
     {
      "pid": "00-0036223",
@@ -955,7 +964,8 @@
      "bk": "williamhill_us",
      "dec": 1.91,
      "ph": 0.5047,
-     "gm": "CIN @ IND"
+     "gm": "CIN @ IND",
+     "act": 3.0
     }
    ],
    "price": null,
@@ -971,11 +981,14 @@
    "ev50": 0.5442,
    "posted": "2026-12-26 15:05",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
    "got": 6.5,
    "boost": 0.3,
    "note": "Real slip: +550 before a 30% boost (+715), placed 3:58 PM.",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "Caesars same-game \u00b7 CIN @ IND: Ashton Dulin O1.5 rec + O15.5 yds; Jonathan Taylor O3.5 rec + O24.5 yds \u00b7 Needs +659 after the boost, any size. Caesars est. +678 before it.",
    "view": {
     "kind": "czr",
@@ -1018,7 +1031,8 @@
      "dec": 2.17,
      "ph": 0.5278,
      "gm": "WAS @ MIN",
-     "card": true
+     "card": true,
+     "act": 5.0
     },
     {
      "pid": "00-0031588",
@@ -1031,7 +1045,8 @@
      "bk": "draftkings",
      "dec": 1.87,
      "ph": 0.591,
-     "gm": "WAS @ MIN"
+     "gm": "WAS @ MIN",
+     "act": 7.0
     },
     {
      "pid": "00-0033293",
@@ -1044,7 +1059,8 @@
      "bk": "draftkings",
      "dec": 1.9,
      "ph": 0.5767,
-     "gm": "WAS @ MIN"
+     "gm": "WAS @ MIN",
+     "act": 24.0
     }
    ],
    "price": null,
@@ -1061,8 +1077,11 @@
    "qualifies": true,
    "posted": "2026-12-26 18:42",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 WAS @ MIN: Antonio Williams U3.5 rec (card pick) + Stefon Diggs U44.5 yds + Aaron Jones U16.5 yds \u00b7 Needs +472 after the boost, any size. DK est. +611 before it.",
    "view": {
     "kind": "sgp",
@@ -1106,7 +1125,8 @@
      "dec": 2.24,
      "ph": 0.5278,
      "gm": "WAS @ MIN",
-     "card": true
+     "card": true,
+     "act": 5.0
     },
     {
      "pid": "00-0031588",
@@ -1119,7 +1139,8 @@
      "bk": "fanduel",
      "dec": 2.28,
      "ph": 0.505,
-     "gm": "WAS @ MIN"
+     "gm": "WAS @ MIN",
+     "act": 1.0
     },
     {
      "pid": "00-0033293",
@@ -1132,7 +1153,8 @@
      "bk": "fanduel",
      "dec": 1.88,
      "ph": 0.5767,
-     "gm": "WAS @ MIN"
+     "gm": "WAS @ MIN",
+     "act": 24.0
     }
    ],
    "price": null,
@@ -1149,8 +1171,11 @@
    "qualifies": true,
    "posted": "2026-12-26 18:42",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "FD same-game \u00b7 WAS @ MIN: Antonio Williams U3.5 rec (card pick) + Stefon Diggs U3.5 rec + Aaron Jones U16.5 yds \u00b7 Needs +569 after the boost, any size. FD est. +785 before it (at a DraftKings-like fee).",
    "view": {
     "kind": "fd",
@@ -1194,7 +1219,8 @@
      "bk": "williamhill_us",
      "dec": 1.88,
      "ph": 0.5071,
-     "gm": "WAS @ MIN"
+     "gm": "WAS @ MIN",
+     "act": 1.0
     },
     {
      "pid": "00-0040506",
@@ -1207,7 +1233,8 @@
      "bk": "williamhill_us",
      "dec": 1.89,
      "ph": 0.5167,
-     "gm": "WAS @ MIN"
+     "gm": "WAS @ MIN",
+     "act": 23.0
     },
     {
      "pid": "00-0036322",
@@ -1220,7 +1247,8 @@
      "bk": "williamhill_us",
      "dec": 2.12,
      "ph": 0.4391,
-     "gm": "WAS @ MIN"
+     "gm": "WAS @ MIN",
+     "act": 6.0
     },
     {
      "pid": "00-0036322",
@@ -1233,7 +1261,8 @@
      "bk": "williamhill_us",
      "dec": 1.87,
      "ph": 0.4985,
-     "gm": "WAS @ MIN"
+     "gm": "WAS @ MIN",
+     "act": 59.0
     }
    ],
    "price": null,
@@ -1249,8 +1278,11 @@
    "ev50": 0.312,
    "posted": "2026-12-26 18:42",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "Caesars same-game \u00b7 WAS @ MIN: Myles Price O1.5 rec + O12.5 yds; Justin Jefferson O7.5 rec + O80.5 yds \u00b7 Needs +585 after the boost, any size. Caesars est. +504 before it.",
    "view": {
     "kind": "czr",
@@ -11794,6 +11826,504 @@
     "note": "Lines are DK's. A higher Caesars line on any leg: skip.",
     "lk": ""
    }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261226T2130Z",
+   "kind": "sgp",
+   "game_id": "2026_16_CIN_IND",
+   "book": "draftkings",
+   "fill": 0,
+   "day": false,
+   "gm": "CIN @ IND",
+   "legs": [
+    {
+     "pid": "00-0039816",
+     "pk": "Anthony Gould",
+     "team": "IND",
+     "game_id": "2026_16_CIN_IND",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 2.5,
+     "bk": "draftkings",
+     "dec": 1.8,
+     "ph": 0.5516,
+     "gm": "CIN @ IND",
+     "act": 5.0
+    },
+    {
+     "pid": "00-0036629",
+     "pk": "Camryn Bynum",
+     "team": "IND",
+     "game_id": "2026_16_CIN_IND",
+     "mk": "tackles",
+     "sd": "under",
+     "ln": 5.5,
+     "bk": "draftkings",
+     "dec": 1.74,
+     "ph": 0.5976,
+     "gm": "CIN @ IND",
+     "dpick": true,
+     "act": 3.0
+    },
+    {
+     "pid": "00-0041518",
+     "pk": "Bryce Boettcher",
+     "team": "IND",
+     "game_id": "2026_16_CIN_IND",
+     "mk": "tackles",
+     "sd": "under",
+     "ln": 7.5,
+     "bk": "draftkings",
+     "dec": 2.1,
+     "ph": 0.4914,
+     "gm": "CIN @ IND",
+     "dpick": true,
+     "act": 10.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.188,
+   "p_joint": 0.1612,
+   "p_indep": 0.162,
+   "fair": 6.204,
+   "min0": 6.514,
+   "min33": 5.146,
+   "min50": 4.676,
+   "ev0": -0.0025,
+   "ev33": 0.2734,
+   "ev50": 0.4156,
+   "qualifies": true,
+   "posted": "2026-12-26 15:05",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 CIN @ IND: Anthony Gould U2.5 rec + Camryn Bynum U5.5 tackles + assists (defense pick) + Bryce Boettcher U7.5 tackles + assists (defense pick) \u00b7 Needs +551 after the boost, any size. DK est. +519 before it.",
+   "view": {
+    "kind": "sgp",
+    "book": "DraftKings",
+    "head": "DraftKings, same game \u00b7 CIN @ IND",
+    "legs": [
+     "Anthony Gould under 2.5 receptions",
+     "Camryn Bynum under 5.5 tackles + assists",
+     "Bryce Boettcher under 7.5 tackles + assists"
+    ],
+    "needs": "Take +551 or better with the boost on.",
+    "hint": "",
+    "need": 551,
+    "min33": 415,
+    "min50": 368,
+    "est": null,
+    "note": "",
+    "lk": ""
+   }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261226T2130Z",
+   "kind": "czr",
+   "game_id": "2026_16_CIN_IND",
+   "book": "williamhill_us",
+   "day": false,
+   "gm": "CIN @ IND",
+   "qualifies": true,
+   "line_src": "Caesars",
+   "legs": [
+    {
+     "pid": "00-0035021",
+     "pk": "Ashton Dulin",
+     "team": "IND",
+     "game_id": "2026_16_CIN_IND",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 1.5,
+     "bk": "williamhill_us",
+     "dec": 2.28,
+     "ph": 0.4292,
+     "gm": "CIN @ IND",
+     "act": 2.0
+    },
+    {
+     "pid": "00-0035021",
+     "pk": "Ashton Dulin",
+     "team": "IND",
+     "game_id": "2026_16_CIN_IND",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 15.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.5089,
+     "gm": "CIN @ IND",
+     "act": 23.0
+    },
+    {
+     "pid": "00-0036223",
+     "pk": "Jonathan Taylor",
+     "team": "IND",
+     "game_id": "2026_16_CIN_IND",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 3.5,
+     "bk": "williamhill_us",
+     "dec": 2.12,
+     "ph": 0.4473,
+     "gm": "CIN @ IND",
+     "act": 1.0
+    },
+    {
+     "pid": "00-0036223",
+     "pk": "Jonathan Taylor",
+     "team": "IND",
+     "game_id": "2026_16_CIN_IND",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 24.5,
+     "bk": "williamhill_us",
+     "dec": 1.91,
+     "ph": 0.5047,
+     "gm": "CIN @ IND",
+     "act": 3.0
+    }
+   ],
+   "price": null,
+   "est_price": 7.776,
+   "p_joint": 0.1383,
+   "p_indep": 0.0493,
+   "fair": 7.229,
+   "min0": 7.591,
+   "min33": 5.955,
+   "min50": 5.394,
+   "ev0": 0.0756,
+   "ev33": 0.3849,
+   "ev50": 0.5442,
+   "posted": "2026-12-26 15:05",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "got": 6.5,
+   "boost": 0.3,
+   "note": "Real slip: +550 before a 30% boost (+715), placed 3:58 PM.",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "Caesars same-game \u00b7 CIN @ IND: Ashton Dulin O1.5 rec + O15.5 yds; Jonathan Taylor O3.5 rec + O24.5 yds \u00b7 Needs +659 after the boost, any size. Caesars est. +678 before it.",
+   "view": {
+    "kind": "czr",
+    "book": "Caesars",
+    "head": "Caesars, same game \u00b7 CIN @ IND",
+    "legs": [
+     "Ashton Dulin over 1.5 rec + over 15.5 yds",
+     "Jonathan Taylor over 3.5 rec + over 24.5 yds"
+    ],
+    "needs": "Take +659 or better with the boost on.",
+    "hint": "",
+    "need": 659,
+    "min33": 496,
+    "min50": 439,
+    "est": null,
+    "note": "",
+    "lk": ""
+   }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261227T0100Z",
+   "kind": "sgp",
+   "game_id": "2026_16_WAS_MIN",
+   "book": "draftkings",
+   "fill": 0,
+   "day": false,
+   "gm": "WAS @ MIN",
+   "legs": [
+    {
+     "pid": "00-0041040",
+     "pk": "Antonio Williams",
+     "team": "WAS",
+     "game_id": "2026_16_WAS_MIN",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 3.5,
+     "bk": "draftkings",
+     "dec": 2.17,
+     "ph": 0.5278,
+     "gm": "WAS @ MIN",
+     "card": true,
+     "act": 5.0
+    },
+    {
+     "pid": "00-0031588",
+     "pk": "Stefon Diggs",
+     "team": "WAS",
+     "game_id": "2026_16_WAS_MIN",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 44.5,
+     "bk": "draftkings",
+     "dec": 1.87,
+     "ph": 0.591,
+     "gm": "WAS @ MIN",
+     "act": 7.0
+    },
+    {
+     "pid": "00-0033293",
+     "pk": "Aaron Jones",
+     "team": "MIN",
+     "game_id": "2026_16_WAS_MIN",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 16.5,
+     "bk": "draftkings",
+     "dec": 1.9,
+     "ph": 0.5767,
+     "gm": "WAS @ MIN",
+     "act": 24.0
+    }
+   ],
+   "price": null,
+   "est_price": 7.106,
+   "p_joint": 0.1836,
+   "p_indep": 0.1799,
+   "fair": 5.445,
+   "min0": 5.718,
+   "min33": 4.547,
+   "min50": 4.145,
+   "ev0": 0.305,
+   "ev33": 0.6751,
+   "ev50": 0.8657,
+   "qualifies": true,
+   "posted": "2026-12-26 18:42",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 WAS @ MIN: Antonio Williams U3.5 rec (card pick) + Stefon Diggs U44.5 yds + Aaron Jones U16.5 yds \u00b7 Needs +472 after the boost, any size. DK est. +611 before it.",
+   "view": {
+    "kind": "sgp",
+    "book": "DraftKings",
+    "head": "DraftKings, same game \u00b7 WAS @ MIN",
+    "legs": [
+     "Antonio Williams under 3.5 receptions",
+     "Stefon Diggs under 44.5 receiving yards",
+     "Aaron Jones under 16.5 receiving yards"
+    ],
+    "needs": "Take +472 or better with the boost on.",
+    "hint": "",
+    "need": 472,
+    "min33": 355,
+    "min50": 314,
+    "est": null,
+    "note": "",
+    "lk": ""
+   }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261227T0100Z",
+   "kind": "fd",
+   "game_id": "2026_16_WAS_MIN",
+   "book": "fanduel",
+   "fill": 0,
+   "day": false,
+   "gm": "WAS @ MIN",
+   "legs": [
+    {
+     "pid": "00-0041040",
+     "pk": "Antonio Williams",
+     "team": "WAS",
+     "game_id": "2026_16_WAS_MIN",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 3.5,
+     "bk": "fanduel",
+     "dec": 2.24,
+     "ph": 0.5278,
+     "gm": "WAS @ MIN",
+     "card": true,
+     "act": 5.0
+    },
+    {
+     "pid": "00-0031588",
+     "pk": "Stefon Diggs",
+     "team": "WAS",
+     "game_id": "2026_16_WAS_MIN",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 3.5,
+     "bk": "fanduel",
+     "dec": 2.28,
+     "ph": 0.505,
+     "gm": "WAS @ MIN",
+     "act": 1.0
+    },
+    {
+     "pid": "00-0033293",
+     "pk": "Aaron Jones",
+     "team": "MIN",
+     "game_id": "2026_16_WAS_MIN",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 16.5,
+     "bk": "fanduel",
+     "dec": 1.88,
+     "ph": 0.5767,
+     "gm": "WAS @ MIN",
+     "act": 24.0
+    }
+   ],
+   "price": null,
+   "est_price": 8.85,
+   "p_joint": 0.1569,
+   "p_indep": 0.1537,
+   "fair": 6.372,
+   "min0": 6.691,
+   "min33": 5.279,
+   "min50": 4.794,
+   "ev0": 0.3888,
+   "ev33": 0.7953,
+   "ev50": 1.0047,
+   "qualifies": true,
+   "posted": "2026-12-26 18:42",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "FD same-game \u00b7 WAS @ MIN: Antonio Williams U3.5 rec (card pick) + Stefon Diggs U3.5 rec + Aaron Jones U16.5 yds \u00b7 Needs +569 after the boost, any size. FD est. +785 before it (at a DraftKings-like fee).",
+   "view": {
+    "kind": "fd",
+    "book": "FanDuel",
+    "head": "FanDuel, same game \u00b7 WAS @ MIN",
+    "legs": [
+     "Antonio Williams under 3.5 receptions",
+     "Stefon Diggs under 3.5 receptions",
+     "Aaron Jones under 16.5 receiving yards"
+    ],
+    "needs": "Take +569 or better with the boost on.",
+    "hint": "",
+    "need": 569,
+    "min33": 428,
+    "min50": 379,
+    "est": null,
+    "note": "",
+    "lk": ""
+   }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261227T0100Z",
+   "kind": "czr",
+   "game_id": "2026_16_WAS_MIN",
+   "book": "williamhill_us",
+   "day": false,
+   "gm": "WAS @ MIN",
+   "qualifies": true,
+   "line_src": "Caesars",
+   "legs": [
+    {
+     "pid": "00-0040506",
+     "pk": "Myles Price",
+     "team": "MIN",
+     "game_id": "2026_16_WAS_MIN",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 1.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.5071,
+     "gm": "WAS @ MIN",
+     "act": 1.0
+    },
+    {
+     "pid": "00-0040506",
+     "pk": "Myles Price",
+     "team": "MIN",
+     "game_id": "2026_16_WAS_MIN",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 12.5,
+     "bk": "williamhill_us",
+     "dec": 1.89,
+     "ph": 0.5167,
+     "gm": "WAS @ MIN",
+     "act": 23.0
+    },
+    {
+     "pid": "00-0036322",
+     "pk": "Justin Jefferson",
+     "team": "MIN",
+     "game_id": "2026_16_WAS_MIN",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 7.5,
+     "bk": "williamhill_us",
+     "dec": 2.12,
+     "ph": 0.4391,
+     "gm": "WAS @ MIN",
+     "act": 6.0
+    },
+    {
+     "pid": "00-0036322",
+     "pk": "Justin Jefferson",
+     "team": "MIN",
+     "game_id": "2026_16_WAS_MIN",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 80.5,
+     "bk": "williamhill_us",
+     "dec": 1.87,
+     "ph": 0.4985,
+     "gm": "WAS @ MIN",
+     "act": 59.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.041,
+   "p_joint": 0.1532,
+   "p_indep": 0.0574,
+   "fair": 6.526,
+   "min0": 6.852,
+   "min33": 5.4,
+   "min50": 4.902,
+   "ev0": -0.0743,
+   "ev33": 0.1806,
+   "ev50": 0.312,
+   "posted": "2026-12-26 18:42",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "Caesars same-game \u00b7 WAS @ MIN: Myles Price O1.5 rec + O12.5 yds; Justin Jefferson O7.5 rec + O80.5 yds \u00b7 Needs +585 after the boost, any size. Caesars est. +504 before it.",
+   "view": {
+    "kind": "czr",
+    "book": "Caesars",
+    "head": "Caesars, same game \u00b7 WAS @ MIN",
+    "legs": [
+     "Myles Price over 1.5 rec + over 12.5 yds",
+     "Justin Jefferson over 7.5 rec + over 80.5 yds"
+    ],
+    "needs": "Take +585 or better with the boost on.",
+    "hint": "",
+    "need": 585,
+    "min33": 440,
+    "min50": 390,
+    "est": null,
+    "note": "",
+    "lk": ""
+   }
   }
  ],
  "record": {
@@ -11806,45 +12336,45 @@
    "u50": 14.56
   },
   "sgp": {
-   "n": 64,
+   "n": 66,
    "w": 10,
-   "l": 54,
-   "u1": -1.96,
-   "u33": 15.22,
-   "u50": 24.07
+   "l": 56,
+   "u1": -3.96,
+   "u33": 13.22,
+   "u50": 22.07
   },
   "fd": {
-   "n": 0,
+   "n": 1,
    "w": 0,
-   "l": 0,
-   "u1": 0,
-   "u33": 0,
-   "u50": 0
+   "l": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0
   },
   "czr": {
-   "n": 58,
+   "n": 60,
    "w": 9,
-   "l": 49,
-   "u1": -9.03,
-   "u33": 4.17,
-   "u50": 10.96
+   "l": 51,
+   "u1": -11.03,
+   "u33": 2.17,
+   "u50": 8.96
   }
  },
  "record_shown": {
   "sgp": {
    "w": 5,
-   "l": 41,
-   "u33": -4.73
+   "l": 43,
+   "u33": -6.73
   },
   "fd": {
    "w": 0,
-   "l": 0,
-   "u33": 0
+   "l": 1,
+   "u33": -1.0
   },
   "czr": {
    "w": 9,
-   "l": 37,
-   "u33": 16.16
+   "l": 39,
+   "u33": 14.17
   }
  },
  "note": "Optional. Bet only with a profit boost, any size, when the slip shows the stated price or better AFTER the boost. DK same-game: three legs in one game, receiving unders and up to two tackles + assists lines. FanDuel same-game: three receiving unders at FanDuel's lines. Caesars same-game: receptions over + yards over on two players, the one combination Caesars under-prices, at Caesars' own lines (DraftKings' when our feed has none: then a higher Caesars line means skip). Not part of the card or its record. Results are 1u each at estimated prices unless the real price was recorded."
