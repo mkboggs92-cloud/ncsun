@@ -20,7 +20,10 @@ Static site (GitHub Pages, deploy from `main` at `/`). No build step: `index.htm
 | `road.js` | "The road ahead" on the live pages: where the next bets can take the record |
 | `replay.js` | "Replay": a finished day of hoops bets again in half a minute, from the scores in `ncaab_flow.json` |
 | `preview.js` | before a game: a sheet for every NFL game of the week (tap it under "Coming up"), and each UFC fight 50 times. Draws from outside, so `sports/nfl.js` and `sports/ufc.js` stay as they are |
-| `lines.js` | where the line went since it opened, in the sheet of every hoops bet of this season, and "now -8.5" next to "good to" on a bet that has not started; "After we bet" on the season page: how far our number was ahead of the market's, all bets at once. From `ncaab_lines.json` |
+| `lines.js` | where the line went since it opened, in the sheet of every hoops bet of this season, and "now -8.5" next to "good to" on a bet that has not started (Caesars' own number while the bets are made there, with its bet-slip link: `c` in the file is `[number, price, link]`); "After we bet" on the season page: how far our number was ahead of the market's, all bets at once. From `ncaab_lines.json` |
+| `tap.js` | one tap to the bet slip (Dec 26, 2026): the book's own link on every open bet that has one (`raw.lk`, for referee bets `ref.lk`, for hoops also the newest one in `ncaab_lines.json`), under the price on Home, on the hoops cards, in a bet's sheet, and as one button for the whole hoops card. On an iPhone it opens the book's app, anywhere else its website. No link once the game is on or the book's number is past "good to" |
+| `boost.js` | "Got a profit boost?" on Home, under the open bets: for a boost of any size the one to four open bets it is worth most on, what they pay and what a unit on them is worth on average, and the button that fills the slip. Link `#boost` |
+| `slip.html` | the page the links in the emails go through: it hands the bets to the book's app on an iPhone and to its website anywhere else (made by the NFL side, used by hoops too) |
 | `why.js` | how a hoops bet of the new card got from 50% to its win chance, group by group, in the bet's sheet, and its reasons also after the game. From `ncaab_why.json`; "How the card was picked" on hoops Today: every game the model scored that day, a dot each. From `ncaab_slate.json` |
 | `pulse.js` | the NFL page while games are on: score and clock, count so far, where it is heading and the chance to win now on every open bet. Draws on the rows of `sports/nfl.js` from outside |
 | `women.js` | women's college hoops, on trial: one more stop on the hoops tab (`sp.extras`), board, record on paper, past seasons. Link `#women` |
@@ -47,9 +50,11 @@ Every ride has the same stops: **Card · Live · Backtest (or All seasons) · Ho
 - **How tonight ends**, on Home from two open bets on: every record the day can still finish on. Bets that have not started count at the return we plan on (`PLAN` in `ways.js`, the same numbers as in `viz.js`), live ones at their live chance.
 - **The road ahead**, on the live page: the return we plan on, give or take our doubt about it, over the bets still to come (`S` in `road.js`: number of bets, usual price, stake). A page without results yet shows it too.
 - **What it said, what happened** and **Try the rule** need `p` in the backtest and a line in `RULE` (`pages.js`).
+- **One tap to the bet slip**: put the book's own web link into the bet's `raw.lk` (The Odds API gives it with `includeLinks=true`, no extra credits) and Home, the sheet and the boost finder show it. Leave it out when there is none.
+- **Got a profit boost?** takes every open bet with a chance (`p`) and a price; `KEEP` in `boost.js` is the share of the model's edge it counts on.
 - **My bets** works for every real bet that has an `id`; nothing to do.
 - **NFL props have a live chance** (`nflNow` in `ways.js`): the market's fair chance at the line before the game, what the player has so far, the share of a normal game still to come and the score. Fitted on 2023-24, checked on 2025-26 (12,000 receptions and 12,600 yards props): said 65%, came 66%; said 85%, came 86%. Tackles and sacks use the same shape, not checked against lines.
-- Links and buttons to things that are not a page: `#season`, `#story`, `#bowls`, `#board`, `#mybets`, `#replay=2026-12-19`, `#game=HOU@PHI`, `#ride`, or `data-act="board"` on a button. Ask finds them too.
+- Links and buttons to things that are not a page: `#season`, `#story`, `#bowls`, `#boost`, `#board`, `#mybets`, `#replay=2026-12-19`, `#game=HOU@PHI`, `#ride`, or `data-act="board"` on a button. Ask finds them too.
 - Keys: `/` ask, `1` to `6` pages of a tab, `[` and `]` tabs, `h` home, `b` live board, `m` my bets, `?` the list.
 
 ## How a model shows up on Home
@@ -130,7 +135,7 @@ Then `python ncsun_hub_register.py` from the Basketball folder (once), and fill 
 
 ## Changes, Dec 24 2026 (every tab)
 
-- New: `flags.js`, `flow.js`, `viz.js`, `ask.js`, `extra.js`, `live.js`, `pages.js`, `ways.js`, `road.js`, `mine.js`, `replay.js`, `preview.js`, `lines.js`, `why.js`, `story.js`, `season.js`, `tv.js`, `pulse.js`, `bowls.js`, `ncaab_lines.json`, `ncaab_why.json`, `ncaab_slate.json`, `ncaab_flow.json`, `ncaab_btflow.json`. On the PC `python ncsun_site1224.py status | off | on`, or one part: `off dots`. Source copies and the list of small edits to the older files: `ncsun\_site1224`.
+- New: `flags.js`, `flow.js`, `viz.js`, `ask.js`, `extra.js`, `live.js`, `pages.js`, `ways.js`, `road.js`, `mine.js`, `replay.js`, `preview.js`, `lines.js`, `why.js`, `story.js`, `season.js`, `tv.js`, `pulse.js`, `bowls.js`, `tap.js`, `boost.js`, `ncaab_lines.json`, `ncaab_why.json`, `ncaab_slate.json`, `ncaab_flow.json`, `ncaab_btflow.json`. On the PC `python ncsun_site1224.py status | off | on`, or one part: `off dots`. Source copies and the list of small edits to the older files: `ncsun\_site1224`.
 - `app.js`: every tab and link goes through one function (`NCSUN.go`), live pages show the record and the ride first on every sport, the ride has less empty space, filters start folded.
 - `sports/cfb.js`: no empty "Wins" column on Win totals. College football pages have the same gap under the title as the others.
 
