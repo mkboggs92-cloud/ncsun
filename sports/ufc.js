@@ -49,6 +49,13 @@
   }
   const names2 = r => { const t = String(r.op || "").split(" vs "); return t.length === 2 ? `${short(t[0])} v ${short(t[1])}` : "" };      // a distance bet's two fighters
   const distName = r => names2(r) ? `${names2(r)} to go the distance` : r.lab || r.pk;                                                  // the emails use the same words
+  // the book's own link (links.py): opens its app with the bet on the slip; for a distance bet FanDuel's page of the fight. Only on open picks.
+  // On an iPhone each book's app wants its own form of the address (worked out on the NFL page the same day: DraftKings claims its web link).
+  const PHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const appLink = u => !PHONE ? u : u.replace(/^https:\/\/(?=va\.sportsbook\.fanduel\.com\/addToBetslip)/, "fanduelsportsbook://").replace(/^https:\/\/sportsbook\.caesars\.com\/\?(selectionIds=[^&]+)&dl=betslip$/, "https://sportsbook.caesars.com/us/va/bet/betslip?$1");
+  const goLink = (u, label) => /^https:\/\/(sportsbook\.(draftkings|caesars)|va\.sportsbook\.fanduel)\.com\//.test(u || "") ? `<a class="go" href="${esc(appLink(u))}" rel="noopener">${esc(label)}</a>` : "";
+  function goBtn(r, bn) { const L = r.lk; if (!L || r.r || daysTo(r.d) < 0) return "";
+    const k = [bn && bn.best && bn.best.k, r.bk].find(x => x && L[x]); return k ? goLink(L[k], isDist(r) ? `Open the fight at ${BOOK[k]}` : `Open the bet at ${BOOK[k]}`) : "" }
   function toRec(r, paper) {
     const t = tierOf(r), worst = worstOf(r), bn = paper || r.r ? null : booksNow(r), ev = evOf(r);
     const gone = !!(bn && bn.gone), ex = [];
@@ -56,7 +63,7 @@
     if (bn && bn.best && bn.best.k !== r.bk && toDec(bn.best.o) > toDec(r.o) + 1e-9) ex.push(`Best now <b>${esc(BOOK[bn.best.k])} ${am(bn.best.o)}</b>`);
     return { d: r.d, ev: r.ev || "UFC", pick: isDist(r) ? distName(r) : r.lab || r.pk, detail: `${isProp(r) ? esc(r.op) : "vs " + esc(r.op)}${r.div ? " · " + esc(capD(r.div)) : ""}`, mk: MK[r.mk || "ML"] || r.mk, tier: TIER[t] || t,
       o: r.o, bk: BOOK[r.bk] || r.bk, stake: r.su || 1, p: r.p, m: r.m, e: null, r: r.r || null, pl: r.r ? (r.u || 0) : null, act: r.mth ? `${r.mth}${r.rnd ? " R" + r.rnd : ""}` : null, clv: isProp(r) ? null : r.clv ?? null,   // CLV on moneylines only (prop CLV starts ~-10% from the vig)
-      posted: r.posted || null, paper: !!paper, id: paper ? ["ufc", "paper", r.d, r.lab || r.pk, r.mk, r.bk].join("|") : undefined, limit: gone ? `Price moved past ${am(bn.worst)} everywhere · pick stands at ${am(r.o)}` : worst != null ? `Take ${am(worst)} or better` : null, limitGone: gone, worst, extra: ex.join(" · "), raw: r, cl: closeOf(r) };
+      posted: r.posted || null, paper: !!paper, id: paper ? ["ufc", "paper", r.d, r.lab || r.pk, r.mk, r.bk].join("|") : undefined, limit: gone ? `Price moved past ${am(bn.worst)} everywhere · pick stands at ${am(r.o)}` : worst != null ? `Take ${am(worst)} or better` : null, limitGone: gone, worst, extra: ex.join(" · ") + (paper || gone ? "" : goBtn(r, bn)), raw: r, cl: closeOf(r) };
   }
   // what we got vs the closing price (moneylines; clv = price taken x fair closing chance - 1)
   function closeOf(r) { if (isProp(r) || !r.r || r.cd == null || r.clv == null) return null;
@@ -89,7 +96,9 @@
 #ufc .slot.on{border:2px solid var(--ink);background:var(--panel)} #ufc .slot.on b{color:var(--ink)}
 #ufc .distbox{border-top:2px dashed var(--line);padding-top:12px;display:grid;gap:8px} #ufc .distbox h3{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 #ufc .distbox h3 .badge{font-size:10.5px}
-#ufc .boost .legs{list-style:none;margin:0;padding:0;display:grid;gap:4px} #ufc .boost .legs li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding:3px 0;font-size:15px}
+#ufc a.go{display:block;width:max-content;max-width:100%;margin-top:7px;padding:11px 14px;border-radius:9px;background:var(--cobalt);color:var(--cobalt-ink);font:700 14px/1 var(--body);letter-spacing:0;text-transform:none;text-decoration:none} #ufc a.go:active{opacity:.75}
+#ufc .boost .legs{list-style:none;margin:0;padding:0;display:grid;gap:4px} #ufc .boost .legs li{border-bottom:1px solid var(--line);padding:3px 0;font-size:15px}
+#ufc .boost .take{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap} #ufc .boost .take small{font:800 10.5px/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)} #ufc .boost .take b{font:400 22px/1.1 var(--display)}
 #ufc .near{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 #ufc .near li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:baseline}
 #ufc .near b{font-weight:800;font-size:15px;line-height:1.2} #ufc .near small{display:block;font-size:12px;color:var(--ink2)}
@@ -190,16 +199,18 @@
     const c = D.filter(f => f.o <= Math.round(100 * (R.max_dec - 1))).slice(0, 2);
     return `<div class="distbox">${head}<p class="note">${c.length ? `Closest: ${c.map(f => `<b>${vs(f)}</b> ${am(f.o)}, value ${pctS(f.ev, 0)}`).join("; ")}. ` : ""}${daysTo(e.d) <= 0 && D.length ? "Nothing reached" : "Posts the day before the card, at"} +${p1(R.min_ev)}${daysTo(e.d) <= 0 && D.length ? " today." : " or more."}</p></div>`;
   }
-  // where a sportsbook's profit boost is worth most on this card (ufc_today.json "boost", boost.py): shows from the evening before, never a pick
+  // where a sportsbook's profit boost is worth most on this card (ufc_today.json "boost", boost.py): shows from the evening before, never a pick.
+  // One number, the price with the boost on, as on the NFL page.
   const legTxt = l => l.mk === "GTD" ? (t => t.length === 2 ? `<b>${esc(short(t[0]))} v ${esc(short(t[1]))}</b> to go the distance` : `<b>${esc(l.n)}</b>`)(String(l.n || "").split(" vs ")) : `<b>${esc(l.n)}</b> to win`;
   function boostNext(e) {
     const c = BOOST && BOOST.card; if (!c || c.d !== e.d) return "";
-    const R = BOOST.rec || [0, 0, 0], pct = Math.round(100 * BOOST.pct), o = c.one;
-    return `<div class="distbox boost"><h3>Got a profit boost? <span class="badge">Only with a token</span></h3>
-      <p class="note">FanDuel's ${pct}% boost is for one parlay of three or more legs. The best three here:</p>
-      <ul class="legs">${c.legs.map(l => `<li><span>${legTxt(l)}</span><span class="mono">${am(l.o)}</span></li>`).join("")}</ul>
-      <p class="note">Pays <b>${am(c.o)}</b>, with the boost <b>${am(c.ob)}</b>. Hits about 1 time in ${Math.round(1 / c.p)}, and is worth about <b>${pctS(c.ev_b, 0)}</b> of the stake. Without a token, skip it.${o ? ` A token for a single bet goes on ${legTxt(o)}.` : ""}</p>
-      ${R[0] ? `<p class="note">So far ${R[1]} of ${R[0]} hit, ${R[2] >= 0 ? "+" : "−"}${Math.abs(R[2]).toFixed(1)}u. Not part of the record.</p>` : ""}</div>`;
+    const R = BOOST.rec || [0, 0, 0], o = c.one;
+    return `<div class="distbox boost"><h3>Got a profit boost? <span class="badge">Not a pick</span></h3>
+      <p class="note">One parlay, three different fights:</p>
+      <ul class="legs">${c.legs.map(l => `<li>${legTxt(l)}</li>`).join("")}</ul>
+      <div class="take"><small>With the boost on</small><b>${am(c.need)} or better</b></div>
+      <p class="note">Any book, any size of boost. Hits about 1 time in ${Math.round(1 / c.p)}. No boost, skip it.${o ? ` For a boost on a single bet: ${legTxt(o)}.` : ""}</p>
+      ${R[0] ? `<p class="note">So far ${R[1]} of ${R[0]} hit, ${R[2] >= 0 ? "+" : "−"}${Math.abs(R[2]).toFixed(1)}u with a ${Math.round(100 * BOOST.pct)}% boost at FanDuel. Not part of the record.</p>` : ""}</div>`;
   }
   function nextCard(evs, picks) {
     const e = evs[0]; if (!e) return "";
@@ -514,7 +525,7 @@
       <div class="panel stop"><h3>Picks stand</h3><p>Every pick is graded at its posted price, whatever the line does next. Only a cancelled fight or a new opponent takes one down.</p></div>
     </div>
     ${DR().staked ? `<div class="panel flat prose" style="max-width:none"><h3>The second bet: goes the distance</h3><p style="max-width:86ch">Books price long fights too low, most likely because people like to bet on finishes. A separate model takes "yes" at FanDuel when that is worth ${p1(DR().min_ev)} or more: at most ${num(DR().per_card)} a card, 1 unit, posted the day before the card. The price hardly moves after that, so any time before the first fight is fine. Most of these lose; the winners pay long. Record and replay: Live record and Backtest.</p></div>` : ""}
-    ${`<div class="panel flat prose" style="max-width:none"><h3>Got a profit boost?</h3><p style="max-width:86ch">A ${Math.round(100 * BR.pct)}% boost is worth more than any edge here, if it goes on the right bet. With it, a big favorite is worth about ${pct0(BR.fav)} of the stake, our best moneyline ${pct0(BR.ml)}, a "goes the distance" bet ${pct0(BR.dist)}, and three of our legs in one parlay ${pct0(BR.sober)}. FanDuel often gives one on numbered cards, for a parlay of three or more legs. The best three legs show on the Fight card from the evening before. Without a boost, skip the parlay.</p></div>`}
+    ${`<div class="panel flat prose" style="max-width:none"><h3>Got a profit boost?</h3><p style="max-width:86ch">A ${Math.round(100 * BR.pct)}% boost is worth more than any edge here, if it goes on the right bet. With it, a big favorite is worth about ${pct0(BR.fav)} of the stake, our best moneyline ${pct0(BR.ml)}, a "goes the distance" bet ${pct0(BR.dist)}, and three of our legs in one parlay ${pct0(BR.sober)}. FanDuel often gives one on numbered cards, for a parlay of three or more legs from any fights. The best three show on the Fight card from the evening before, with the price the slip has to show once the boost is on. Without a boost, skip the parlay.</p></div>`}
     <div class="grid2">
       <div class="panel flat prose"><h3>What it leaves alone</h3><ul>
         <li>Debuts, and fighters with one UFC fight. There is too little to go on.</li>
@@ -679,6 +690,7 @@
       const raw = d.meta.liveRaw || [], paper = d.meta.paperAll, L = $("[data-lab]", el), cards = $("[data-lg]", el);
       el.insertAdjacentHTML("afterbegin", clvPanel(raw));
       if (L) {      // the engine drew: tiles, the ride, slice lab, bet log -> cards after the ride, the long parts folded
+        const q = L.querySelector.bind(L); L.querySelector = s => q(s) || el.querySelector(s);      // the hub moves the tiles and the ride out of the lab afterwards, and its filters then looked for them inside only (found Dec 26)
         const P = [...L.children].filter(x => x.classList.contains("panel")); if (cards && P[0]) P[0].after(cards);
         const s = $("select", L); if (s && [...s.options].some(o => o.value === "tier")) { s.value = "tier"; s.dispatchEvent(new Event("change")) }
         const log = fold(P[2], "Every pick", `${raw.filter(isGraded).length} graded, newest first`), lab = fold(P[1], "Slice lab", "split the record by price, division, book and more"); if (log && lab) lab.before(log);
