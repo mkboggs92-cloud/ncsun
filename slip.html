@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#3b4fd8">
+<title>Open your bet slip</title>
+<!--
+  [2026-12-26, Mark: "It works, could you launch the app though instead of the mobile site?"]
+  Hands a bet slip to the sportsbook's iPhone app. Mail apps and in-app browsers open a book's web link as a web page, so the buttons in the
+  emails come here first (links.py: mail). ?b=dk|fd|czr & i=<ids, comma between bets>:
+    dk   outcome ids, "~" for "#"      dksb://sb/addbet/A+B            opens by itself
+    fd   marketId:selectionId          fanduelsportsbook://va.sportsbook.fanduel.com/addToBetslip?marketId[0]=..   opens by itself; the app needs the brackets unescaped
+    czr  selection ids                 https://sportsbook.caesars.com/us/va/bet/betslip?selectionIds=a,b            the app claims this address, but only on a tap
+  Not an open redirect: three fixed addresses, and every id must look like one. It only fills the slip; nothing is ever placed.
+-->
+<style>
+  :root { color-scheme: light dark; --bg: #f3f5fc; --card: #fff; --ink: #11142b; --mute: #575c7a; --line: #dcdff0; --blue: #3b4fd8; --on: #fff }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0b0e24; --card: #131735; --ink: #eef0ff; --mute: #a5abce; --line: #2a3060; --blue: #8b9bff; --on: #0b0e24 } }
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; background: var(--bg); color: var(--ink); font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif }
+  main { width: 100%; max-width: 380px; padding: 24px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; text-align: center }
+  h1 { margin: 0 0 4px; font-size: 22px; line-height: 1.25 }
+  p { margin: 0; color: var(--mute); font-size: 15px }
+  a.go { display: block; margin: 20px 0 6px; padding: 17px 14px; border-radius: 12px; background: var(--blue); color: var(--on); font-weight: 700; text-decoration: none }
+  a.go:active { opacity: .75 }
+  a.web { display: block; padding: 12px; color: var(--mute); font-size: 15px }
+  [hidden] { display: none !important }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="h">Open your bet slip</h1>
+  <p id="m"></p>
+  <a class="go" id="app" hidden>Open</a>
+  <a class="web" id="web" hidden>Open the website instead</a>
+</main>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i) }, enc = encodeURIComponent, q = new URLSearchParams(location.search), b = q.get("b"), ids = (q.get("i") || "").split(",").filter(Boolean);
+  var fd = function (x) { return x.length === 1 ? "marketId=" + x[0].split(":")[0] + "&selectionId=" + x[0].split(":")[1] : x.map(function (y, n) { var z = y.split(":"); return "marketId[" + n + "]=" + z[0] + "&selectionId[" + n + "]=" + z[1] }).join("&") };
+  var BOOKS = {
+    dk: { name: "DraftKings", ok: /^[0-9A-Za-z~_.\-]{4,90}$/, self: true,
+      app: function (x) { return "dksb://sb/addbet/" + x.map(function (y) { return enc(y.replace(/~/g, "#")) }).join("+") },
+      web: function (x) { return "https://sportsbook.draftkings.com/?outcomes=" + x.map(function (y) { return enc(y.replace(/~/g, "#")) }).join("%2B") } },
+    fd: { name: "FanDuel", ok: /^[0-9.]{3,30}:[0-9]{1,20}$/, self: true,
+      app: function (x) { return "fanduelsportsbook://va.sportsbook.fanduel.com/addToBetslip?" + fd(x) },
+      web: function (x) { return "https://va.sportsbook.fanduel.com/addToBetslip?" + fd(x) } },
+    czr: { name: "Caesars", ok: /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/, self: false,
+      app: function (x) { return "https://sportsbook.caesars.com/us/va/bet/betslip?selectionIds=" + x.join(",") },
+      web: function (x) { return "https://sportsbook.caesars.com/?selectionIds=" + x.join(",") + "&dl=betslip" } }
+  };
+  var B = Object.prototype.hasOwnProperty.call(BOOKS, b) ? BOOKS[b] : null;
+  if (!B || !ids.length || ids.length > 25 || !ids.every(function (x) { return B.ok.test(x) })) { $("m").textContent = "This link has no bets in it. Go back and tap the button again."; return }
+  var app = B.app(ids), web = B.web(ids), n = ids.length === 1 ? "1 bet" : ids.length + " bets", phone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (!phone) { location.replace(web); return }
+  $("h").textContent = n + " for " + B.name; $("m").textContent = B.self ? "Opening the app. If nothing happens, tap the button." : "Tap to open them in the app.";
+  $("app").href = app; $("app").textContent = "Open the " + B.name + " app"; $("app").hidden = false; $("web").href = web; $("web").hidden = false;
+  if (B.self) setTimeout(function () { location.href = app }, 250);
+})();
+</script>
+</body>
+</html>
