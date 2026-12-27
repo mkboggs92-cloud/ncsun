@@ -6,7 +6,7 @@
   "age_h": 10.0,
   "stale": false
  },
- "updated": "2026-12-26 22:01",
+ "updated": "2026-12-26 22:02",
  "train": {
   "ok": true,
   "at": "2026-12-26 12:11",
@@ -30,10 +30,8 @@
  },
  "grade_export": {
   "ok": true,
-  "at": "2026-12-26 21:27",
-  "note": "",
-  "age_h": 0.6,
-  "stale": false
+  "at": "2026-12-26 22:02",
+  "note": ""
  },
  "results": {
   "ok": true,
@@ -63,10 +61,8 @@
  },
  "publish": {
   "ok": true,
-  "at": "2026-12-26 21:27",
-  "note": "",
-  "age_h": 0.6,
-  "stale": false
+  "at": "2026-12-26 22:02",
+  "note": ""
  },
  "regime": {
   "ok": true,

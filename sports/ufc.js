@@ -96,7 +96,7 @@
 #ufc .slot.on{border:2px solid var(--ink);background:var(--panel)} #ufc .slot.on b{color:var(--ink)}
 #ufc .distbox{border-top:2px dashed var(--line);padding-top:12px;display:grid;gap:8px} #ufc .distbox h3{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 #ufc .distbox h3 .badge{font-size:10.5px}
-#ufc a.go{display:block;width:max-content;max-width:100%;margin-top:7px;padding:11px 14px;border-radius:9px;background:var(--cobalt);color:var(--cobalt-ink);font:700 14px/1 var(--body);letter-spacing:0;text-transform:none;text-decoration:none} #ufc a.go:active{opacity:.75}
+#ufc a.go{display:block;width:max-content;max-width:100%;margin-top:7px;padding:11px 14px;border-radius:9px;background:var(--cobalt);color:var(--cobalt-ink);font:700 14px/1 var(--body);letter-spacing:0;text-transform:none;text-decoration:none} #ufc a.go:active{opacity:.75} #ufc .gorow{display:flex;flex-wrap:wrap;gap:8px} #ufc .gorow a.go{margin-top:0}
 #ufc .boost .legs{list-style:none;margin:0;padding:0;display:grid;gap:4px} #ufc .boost .legs li{border-bottom:1px solid var(--line);padding:3px 0;font-size:15px}
 #ufc .boost .take{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap} #ufc .boost .take small{font:800 10.5px/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)} #ufc .boost .take b{font:400 22px/1.1 var(--display)}
 #ufc .near{list-style:none;margin:0;padding:0;display:grid;gap:14px}
@@ -202,6 +202,13 @@
   // where a sportsbook's profit boost is worth most on this card (ufc_today.json "boost", boost.py): shows from the evening before, never a pick.
   // One number, the price with the boost on, as on the NFL page.
   const legTxt = l => l.mk === "GTD" ? (t => t.length === 2 ? `<b>${esc(short(t[0]))} v ${esc(short(t[1]))}</b> to go the distance` : `<b>${esc(l.n)}</b>`)(String(l.n || "").split(" vs ")) : `<b>${esc(l.n)}</b> to win`;
+  // the moneyline legs go on FanDuel's slip with one tap; a "goes the distance" leg has no such link, so its button opens the page of the fight
+  const two = n => { const t = String(n || "").split(" vs "); return t.length === 2 ? `${short(t[0])} v ${short(t[1])}` : String(n || "") };
+  function boostGo(c) {
+    const ml = c.legs.filter(l => l.mk === "ML"), gd = c.legs.filter(l => l.mk === "GTD" && l.lk), on = c.lk && ml.length;
+    const B = (on ? goLink(c.lk, ml.length === c.legs.length ? "Load the parlay at FanDuel" : `Load ${ml.map(l => short(l.n)).join(" and ")} at FanDuel`) : "") + gd.map(l => goLink(l.lk, `Open ${two(l.n)}`)).join("");
+    return B ? `<div class="gorow">${B}</div>${gd.length ? `<p class="note">On the page of the fight, take “goes the distance”, yes.</p>` : ""}` : "";
+  }
   function boostNext(e) {
     const c = BOOST && BOOST.card; if (!c || c.d !== e.d) return "";
     const R = BOOST.rec || [0, 0, 0], o = c.one;
@@ -209,6 +216,7 @@
       <p class="note">One parlay, three different fights:</p>
       <ul class="legs">${c.legs.map(l => `<li>${legTxt(l)}</li>`).join("")}</ul>
       <div class="take"><small>With the boost on</small><b>${am(c.need)} or better</b></div>
+      ${boostGo(c)}
       <p class="note">Any book, any size of boost. Hits about 1 time in ${Math.round(1 / c.p)}. No boost, skip it.${o ? ` For a boost on a single bet: ${legTxt(o)}.` : ""}</p>
       ${R[0] ? `<p class="note">So far ${R[1]} of ${R[0]} hit, ${R[2] >= 0 ? "+" : "−"}${Math.abs(R[2]).toFixed(1)}u with a ${Math.round(100 * BOOST.pct)}% boost at FanDuel. Not part of the record.</p>` : ""}</div>`;
   }
@@ -525,7 +533,7 @@
       <div class="panel stop"><h3>Picks stand</h3><p>Every pick is graded at its posted price, whatever the line does next. Only a cancelled fight or a new opponent takes one down.</p></div>
     </div>
     ${DR().staked ? `<div class="panel flat prose" style="max-width:none"><h3>The second bet: goes the distance</h3><p style="max-width:86ch">Books price long fights too low, most likely because people like to bet on finishes. A separate model takes "yes" at FanDuel when that is worth ${p1(DR().min_ev)} or more: at most ${num(DR().per_card)} a card, 1 unit, posted the day before the card. The price hardly moves after that, so any time before the first fight is fine. Most of these lose; the winners pay long. Record and replay: Live record and Backtest.</p></div>` : ""}
-    ${`<div class="panel flat prose" style="max-width:none"><h3>Got a profit boost?</h3><p style="max-width:86ch">A ${Math.round(100 * BR.pct)}% boost is worth more than any edge here, if it goes on the right bet. With it, a big favorite is worth about ${pct0(BR.fav)} of the stake, our best moneyline ${pct0(BR.ml)}, a "goes the distance" bet ${pct0(BR.dist)}, and three of our legs in one parlay ${pct0(BR.sober)}. FanDuel often gives one on numbered cards, for a parlay of three or more legs from any fights. The best three show on the Fight card from the evening before, with the price the slip has to show once the boost is on. Without a boost, skip the parlay.</p></div>`}
+    ${`<div class="panel flat prose" style="max-width:none"><h3>Got a profit boost?</h3><p style="max-width:86ch">A ${Math.round(100 * BR.pct)}% boost is worth more than any edge here, if it goes on the right bet. With it, a big favorite is worth about ${pct0(BR.fav)} of the stake, our best moneyline ${pct0(BR.ml)}, a "goes the distance" bet ${pct0(BR.dist)}, and three of our legs in one parlay ${pct0(BR.sober)}. FanDuel often gives one on numbered cards, for a parlay of three or more legs from any fights. The best three show on the Fight card from the evening before, with the price the slip has to show once the boost is on and a button that loads them at FanDuel. Without a boost, skip the parlay.</p></div>`}
     <div class="grid2">
       <div class="panel flat prose"><h3>What it leaves alone</h3><ul>
         <li>Debuts, and fighters with one UFC fight. There is too little to go on.</li>
