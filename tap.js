@@ -2,7 +2,10 @@
    With every line the PC also saves the books' own bet-slip links (ncsun/betlinks.py, no extra credits). Here they sit where the book's name was: under the price on Home and the
    hoops cards, in a bet's sheet, on the boost finder, and as one button for the whole card. On an iPhone they open the book's app, anywhere else its website; slip.html does the
    same for the emails. Caesars' link stays the same when its number moves, so the slip shows the number of that moment; DraftKings' and FanDuel's belong to one number.
-   Nothing is placed: he types the stake and places it. No link: once the game is on, past "good to", or when the PC had none; then everything looks as before. Switch: tap in flags.js. */
+   Nothing is placed: he types the stake and places it. No link: once the game is on, past "good to", or when the PC had none; then everything looks as before. Switch: tap in flags.js.
+   [Dec 28, 2026, Mark: "for any pick we should have a load in Caesar's option even if it's not the best line and just call out the gap somewhere"] A bet posted at another book has a second button that loads it in
+   Caesars, past "good to" or not, with Caesars' number next to ours. A model brings it with its pick: czr or czx = {ln, o, gt: good to there, past, lk}, or {ev: Caesars' page of the game} for what our feed does not
+   have from Caesars (NFL tackles and sacks). UFC's is its price of the fight at the last run. */
 (function () {
   "use strict";
   const F = window.NCSUN_FLAGS || {}; if (!F.tap) return;
@@ -19,6 +22,19 @@
   function of(r) {
     if (!r || r.r || r.sim || r.paper || r.status === "live" || r.status === "finished" || !r.start || r.start.getTime() <= Date.now()) return null;
     const own = NCSUN.lineOwn ? NCSUN.lineOwn(r) : null; if (own && own.gone) return null; return parse(own && own.u) || parse(r.ref ? r.ref.lk : r.raw && r.raw.lk) }
+  // the same bet at Caesars when it was posted at another book: {l: its link, or g: its page of the game; t: the numbers, v: the verdict, bad: past "good to"}, or null
+  const am = o => (o > 0 ? "+" : "\u2212") + Math.abs(o), dec = o => o > 0 ? 1 + o / 100 : 1 + 100 / -o, GAME = /^https:\/\/sportsbook\.caesars\.com\/us\/va\/bet\/[a-z]{3,20}\/[0-9a-f-]{36}\/[a-z0-9-]{3,90}$/;
+  let UF = null; const ufc = () => NCSUN.u.load("ufc_today.json").then(j => UF = j, () => { }); ufc(); setInterval(ufc, 60000);      // the file the UFC page has read anyway
+  const fight = x => { for (const e of (UF || {}).events || []) if (e.d === x.d) for (const f of e.fights || []) for (const s of [f.a, f.b]) if (s && s.n === x.pk) return s; return null };
+  function beside(r) {
+    if (!r || !r.bk || r.bk === "Caesars" || r.r || r.sim || r.paper || r.status === "live" || r.status === "finished" || !r.start || r.start.getTime() <= Date.now()) return null; const x = r.raw || {}; let z = x.czr || x.czx;
+    if (r.sport === "ufc") { const u = (x.mk || "ML") === "ML" && x.lks && x.lks.CZR, s = u && fight(x), g = own(r); if (!u || g && g.name === "Caesars") return null; z = { lk: u, o: s ? s.czr : null }; z.past = z.o != null && r.worst != null && dec(z.o) < dec(r.worst) - 1e-9 }
+    if (!z) return null; const l = parse(z.lk), w = z.gt != null ? am(z.gt) : r.worst != null ? am(r.worst) : ""; if (!l) return GAME.test(z.ev || "") ? { g: z.ev, t: "No number in our feed", v: w ? "good to " + w : "", bad: false } : null;
+    const oth = z.ln != null && x.ln != null && z.ln !== x.ln ? `${x.sd ? x.sd + " " : ""}${+z.ln}` : ""; if (z.o == null) return { l, t: "Price not in our feed", v: w ? "good to " + w : "", bad: false };
+    return { l, n: oth ? `${oth} at ${am(z.o)}` : am(z.o), t: oth ? `${oth} at ${am(z.o)}` : `${am(z.o)} vs ${am(r.o)}`, v: z.past ? `past good to ${w}` : `still good${oth && w ? " to " + w : ""}`, bad: !!z.past } }
+  // under the first button (a bet's sheet; app.js puts it on the cards of UFC and baseball): loads it in Caesars and says the gap
+  const second = r => { const z = beside(r); return z ? `<a class="czb" href="${esc(z.g || href(z.l))}" rel="noopener">${z.g ? "Open the game in Caesars" : "Load in Caesars"}<small>${esc(z.t)}${z.v ? `, <b class="${z.bad ? "neg" : z.n ? "pos" : ""}">${esc(z.v)}</b>` : ""}</small></a>` : "" };
+  const gapTxt = r => { const z = beside(r); return !z ? "" : z.g ? "no Caesars number" : !z.n ? "" : `Caesars <b>${esc(z.n)}</b>${z.bad ? ', <span class="warn">past it</span>' : ""}` };
   // several bets of one book on one slip, or null when one of them has no link or belongs to another book
   const join = rs => { const L = rs.map(of); return L.length && L.every(l => l && l.b === L[0].b) ? { b: L[0].b, x: L.flatMap(l => l.x) } : null };
   // one button a book for books with two or more open bets: [link, how many of the book's bets have one, how many there are, the book's name]
@@ -31,18 +47,20 @@
   const all = rs => { const h = rs.filter(r => r.sport === "ncaab"), mix = h.length < rs.length ? " hoops" : ""; return groups(h).map(([l, n, of, bk]) => link(l, `${many(n, of)}${mix} in ${bk}`, "fill pill")).join("") };
   // UFC's picks bring their own link inside their text (sports/ufc.js, goLink): on Home it goes into the button, where the other bets have theirs
   const GO = /(?: · )?<a class="go" href="([^"]+)"[^>]*>([^<]*)<\/a>/, own = r => { const m = !r.r && GO.exec(r.extra || ""), b = m && Object.values(BK).find(b => m[2].includes(b.name)); return b ? { href: m[1], say: m[2], name: b.name } : null };
-  NCSUN.tap = { of, join, load, all, parse, text: r => own(r) ? r.extra.replace(GO, "") : r.extra || "",
-    mini: (r, label) => { const l = of(r), g = l ? null : own(r); return g ? `<a class="tp" href="${g.href}" rel="noopener" aria-label="${g.say}: ${esc(r.pick)}">${g.name}</a>` : l ? link(l, label || BK[l.b].name, "", `${label || BK[l.b].name}: open ${r.pick} on the bet slip`) : "" },
+  const pair = (r, a) => { const z = beside(r); return z ? `<i class="tp2">${a || `<i>${esc(r.bk)}</i>`}<a class="tp" href="${esc(z.g || href(z.l))}" rel="noopener" aria-label="${esc(z.g ? `Open the game in Caesars: ${r.pick}` : `Load ${r.pick} in Caesars, ${z.t}, ${z.v}`)}">Caesars</a></i>` : a };
+  NCSUN.tap = { of, join, load, all, parse, beside, second, text: r => [own(r) ? r.extra.replace(GO, "") : r.extra || "", gapTxt(r)].filter(Boolean).join(" · "),
+    mini: (r, label) => { const l = of(r), g = l ? null : own(r); return pair(r, g ? `<a class="tp" href="${g.href}" rel="noopener" aria-label="${g.say}: ${esc(r.pick)}">${g.name}</a>` : l ? link(l, label || BK[l.b].name, "", `${label || BK[l.b].name}: open ${r.pick} on the bet slip`) : "") },
     slip: (rs, cls) => { const l = join(rs); return l ? link(l, rs.length > 1 ? `Open this slip in ${BK[l.b].name}` : `Open it in ${BK[l.b].name}`, cls || "fill wide") : "" } };
   // in a bet's sheet, under its headline: gone by itself once the game starts
-  NCSUN.tapInto = (el, r) => { if (!el) return; const g = own(r), h = NCSUN.tap.slip([r]) || (g ? `<a class="tp fill wide" href="${g.href}" rel="noopener">${g.say}</a>` : ""); if (el._h !== h) { el._h = h; el.innerHTML = h } };
+  NCSUN.tapInto = (el, r) => { if (!el) return; const g = own(r); let h = NCSUN.tap.slip([r]) || (g ? `<a class="tp fill wide" href="${g.href}" rel="noopener">${g.say}</a>` : ""), z = second(r); h += z; if (el._h !== h) { el._h = h; el.innerHTML = h } };
   document.head.insertAdjacentHTML("beforeend", `<style id="tap-css">
+.czb{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;box-sizing:border-box;margin-top:9px;padding:12px 14px;border-radius:9px;color:var(--cobalt);box-shadow:inset 0 0 0 1.5px var(--cobalt);font:700 15.5px/1 var(--body);text-align:center;text-decoration:none}.czb small{font:600 13.5px/1.25 var(--body);letter-spacing:0;text-transform:none;color:var(--ink2)}.czb small b{font-weight:800}.czb:hover{background:color-mix(in srgb,var(--cobalt) 9%,transparent)}.czb:active{transform:translate(1px,1px)}.tp2{display:inline-grid;gap:8px;justify-items:stretch;font-style:normal;text-align:center}.tp2 i{font-style:normal}.tp2 .tp,.hm-px .tp2 .tp{margin:0}.hm-px .tp2{margin-top:5px}.bet .line .czb{width:auto;min-width:210px;margin:0}
 .tp{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:9px;padding:9px 11px;color:var(--cobalt);box-shadow:inset 0 0 0 1.5px var(--cobalt);font:700 13px/1 var(--body);letter-spacing:0;text-align:center;text-decoration:none;white-space:nowrap}
 .tp::after{content:"";position:absolute;inset:-7px}.tp:hover{background:color-mix(in srgb,var(--cobalt) 9%,transparent)}.tp:active{transform:translate(1px,1px)}
 .tp.fill{background:var(--cobalt);color:var(--cobalt-ink);box-shadow:none}.tp.fill:hover{filter:brightness(1.07)}.tp.wide{display:flex;width:100%;padding:15px 14px;font-size:15.5px}
 .tp.pill{border-radius:999px;padding:13px 18px;font-weight:800;font-size:13px}
 .tp-all{display:grid;gap:8px;margin:0 0 16px;max-width:520px}.tp-all .note{margin:0}
 .hm-px .tp{margin-top:5px;font-size:13px}.bs-tap:empty{display:none}.bs-tap{margin:2px 0 14px;max-width:420px}.hc-price .tp{padding:8px 11px}
-@media (forced-colors:active){.tp{border:1px solid}}
+@media (forced-colors:active){.tp,.czb{border:1px solid}}
 </style>`);
 })();

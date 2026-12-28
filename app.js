@@ -344,6 +344,7 @@
     else if (r.limit) line += `<span class="floor${r.limitGone ? " warn" : ""}">${esc(r.limit)}</span>`;
     if (!r.r && r.e != null) line += `<span>Edge <b style="color:var(--win)">+${r.e.toFixed(1)}</b> pts</span>`;
     if (r.extra) line += `<span>${r.extra}</span>`;
+    if (NCSUN.tap && NCSUN.tap.second) line += NCSUN.tap.second(r);
     const stub = sp.stub ? sp.stub(r) : `<span class="px2"><b>${am(r.o)}</b><span>${esc(r.bk)}</span></span>`;   // a model can show its own number (CFB shows the spread or total)
     const body = opt.compact ? "" : bodyHTML(r, sp);
     const iv = opt.i != null ? ` style="--i:${Math.min(opt.i, 12)}"` : "";
