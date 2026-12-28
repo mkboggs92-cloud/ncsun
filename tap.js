@@ -28,10 +28,11 @@
   const fight = x => { for (const e of (UF || {}).events || []) if (e.d === x.d) for (const f of e.fights || []) for (const s of [f.a, f.b]) if (s && s.n === x.pk) return s; return null };
   function beside(r) {
     if (!r || !r.bk || r.bk === "Caesars" || r.r || r.sim || r.paper || r.status === "live" || r.status === "finished" || !r.start || r.start.getTime() <= Date.now()) return null; const x = r.raw || {}; let z = x.czr || x.czx;
-    if (r.sport === "ufc") { const u = (x.mk || "ML") === "ML" && x.lks && x.lks.CZR, s = u && fight(x), g = own(r); if (!u || g && g.name === "Caesars") return null; z = { lk: u, o: s ? s.czr : null }; z.past = z.o != null && r.worst != null && dec(z.o) < dec(r.worst) - 1e-9 }
+    if (r.sport === "ufc") { const u = (x.mk || "ML") === "ML" && x.lks && x.lks.CZR, s = u && fight(x), g = own(r); if (!u || g && g.name === "Caesars") return null; z = { lk: u, o: s ? s.czr : null }; const top = s && [["FanDuel", s.fd], ["DraftKings", s.dk]].filter(q => q[1] != null).sort((a, b) => dec(b[1]) - dec(a[1]))[0]; if (top && (top[1] !== r.o || top[0] !== r.bk)) z.vs = `${am(top[1])} at ${top[0]}`;      // the price has moved since it was posted: the best one now
+      z.past = z.o != null && r.worst != null && dec(z.o) < dec(r.worst) - 1e-9 }
     if (!z) return null; const l = parse(z.lk), w = z.gt != null ? am(z.gt) : r.worst != null ? am(r.worst) : ""; if (!l) return GAME.test(z.ev || "") ? { g: z.ev, t: "No number in our feed", v: w ? "good to " + w : "", bad: false } : null;
     const oth = z.ln != null && x.ln != null && z.ln !== x.ln ? `${x.sd ? x.sd + " " : ""}${+z.ln}` : ""; if (z.o == null) return { l, t: "Price not in our feed", v: w ? "good to " + w : "", bad: false };
-    return { l, n: oth ? `${oth} at ${am(z.o)}` : am(z.o), t: oth ? `${oth} at ${am(z.o)}` : `${am(z.o)} vs ${am(r.o)}`, v: z.past ? `past good to ${w}` : `still good${oth && w ? " to " + w : ""}`, bad: !!z.past } }
+    return { l, n: oth ? `${oth} at ${am(z.o)}` : am(z.o), t: oth ? `${oth} at ${am(z.o)}` : `${am(z.o)} vs ${z.vs || am(r.o)}`, v: z.past ? `past good to ${w}` : `still good${oth && w ? " to " + w : ""}`, bad: !!z.past } }
   // under the first button (a bet's sheet; app.js puts it on the cards of UFC and baseball): loads it in Caesars and says the gap
   const second = r => { const z = beside(r); return z ? `<a class="czb" href="${esc(z.g || href(z.l))}" rel="noopener">${z.g ? "Open the game in Caesars" : "Load in Caesars"}<small>${esc(z.t)}${z.v ? `, <b class="${z.bad ? "neg" : z.n ? "pos" : ""}">${esc(z.v)}</b>` : ""}</small></a>` : "" };
   const gapTxt = r => { const z = beside(r); return !z ? "" : z.g ? "no Caesars number" : !z.n ? "" : `Caesars <b>${esc(z.n)}</b>${z.bad ? ', <span class="warn">past it</span>' : ""}` };
@@ -60,7 +61,7 @@
 .tp.fill{background:var(--cobalt);color:var(--cobalt-ink);box-shadow:none}.tp.fill:hover{filter:brightness(1.07)}.tp.wide{display:flex;width:100%;padding:15px 14px;font-size:15.5px}
 .tp.pill{border-radius:999px;padding:13px 18px;font-weight:800;font-size:13px}
 .tp-all{display:grid;gap:8px;margin:0 0 16px;max-width:520px}.tp-all .note{margin:0}
-.hm-px .tp{margin-top:5px;font-size:13px}.bs-tap:empty{display:none}.bs-tap{margin:2px 0 14px;max-width:420px}.hc-price .tp{padding:8px 11px}
+.hm-px .tp{margin-top:5px;font-size:13px}.bs-tap:empty{display:none}.bs-tap:not(:empty)~.bs-body .goin{display:none}.bs-tap{margin:2px 0 14px;max-width:420px}.hc-price .tp{padding:8px 11px}
 @media (forced-colors:active){.tp,.czb{border:1px solid}}
 </style>`);
 })();
