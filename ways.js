@@ -93,7 +93,7 @@
   if (F.nflwin && NCSUN.byId.nfl && NCSUN.byId.nfl.liveOf) { const old = NCSUN.byId.nfl.liveOf; NCSUN.byId.nfl.liveOf = r => { const l = old(r); if (l && !l.pre && !l.fin && !l.res && l.now) try { Object.assign(l, nflNow(r, l) || {}) } catch (e) { console.error("nflwin", e) } return l } }
 
   // ---------------------------------------------------------------- how tonight ends
-  const PLAN = { ncaab: .088, nfl: .09, ufc: .035, cbase: .15 };      // what we plan on live, the same numbers as "Skill or luck"
+  const PLAN = { ncaab: .088, nfl: .09, ufc: .1, cbase: .15 };      // what we plan on live, the same numbers as "Skill or luck"
   function chanceNow(r, st) {      // the chance this bet wins, from everything known this minute; null for a push
     if (st.res) return st.res === "W" ? 1 : st.res === "L" ? 0 : null; const imp = 1 / dec(r.o), plan = clamp((1 + (PLAN[r.sport] || 0)) * imp, .03, .97), l = st.l || {}, fair = clamp(imp - .0238, .02, .97); if (st.ph !== "live") return plan;
     if (l.win != null) return expit(logit(clamp(l.win, .001, .999)) + (logit(plan) - logit(fair)) * (l.left ?? .5));      // the in-game model starts from the closing line; what we expect to be better than that fades with the clock

@@ -63,7 +63,7 @@
   if (F.dots) NCSUN.dots = (out, groups, o) => { try { if (!out._dots || !out._dots.cv.isConnected) out._dots = mountDots(out); out._dots.set(groups, o) } catch (e) { console.error("dots", e); out.innerHTML = '<p class="note">This view did not draw. The table has the same numbers.</p>' } };
 
   // ---------------------------------------------------------------- skill or luck
-  const PLAN = { ncaab: [.088, "57% winners"], nfl: [.09, "half the backtest"], ufc: [.035, "3.5% a bet"], cbase: [.15, "15% a bet"] };      // what we plan on live, well under each backtest
+  const PLAN = { ncaab: [.088, "57% winners"], nfl: [.09, "half the backtest"], ufc: [.1, "10% a bet"], cbase: [.15, "15% a bet"] };      // what we plan on live, well under each backtest
   const VIG = .0238, Phi = z => { const t = 1 / (1 + .2316419 * Math.abs(z)), d = .3989423 * Math.exp(-z * z / 2), p = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p };
   function odds(rows, edge) {      // mean and variance of the units of these bets when each wins at its fair chance (edge null) or at a fixed return
     let m = 0, v = 0; rows.forEach(r => { const s = r.stake ?? 1, b = payout(r.o), imp = 1 / toDec(r.o ?? -110), p = edge == null ? clamp(r.m != null && r.m > 0 && r.m < 1 ? r.m : imp - VIG, .02, .98) : clamp((1 + edge) * imp, .02, .985), ev = p * b - (1 - p); m += s * ev; v += s * s * (p * b * b + (1 - p) - ev * ev) }); return { m, v } }
