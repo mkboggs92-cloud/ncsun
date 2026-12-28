@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0F1736">
+<title>Bet alert</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="NCSUN">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Figtree:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<!--
+  [2026-12-28, Mark: "Alerts"] What a tap on a phone alert opens. Everything on it comes in the part of the address after the # (ncsun/phone_push.py, page()), which never leaves the phone,
+  so it is there at once and needs nothing else from the site. One big button hands the bets to the book's app, with the same addresses as slip.html:
+    czr  https://sportsbook.caesars.com/us/va/bet/betslip?selectionIds=a,b     the app claims it, but only on a tap
+    dk   dksb://sb/addbet/A+B        fd  fanduelsportsbook://va.sportsbook.fanduel.com/addToBetslip?...
+  Not an open redirect: three fixed addresses, and every id must look like one. It only fills the slip; nothing is ever placed. No button once the game has started.
+-->
+<style>
+:root{--sky:#E9EEFF;--panel:#FFFFFF;--panel2:#F3F6FF;--ink:#0F1736;--ink2:#4A5478;--line:#D3DBF5;--cobalt:#2443E6;--on:#FFFFFF;--coral:#FF5B3D;--coral-ink:#C2361A;--sun:#FFC93A;--sun-ink:#3A2A00;--win:#0F7A45;--display:"Bungee","Arial Black",Impact,sans-serif;--body:"Figtree",-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--sky:#0A0F2C;--panel:#131A45;--panel2:#1A2356;--ink:#EEF2FF;--ink2:#A7B1DA;--line:#2A3572;--cobalt:#7F96FF;--on:#0A0F2C;--coral:#FF7A5F;--coral-ink:#FF8A70;--sun:#FFD15C;--sun-ink:#2A1E00;--win:#3FD38A;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:var(--sky);color:var(--ink);font:16px/1.45 var(--body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 1.5px) 0 0/22px 22px;opacity:.55}
+main{max-width:520px;margin:0 auto;padding:14px 16px 40px;display:grid;gap:14px}
+header{display:flex;align-items:center;gap:10px;min-height:44px}header a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:400 15px/1 var(--display);letter-spacing:.01em}header img{width:34px;height:34px;border-radius:9px}header span{margin-left:auto;color:var(--ink2);font-size:14px;font-weight:600}
+.k{margin:4px 0 0;display:flex;align-items:center;gap:9px;font:800 13px/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--coral-ink)}.k::before{content:"";width:20px;height:4px;border-radius:2px;background:var(--coral)}
+.t{background:var(--panel);border:2px solid var(--ink);border-radius:18px;padding:18px;box-shadow:5px 5px 0 var(--ink);display:grid;gap:12px;min-width:0}
+.w{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}.w em{font:800 13px/1 var(--body);background:var(--sun);color:var(--sun-ink);border-radius:999px;padding:7px 11px;white-space:nowrap}.w em.off{background:var(--panel2);color:var(--ink2)}
+h1,h2{margin:0;font-family:var(--body);font-weight:800;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}h1{font-size:34px;line-height:1.05}h2{font-size:21px;line-height:1.15}.g{margin:-6px 0 0;color:var(--ink2);font-size:16.5px;font-weight:600}
+dl{display:flex;margin:0;border-block:2px dashed var(--line);padding:11px 0}dl div{flex:1;min-width:0;padding:0 12px;border-left:2px dashed var(--line)}dl div:first-child{padding-left:0;border-left:0}dt{font-size:13px;font-weight:600;color:var(--ink2);line-height:1.2}dd{margin:3px 0 0;font-weight:800;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}dd.y{color:var(--win)}
+a.go{display:flex;align-items:center;justify-content:center;min-height:58px;padding:12px 16px;border-radius:13px;background:var(--cobalt);color:var(--on);font:800 18px/1.15 var(--body);text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent}a.go:active{transform:translate(1px,1px)}a.go.did{background:none;color:var(--cobalt);box-shadow:inset 0 0 0 2px var(--cobalt)}
+a.sm{min-height:46px;font-size:15px;padding:10px 14px}
+.n{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.45}.n.warn{color:var(--coral-ink);font-weight:700}
+.many{display:grid;gap:10px}.many .t{padding:14px 16px;gap:8px;box-shadow:none;border-color:var(--line)}.many .g{margin-top:-3px;font-size:15px}.many .b{display:flex;align-items:center;justify-content:space-between;gap:12px}.many .b p{margin:0;font-weight:700;font-size:15px}.many .b p small{display:block;color:var(--ink2);font-weight:600;font-size:13.5px}
+.foot{display:grid;gap:10px;margin-top:2px}.foot a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;border:2px solid var(--ink);border-radius:999px;background:var(--panel);color:var(--ink);font:800 15px/1 var(--body);text-decoration:none}.foot svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:600px){main{padding-top:34px}}@media (max-width:350px){h1{font-size:29px}dd{font-size:19px}dl div{padding:0 9px}}
+</style>
+</head>
+<body>
+<main id="m"></main>
+<script>
+(function () {
+  "use strict";
+  var M = document.getElementById("m"), enc = encodeURIComponent, UA = navigator.userAgent, PHONE = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), did = {}, J = null, openN = 0;
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";" }) }, ET = "America/New_York";
+  var fd = function (x) { return x.length === 1 ? "marketId=" + x[0].split(":")[0] + "&selectionId=" + x[0].split(":")[1] : x.map(function (y, n) { var z = y.split(":"); return "marketId[" + n + "]=" + z[0] + "&selectionId[" + n + "]=" + z[1] }).join("&") };
+  var BOOKS = {
+    czr: { name: "Caesars", ok: /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/, app: function (x) { return "https://sportsbook.caesars.com/us/va/bet/betslip?selectionIds=" + x.join(",") }, web: function (x) { return "https://sportsbook.caesars.com/?selectionIds=" + x.join(",") + "&dl=betslip" } },
+    dk: { name: "DraftKings", ok: /^[0-9A-Za-z~_.\-]{4,90}$/, app: function (x) { return "dksb://sb/addbet/" + x.map(function (y) { return enc(y.replace(/~/g, "#")) }).join("+") }, web: function (x) { return "https://sportsbook.draftkings.com/?outcomes=" + x.map(function (y) { return enc(y.replace(/~/g, "#")) }).join("+") } },
+    fd: { name: "FanDuel", ok: /^[0-9.]{3,30}:[0-9]{1,20}$/, app: function (x) { return "fanduelsportsbook://va.sportsbook.fanduel.com/addToBetslip?" + fd(x) }, web: function (x) { return "https://va.sportsbook.fanduel.com/addToBetslip?" + fd(x) } } };
+  var KIND = { ref: ["New referee bet", "New referee bets"], other: ["Only at DraftKings", "Only at DraftKings"], off: ["No longer a bet", "No longer bets"], eve: ["New for tomorrow", "New for tomorrow"], am: ["New this morning", "New this morning"], on: ["Alerts are on", "Alerts are on"], test: ["Test, not a new bet", "Test, not new bets"] };
+  // {k: kind, a: sent at, n: a note, h: headline, b: [{p: bet, g: game, t: start, b: book, o: price, w: good to, c: chance, y: why, n: warning, u: "czr:<id>"}]}
+  function data(s) { var b = atob(s.replace(/-/g, "+").replace(/_/g, "/")), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return JSON.parse(new TextDecoder().decode(a)) }
+  function read() { try { var j = data(location.hash.slice(1)); return j && Array.isArray(j.b) ? j : null } catch (e) { return null } }
+  var linkOf = function (x) { var m = /^(czr|dk|fd):(.+)$/.exec(x.u || ""); return m && BOOKS[m[1]].ok.test(m[2]) ? { k: m[1], i: [m[2]] } : null };
+  var on = function (x) { return !x.t || x.t * 1000 > Date.now() }, day = function (d) { return d.toLocaleDateString("en-US", { timeZone: ET, year: "numeric", month: "2-digit", day: "2-digit" }) };
+  function when(x) {
+    if (!x.t) return ["", ""]; var d = new Date(x.t * 1000), now = new Date(), m = Math.round((d - now) / 6e4), h = d.toLocaleTimeString("en-US", { timeZone: ET, hour: "numeric", minute: "2-digit" }), n = day(d) === day(now) ? "Today" : day(d) === day(new Date(+now + 864e5)) ? "Tomorrow" : d.toLocaleDateString("en-US", { timeZone: ET, weekday: "long" });
+    return [n + ", " + h, m <= 0 ? "Started" : m < 60 ? "in " + m + " min" : m < 720 ? "in " + Math.floor(m / 60) + " h" + (m % 60 >= 5 ? " " + m % 60 + " min" : "") : ""] }
+  var chip = function (x, w) { return x.t ? '<em data-t="' + x.t + '" class="' + (w[1] === "Started" ? "off" : "") + '"' + (w[1] ? "" : " hidden") + ">" + esc(w[1]) + "</em>" : "" };
+  var am = function (o) { return o == null ? "" : (o > 0 ? "+" : "−") + Math.abs(o) }, dash = function (s) { return String(s == null ? "" : s).replace(/(^|\s)-(?=\d)/g, "$1−") };
+  function go(l, label, cls, extra) { var id = l.k + ":" + l.i.join(","); return '<a class="go' + (cls ? " " + cls : "") + (did[id] ? " did" : "") + '" data-id="' + esc(id) + '" href="' + esc((PHONE ? BOOKS[l.k].app : BOOKS[l.k].web)(l.i)) + '"' + (extra || ' rel="noopener"') + ">" + esc(did[id] ? label.replace(/^Open it/, "Open it again").replace(/^Load/, "Load again:") : label) + "</a>" }
+  function buttons(x, l) {      // a test tries the three ways an address can leave the site: which one opens the app itself is up to the phone
+    if (J.k !== "test" || l.k !== "czr" || !PHONE) return go(l, "Open it in " + BOOKS[l.k].name);
+    return go(l, "Button 1") + go(l, "Button 2", "did", ' target="_blank" rel="noopener"') + '<a class="go did" href="x-safari-' + esc(location.origin + location.pathname.replace(/[^/]*$/, "") + "slip.html?b=czr&i=" + l.i[0]) + '">Button 3</a><p class="n">Try them in this order and stop at the first that opens the Caesars app. If one opens a web page instead, close that and try the next. Then tell Claude the number. Nothing to place: this is a bet you already have.</p>' }
+  function one(x) {
+    var w = when(x), l = linkOf(x), off = J.k === "off", h = '<article class="t"><div class="w"><span>' + esc(w[0]) + "</span>" + chip(x, w) + "</div><h1>" + esc(dash(x.p)) + "</h1>" + (x.g ? '<p class="g">' + esc(x.g) + "</p>" : "");
+    if (x.n) h += '<p class="n warn">' + esc(x.n) + "</p>";
+    if (off) return h + '<p class="n">Not placed yet: skip it. Already placed: leave it alone.</p></article>';
+    var F = [x.b && x.o ? [x.b, am(x.o)] : null, x.w ? ["Good to", dash(x.w)] : null, x.c ? ["To win", x.c + "%", "y"] : null].filter(Boolean); if (F.length) h += "<dl>" + F.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd" + (f[2] ? ' class="y"' : "") + ">" + esc(f[1]) + "</dd></div>" }).join("") + "</dl>";
+    if (!on(x)) h += '<p class="n warn">This game has started. Nothing to do.</p>'; else h += (l ? buttons(x, l) : "") + (J.k === "test" ? "" : '<p class="n">1 unit.' + (x.w ? " If the number is past " + esc(dash(x.w)) + ", skip it." : "") + "</p>");
+    return h + (x.y ? '<p class="n">' + esc(x.y) + "</p>" : "") + "</article>" }
+  function row(x) {
+    var w = when(x), l = linkOf(x); return '<article class="t"><div class="w"><span>' + esc(w[0]) + "</span>" + chip(x, w) + "</div><h2>" + esc(dash(x.p)) + "</h2>" + (x.g ? '<p class="g">' + esc(x.g) + "</p>" : "") + (x.n ? '<p class="n warn">' + esc(x.n) + "</p>" : "") + (J.k === "off" ? "" : '<div class="b"><p>' + (x.w ? "Good to " + esc(dash(x.w)) : "") + "<small>" + esc([x.b, x.o ? am(x.o) : ""].filter(Boolean).join(" ")) + (x.c ? (x.b || x.o ? ", " : "") + x.c + "% to win" : "") + "</small></p>" + (l && on(x) ? go(l, "Open it", "sm") : "") + "</div>") + "</article>" }
+  function since() { var a = J && J.a ? Math.floor((Date.now() / 1000 - J.a) / 60) : -1; return a < 0 || a > 1439 ? "" : a < 1 ? "just now" : a < 60 ? a + " min ago" : Math.floor(a / 60) + " h ago" }
+  function tick() {
+    if (!J) return; if (openN !== J.b.filter(on).length) return draw(); var s = M.querySelector("header span"); if (s) s.textContent = since();
+    M.querySelectorAll("em[data-t]").forEach(function (e) { var w = when({ t: +e.dataset.t })[1]; e.textContent = w; e.hidden = !w }) }
+  function draw() {
+    var home = '<a href="./"><img src="icon.svg" alt="">Nothing can stop us now</a>', foot = '<div class="foot"><a href="./"><span>Every open bet</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></svg></a></div>';
+    if (!J) { M.innerHTML = "<header>" + home + '</header><article class="t"><h2>This alert has no bet in it</h2><p class="n">The open bets are on the site.</p></article>' + foot; return }
+    var B = J.b.slice(0, 20).sort(function (a, b) { return (a.t || 9e12) - (b.t || 9e12) }), k = KIND[J.k] || ["New bet", "New bets"], open = B.filter(on); openN = open.length; var L = open.map(linkOf).filter(Boolean), same = L.length > 1 && L.every(function (l) { return l.k === L[0].k });
+    var h = "<header>" + home + "<span>" + since() + "</span>" + '</header><p class="k">' + esc(J.h || (B.length > 1 ? k[1] : k[0])) + "</p>";
+    if (B.length === 1) h += one(B[0]); else {
+      if (same && J.k !== "off") h += go({ k: L[0].k, i: L.map(function (l) { return l.i[0] }) }, "Load " + (L.length < open.length ? L.length + " of " + open.length : L.length === 2 ? "both" : "all " + L.length) + " in " + BOOKS[L[0].k].name) + '<p class="n">Place them as singles, 1 unit each, not as a parlay. Skip one that is past its “good to”.</p>';
+      h += '<div class="many">' + B.map(row).join("") + "</div>" }
+    M.innerHTML = h + (J.n ? '<p class="n">' + esc(J.n) + "</p>" : "") + foot }
+  function start() { J = read(); did = {}; try { did = JSON.parse(sessionStorage.getItem("ncsun_al") || "{}") } catch (e) { } if (J) document.title = (J.b[0] || {}).p || "Bet alert"; draw(); scrollTo(0, 0); try { localStorage.setItem("ncsun_bell_at", String(Date.now())) } catch (e) { } seen([location.hash.slice(1, 61)]); clear() }
+  // An app that was still open in the background only comes to the front on a tap, showing whatever alert was here before. sw.js wrote down what has come in: the newest one that is
+  // new to us, still open, and no longer on the lock screen is the one that was tapped.
+  var PAGE = location.href.split("#")[0] + "#", fresh = function (u) { try { return data(u.slice(PAGE.length)).b.some(function (x) { return x.t * 1000 > Date.now() }) } catch (e) { return false } }, known = function () { try { return JSON.parse(localStorage.getItem("ncsun_bell_seen") || "[]") } catch (e) { return [] } };
+  function seen(K) { var L = known(); K = K.filter(function (k) { return k && L.indexOf(k) < 0 }); if (K.length) try { localStorage.setItem("ncsun_bell_seen", JSON.stringify(L.concat(K).slice(-40))) } catch (e) { } }
+  function landed() {
+    if (document.hidden || !window.caches || !navigator.serviceWorker) return;
+    navigator.serviceWorker.getRegistration().then(function (reg) { return reg && caches.open("ncsun-alerts").then(function (c) { return c.match(new URL("_alerts", PAGE).href) }).then(function (r) { return r && r.json() }).then(function (L) {
+      if (!L) return; return reg.getNotifications().catch(function () { return [] }).then(function (N) {
+        var S = known(), id = function (x) { return x.u.slice(PAGE.length, PAGE.length + 60) }, gone = L.filter(function (x) { return x.u && x.u.indexOf(PAGE) === 0 && S.indexOf(id(x)) < 0 && !N.some(function (n) { return n.title === x.t && n.body === x.b }) }), hit = gone.filter(function (x) { return fresh(x.u) }).pop();
+        seen(gone.map(id)); if (hit) location.hash = hit.u.slice(PAGE.length) }) }) }).catch(function () { }) }
+  function clear() { try { if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () { }) } catch (e) { } }
+  M.addEventListener("click", function (e) { var a = e.target.closest("a[data-id]"); if (!a) return; did[a.dataset.id] = 1; try { sessionStorage.setItem("ncsun_al", JSON.stringify(did)) } catch (x) { } setTimeout(draw, 1200) });
+  addEventListener("hashchange", start); setInterval(tick, 10000); document.addEventListener("visibilitychange", function () { if (!document.hidden) { tick(); clear(); landed() } }); addEventListener("pageshow", function (e) { if (e.persisted) start(); landed() });
+  start();
+})();
+</script>
+</body>
+</html>

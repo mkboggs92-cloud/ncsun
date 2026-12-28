@@ -34,7 +34,7 @@
     const P = [[]], or = x => x.length === 1 && x[0].nodeName === "mtext"; [...m.childNodes].forEach(n => { const x = P[P.length - 1]; if (n.nodeName === "mspace" && parseFloat(n.getAttribute("width")) >= .6 && !or(x)) { if (x.length && x[x.length - 1].textContent === ",") x.pop(); P.push([]) } else x.push(n) });
     if (P.length > 1 && P.every(x => x.length)) { b.textContent = ""; P.forEach(x => { const q = m.cloneNode(false); x.forEach(n => q.appendChild(n)); b.appendChild(q) }) }
     for (let s = .96; wide() && s > .7; s -= .04) [...b.children].forEach(q => q.style.fontSize = s.toFixed(2) + "em") };
-  if (window.ResizeObserver) NCSUN.fitMath = el => new ResizeObserver(() => el.querySelectorAll(".mbox").forEach(fitOne)).observe(el);
+  if (window.ResizeObserver) NCSUN.fitMath = el => new ResizeObserver(() => requestAnimationFrame(() => el.querySelectorAll(".mbox").forEach(fitOne))).observe(el);
 
   // ---------------------------------------------------------------- a day in a sentence or two
   if (F.tale) NCSUN.tale = async rows => {
@@ -55,7 +55,7 @@
   if (F.news) { const K = "ncsun_new", V = "1226"; let gone = false; try { gone = localStorage.getItem(K) === V } catch (e) { }
     if (!gone && U.etToday() < "2027-01-11") addEventListener("load", async () => {
       const hb = document.getElementById("ak-bar") || document.getElementById("home-body"); if (!hb) return; const el = document.createElement("div"); el.id = "nw"; el.style.cssText = "min-height:42px;visibility:hidden"; hb.id === "ak-bar" ? hb.after(el) : hb.before(el); let g = ""; try { const T = await U.load("nfl_today.json"), now = Date.now(), x = (T && T.slate || []).find(q => new Date(`${q.d}T${q.kick}:00-05:00`) > now); g = x ? x.gm : "" } catch (e) { }
-      const it = [["women", "Women's hoops, on trial", NCSUN.womenGo], ["halftime", "Halftime totals, on trial", NCSUN.halfGo], ["season", "The season in pictures", NCSUN.recap], ["story", "Follow one bet", NCSUN.story], ["replay", "Replay a night", NCSUN.replay], ["lastbet", "Any bet, opened up", NCSUN.openBet], [g ? "game=" + g : "", g ? `${g.replace(" @ ", " at ")} preview` : "", g && NCSUN.nflGame], ["bowls", "Bowl season", NCSUN.bowls && NCSUN.bowls()], ["mybets", "My bets", NCSUN.mine], ["road", "The road ahead", NCSUN.road], ["board", "Live board", NCSUN.liveBoard]].filter(x => x[2]); if (!it.length) { el.remove(); return }
+      const it = [["alerts", "Alerts on your phone", NCSUN.bellGo], ["women", "Women's hoops, on trial", NCSUN.womenGo], ["halftime", "Halftime totals, on trial", NCSUN.halfGo], ["season", "The season in pictures", NCSUN.recap], ["story", "Follow one bet", NCSUN.story], ["replay", "Replay a night", NCSUN.replay], ["lastbet", "Any bet, opened up", NCSUN.openBet], [g ? "game=" + g : "", g ? `${g.replace(" @ ", " at ")} preview` : "", g && NCSUN.nflGame], ["bowls", "Bowl season", NCSUN.bowls && NCSUN.bowls()], ["mybets", "My bets", NCSUN.mine], ["road", "The road ahead", NCSUN.road], ["board", "Live board", NCSUN.liveBoard]].filter(x => x[2]); if (!it.length) { el.remove(); return }
       el.style.cssText = ""; el.innerHTML = `<b>New</b><div>${it.map(([a, t]) => `<button type="button" data-act="${esc(a)}">${esc(t)}</button>`).join("")}</div><button type="button" class="x" aria-label="Hide what is new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
       el.querySelector(".x").onclick = () => { el.remove(); try { localStorage.setItem(K, V) } catch (e) { } } }) }
 
