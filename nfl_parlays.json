@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 18:52",
+ "updated": "2026-12-27 20:31",
  "season": 2026,
  "week": 16,
  "this_week": [
@@ -2084,7 +2084,8 @@
      "bk": "draftkings",
      "dec": 1.68,
      "ph": 0.6101,
-     "gm": "TEN @ LV"
+     "gm": "TEN @ LV",
+     "act": 1.0
     },
     {
      "pid": "00-0040522",
@@ -2097,7 +2098,8 @@
      "bk": "draftkings",
      "dec": 1.88,
      "ph": 0.5488,
-     "gm": "TEN @ LV"
+     "gm": "TEN @ LV",
+     "act": 30.0
     },
     {
      "pid": "00-0041479",
@@ -2111,7 +2113,8 @@
      "dec": 2.05,
      "ph": 0.4986,
      "gm": "TEN @ LV",
-     "dpick": true
+     "dpick": true,
+     "act": 14.0
     }
    ],
    "price": null,
@@ -2128,8 +2131,11 @@
    "qualifies": true,
    "posted": "2026-12-27 14:38",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 TEN @ LV: Gunnar Helm U4.5 rec + Xavier Restrepo U49.5 yds + Anthony Hill Jr. U9.5 tackles + assists (defense pick) \u00b7 Needs +555 after the boost, any size. DK est. +515 before it.",
    "view": {
     "kind": "sgp",
@@ -2172,7 +2178,8 @@
      "bk": "fanduel",
      "dec": 1.68,
      "ph": 0.6101,
-     "gm": "TEN @ LV"
+     "gm": "TEN @ LV",
+     "act": 1.0
     },
     {
      "pid": "00-0040522",
@@ -2185,7 +2192,8 @@
      "bk": "fanduel",
      "dec": 1.88,
      "ph": 0.5488,
-     "gm": "TEN @ LV"
+     "gm": "TEN @ LV",
+     "act": 30.0
     },
     {
      "pid": "00-0040729",
@@ -2260,7 +2268,8 @@
      "bk": "williamhill_us",
      "dec": 1.95,
      "ph": 0.5042,
-     "gm": "TEN @ LV"
+     "gm": "TEN @ LV",
+     "act": 1.0
     },
     {
      "pid": "00-0037291",
@@ -2273,7 +2282,8 @@
      "bk": "williamhill_us",
      "dec": 1.88,
      "ph": 0.5318,
-     "gm": "TEN @ LV"
+     "gm": "TEN @ LV",
+     "act": 5.0
     },
     {
      "pid": "00-0038563",
@@ -2286,7 +2296,8 @@
      "bk": "williamhill_us",
      "dec": 1.67,
      "ph": 0.5837,
-     "gm": "TEN @ LV"
+     "gm": "TEN @ LV",
+     "act": 1.0
     },
     {
      "pid": "00-0038563",
@@ -2299,7 +2310,8 @@
      "bk": "williamhill_us",
      "dec": 1.88,
      "ph": 0.544,
-     "gm": "TEN @ LV"
+     "gm": "TEN @ LV",
+     "act": 8.0
     }
    ],
    "price": null,
@@ -2315,8 +2327,11 @@
    "ev50": 0.4562,
    "posted": "2026-12-27 14:38",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "Caesars same-game \u00b7 TEN @ LV: Jalen Nailor O1.5 rec + O14.5 yds; Tre Tucker O2.5 rec + O37.5 yds \u00b7 Needs +435 after the boost, any size. Caesars est. +428 before it.",
    "view": {
     "kind": "czr",
@@ -2359,7 +2374,8 @@
      "dec": 1.75,
      "ph": 0.6685,
      "gm": "SF @ KC",
-     "card": true
+     "card": true,
+     "act": 0.0
     },
     {
      "pid": "00-0033288",
@@ -2372,7 +2388,8 @@
      "bk": "draftkings",
      "dec": 1.89,
      "ph": 0.5869,
-     "gm": "SF @ KC"
+     "gm": "SF @ KC",
+     "act": 27.0
     },
     {
      "pid": "00-0030279",
@@ -2385,7 +2402,8 @@
      "bk": "draftkings",
      "dec": 1.86,
      "ph": 0.5831,
-     "gm": "SF @ KC"
+     "gm": "SF @ KC",
+     "act": 7.0
     }
    ],
    "price": null,
@@ -2402,8 +2420,11 @@
    "qualifies": true,
    "posted": "2026-12-27 15:07",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 SF @ KC: Jordan Watkins U2.5 rec (card pick) + George Kittle U68.5 yds + Keenan Allen U4.5 rec \u00b7 Needs +387 after the boost, any size. DK est. +467 before it.",
    "view": {
     "kind": "sgp",
@@ -2447,7 +2468,8 @@
      "dec": 1.66,
      "ph": 0.6685,
      "gm": "SF @ KC",
-     "card": true
+     "card": true,
+     "act": 0.0
     },
     {
      "pid": "00-0033288",
@@ -2460,7 +2482,8 @@
      "bk": "fanduel",
      "dec": 1.88,
      "ph": 0.5869,
-     "gm": "SF @ KC"
+     "gm": "SF @ KC",
+     "act": 27.0
     },
     {
      "pid": "00-0030279",
@@ -2473,7 +2496,8 @@
      "bk": "fanduel",
      "dec": 1.77,
      "ph": 0.5831,
-     "gm": "SF @ KC"
+     "gm": "SF @ KC",
+     "act": 7.0
     }
    ],
    "price": null,
@@ -2490,8 +2514,11 @@
    "qualifies": true,
    "posted": "2026-12-27 15:07",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "FD same-game \u00b7 SF @ KC: Jordan Watkins U2.5 rec (card pick) + George Kittle U68.5 yds + Keenan Allen U4.5 rec \u00b7 Needs +387 after the boost, any size. FD est. +409 before it (at a DraftKings-like fee).",
    "view": {
     "kind": "fd",
@@ -2535,7 +2562,8 @@
      "bk": "williamhill_us",
      "dec": 2.24,
      "ph": 0.4998,
-     "gm": "SF @ KC"
+     "gm": "SF @ KC",
+     "act": 0.0
     },
     {
      "pid": "00-0039894",
@@ -2548,7 +2576,8 @@
      "bk": "williamhill_us",
      "dec": 1.89,
      "ph": 0.5617,
-     "gm": "SF @ KC"
+     "gm": "SF @ KC",
+     "act": 0.0
     },
     {
      "pid": "00-0039067",
@@ -2561,7 +2590,8 @@
      "bk": "williamhill_us",
      "dec": 1.85,
      "ph": 0.5687,
-     "gm": "SF @ KC"
+     "gm": "SF @ KC",
+     "act": 8.0
     },
     {
      "pid": "00-0039067",
@@ -2574,7 +2604,8 @@
      "bk": "williamhill_us",
      "dec": 1.88,
      "ph": 0.5145,
-     "gm": "SF @ KC"
+     "gm": "SF @ KC",
+     "act": 56.0
     }
    ],
    "price": null,
@@ -2590,8 +2621,11 @@
    "ev50": 0.682,
    "posted": "2026-12-27 15:07",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "Caesars same-game \u00b7 SF @ KC: Xavier Worthy O1.5 rec + O12.5 yds; Rashee Rice O3.5 rec + O37.5 yds \u00b7 Needs +450 after the boost, any size. Caesars est. +521 before it.",
    "view": {
     "kind": "czr",
@@ -2697,7 +2731,7 @@
     "min50": 372,
     "est": null,
     "note": "",
-    "lk": "https://sportsbook.draftkings.com/?outcomes=0QA399466919%232416892836_13L88808Q1491250762Q20+0QA399466796%232414549002_13L88808Q1-1448479154Q20+0QA399466054%232413990366_13L88808Q1-847255388Q20"
+    "lk": ""
    }
   },
   {
@@ -2785,7 +2819,7 @@
     "min50": 429,
     "est": null,
     "note": "",
-    "lk": "https://va.sportsbook.fanduel.com/addToBetslip?marketId[0]=42.636186703&selectionId[0]=41155820&marketId[1]=42.636186705&selectionId[1]=60316191&marketId[2]=42.636186701&selectionId[2]=26595190"
+    "lk": ""
    }
   },
   {
@@ -2884,7 +2918,7 @@
     "min50": 440,
     "est": null,
     "note": "",
-    "lk": "https://sportsbook.caesars.com/?selectionIds=520bf17c-fb45-313f-bc3e-860cbc12c575,3806d178-09d7-3467-a2ec-f7da707b00aa,bf86e888-7ff2-357a-9b30-e8ce608b93c4,fb82a0d2-cf8b-3f50-aa3a-e8551aa14305&dl=betslip"
+    "lk": ""
    }
   }
  ],
@@ -14425,6 +14459,500 @@
    "u33": -1.0,
    "u50": -1.0,
    "txt": "Caesars same-game \u00b7 CAR @ PIT: Germie Bernard O3.5 rec + O26.5 yds; Darnell Washington O2.5 rec + O21.5 yds \u00b7 Needs +551 after the boost, any size. Caesars est. +564 before it."
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261227T2105Z",
+   "kind": "sgp",
+   "game_id": "2026_16_TEN_LV",
+   "book": "draftkings",
+   "fill": 0,
+   "day": true,
+   "gm": "TEN @ LV",
+   "legs": [
+    {
+     "pid": "00-0040584",
+     "pk": "Gunnar Helm",
+     "team": "TEN",
+     "game_id": "2026_16_TEN_LV",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 4.5,
+     "bk": "draftkings",
+     "dec": 1.68,
+     "ph": 0.6101,
+     "gm": "TEN @ LV",
+     "act": 1.0
+    },
+    {
+     "pid": "00-0040522",
+     "pk": "Xavier Restrepo",
+     "team": "TEN",
+     "game_id": "2026_16_TEN_LV",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 49.5,
+     "bk": "draftkings",
+     "dec": 1.88,
+     "ph": 0.5488,
+     "gm": "TEN @ LV",
+     "act": 30.0
+    },
+    {
+     "pid": "00-0041479",
+     "pk": "Anthony Hill Jr.",
+     "team": "TEN",
+     "game_id": "2026_16_TEN_LV",
+     "mk": "tackles",
+     "sd": "under",
+     "ln": 9.5,
+     "bk": "draftkings",
+     "dec": 2.05,
+     "ph": 0.4986,
+     "gm": "TEN @ LV",
+     "dpick": true,
+     "act": 14.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.152,
+   "p_joint": 0.1604,
+   "p_indep": 0.1669,
+   "fair": 6.233,
+   "min0": 6.545,
+   "min33": 5.169,
+   "min50": 4.696,
+   "ev0": -0.013,
+   "ev33": 0.2597,
+   "ev50": 0.4002,
+   "qualifies": true,
+   "posted": "2026-12-27 14:38",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 TEN @ LV: Gunnar Helm U4.5 rec + Xavier Restrepo U49.5 yds + Anthony Hill Jr. U9.5 tackles + assists (defense pick) \u00b7 Needs +555 after the boost, any size. DK est. +515 before it.",
+   "view": {
+    "kind": "sgp",
+    "book": "DraftKings",
+    "head": "DraftKings, same game \u00b7 TEN @ LV",
+    "legs": [
+     "Gunnar Helm under 4.5 receptions",
+     "Xavier Restrepo under 49.5 receiving yards",
+     "Anthony Hill Jr. under 9.5 tackles + assists"
+    ],
+    "needs": "Take +555 or better with the boost on.",
+    "hint": "",
+    "need": 555,
+    "min33": 417,
+    "min50": 370,
+    "est": null,
+    "note": "",
+    "lk": ""
+   }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261227T2105Z",
+   "kind": "czr",
+   "game_id": "2026_16_TEN_LV",
+   "book": "williamhill_us",
+   "day": true,
+   "gm": "TEN @ LV",
+   "qualifies": true,
+   "line_src": "Caesars",
+   "legs": [
+    {
+     "pid": "00-0037291",
+     "pk": "Jalen Nailor",
+     "team": "LV",
+     "game_id": "2026_16_TEN_LV",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 1.5,
+     "bk": "williamhill_us",
+     "dec": 1.95,
+     "ph": 0.5042,
+     "gm": "TEN @ LV",
+     "act": 1.0
+    },
+    {
+     "pid": "00-0037291",
+     "pk": "Jalen Nailor",
+     "team": "LV",
+     "game_id": "2026_16_TEN_LV",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 14.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.5318,
+     "gm": "TEN @ LV",
+     "act": 5.0
+    },
+    {
+     "pid": "00-0038563",
+     "pk": "Tre Tucker",
+     "team": "LV",
+     "game_id": "2026_16_TEN_LV",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 2.5,
+     "bk": "williamhill_us",
+     "dec": 1.67,
+     "ph": 0.5837,
+     "gm": "TEN @ LV",
+     "act": 1.0
+    },
+    {
+     "pid": "00-0038563",
+     "pk": "Tre Tucker",
+     "team": "LV",
+     "game_id": "2026_16_TEN_LV",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 37.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.544,
+     "gm": "TEN @ LV",
+     "act": 8.0
+    }
+   ],
+   "price": null,
+   "est_price": 5.278,
+   "p_joint": 0.1963,
+   "p_indep": 0.0852,
+   "fair": 5.093,
+   "min0": 5.348,
+   "min33": 4.269,
+   "min50": 3.899,
+   "ev0": 0.0363,
+   "ev33": 0.3135,
+   "ev50": 0.4562,
+   "posted": "2026-12-27 14:38",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "Caesars same-game \u00b7 TEN @ LV: Jalen Nailor O1.5 rec + O14.5 yds; Tre Tucker O2.5 rec + O37.5 yds \u00b7 Needs +435 after the boost, any size. Caesars est. +428 before it.",
+   "view": {
+    "kind": "czr",
+    "book": "Caesars",
+    "head": "Caesars, same game \u00b7 TEN @ LV",
+    "legs": [
+     "Jalen Nailor over 1.5 rec + over 14.5 yds",
+     "Tre Tucker over 2.5 rec + over 37.5 yds"
+    ],
+    "needs": "Take +435 or better with the boost on.",
+    "hint": "",
+    "need": 435,
+    "min33": 327,
+    "min50": 300,
+    "est": null,
+    "note": "",
+    "lk": ""
+   }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261227T2125Z",
+   "kind": "sgp",
+   "game_id": "2026_16_SF_KC",
+   "book": "draftkings",
+   "fill": 0,
+   "day": true,
+   "gm": "SF @ KC",
+   "legs": [
+    {
+     "pid": "00-0040172",
+     "pk": "Jordan Watkins",
+     "team": "SF",
+     "game_id": "2026_16_SF_KC",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 2.5,
+     "bk": "draftkings",
+     "dec": 1.75,
+     "ph": 0.6685,
+     "gm": "SF @ KC",
+     "card": true,
+     "act": 0.0
+    },
+    {
+     "pid": "00-0033288",
+     "pk": "George Kittle",
+     "team": "SF",
+     "game_id": "2026_16_SF_KC",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 68.5,
+     "bk": "draftkings",
+     "dec": 1.89,
+     "ph": 0.5869,
+     "gm": "SF @ KC",
+     "act": 27.0
+    },
+    {
+     "pid": "00-0030279",
+     "pk": "Keenan Allen",
+     "team": "SF",
+     "game_id": "2026_16_SF_KC",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 4.5,
+     "bk": "draftkings",
+     "dec": 1.86,
+     "ph": 0.5831,
+     "gm": "SF @ KC",
+     "act": 7.0
+    }
+   ],
+   "price": null,
+   "est_price": 5.67,
+   "p_joint": 0.2155,
+   "p_indep": 0.2287,
+   "fair": 4.64,
+   "min0": 4.872,
+   "min33": 3.911,
+   "min50": 3.581,
+   "ev0": 0.2221,
+   "ev33": 0.5543,
+   "ev50": 0.7254,
+   "qualifies": true,
+   "posted": "2026-12-27 15:07",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 SF @ KC: Jordan Watkins U2.5 rec (card pick) + George Kittle U68.5 yds + Keenan Allen U4.5 rec \u00b7 Needs +387 after the boost, any size. DK est. +467 before it.",
+   "view": {
+    "kind": "sgp",
+    "book": "DraftKings",
+    "head": "DraftKings, same game \u00b7 SF @ KC",
+    "legs": [
+     "Jordan Watkins under 2.5 receptions",
+     "George Kittle under 68.5 receiving yards",
+     "Keenan Allen under 4.5 receptions"
+    ],
+    "needs": "Take +387 or better with the boost on.",
+    "hint": "",
+    "need": 387,
+    "min33": 300,
+    "min50": 300,
+    "est": null,
+    "note": "",
+    "lk": ""
+   }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261227T2125Z",
+   "kind": "fd",
+   "game_id": "2026_16_SF_KC",
+   "book": "fanduel",
+   "fill": 0,
+   "day": true,
+   "gm": "SF @ KC",
+   "legs": [
+    {
+     "pid": "00-0040172",
+     "pk": "Jordan Watkins",
+     "team": "SF",
+     "game_id": "2026_16_SF_KC",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 2.5,
+     "bk": "fanduel",
+     "dec": 1.66,
+     "ph": 0.6685,
+     "gm": "SF @ KC",
+     "card": true,
+     "act": 0.0
+    },
+    {
+     "pid": "00-0033288",
+     "pk": "George Kittle",
+     "team": "SF",
+     "game_id": "2026_16_SF_KC",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 68.5,
+     "bk": "fanduel",
+     "dec": 1.88,
+     "ph": 0.5869,
+     "gm": "SF @ KC",
+     "act": 27.0
+    },
+    {
+     "pid": "00-0030279",
+     "pk": "Keenan Allen",
+     "team": "SF",
+     "game_id": "2026_16_SF_KC",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 4.5,
+     "bk": "fanduel",
+     "dec": 1.77,
+     "ph": 0.5831,
+     "gm": "SF @ KC",
+     "act": 7.0
+    }
+   ],
+   "price": null,
+   "est_price": 5.091,
+   "p_joint": 0.2155,
+   "p_indep": 0.2287,
+   "fair": 4.64,
+   "min0": 4.872,
+   "min33": 3.911,
+   "min50": 3.581,
+   "ev0": 0.0973,
+   "ev33": 0.3883,
+   "ev50": 0.5382,
+   "qualifies": true,
+   "posted": "2026-12-27 15:07",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "FD same-game \u00b7 SF @ KC: Jordan Watkins U2.5 rec (card pick) + George Kittle U68.5 yds + Keenan Allen U4.5 rec \u00b7 Needs +387 after the boost, any size. FD est. +409 before it (at a DraftKings-like fee).",
+   "view": {
+    "kind": "fd",
+    "book": "FanDuel",
+    "head": "FanDuel, same game \u00b7 SF @ KC",
+    "legs": [
+     "Jordan Watkins under 2.5 receptions",
+     "George Kittle under 68.5 receiving yards",
+     "Keenan Allen under 4.5 receptions"
+    ],
+    "needs": "Take +387 or better with the boost on.",
+    "hint": "",
+    "need": 387,
+    "min33": 300,
+    "min50": 300,
+    "est": null,
+    "note": "",
+    "lk": ""
+   }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261227T2125Z",
+   "kind": "czr",
+   "game_id": "2026_16_SF_KC",
+   "book": "williamhill_us",
+   "day": true,
+   "gm": "SF @ KC",
+   "qualifies": true,
+   "line_src": "Caesars",
+   "legs": [
+    {
+     "pid": "00-0039894",
+     "pk": "Xavier Worthy",
+     "team": "KC",
+     "game_id": "2026_16_SF_KC",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 1.5,
+     "bk": "williamhill_us",
+     "dec": 2.24,
+     "ph": 0.4998,
+     "gm": "SF @ KC",
+     "act": 0.0
+    },
+    {
+     "pid": "00-0039894",
+     "pk": "Xavier Worthy",
+     "team": "KC",
+     "game_id": "2026_16_SF_KC",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 12.5,
+     "bk": "williamhill_us",
+     "dec": 1.89,
+     "ph": 0.5617,
+     "gm": "SF @ KC",
+     "act": 0.0
+    },
+    {
+     "pid": "00-0039067",
+     "pk": "Rashee Rice",
+     "team": "KC",
+     "game_id": "2026_16_SF_KC",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 3.5,
+     "bk": "williamhill_us",
+     "dec": 1.85,
+     "ph": 0.5687,
+     "gm": "SF @ KC",
+     "act": 8.0
+    },
+    {
+     "pid": "00-0039067",
+     "pk": "Rashee Rice",
+     "team": "KC",
+     "game_id": "2026_16_SF_KC",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 37.5,
+     "bk": "williamhill_us",
+     "dec": 1.88,
+     "ph": 0.5145,
+     "gm": "SF @ KC",
+     "act": 56.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.209,
+   "p_joint": 0.1909,
+   "p_indep": 0.0821,
+   "fair": 5.24,
+   "min0": 5.502,
+   "min33": 4.385,
+   "min50": 4.001,
+   "ev0": 0.185,
+   "ev33": 0.513,
+   "ev50": 0.682,
+   "posted": "2026-12-27 15:07",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "Caesars same-game \u00b7 SF @ KC: Xavier Worthy O1.5 rec + O12.5 yds; Rashee Rice O3.5 rec + O37.5 yds \u00b7 Needs +450 after the boost, any size. Caesars est. +521 before it.",
+   "view": {
+    "kind": "czr",
+    "book": "Caesars",
+    "head": "Caesars, same game \u00b7 SF @ KC",
+    "legs": [
+     "Xavier Worthy over 1.5 rec + over 12.5 yds",
+     "Rashee Rice over 3.5 rec + over 37.5 yds"
+    ],
+    "needs": "Take +450 or better with the boost on.",
+    "hint": "",
+    "need": 450,
+    "min33": 338,
+    "min50": 300,
+    "est": null,
+    "note": "",
+    "lk": ""
+   }
   }
  ],
  "record": {
@@ -14437,45 +14965,45 @@
    "u50": 14.56
   },
   "sgp": {
-   "n": 68,
+   "n": 70,
    "w": 10,
-   "l": 58,
-   "u1": -5.96,
-   "u33": 11.22,
-   "u50": 20.07
+   "l": 60,
+   "u1": -7.96,
+   "u33": 9.22,
+   "u50": 18.07
   },
   "fd": {
-   "n": 3,
+   "n": 4,
    "w": 0,
-   "l": 3,
-   "u1": -3.0,
-   "u33": -3.0,
-   "u50": -3.0
+   "l": 4,
+   "u1": -4.0,
+   "u33": -4.0,
+   "u50": -4.0
   },
   "czr": {
-   "n": 62,
+   "n": 64,
    "w": 10,
-   "l": 52,
-   "u1": -6.8,
-   "u33": 8.12,
-   "u50": 15.81
+   "l": 54,
+   "u1": -8.8,
+   "u33": 6.12,
+   "u50": 13.81
   }
  },
  "record_shown": {
   "sgp": {
    "w": 5,
-   "l": 43,
-   "u33": -6.73
+   "l": 45,
+   "u33": -8.73
   },
   "fd": {
    "w": 0,
-   "l": 2,
-   "u33": -2.0
+   "l": 3,
+   "u33": -3.0
   },
   "czr": {
    "w": 10,
-   "l": 39,
-   "u33": 21.12
+   "l": 41,
+   "u33": 19.12
   }
  },
  "note": "Optional. Bet only with a profit boost, any size, when the slip shows the stated price or better AFTER the boost. DK same-game: three legs in one game, receiving unders and up to two tackles + assists lines. FanDuel same-game: three receiving unders at FanDuel's lines. Caesars same-game: receptions over + yards over on two players, the one combination Caesars under-prices, at Caesars' own lines (DraftKings' when our feed has none: then a higher Caesars line means skip). Not part of the card or its record. Results are 1u each at estimated prices unless the real price was recorded."
