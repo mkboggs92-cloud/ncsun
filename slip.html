@@ -14,6 +14,7 @@
     dk   outcome ids, "~" for "#"      dksb://sb/addbet/A+B            opens by itself
     fd   marketId:selectionId          fanduelsportsbook://va.sportsbook.fanduel.com/addToBetslip?marketId[0]=..   opens by itself; the app needs the brackets unescaped
     czr  selection ids                 https://sportsbook.caesars.com/us/va/bet/betslip?selectionIds=a,b            the app claims this address, but only on a tap
+    czr & g=<event id>/<away>-at-<home>  Caesars' page of an NFL game, for bets our feed does not have from Caesars (tackles, sacks) [2026-12-28]
   Not an open redirect: three fixed addresses, and every id must look like one. It only fills the slip; nothing is ever placed.
 -->
 <style>
@@ -52,7 +53,10 @@
       app: function (x) { return "https://sportsbook.caesars.com/us/va/bet/betslip?selectionIds=" + x.join(",") },
       web: function (x) { return "https://sportsbook.caesars.com/?selectionIds=" + x.join(",") + "&dl=betslip" } }
   };
-  var B = Object.prototype.hasOwnProperty.call(BOOKS, b) ? BOOKS[b] : null;
+  var B = Object.prototype.hasOwnProperty.call(BOOKS, b) ? BOOKS[b] : null, g = q.get("g") || "", game = b === "czr" && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\/[a-z0-9-]{3,80}$/.test(g) ? "https://sportsbook.caesars.com/us/va/bet/americanfootball/" + g : "";
+  if (game) {
+    if (!/iPhone|iPad|iPod/.test(navigator.userAgent) && !(/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) { location.replace(game); return }
+    $("h").textContent = "The game at Caesars"; $("m").textContent = "Tap to open it in the app. The bet is under player props."; $("app").href = game; $("app").textContent = "Open the Caesars app"; $("app").hidden = false; return }
   if (!B || !ids.length || ids.length > 25 || !ids.every(function (x) { return B.ok.test(x) })) { $("m").textContent = "This link has no bets in it. Go back and tap the button again."; return }
   var app = B.app(ids), web = B.web(ids), n = ids.length === 1 ? "1 bet" : ids.length + " bets", phone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   if (!phone) { location.replace(web); return }
