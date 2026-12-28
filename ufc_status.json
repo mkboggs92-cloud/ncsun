@@ -6,7 +6,7 @@
   "age_h": 4.7,
   "stale": false
  },
- "updated": "2026-12-28 10:46",
+ "updated": "2026-12-28 10:47",
  "train": {
   "ok": true,
   "at": "2026-12-28 06:15",
@@ -58,10 +58,8 @@
  },
  "health": {
   "ok": true,
-  "at": "2026-12-28 09:03",
-  "note": "",
-  "age_h": 1.7,
-  "stale": true
+  "at": "2026-12-28 10:47",
+  "note": ""
  },
  "publish": {
   "ok": true,
