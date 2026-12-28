@@ -6,7 +6,7 @@
   "age_h": 4.8,
   "stale": false
  },
- "updated": "2026-12-28 10:57",
+ "updated": "2026-12-28 10:58",
  "train": {
   "ok": true,
   "at": "2026-12-28 06:15",
@@ -63,10 +63,8 @@
  },
  "publish": {
   "ok": true,
-  "at": "2026-12-28 10:47",
-  "note": "",
-  "age_h": 0.2,
-  "stale": false
+  "at": "2026-12-28 10:58",
+  "note": ""
  },
  "regime": {
   "ok": true,

@@ -432,10 +432,10 @@
 
   // Moneylines that qualified after the card was full: would one more have helped?
   const oneMore = () => `A ${["first", "second", "third", "fourth", "fifth"][RULE.per_card] || "further"} pick?`;
-  function thirdPick(paper) {
-    const all = (paper || []).filter(r => !isWithdrawn(r) && !isProp(r) && !isV2(r)).sort(bydate).reverse(), c = mse(all.filter(isGraded).map(r => r.clv)), n = c ? c.n : 0, fire = n >= 20 && c.m >= 0.015;
+  function thirdPick(paper) {      // only what clears today's bar: until Dec 23 2026 the log also took picks worth 5 to 10%
+    const all = (paper || []).filter(r => !isWithdrawn(r) && !isProp(r) && !isV2(r) && evOf(r) >= RULE.min_ev - 5e-4).sort(bydate).reverse(), c = mse(all.filter(isGraded).map(r => r.clv)), n = c ? c.n : 0, fire = n >= 20 && c.m >= 0.015;
     return labTile("third", oneMore(), n >= 20 ? (fire ? "Worth it" : "No") : `${n} of 20`, `${c ? clvTxt(c.m) + " vs the close" : "none graded yet"} on picks the card had no room for`,
-      lead(`At most ${num(RULE.per_card)} picks post per card. Anything else that qualifies is logged here. The limit goes up only if these beat the close by 1.5% or more over at least 20 picks.`)
+      lead(`At most ${num(RULE.per_card)} moneylines post per card. Any other worth ${barPct()} or more is logged here. The limit goes up if these beat the close by 1.5% or more over at least 20 picks.`)
       + (all.length ? small(all.slice(0, 20).map(r => smRow(r, String(r.lab || r.pk).replace(/ \(over the card's ML cap\)/, ""), "vs " + esc(r.op), clvTxt(r.clv), sgn(r.clv || 0))).join(""), "Result, vs close") : ""));
   }
 
