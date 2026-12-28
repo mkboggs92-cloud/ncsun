@@ -1,6 +1,7 @@
 /* Small pieces that single pages ask for. [Dec 24, 2026]
    fit   "What it said, what happened" on every backtest whose bets carry a win chance: the chance the model gave against how often those bets won
    rule  "Try the rule" at the end of every How page: a chance and a price in, what it is worth and whether it would be a bet out
+   math  the formulas under the hood: two that stand side by side go under each other when the screen is narrow, and one that is still too wide gets smaller (app.js calls it)
    tale  one or two sentences about a day's swings for Home's results (hoops, from the score by minute)
    Switches: fit, rule and tale in flags.js. */
 (function () {
@@ -28,6 +29,13 @@
       q("[data-w]").innerHTML = `${am(o)} has to win <b>${(100 * be).toFixed(1)}%</b> to break even. ${v > 0 ? `If ${p0(p)} is right, ${n} of these are worth about <b>${fmtU(v * n)}</b> and end up ahead <b>${p0(ahead)}</b> of the time.` : v < 0 ? `At ${p0(p)} it loses about <b>${Math.abs(100 * v).toFixed(1)}%</b> of every unit bet, however good it feels.` : "Dead even."}` };
     d.addEventListener("input", draw); draw(); return d };
 
+  // ---------------------------------------------------------------- formulas that fit the screen
+  const fitOne = b => { const w = b.clientWidth; if (!w || b._w === w) return; b._w = w; if (b._h == null) b._h = b.innerHTML; else b.innerHTML = b._h; const wide = () => b.scrollWidth > w + 1, m = b.querySelector("math"); if (!m || !wide()) return;
+    const P = [[]], or = x => x.length === 1 && x[0].nodeName === "mtext"; [...m.childNodes].forEach(n => { const x = P[P.length - 1]; if (n.nodeName === "mspace" && parseFloat(n.getAttribute("width")) >= .6 && !or(x)) { if (x.length && x[x.length - 1].textContent === ",") x.pop(); P.push([]) } else x.push(n) });
+    if (P.length > 1 && P.every(x => x.length)) { b.textContent = ""; P.forEach(x => { const q = m.cloneNode(false); x.forEach(n => q.appendChild(n)); b.appendChild(q) }) }
+    for (let s = .96; wide() && s > .7; s -= .04) [...b.children].forEach(q => q.style.fontSize = s.toFixed(2) + "em") };
+  if (window.ResizeObserver) NCSUN.fitMath = el => new ResizeObserver(() => el.querySelectorAll(".mbox").forEach(fitOne)).observe(el);
+
   // ---------------------------------------------------------------- a day in a sentence or two
   if (F.tale) NCSUN.tale = async rows => {
     if (!NCSUN.manyPaths) return ""; const g = rows.filter(r => r.sport === "ncaab" && (r.r === "W" || r.r === "L")); if (!g.length) return ""; const xs = await NCSUN.manyPaths(g, false), { low: lo, high: hi, left } = NCSUN.swingOf, nm = r => NCSUN.betLine(r), at = (x, v) => { const m = left(x, v), n = Math.floor(m > 20 ? m - 20 : m); return m === 20 ? "at the half" : n < 1 ? m > 20 ? "just before the half" : "in the last minute" : `${m > 20 ? "" : "with "}${n} minute${n === 1 ? "" : "s"} ${m > 20 ? "before the half" : "left"}` };
@@ -47,11 +55,13 @@
   if (F.news) { const K = "ncsun_new", V = "1226"; let gone = false; try { gone = localStorage.getItem(K) === V } catch (e) { }
     if (!gone && U.etToday() < "2027-01-11") addEventListener("load", async () => {
       const hb = document.getElementById("ak-bar") || document.getElementById("home-body"); if (!hb) return; const el = document.createElement("div"); el.id = "nw"; el.style.cssText = "min-height:42px;visibility:hidden"; hb.id === "ak-bar" ? hb.after(el) : hb.before(el); let g = ""; try { const T = await U.load("nfl_today.json"), now = Date.now(), x = (T && T.slate || []).find(q => new Date(`${q.d}T${q.kick}:00-05:00`) > now); g = x ? x.gm : "" } catch (e) { }
-      const it = [["boost", "Got a profit boost?", NCSUN.boost], ["women", "Women's hoops, on trial", NCSUN.womenGo], ["halftime", "Halftime totals, on trial", NCSUN.halfGo], ["season", "The season in pictures", NCSUN.recap], ["story", "Follow one bet", NCSUN.story], ["replay", "Replay a night", NCSUN.replay], ["lastbet", "Any bet, opened up", NCSUN.openBet], [g ? "game=" + g : "", g ? `${g.replace(" @ ", " at ")} preview` : "", g && NCSUN.nflGame], ["bowls", "Bowl season", NCSUN.bowls && NCSUN.bowls()], ["mybets", "My bets", NCSUN.mine], ["road", "The road ahead", NCSUN.road], ["board", "Live board", NCSUN.liveBoard]].filter(x => x[2]); if (!it.length) { el.remove(); return }
+      const it = [["women", "Women's hoops, on trial", NCSUN.womenGo], ["halftime", "Halftime totals, on trial", NCSUN.halfGo], ["season", "The season in pictures", NCSUN.recap], ["story", "Follow one bet", NCSUN.story], ["replay", "Replay a night", NCSUN.replay], ["lastbet", "Any bet, opened up", NCSUN.openBet], [g ? "game=" + g : "", g ? `${g.replace(" @ ", " at ")} preview` : "", g && NCSUN.nflGame], ["bowls", "Bowl season", NCSUN.bowls && NCSUN.bowls()], ["mybets", "My bets", NCSUN.mine], ["road", "The road ahead", NCSUN.road], ["board", "Live board", NCSUN.liveBoard]].filter(x => x[2]); if (!it.length) { el.remove(); return }
       el.style.cssText = ""; el.innerHTML = `<b>New</b><div>${it.map(([a, t]) => `<button type="button" data-act="${esc(a)}">${esc(t)}</button>`).join("")}</div><button type="button" class="x" aria-label="Hide what is new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
       el.querySelector(".x").onclick = () => { el.remove(); try { localStorage.setItem(K, V) } catch (e) { } } }) }
 
   document.head.insertAdjacentHTML("beforeend", `<style id="pages-css">
+.mbox math+math{margin-top:10px}.grid2>.panel.prose{align-content:start}
+@media (max-width:480px){#cfb-totals .tbl :is(th,td){padding-inline:5px}#cfb-totals .tbl td .st{letter-spacing:.02em;padding-inline:7px;white-space:normal;text-align:center}#ufc-hood .tbl td{white-space:normal;padding-inline:4px}#ufc-hood .tbl td:last-child{white-space:nowrap}}
 .fit{display:grid;gap:12px}.ft{display:grid;gap:2px}.ft-r,.ft-x{display:grid;grid-template-columns:86px 1fr 84px;gap:14px;align-items:center;min-height:34px;font-variant-numeric:tabular-nums;font-size:14px}.ft-r>span:first-child{color:var(--ink2);font-weight:600;white-space:nowrap}.ft-r>span:last-child{text-align:right;white-space:nowrap}.ft-r small{color:var(--ink2)}.ft-r>div{position:relative;height:22px;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1.5px no-repeat}
 .ft i{position:absolute;display:block;top:50%}.ft .se{height:14px;margin-top:-7px;border-radius:7px;background:var(--cobalt);opacity:.16}.ft .ln{height:3px;margin-top:-1.5px;background:var(--ink2);opacity:.55}.ft .sd,.ft-k .sd{width:4px;height:18px;border-radius:2px;background:var(--ink)}.ft .sd{margin:-9px 0 0 -2px}.ft .wn,.ft-k .wn{width:14px;height:14px;border-radius:50%;background:var(--cobalt);border:2px solid var(--panel)}.ft .wn{margin:-7px 0 0 -7px;box-shadow:0 0 0 1.5px var(--ink)}
 .ft-x{min-height:18px;font-size:12px;color:var(--ink2)}.ft-x div{position:relative;height:16px}.ft-x div span{position:absolute;transform:translateX(-50%)}.ft-k{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:12.8px;color:var(--ink2)}.ft-k span{display:inline-flex;align-items:center;gap:8px}.ft-k .sd{height:14px}.ft-k .wn{width:12px;height:12px;box-shadow:0 0 0 1.5px var(--ink)}.ft-k .se{width:24px;height:12px;border-radius:6px;background:var(--cobalt);opacity:.2}

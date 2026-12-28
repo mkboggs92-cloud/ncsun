@@ -109,7 +109,7 @@
     const ymin = Math.min(0, ...ys), ymax = Math.max(1, ...ys), span = ymax - ymin || 1, lines = nar ? 4 : 7, step = [1, 2, 5, 10, 20, 25, 50, 100, 200].find(x => span / x <= lines) || 500;
     const Y = [0].concat(ys), N = n + 1, x = i => L + i / (N - 1) * (W - L - R), y = v => T + (ymax - v) / span * (H - T - B);
     let g = ""; for (let v = Math.ceil(ymin / step) * step; v <= ymax; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" ${v === 0 ? 'stroke-width="2"' : 'stroke-dasharray="2 5"'}/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="${fs}" fill="var(--ink2)">${v > 0 ? "+" : ""}${v}u</text>`;
-    let s = "", prev = null; if (sp) rows.forEach((r, i) => { const yr = String(r.season || ""); if (yr !== prev) { s += `<line x1="${x(i)}" x2="${x(i)}" y1="${T - 10}" y2="${H - B}" stroke="var(--line)"/><text x="${x(i) + 4}" y="${H - B + 19}" font-size="${fs}" font-weight="700" fill="var(--ink2)">${esc(nar ? yr.slice(2) : yr)}</text>`; prev = yr } });
+    let s = "", prev = null; if (sp) rows.forEach((r, i) => { const yr = String(r.season || ""); if (yr !== prev) { const nx = rows.findIndex((q, j) => j > i && String(q.season || "") !== yr), lb = nar ? yr.slice(2) : yr; s += `<line x1="${x(i)}" x2="${x(i)}" y1="${T - 10}" y2="${H - B}" stroke="var(--line)"/>${nx < 0 || x(nx) - x(i) > lb.length * fs * 0.64 + 5 ? `<text x="${x(i) + 4}" y="${H - B + 19}" font-size="${fs}" font-weight="700" fill="var(--ink2)">${esc(lb)}</text>` : ""}`; prev = yr } });
     let pk = 0, pi = 0, dd = 0, di0 = 0, di1 = 0; Y.forEach((v, i) => { if (v > pk) { pk = v; pi = i } if (pk - v > dd) { dd = pk - v; di0 = pi; di1 = i } });
     const k = Math.max(1, Math.floor(n / (nar ? 90 : 140))), pts = []; for (let i = 0; i < N; i += k) pts.push([x(i), y(Y[i])]); if (pts[pts.length - 1][0] !== x(N - 1)) pts.push([x(N - 1), y(Y[N - 1])]);
     const path = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
@@ -117,6 +117,7 @@
     let ddm = ""; if (dd >= 3) { const x0 = x(di0), x1 = x(di1), y0 = y(Y[di0]), y1 = y(Y[di1]), hw = fs * 6, ly = Math.min(H - B - 6, y1 + 18); let lx = Math.min(Math.max((x0 + x1) / 2, L + 60), W - R - 60); if (ly < y1 + 13 && Math.abs(lx - x1) < hw + 8) lx = x1 - hw - 8 > L + hw ? x1 - hw - 8 : x1 + hw + 8;
       ddm = `<g aria-hidden="true"><line x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}" stroke="var(--loss)" stroke-dasharray="3 3"/><line x1="${x1}" x2="${x1}" y1="${y0}" y2="${y1}" stroke="var(--loss)" stroke-width="2"/><circle cx="${x1}" cy="${y1}" r="3.5" fill="var(--loss)"/><text x="${lx}" y="${ly}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="var(--loss)" stroke="var(--panel)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Worst drawdown −${dd.toFixed(1)}u</text></g>` }
     const end = pts[pts.length - 1], last = ys[n - 1], base = y(Math.max(ymin, 0)), cid = "clip" + Math.random().toString(36).slice(2, 8);
+    const near = end[0] - 14 - fmtU(last).length * (nar ? 9 : 10.5); let ely = Math.max(16, Math.min(end[1] - (nar ? 40 : 46), ...pts.filter(p => p[0] > near).map(p => p[1] - 11))); if (dd >= 3 && x(di1) > near && Math.abs(ely - 6 - y(pk)) < 13) ely = y(pk) - 8;      // over the line at the end, and not on the dashed one
     const sc = nar ? 0.68 : 0.78, mid = sp ? sp.id : (NCSUN.homeMascot || "ncaab");
     const bets = n <= 120 ? rows.map((r, i) => `<circle class="bt ${r.r === "W" ? "w" : r.r === "L" ? "l" : "p"}" cx="${x(i + 1).toFixed(1)}" cy="${y(Y[i + 1]).toFixed(1)}" r="${nar ? 3.2 : 4}"><title>${esc(r.pick)} · ${r.r} ${fmtU(r.pl || 0)}</title></circle>`).join("") : "";
     el.innerHTML = `<div class="ridewrap"><svg class="ride" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Cumulative units, ${fmtU(last)}; worst drawdown ${dd.toFixed(1)} units">${g}${s}
@@ -127,7 +128,7 @@
      <g class="car">${mascotSVG(mid)}</g>
      <g class="lbl"><rect rx="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="1.5"/><text class="run" text-anchor="middle" font-size="${nar ? 12 : 13}" font-weight="800" fill="var(--ink)"></text></g>
      <g class="fx"></g>
-     <text class="endlbl" x="${(end[0] - 8).toFixed(1)}" y="${Math.max(16, end[1] - (nar ? 40 : 46)).toFixed(1)}" text-anchor="end" font-size="${nar ? 15 : 17}" font-weight="800" fill="var(--ink)">${fmtU(last)}</text></svg>
+     <text class="endlbl" x="${(end[0] - 8).toFixed(1)}" y="${ely.toFixed(1)}" text-anchor="end" font-size="${nar ? 15 : 17}" font-weight="800" fill="var(--ink)" stroke="var(--panel)" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${fmtU(last)}</text></svg>
      <button class="ghost replay" type="button" aria-label="Ride again">Ride again</button></div>`;
     const O = { W, H, L, R, T, B, n: N, ys: Y, x, y, sc, last, trough: dd >= 3 ? x(di1) : null, end };
     rideAnim(el, O); if (NCSUN.drag) try { NCSUN.drag(el, rows, O) } catch (e) { console.error("viz.js", e) }
@@ -440,7 +441,7 @@
     const done = {};
     sp.show = v => { if (done[v]) return; done[v] = true; const el = $(`#${sp.id}-${v}`, root); if (!el) return;
       if (v === "card") (sp.drawCard || drawCard)(sp, el, head); else if (v === "live") { (sp.drawLive || drawLive)(sp, el, head); if (NCSUN.recapCta) NCSUN.recapCta(el, sp) } else if (v === "record") drawRecord(sp, el, head);
-      else if (v === "how" || v === "hood") { const h = sp[v]; if (typeof h === "function") h(el); else el.innerHTML = h || ""; if (sp.afterDoc) sp.afterDoc(el, v); if (v === "how" && NCSUN.storyCta) NCSUN.storyCta(el, sp); if (v === "how" && NCSUN.tryRule) NCSUN.tryRule(el, sp) }
+      else if (v === "how" || v === "hood") { const h = sp[v]; if (typeof h === "function") h(el); else el.innerHTML = h || ""; if (sp.afterDoc) sp.afterDoc(el, v); if (v === "how" && NCSUN.storyCta) NCSUN.storyCta(el, sp); if (v === "how" && NCSUN.tryRule) NCSUN.tryRule(el, sp); if (NCSUN.fitMath) NCSUN.fitMath(el) }
       else if (extras[v]) { el.innerHTML = head(extras[v].kicker || "", extras[v].h1 || esc(labelOf(v)), extras[v].lede || "") + `<div id="${sp.id}-${v}-body" class="stack"></div>`; extras[v].draw($(`#${sp.id}-${v}-body`, root)) } };
     root.querySelectorAll("nav.stops button").forEach(b => b.addEventListener("click", () => go(sp.id, b.dataset.view)));
   }

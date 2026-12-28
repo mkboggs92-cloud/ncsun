@@ -29,11 +29,13 @@
   const load = rs => { const g = groups(rs); return g.length ? `<div class="tp-all">${g.map(([l, n, of, bk]) => link(l, `${many(n, of)} ${bk} bets`, "fill wide")).join("")}<p class="note">Place them as singles, 1 unit each, not as a parlay. The slip shows the number of that moment: skip one that is past its “good to”.</p></div>` : "" };
   // the same for the row of buttons under Home's list: hoops only, NFL bets are loaded by kickoff on their own page
   const all = rs => { const h = rs.filter(r => r.sport === "ncaab"), mix = h.length < rs.length ? " hoops" : ""; return groups(h).map(([l, n, of, bk]) => link(l, `${many(n, of)}${mix} in ${bk}`, "fill pill")).join("") };
-  NCSUN.tap = { of, join, load, all, parse,
-    mini: (r, label) => { const l = of(r); return l ? link(l, label || BK[l.b].name, "", `${label || BK[l.b].name}: open ${r.pick} on the bet slip`) : "" },
+  // UFC's picks bring their own link inside their text (sports/ufc.js, goLink): on Home it goes into the button, where the other bets have theirs
+  const GO = /(?: · )?<a class="go" href="([^"]+)"[^>]*>([^<]*)<\/a>/, own = r => { const m = !r.r && GO.exec(r.extra || ""), b = m && Object.values(BK).find(b => m[2].includes(b.name)); return b ? { href: m[1], say: m[2], name: b.name } : null };
+  NCSUN.tap = { of, join, load, all, parse, text: r => own(r) ? r.extra.replace(GO, "") : r.extra || "",
+    mini: (r, label) => { const l = of(r), g = l ? null : own(r); return g ? `<a class="tp" href="${g.href}" rel="noopener" aria-label="${g.say}: ${esc(r.pick)}">${g.name}</a>` : l ? link(l, label || BK[l.b].name, "", `${label || BK[l.b].name}: open ${r.pick} on the bet slip`) : "" },
     slip: (rs, cls) => { const l = join(rs); return l ? link(l, rs.length > 1 ? `Open this slip in ${BK[l.b].name}` : `Open it in ${BK[l.b].name}`, cls || "fill wide") : "" } };
   // in a bet's sheet, under its headline: gone by itself once the game starts
-  NCSUN.tapInto = (el, r) => { if (!el) return; const h = NCSUN.tap.slip([r]); if (el._h !== h) { el._h = h; el.innerHTML = h } };
+  NCSUN.tapInto = (el, r) => { if (!el) return; const g = own(r), h = NCSUN.tap.slip([r]) || (g ? `<a class="tp fill wide" href="${g.href}" rel="noopener">${g.say}</a>` : ""); if (el._h !== h) { el._h = h; el.innerHTML = h } };
   document.head.insertAdjacentHTML("beforeend", `<style id="tap-css">
 .tp{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:9px;padding:9px 11px;color:var(--cobalt);box-shadow:inset 0 0 0 1.5px var(--cobalt);font:700 13px/1 var(--body);letter-spacing:0;text-align:center;text-decoration:none;white-space:nowrap}
 .tp::after{content:"";position:absolute;inset:-7px}.tp:hover{background:color-mix(in srgb,var(--cobalt) 9%,transparent)}.tp:active{transform:translate(1px,1px)}
