@@ -219,7 +219,7 @@
       <ul class="legs">${c.legs.map(l => `<li>${legTxt(l)}</li>`).join("")}</ul>
       <div class="take"><small>With the boost on</small><b>${am(c.need)} or better</b></div>
       ${boostGo(c)}
-      <p class="note">Any book, any size of boost. Hits about 1 time in ${Math.round(1 / c.p)}. No boost, skip it.${o ? ` For a boost on a single bet: ${legTxt(o)}.` : ""}</p>
+      <p class="note">Any book, any size of boost. Hits about 1 time in ${Math.round(1 / c.p)}. No boost, skip it.${o ? ` A token for one bet (boost, bonus bet, no sweat) belongs on ${legTxt(o)}.` : ""}</p>
       ${R[0] ? `<p class="note">So far ${R[1]} of ${R[0]} hit, ${R[2] >= 0 ? "+" : "−"}${Math.abs(R[2]).toFixed(1)}u with a ${Math.round(100 * BOOST.pct)}% boost at FanDuel. Not part of the record.</p>` : ""}</div>`;
   }
   function nextCard(evs, picks) {
@@ -234,7 +234,7 @@
       <div class="nu-near"><h3>Closest to a pick</h3>
         ${near.length ? `<ul class="near">${near.map(x => `<li><span><b>${esc(x.n)}</b><small>vs ${esc(x.opp)} · ${am(x.o)} ${esc(BOOK[x.bk] || x.bk)} · ${esc(dateTxt(x.d).replace(/^\w+, /, ""))}</small></span><span class="v ${x.v > 0 ? "pos" : ""}">${pctS(x.v)}</span>
           <span class="gauge${x.v < 0 ? " neg" : ""}" role="img" aria-label="Expected value ${pctS(x.v)}; a pick needs +${barPct()}"><i style="width:${gx(x.v)}%"></i><em style="left:${gx(RULE.min_ev)}%"></em></span></li>`).join("")}</ul>
-        <p class="gkey"><i></i>Expected value at today's best price. A pick posts at +${barPct()}.</p>` : `<p class="note">${mine.length >= RULE.per_card ? `The spots on this card are taken. Anything else that qualifies is logged under "A third pick?" in the Model lab.` : "No fight with prices the rule can use yet. Books usually post most of a card two to three weeks out."}</p>`}${boostNext(e)}</div></div>`;
+        <p class="gkey"><i></i>Expected value at today's best price. A pick posts at +${barPct()}.</p>` : `<p class="note">${mine.length >= RULE.per_card ? `The spots on this card are taken. Anything else that qualifies is logged under "${oneMore()}" in the Model lab.` : "No fight with prices the rule can use yet. Books usually post most of a card two to three weeks out."}</p>`}${boostNext(e)}</div></div>`;
   }
 
   // ---------------------------------------------------------------- fight rows (full card)
@@ -430,10 +430,11 @@
       + `<div class="tbl"><table><thead><tr><th class="l">Test</th><th>Live</th><th>Backtest</th></tr></thead><tbody>${row("Line moved the model's way", n ? P(q) : "–", P(K.exp))}${row("Share of the gap it closed", K.pull != null ? P(K.pull) : "–", P(K.exp_pull))}${row("Same fight, live number v backtest number", K.same != null ? `${K.same.toFixed(1)} apart` : "–", "under 3")}</tbody></table></div>`, low ? "neg" : "");
   }
 
-  // Moneylines that qualified after the card was full: would a third pick have helped?
+  // Moneylines that qualified after the card was full: would one more have helped?
+  const oneMore = () => `A ${["first", "second", "third", "fourth", "fifth"][RULE.per_card] || "further"} pick?`;
   function thirdPick(paper) {
     const all = (paper || []).filter(r => !isWithdrawn(r) && !isProp(r) && !isV2(r)).sort(bydate).reverse(), c = mse(all.filter(isGraded).map(r => r.clv)), n = c ? c.n : 0, fire = n >= 20 && c.m >= 0.015;
-    return labTile("third", "A third pick?", n >= 20 ? (fire ? "Worth it" : "No") : `${n} of 20`, `${c ? clvTxt(c.m) + " vs the close" : "none graded yet"} on picks the card had no room for`,
+    return labTile("third", oneMore(), n >= 20 ? (fire ? "Worth it" : "No") : `${n} of 20`, `${c ? clvTxt(c.m) + " vs the close" : "none graded yet"} on picks the card had no room for`,
       lead(`At most ${num(RULE.per_card)} picks post per card. Anything else that qualifies is logged here. The limit goes up only if these beat the close by 1.5% or more over at least 20 picks.`)
       + (all.length ? small(all.slice(0, 20).map(r => smRow(r, String(r.lab || r.pk).replace(/ \(over the card's ML cap\)/, ""), "vs " + esc(r.op), clvTxt(r.clv), sgn(r.clv || 0))).join(""), "Result, vs close") : ""));
   }
@@ -523,7 +524,7 @@
   // ---------------------------------------------------------------- how it works / under the hood (numbers from the data files where they exist)
   const n0 = v => v == null ? "" : (+v).toLocaleString("en-US");
   function howHTML(M, S) {
-    const BR = { pct: 0.3, fav: 0.03, ml: 0.10, dist: 0.31, sober: 0.35, ...((BOOST || {}).replay || {}) };      // boost.py REPLAY
+    const BR = { pct: 0.3, fav: 0.03, ml: 0.10, dist: 0.31, sober: 0.35, bonus: [0.73, 0.35, 0.12], ...((BOOST || {}).replay || {}) }, cts = v => Math.round(100 * v);      // boost.py REPLAY
     return `<div class="page"><div><div class="kicker">The idea</div><h1>Beat the <em>opener</em></h1>
       <p class="lede">A UFC line is at its softest the day a book first posts it. The model prices the fight that day, checks FanDuel, DraftKings and Caesars, and posts a pick only when one of them pays at least ${barPct()} more than the fair price.</p></div>
     <div class="rulecard" role="group" aria-label="The rule"><div><b>${barPct()}</b><span>expected value or better at one of the three books</span></div><div><b>${RULE.per_card} a card</b><span>at most, first to qualify gets the spot</span></div><div><b>${RULE.stake} unit</b><span>on every pick${DR().staked ? "" : ", moneylines only"}</span></div><div><b>${RULE.min_fights}+ fights</b><span>in the UFC for both fighters, and a price of ${maxPrice()} or shorter</span></div></div>
@@ -536,7 +537,7 @@
       <div class="panel stop"><h3>Picks stand</h3><p>Every pick is graded at its posted price, whatever the line does next. Only a cancelled fight or a new opponent takes one down.</p></div>
     </div>
     ${DR().staked ? `<div class="panel flat prose" style="max-width:none"><h3>The second bet: goes the distance</h3><p style="max-width:86ch">Books price long fights too low, most likely because people like to bet on finishes. A separate model takes "yes" at FanDuel when that is worth ${p1(DR().min_ev)} or more: at most ${num(DR().per_card)} a card, 1 unit, posted the day before the card. The price hardly moves after that, so any time before the first fight is fine. Most of these lose; the winners pay long. Record and replay: Live record and Backtest.</p></div>` : ""}
-    ${`<div class="panel flat prose" style="max-width:none"><h3>Got a profit boost?</h3><p style="max-width:86ch">A ${Math.round(100 * BR.pct)}% boost is worth more than any edge here, if it goes on the right bet. With it, a big favorite is worth about ${pct0(BR.fav)} of the stake, our best moneyline ${pct0(BR.ml)}, a "goes the distance" bet ${pct0(BR.dist)}, and three of our legs in one parlay ${pct0(BR.sober)}. FanDuel often gives one on numbered cards, for a parlay of three or more legs from any fights. The best three show on the Fight card from the evening before, with the price the slip has to show once the boost is on and a button that loads them at FanDuel. Without a boost, skip the parlay.</p></div>`}
+    ${`<div class="panel flat prose" style="max-width:none"><h3>Got a profit boost or a bonus bet?</h3><p style="max-width:86ch">A ${Math.round(100 * BR.pct)}% boost is worth more than any edge here, if it goes on the right bet. With it, a big favorite is worth about ${pct0(BR.fav)} of the stake, our best moneyline ${pct0(BR.ml)}, a "goes the distance" bet ${pct0(BR.dist)}, and three of our legs in one parlay ${pct0(BR.sober)}. FanDuel often gives one on numbered cards, for a parlay of three or more legs from any fights. The best three show on the Fight card from the evening before, with the price the slip has to show once the boost is on and a button that loads them at FanDuel. Without a boost, skip the parlay.</p><p style="max-width:86ch">A bonus bet pays only the winnings, so it belongs on a long price: about ${cts(BR.bonus[0])} cents on the dollar on a "goes the distance" bet, ${cts(BR.bonus[1])} on our best moneyline, ${cts(BR.bonus[2])} on a big favorite.</p></div>`}
     <div class="grid2">
       <div class="panel flat prose"><h3>What it leaves alone</h3><ul>
         <li>Debuts, and fighters with one UFC fight. There is too little to go on.</li>
@@ -625,7 +626,7 @@
       return { ps: (c.competitors || []).map(x => ({ n: plainN((x.athlete || {}).displayName), w: x.winner === true })), state: ty.state, done: !!ty.completed, how: how ? how[1].replace(/kotko/i, "KO/TKO") : "", rd: v.period || 0, clock: v.displayClock || "", of: (((c.format || {}).regulation || {}).periods) || 3 } })) });
     return FN.at = Date.now() }
   // how much of a fight's risk of a finish is behind it halfway through each round (5,917 fights since 2015): the chance to go the distance now = the chance before the fight ^ the rest.
-  // Within about 3 points of what happened, for long and short prices alike.
+  // Three-round fights: within 3 points of what happened, long and short prices alike.
   const RISK = { 3: [.21, .61, .89], 5: [.13, .39, .63, .80, .94] };
   function fightLive(r) {
     const dist = isDist(r.raw), f = isProp(r.raw) && !dist ? null : boutOf(r); if (!f) return null; if (f.state === "pre") return { pre: true };
