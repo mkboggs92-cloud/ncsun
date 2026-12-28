@@ -63,13 +63,13 @@
     if (!old) { const hb = document.getElementById("ak-bar") || document.getElementById("home-body"); if (hb) hb.before(el) } }
 
   // ---------------------------------------------------------------- the tap that iOS doesn't tell us about
-  const PAGE = new URL("alert.html#", location.href).href, bets = u => { try { const j = JSON.parse(new TextDecoder().decode(raw(u.slice(PAGE.length)))); return (j.b || []).map(x => ({ ...j.d, ...x })) } catch (e) { return [] } }, open = u => bets(u).some(x => x.t * 1000 > Date.now());
+  const PAGE = new URL("alert.html#", location.href).href, bets = async u => { try { const s = u.slice(PAGE.length), z = s.startsWith("z."), a = raw(z ? s.slice(2) : s), j = JSON.parse(z ? await new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text() : new TextDecoder().decode(a)); return (j.b || []).map(x => ({ ...j.d, ...x })) } catch (e) { return [] } }, on = x => x.t * 1000 > Date.now();      // a long alert comes packed ("z.")
   async function landed() {
     if (document.hidden || !APP || !CAN) return; try { if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => { }) } catch (e) { }
     try {
       const reg = await navigator.serviceWorker.getRegistration(), c = reg && await caches.open("ncsun-alerts"), r = c && await c.match(new URL("_alerts", location.href).href), seen = rd("ncsun_bell_seen") || []; if (!r) return; const L = await r.json(), N = await reg.getNotifications().catch(() => []);
-      N.forEach(n => { const u = n.navigate || n.data && n.data.url || ""; if (u.startsWith(PAGE) && bets(u).length && !open(u)) n.close() });      // games that have started: off the lock screen
-      const id = u => u.slice(PAGE.length, PAGE.length + 60), gone = L.filter(x => x.u && x.u.startsWith(PAGE) && !seen.includes(id(x.u)) && !N.some(n => n.title === x.t && n.body === x.b)), hit = gone.filter(x => open(x.u)).pop();
+      for (const n of N) { const u = n.navigate || n.data && n.data.url || "", B = u.startsWith(PAGE) ? await bets(u) : []; if (B.length && !B.some(on)) n.close() }      // games that have started: off the lock screen
+      const id = u => { const s = u.slice(PAGE.length); return s.slice(0, s.startsWith("z.") ? 200 : 60) }, gone = L.filter(x => x.u && x.u.startsWith(PAGE) && !seen.includes(id(x.u)) && !N.some(n => n.title === x.t && n.body === x.b)); let hit = null; for (const x of gone) if ((await bets(x.u)).some(on)) hit = x;
       if (gone.length) wr("ncsun_bell_seen", seen.concat(gone.map(x => id(x.u))).slice(-40)); if (hit) location.href = hit.u } catch (e) { console.error("alerts", e) } }
   document.addEventListener("visibilitychange", landed); addEventListener("pageshow", landed); addEventListener("load", () => { landed(); setTimeout(row, 1200) });
   NCSUN.bellKit = { look, seal, landed, row };      // for the tests
