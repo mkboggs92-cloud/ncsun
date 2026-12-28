@@ -1,5 +1,5 @@
 /* UFC — adapter for ufc_today.json, ufc_live.json, ufc_backtest.json, ufc_status.json, ufc_paper.json, ufc_dfs.json, ufc_shadow.json,
-   ufc_public.json (written by the UFC model's 9 AM / 5 PM runs). Rebuilt 2026-12-23: one kind of pick, one number (10%), at most two a
+   ufc_public.json (written by the UFC model's 9 AM / 5 PM runs). Rebuilt 2026-12-23: one kind of pick, one number (10%), at most two (three since Dec 28) a
    card; everything that is tracked but never bet sits in one "Model lab". The rule and the model's settings are read from the data files
    ("rule" in ufc_today.json, summary.rule / summary.model in ufc_backtest.json), so the text follows the code. 2026-12-26: the distance
    bet (distance.py, "distance" in ufc_today.json) runs as a trial; it turns into a second kind of pick when its rule says staked. */
@@ -10,7 +10,7 @@
   const TIER = { ML: "Moneyline", DEC_A: "Decision · KO fade", DEC_B: "Decision", A_DEC: "Decision", B_DEC: "Decision", GTD: "Goes the distance", PAPER_DIST: "Distance trial", "O4.5": "Over 4.5 rounds", A_SUB: "Submission", B_SUB: "Submission" };
   const BADGE = { ML: "ml", DEC_A: "fade", DEC_B: "dec", A_DEC: "dec", B_DEC: "dec", GTD: "gtd" };
   // The bet rule. These are only defaults: ufc_today.json carries the model's own numbers (live.bet_rule) and overwrites them.
-  const RULE = { min_ev: 0.10, take_ev: 0.07, max_dec: 5, min_fights: 2, per_card: 2, stake: 1, since: "2026-12-23" };
+  const RULE = { min_ev: 0.10, take_ev: 0.07, max_dec: 5, min_fights: 2, per_card: 3, cap_since: "2026-12-28", stake: 1, since: "2026-12-23" };
   // The distance bet: "distance" in ufc_today.json (rule, fit, backtest and every coming fight FanDuel has priced). null until it loads.
   let DIST = null, BOOST = null;
   const DR = () => ({ min_ev: 0.15, take_ev: 0.10, max_dec: 5, per_card: 2, hours: 24, staked: false, ...((DIST || {}).rule || {}) });
@@ -234,7 +234,7 @@
       <div class="nu-near"><h3>Closest to a pick</h3>
         ${near.length ? `<ul class="near">${near.map(x => `<li><span><b>${esc(x.n)}</b><small>vs ${esc(x.opp)} · ${am(x.o)} ${esc(BOOK[x.bk] || x.bk)} · ${esc(dateTxt(x.d).replace(/^\w+, /, ""))}</small></span><span class="v ${x.v > 0 ? "pos" : ""}">${pctS(x.v)}</span>
           <span class="gauge${x.v < 0 ? " neg" : ""}" role="img" aria-label="Expected value ${pctS(x.v)}; a pick needs +${barPct()}"><i style="width:${gx(x.v)}%"></i><em style="left:${gx(RULE.min_ev)}%"></em></span></li>`).join("")}</ul>
-        <p class="gkey"><i></i>Expected value at today's best price. A pick posts at +${barPct()}.</p>` : `<p class="note">${mine.length >= RULE.per_card ? `The spots on this card are taken. Anything else that qualifies is logged under "${oneMore()}" in the Model lab.` : "No fight with prices the rule can use yet. Books usually post most of a card two to three weeks out."}</p>`}${boostNext(e)}</div></div>`;
+        <p class="gkey"><i></i>Expected value at today's best price. A pick posts at +${barPct()}.</p>` : `<p class="note">${mine.length >= RULE.per_card ? "The spots on this card are taken." : "No fight with prices the rule can use yet. Books usually post most of a card two to three weeks out."}</p>`}${boostNext(e)}</div></div>`;
   }
 
   // ---------------------------------------------------------------- fight rows (full card)
@@ -430,13 +430,14 @@
       + `<div class="tbl"><table><thead><tr><th class="l">Test</th><th>Live</th><th>Backtest</th></tr></thead><tbody>${row("Line moved the model's way", n ? P(q) : "–", P(K.exp))}${row("Share of the gap it closed", K.pull != null ? P(K.pull) : "–", P(K.exp_pull))}${row("Same fight, live number v backtest number", K.same != null ? `${K.same.toFixed(1)} apart` : "–", "under 3")}</tbody></table></div>`, low ? "neg" : "");
   }
 
-  // Moneylines that qualified after the card was full: would one more have helped?
-  const oneMore = () => `A ${["first", "second", "third", "fourth", "fifth"][RULE.per_card] || "further"} pick?`;
-  function thirdPick(paper) {      // only what clears today's bar: until Dec 23 2026 the log also took picks worth 5 to 10%
-    const all = (paper || []).filter(r => !isWithdrawn(r) && !isProp(r) && !isV2(r) && evOf(r) >= RULE.min_ev - 5e-4).sort(bydate).reverse(), c = mse(all.filter(isGraded).map(r => r.clv)), n = c ? c.n : 0, fire = n >= 20 && c.m >= 0.015;
-    return labTile("third", oneMore(), n >= 20 ? (fire ? "Worth it" : "No") : `${n} of 20`, `${c ? clvTxt(c.m) + " vs the close" : "none graded yet"} on picks the card had no room for`,
-      lead(`At most ${num(RULE.per_card)} moneylines post per card. Any other worth ${barPct()} or more is logged here. The limit goes up if these beat the close by 1.5% or more over at least 20 picks.`)
-      + (all.length ? small(all.slice(0, 20).map(r => smRow(r, String(r.lab || r.pk).replace(/ \(over the card's ML cap\)/, ""), "vs " + esc(r.op), clvTxt(r.clv), sgn(r.clv || 0))).join(""), "Result, vs close") : ""));
+  // The third moneyline on a card, allowed since RULE.cap_since. What a full card has no room for is still logged (ufc_paper.json), not shown.
+  function thirdPick(live) {
+    if (RULE.per_card < 3) return ""; const C = new Map();
+    (live || []).filter(r => !isWithdrawn(r) && !isProp(r)).sort((a, b) => (a.posted || "") < (b.posted || "") ? -1 : 1).forEach(r => { if (!C.has(r.d)) C.set(r.d, []); C.get(r.d).push(r) });
+    const all = [...C.values()].flatMap(x => x.slice(2)).filter(r => (r.posted || "") >= RULE.cap_since).sort(bydate).reverse(), g = all.filter(isGraded), w = g.filter(r => r.r === "W").length, u = g.reduce((a, r) => a + (r.u || 0), 0), c = mse(g.map(r => r.clv));
+    return labTile("third", "Third picks", g.length ? `${w}-${g.length - w}` : all.length ? `${all.length} open` : "None yet", g.length ? `${fmtU(u)}${c ? `, ${clvTxt(c.m)} vs the close` : ""}` : "the third moneyline on a card, allowed since Dec 28",
+      lead(`Until December 28, 2026 a card took two moneylines at most. Now a third posts too when it is worth ${barPct()} or more, about seven more bets a year. In the replay of 2023 to 2026 third picks made 17% (28 bets) and beat the closing line, about as good as the first two. In 2021 and 2022 they only broke even, so they are counted here on their own. They are part of the record like every other pick.`)
+      + (all.length ? small(all.slice(0, 20).map(r => smRow(r, r.lab || r.pk, "vs " + esc(r.op), r.r ? fmtU(r.u || 0) : "–", sgn(r.u || 0))).join(""), "Result") : ""), g.length ? sgn(u) : "");
   }
 
   // Closing-line model (closeline.py -> ufc_shadow.json): never posts. Switch only if, after >= 60 graded shadow picks, its total CLV-units beat the
@@ -737,7 +738,7 @@
         const s = $("select", L); if (s && [...s.options].some(o => o.value === "tier")) { s.value = "tier"; s.dispatchEvent(new Event("change")) }
         const log = fold(P[2], "Every pick", `${raw.filter(isGraded).length} graded, newest first`), lab = fold(P[1], "Slice lab", "split the record by price, division, book and more"); if (log && lab) lab.before(log);
       }
-      el.insertAdjacentHTML("beforeend", `<div class="panel" id="ufc-modlab" style="display:grid;gap:14px">${head2("Model <em>lab</em>", DR().staked ? "how the picks are checked" : "tracked and graded, never bet")}<div class="labgrid">${checkTile(d.meta.check)}${safety(raw)}${thirdPick(paper)}<span data-shadow hidden></span><span data-public hidden></span>${distTile(paper, raw.concat(d.meta.openRaw || []))}${mineTile(raw.concat(d.meta.openRaw || []))}</div></div>`);
+      el.insertAdjacentHTML("beforeend", `<div class="panel" id="ufc-modlab" style="display:grid;gap:14px">${head2("Model <em>lab</em>", DR().staked ? "how the picks are checked" : "tracked and graded, never bet")}<div class="labgrid">${checkTile(d.meta.check)}${safety(raw)}${thirdPick(raw.concat(d.meta.openRaw || []))}<span data-shadow hidden></span><span data-public hidden></span>${distTile(paper, raw.concat(d.meta.openRaw || []))}${mineTile(raw.concat(d.meta.openRaw || []))}</div></div>`);
       const put = (sel, f) => x => { const s = $(sel, el), h = f(x); if (s) h ? s.outerHTML = h : s.remove() };
       load("ufc_shadow.json").then(put("[data-shadow]", shadowTile), () => {}); load("ufc_public.json").then(put("[data-public]", publicTile), () => {});
     },
