@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 12:03",
+ "updated": "2026-12-28 15:41",
  "season": 2026,
  "week": 16,
  "this_week": [
@@ -1352,7 +1352,8 @@
      "dec": 1.93,
      "ph": 0.5669,
      "gm": "TB @ ATL",
-     "card": true
+     "card": true,
+     "act": 0.0
     }
    ],
    "price": 10.746,
@@ -1365,7 +1366,10 @@
    "ev50": 1.132,
    "posted": "2026-12-27 11:41",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "FD, three different games (first choice if the boost allows it): David Njoku U2.5 rec (LAC@MIA, card pick) + Rhamondre Stevenson U2.5 rec (NE@NYJ, card pick) + Jalen McMillan U2.5 rec (TB@ATL, card pick) \u00b7 Needs +669 after the boost, any size. FD now +975."
   },
   {
@@ -1391,7 +1395,8 @@
      "dec": 1.94,
      "ph": 0.5669,
      "gm": "TB @ ATL",
-     "card": true
+     "card": true,
+     "act": 0.0
     },
     {
      "pid": "00-0040429",
@@ -1404,7 +1409,8 @@
      "bk": "draftkings",
      "dec": 1.9,
      "ph": 0.5743,
-     "gm": "TB @ ATL"
+     "gm": "TB @ ATL",
+     "act": 0.0
     },
     {
      "pid": "00-0036285",
@@ -1418,7 +1424,8 @@
      "dec": 2.0,
      "ph": 0.529,
      "gm": "TB @ ATL",
-     "dpick": true
+     "dpick": true,
+     "act": 6.0
     }
    ],
    "price": null,
@@ -1435,8 +1442,11 @@
    "qualifies": true,
    "posted": "2026-12-27 11:41",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 TB @ ATL: Jalen McMillan U2.5 rec (card pick) + Josh Williams U19.5 yds + A.J. Terrell U4.5 tackles + assists (defense pick) \u00b7 Needs +485 after the boost, any size. DK est. +546 before it.",
    "view": {
     "kind": "sgp",
@@ -1754,7 +1764,8 @@
      "bk": "fanduel",
      "dec": 1.77,
      "ph": 0.6056,
-     "gm": "NE @ NYJ"
+     "gm": "NE @ NYJ",
+     "act": 0.0
     }
    ],
    "price": null,
@@ -1771,26 +1782,11 @@
    "qualifies": true,
    "posted": "2026-12-27 11:41",
    "stake": 0.0,
-   "result": null,
-   "txt": "FD same-game \u00b7 NE @ NYJ: Rhamondre Stevenson U2.5 rec (card pick) + Hunter Henry U33.5 yds + Mack Hollins U3.5 rec \u00b7 Needs +591 after the boost, any size. FD est. +636 before it (at a DraftKings-like fee).",
-   "view": {
-    "kind": "fd",
-    "book": "FanDuel",
-    "head": "FanDuel, same game \u00b7 NE @ NYJ",
-    "legs": [
-     "Rhamondre Stevenson under 2.5 receptions",
-     "Hunter Henry under 33.5 receiving yards",
-     "Mack Hollins under 3.5 receptions"
-    ],
-    "needs": "Take +591 or better with the boost on.",
-    "hint": "",
-    "need": 591,
-    "min33": 445,
-    "min50": 394,
-    "est": null,
-    "note": "",
-    "lk": ""
-   }
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "FD same-game \u00b7 NE @ NYJ: Rhamondre Stevenson U2.5 rec (card pick) + Hunter Henry U33.5 yds + Mack Hollins U3.5 rec \u00b7 Needs +591 after the boost, any size. FD est. +636 before it (at a DraftKings-like fee)."
   },
   {
    "season": 2026,
@@ -2206,7 +2202,8 @@
      "bk": "fanduel",
      "dec": 1.65,
      "ph": 0.6008,
-     "gm": "TEN @ LV"
+     "gm": "TEN @ LV",
+     "act": 0.0
     }
    ],
    "price": null,
@@ -2223,8 +2220,12 @@
    "qualifies": true,
    "posted": "2026-12-27 14:38",
    "stake": 0.0,
-   "result": null,
+   "result": "W",
    "top": 1,
+   "u1": 3.803,
+   "price_graded": 4.803,
+   "u33": 5.058,
+   "u50": 5.704,
    "txt": "FD same-game \u00b7 TEN @ LV: Gunnar Helm U4.5 rec + Xavier Restrepo U49.5 yds + Jack Bech U2.5 rec \u00b7 Needs +411 after the boost, any size. FD est. +380 before it (at a DraftKings-like fee).",
    "view": {
     "kind": "fd",
@@ -13967,6 +13968,171 @@
    "season": 2026,
    "week": 16,
    "window": "2026_w16_20261227T1800Z",
+   "kind": "cross",
+   "game_id": null,
+   "book": "fanduel",
+   "legs": [
+    {
+     "pid": "00-0033885",
+     "pk": "David Njoku",
+     "team": "LAC",
+     "game_id": "2026_16_LAC_MIA",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 2.5,
+     "bk": "fanduel",
+     "dec": 2.32,
+     "ph": 0.5154,
+     "gm": "LAC @ MIA",
+     "card": true,
+     "act": 2.0
+    },
+    {
+     "pid": "00-0036875",
+     "pk": "Rhamondre Stevenson",
+     "team": "NE",
+     "game_id": "2026_16_NE_NYJ",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 2.5,
+     "bk": "fanduel",
+     "dec": 2.4,
+     "ph": 0.4672,
+     "gm": "NE @ NYJ",
+     "card": true,
+     "act": 4.0
+    },
+    {
+     "pid": "00-0039855",
+     "pk": "Jalen McMillan",
+     "team": "TB",
+     "game_id": "2026_16_TB_ATL",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 2.5,
+     "bk": "fanduel",
+     "dec": 1.93,
+     "ph": 0.5669,
+     "gm": "TB @ ATL",
+     "card": true,
+     "act": 0.0
+    }
+   ],
+   "price": 10.746,
+   "p_joint": 0.1365,
+   "ev": 0.4668,
+   "min_price": 7.692,
+   "min33": 6.032,
+   "min50": 5.462,
+   "ev33": 0.9058,
+   "ev50": 1.132,
+   "posted": "2026-12-27 11:41",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "FD, three different games (first choice if the boost allows it): David Njoku U2.5 rec (LAC@MIA, card pick) + Rhamondre Stevenson U2.5 rec (NE@NYJ, card pick) + Jalen McMillan U2.5 rec (TB@ATL, card pick) \u00b7 Needs +669 after the boost, any size. FD now +975."
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261227T1800Z",
+   "kind": "sgp",
+   "game_id": "2026_16_TB_ATL",
+   "book": "draftkings",
+   "fill": 0,
+   "day": true,
+   "gm": "TB @ ATL",
+   "legs": [
+    {
+     "pid": "00-0039855",
+     "pk": "Jalen McMillan",
+     "team": "TB",
+     "game_id": "2026_16_TB_ATL",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 2.5,
+     "bk": "draftkings",
+     "dec": 1.94,
+     "ph": 0.5669,
+     "gm": "TB @ ATL",
+     "card": true,
+     "act": 0.0
+    },
+    {
+     "pid": "00-0040429",
+     "pk": "Josh Williams",
+     "team": "TB",
+     "game_id": "2026_16_TB_ATL",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 19.5,
+     "bk": "draftkings",
+     "dec": 1.9,
+     "ph": 0.5743,
+     "gm": "TB @ ATL",
+     "act": 0.0
+    },
+    {
+     "pid": "00-0036285",
+     "pk": "A.J. Terrell",
+     "team": "ATL",
+     "game_id": "2026_16_TB_ATL",
+     "mk": "tackles",
+     "sd": "under",
+     "ln": 4.5,
+     "bk": "draftkings",
+     "dec": 2.0,
+     "ph": 0.529,
+     "gm": "TB @ ATL",
+     "dpick": true,
+     "act": 6.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.461,
+   "p_joint": 0.1795,
+   "p_indep": 0.1722,
+   "fair": 5.572,
+   "min0": 5.851,
+   "min33": 4.647,
+   "min50": 4.234,
+   "ev0": 0.1594,
+   "ev33": 0.4828,
+   "ev50": 0.6494,
+   "qualifies": true,
+   "posted": "2026-12-27 11:41",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 TB @ ATL: Jalen McMillan U2.5 rec (card pick) + Josh Williams U19.5 yds + A.J. Terrell U4.5 tackles + assists (defense pick) \u00b7 Needs +485 after the boost, any size. DK est. +546 before it.",
+   "view": {
+    "kind": "sgp",
+    "book": "DraftKings",
+    "head": "DraftKings, same game \u00b7 TB @ ATL",
+    "legs": [
+     "Jalen McMillan under 2.5 receptions",
+     "Josh Williams under 19.5 receiving yards",
+     "A.J. Terrell under 4.5 tackles + assists"
+    ],
+    "needs": "Take +485 or better with the boost on.",
+    "hint": "",
+    "need": 485,
+    "min33": 365,
+    "min50": 323,
+    "est": null,
+    "note": "",
+    "lk": ""
+   }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261227T1800Z",
    "kind": "sgp",
    "game_id": "2026_16_LAC_MIA",
    "book": "draftkings",
@@ -14208,6 +14374,81 @@
     "note": "",
     "lk": ""
    }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261227T1800Z",
+   "kind": "fd",
+   "game_id": "2026_16_NE_NYJ",
+   "book": "fanduel",
+   "fill": 0,
+   "day": true,
+   "gm": "NE @ NYJ",
+   "legs": [
+    {
+     "pid": "00-0036875",
+     "pk": "Rhamondre Stevenson",
+     "team": "NE",
+     "game_id": "2026_16_NE_NYJ",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 2.5,
+     "bk": "fanduel",
+     "dec": 2.4,
+     "ph": 0.4672,
+     "gm": "NE @ NYJ",
+     "card": true,
+     "act": 4.0
+    },
+    {
+     "pid": "00-0033090",
+     "pk": "Hunter Henry",
+     "team": "NE",
+     "game_id": "2026_16_NE_NYJ",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 33.5,
+     "bk": "fanduel",
+     "dec": 1.88,
+     "ph": 0.5695,
+     "gm": "NE @ NYJ",
+     "act": 17.0
+    },
+    {
+     "pid": "00-0033555",
+     "pk": "Mack Hollins",
+     "team": "NE",
+     "game_id": "2026_16_NE_NYJ",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 3.5,
+     "bk": "fanduel",
+     "dec": 1.77,
+     "ph": 0.6056,
+     "gm": "NE @ NYJ",
+     "act": 0.0
+    }
+   ],
+   "price": null,
+   "est_price": 7.361,
+   "p_joint": 0.1519,
+   "p_indep": 0.1611,
+   "fair": 6.585,
+   "min0": 6.915,
+   "min33": 5.447,
+   "min50": 4.943,
+   "ev0": 0.1178,
+   "ev33": 0.4365,
+   "ev50": 0.6007,
+   "qualifies": true,
+   "posted": "2026-12-27 11:41",
+   "stake": 0.0,
+   "result": "L",
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "FD same-game \u00b7 NE @ NYJ: Rhamondre Stevenson U2.5 rec (card pick) + Hunter Henry U33.5 yds + Mack Hollins U3.5 rec \u00b7 Needs +591 after the boost, any size. FD est. +636 before it (at a DraftKings-like fee)."
   },
   {
    "season": 2026,
@@ -14568,6 +14809,100 @@
     "need": 555,
     "min33": 417,
     "min50": 370,
+    "est": null,
+    "note": "",
+    "lk": ""
+   }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261227T2105Z",
+   "kind": "fd",
+   "game_id": "2026_16_TEN_LV",
+   "book": "fanduel",
+   "fill": 1,
+   "day": true,
+   "gm": "TEN @ LV",
+   "legs": [
+    {
+     "pid": "00-0040584",
+     "pk": "Gunnar Helm",
+     "team": "TEN",
+     "game_id": "2026_16_TEN_LV",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 4.5,
+     "bk": "fanduel",
+     "dec": 1.68,
+     "ph": 0.6101,
+     "gm": "TEN @ LV",
+     "act": 1.0
+    },
+    {
+     "pid": "00-0040522",
+     "pk": "Xavier Restrepo",
+     "team": "TEN",
+     "game_id": "2026_16_TEN_LV",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 49.5,
+     "bk": "fanduel",
+     "dec": 1.88,
+     "ph": 0.5488,
+     "gm": "TEN @ LV",
+     "act": 30.0
+    },
+    {
+     "pid": "00-0040729",
+     "pk": "Jack Bech",
+     "team": "LV",
+     "game_id": "2026_16_TEN_LV",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 2.5,
+     "bk": "fanduel",
+     "dec": 1.65,
+     "ph": 0.6008,
+     "gm": "TEN @ LV",
+     "act": 0.0
+    }
+   ],
+   "price": null,
+   "est_price": 4.803,
+   "p_joint": 0.2053,
+   "p_indep": 0.2011,
+   "fair": 4.87,
+   "min0": 5.114,
+   "min33": 4.093,
+   "min50": 3.742,
+   "ev0": -0.0137,
+   "ev33": 0.244,
+   "ev50": 0.3767,
+   "qualifies": true,
+   "posted": "2026-12-27 14:38",
+   "stake": 0.0,
+   "result": "W",
+   "top": 1,
+   "u1": 3.803,
+   "price_graded": 4.803,
+   "u33": 5.058,
+   "u50": 5.704,
+   "txt": "FD same-game \u00b7 TEN @ LV: Gunnar Helm U4.5 rec + Xavier Restrepo U49.5 yds + Jack Bech U2.5 rec \u00b7 Needs +411 after the boost, any size. FD est. +380 before it (at a DraftKings-like fee).",
+   "view": {
+    "kind": "fd",
+    "book": "FanDuel",
+    "head": "FanDuel, same game \u00b7 TEN @ LV",
+    "legs": [
+     "Gunnar Helm under 4.5 receptions",
+     "Xavier Restrepo under 49.5 receiving yards",
+     "Jack Bech under 2.5 receptions"
+    ],
+    "needs": "Take +411 or better with the boost on.",
+    "hint": "",
+    "need": 411,
+    "min33": 309,
+    "min50": 300,
     "est": null,
     "note": "",
     "lk": ""
@@ -15271,28 +15606,28 @@
  ],
  "record": {
   "cross": {
-   "n": 6,
+   "n": 7,
    "w": 2,
-   "l": 4,
-   "u1": 8.38,
-   "u33": 12.46,
-   "u50": 14.56
+   "l": 5,
+   "u1": 7.38,
+   "u33": 11.46,
+   "u50": 13.56
   },
   "sgp": {
-   "n": 71,
+   "n": 72,
    "w": 10,
-   "l": 61,
-   "u1": -8.96,
-   "u33": 8.22,
-   "u50": 17.07
+   "l": 62,
+   "u1": -9.96,
+   "u33": 7.22,
+   "u50": 16.07
   },
   "fd": {
-   "n": 5,
-   "w": 0,
-   "l": 5,
-   "u1": -5.0,
-   "u33": -5.0,
-   "u50": -5.0
+   "n": 7,
+   "w": 1,
+   "l": 6,
+   "u1": -2.2,
+   "u33": -0.94,
+   "u50": -0.3
   },
   "czr": {
    "n": 65,
@@ -15306,13 +15641,13 @@
  "record_shown": {
   "sgp": {
    "w": 5,
-   "l": 46,
-   "u33": -9.73
+   "l": 47,
+   "u33": -10.73
   },
   "fd": {
-   "w": 0,
+   "w": 1,
    "l": 4,
-   "u33": -4.0
+   "u33": 1.06
   },
   "czr": {
    "w": 10,
