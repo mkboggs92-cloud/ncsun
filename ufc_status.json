@@ -3,41 +3,41 @@
   "ok": true,
   "at": "2026-12-28 06:08",
   "note": "",
-  "age_h": 26.9,
+  "age_h": 34.9,
   "stale": false
  },
- "updated": "2026-12-29 09:03",
+ "updated": "2026-12-29 17:03",
  "train": {
   "ok": true,
   "at": "2026-12-28 06:15",
   "note": "",
-  "age_h": 26.8,
+  "age_h": 34.8,
   "stale": false
  },
  "predict": {
   "ok": true,
-  "at": "2026-12-29 09:02",
+  "at": "2026-12-29 17:03",
   "note": "",
   "age_h": 0.0,
   "stale": false
  },
  "lock": {
   "ok": true,
-  "at": "2026-12-29 09:02",
+  "at": "2026-12-29 17:03",
   "note": "",
   "age_h": 0.0,
   "stale": false
  },
  "grade_export": {
   "ok": true,
-  "at": "2026-12-28 17:05",
+  "at": "2026-12-29 09:03",
   "note": "",
-  "age_h": 16.0,
+  "age_h": 8.0,
   "stale": false
  },
  "results": {
   "ok": true,
-  "at": "2026-12-29 09:00",
+  "at": "2026-12-29 17:00",
   "note": "",
   "age_h": 0.1,
   "stale": false
@@ -46,38 +46,38 @@
   "ok": true,
   "at": "2026-12-28 06:20",
   "note": "",
-  "age_h": 26.7,
+  "age_h": 34.7,
   "stale": false
  },
  "grade": {
   "ok": true,
-  "at": "2026-12-29 09:02",
+  "at": "2026-12-29 17:03",
   "note": "",
   "age_h": 0.0,
   "stale": false
  },
  "health": {
   "ok": true,
-  "at": "2026-12-29 09:03",
+  "at": "2026-12-29 17:03",
   "note": ""
  },
  "publish": {
   "ok": true,
-  "at": "2026-12-28 17:05",
+  "at": "2026-12-29 09:03",
   "note": "",
-  "age_h": 16.0,
+  "age_h": 8.0,
   "stale": false
  },
  "regime": {
   "ok": true,
-  "at": "2026-12-29 09:00",
+  "at": "2026-12-29 17:00",
   "note": "",
   "age_h": 0.1,
   "stale": false
  },
  "pickcheck": {
   "ok": true,
-  "at": "2026-12-29 09:02",
+  "at": "2026-12-29 17:03",
   "note": "$2.09 of $20 this month",
   "age_h": 0.0,
   "stale": false
@@ -86,12 +86,12 @@
   "ok": true,
   "at": "2026-12-23 12:06",
   "note": "",
-  "age_h": 141.0,
+  "age_h": 149.0,
   "stale": false
  },
  "reports": {
   "ok": true,
-  "at": "2026-12-29 09:02",
+  "at": "2026-12-29 17:03",
   "note": "",
   "age_h": 0.0,
   "stale": false
@@ -100,12 +100,12 @@
   "ok": true,
   "at": "2026-12-28 06:20",
   "note": "5019 openers 2021-2026 (shadow only)",
-  "age_h": 26.7,
+  "age_h": 34.7,
   "stale": false
  },
  "closeline_shadow": {
   "ok": true,
-  "at": "2026-12-29 09:02",
+  "at": "2026-12-29 17:03",
   "note": "36 quotes scored, 0 C3>=2%, 1 production; C3 picks 8 (8 graded), CLV-units vs production +0.26 (shadow only)",
   "age_h": 0.0,
   "stale": false
@@ -114,14 +114,14 @@
   "ok": true,
   "at": "2026-12-26 20:00",
   "note": "dk_splits 0 rows, bfo_prices 0 rows, oddsapi 64 rows",
-  "age_h": 61.1,
+  "age_h": 69.1,
   "stale": false
  },
  "distance_fit": {
   "ok": true,
   "at": "2026-12-28 06:20",
   "note": "",
-  "age_h": 26.7,
+  "age_h": 34.7,
   "stale": false
  }
 }
