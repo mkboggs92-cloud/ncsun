@@ -3,7 +3,7 @@
    Home Screen and opened from its icon. "Turn on" asks the phone for its delivery address; the address is sealed here with the PC's public key, so the code that is copied to Claude
    can be read by the PC only. phone.json on the site lists the fingerprints of the phones the PC can reach: that is how this page knows whether its own phone is still one of them.
    Where it shows: Ask ("alerts"), the New row, #alerts, and one line on Home inside the installed app until it is set up (or when the phone has dropped it).
-   A tap on an alert opens alert.html. If the app was still open in the background, iOS only brings it to the front: landed() then looks up what came in (sw.js) and opens it.
+   A tap on an alert opens alert.html. If the app was still open in the background, iOS only brings it to the front: came.js then looks up what came in and opens it.
    Switch: bell in flags.js; on the PC ncsun_phone.py off stops the sending. */
 (function () {
   "use strict";
@@ -62,17 +62,8 @@
     if (!t) { if (old) old.remove(); return } const el = old || document.createElement("div"); el.id = "bll"; el.innerHTML = `${ico("bell")}<b>${t[0]}</b><button type="button" data-bell="open">${t[1]}</button>${z.s === "ask" && !z.was ? '<button type="button" class="x" data-bell="hide" aria-label="Not now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' : ""}`;
     if (!old) { const hb = document.getElementById("ak-bar") || document.getElementById("home-body"); if (hb) hb.before(el) } }
 
-  // ---------------------------------------------------------------- the tap that iOS doesn't tell us about
-  const PAGE = new URL("alert.html#", location.href).href, bets = async u => { try { const s = u.slice(PAGE.length), z = s.startsWith("z."), a = raw(z ? s.slice(2) : s), j = JSON.parse(z ? await new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text() : new TextDecoder().decode(a)); return (j.b || []).map(x => ({ ...j.d, ...x })) } catch (e) { return [] } }, on = x => x.t * 1000 > Date.now();      // a long alert comes packed ("z.")
-  async function landed() {
-    if (document.hidden || !APP || !CAN) return; try { if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => { }) } catch (e) { }
-    try {
-      const reg = await navigator.serviceWorker.getRegistration(), c = reg && await caches.open("ncsun-alerts"), r = c && await c.match(new URL("_alerts", location.href).href), seen = rd("ncsun_bell_seen") || []; if (!r) return; const L = await r.json(), N = await reg.getNotifications().catch(() => []);
-      for (const n of N) { const u = n.navigate || n.data && n.data.url || "", B = u.startsWith(PAGE) ? await bets(u) : []; if (B.length && !B.some(on)) n.close() }      // games that have started: off the lock screen
-      const id = u => { const s = u.slice(PAGE.length); return s.slice(0, s.startsWith("z.") ? 200 : 60) }, gone = L.filter(x => x.u && x.u.startsWith(PAGE) && !seen.includes(id(x.u)) && !N.some(n => n.title === x.t && n.body === x.b)); let hit = null; for (const x of gone) if ((await bets(x.u)).some(on)) hit = x;
-      if (gone.length) wr("ncsun_bell_seen", seen.concat(gone.map(x => id(x.u))).slice(-40)); if (hit) location.href = hit.u } catch (e) { console.error("alerts", e) } }
-  document.addEventListener("visibilitychange", landed); addEventListener("pageshow", landed); addEventListener("load", () => { landed(); setTimeout(row, 1200) });
-  NCSUN.bellKit = { look, seal, landed, row };      // for the tests
+  addEventListener("load", () => setTimeout(row, 1200));
+  NCSUN.bellKit = { look, seal, row };      // for the tests
 
   document.head.insertAdjacentHTML("beforeend", `<style id="bell-css">
 .bll h2 em{font-style:normal;color:var(--coral)}.bll p{margin:0}.bll-go{border:0;border-radius:12px;background:var(--cobalt);color:var(--cobalt-ink);font:800 17px/1.2 var(--body);padding:17px 16px;cursor:pointer;width:100%}.bll-go:active{transform:translate(1px,1px)}.bll-go:disabled{opacity:.55}

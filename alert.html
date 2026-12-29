@@ -110,23 +110,16 @@ a.sm,a.go.alt.sm{flex:none;min-height:46px;min-width:112px;font-size:15px;paddin
       h += '<div class="many">' + rows(B) + "</div>" }
     M.innerHTML = h + (J.n ? '<p class="n">' + esc(J.n) + "</p>" : "") + foot }
   function start() { var n = ++turn; read().then(function (j) { if (n === turn) show(j) }) }
-  function show(j) { J = j; did = {}; try { did = JSON.parse(sessionStorage.getItem("ncsun_al") || "{}") } catch (e) { } if (J) document.title = (J.b[0] || {}).p || "Bet alert"; draw(); scrollTo(0, 0); try { localStorage.setItem("ncsun_bell_at", String(Date.now())) } catch (e) { } seen([cut(location.hash.slice(1))]); clear() }
-  // An app that was still open in the background only comes to the front on a tap, showing whatever alert was here before. sw.js wrote down what has come in: the newest one that is
-  // new to us, still open, and no longer on the lock screen is the one that was tapped.
-  var cut = function (s) { return s.slice(0, s.slice(0, 2) === "z." ? 200 : 60) };      // how an alert is remembered (the same in bell.js)
-  var PAGE = location.href.split("#")[0] + "#", fresh = function (u) { return data(u.slice(PAGE.length)).then(function (j) { return j.b.some(function (x) { return x.t * 1000 > Date.now() }) }).catch(function () { return false }) }, known = function () { try { return JSON.parse(localStorage.getItem("ncsun_bell_seen") || "[]") } catch (e) { return [] } };
-  function seen(K) { var L = known(); K = K.filter(function (k) { return k && L.indexOf(k) < 0 }); if (K.length) try { localStorage.setItem("ncsun_bell_seen", JSON.stringify(L.concat(K).slice(-40))) } catch (e) { } }
-  function landed() {
-    if (document.hidden || !window.caches || !navigator.serviceWorker) return;
-    navigator.serviceWorker.getRegistration().then(function (reg) { return reg && caches.open("ncsun-alerts").then(function (c) { return c.match(new URL("_alerts", PAGE).href) }).then(function (r) { return r && r.json() }).then(function (L) {
-      if (!L) return; return reg.getNotifications().catch(function () { return [] }).then(function (N) {
-        var S = known(), id = function (x) { return cut(x.u.slice(PAGE.length)) }, gone = L.filter(function (x) { return x.u && x.u.indexOf(PAGE) === 0 && S.indexOf(id(x)) < 0 && !N.some(function (n) { return n.title === x.t && n.body === x.b }) });
-        return Promise.all(gone.map(function (x) { return fresh(x.u) })).then(function (F) { var hit = gone.filter(function (x, i) { return F[i] }).pop(); seen(gone.map(id)); if (hit) location.hash = hit.u.slice(PAGE.length) }) }) }) }).catch(function () { }) }
+  function show(j) { J = j; did = {}; try { did = JSON.parse(sessionStorage.getItem("ncsun_al") || "{}") } catch (e) { } if (J) document.title = (J.b[0] || {}).p || "Bet alert"; draw(); scrollTo(0, 0); try { localStorage.setItem("ncsun_bell_at", String(Date.now())) } catch (e) { } seen(cut(location.hash.slice(1))); clear() }
+  // An app that was still open in the background only comes to the front on a tap, showing whatever alert was here before: came.js finds the one that was tapped. It needs to know what was opened here.
+  var cut = function (s) { return s.slice(0, s.slice(0, 2) === "z." ? 200 : 60) };      // how an alert is remembered (the same in came.js)
+  function seen(k) { var L = []; try { L = JSON.parse(localStorage.getItem("ncsun_bell_seen") || "[]") } catch (e) { } if (k && L.indexOf(k) < 0) try { localStorage.setItem("ncsun_bell_seen", JSON.stringify(L.concat(k).slice(-40))) } catch (e) { } }
   function clear() { try { if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () { }) } catch (e) { } }
   M.addEventListener("click", function (e) { var a = e.target.closest("a[data-id]"); if (!a) return; did[a.dataset.id] = 1; try { sessionStorage.setItem("ncsun_al", JSON.stringify(did)) } catch (x) { } setTimeout(draw, 1200) });
-  addEventListener("hashchange", start); setInterval(tick, 10000); document.addEventListener("visibilitychange", function () { if (!document.hidden) { tick(); clear(); landed() } }); addEventListener("pageshow", function (e) { if (e.persisted) start(); landed() });
+  addEventListener("hashchange", start); setInterval(tick, 10000); document.addEventListener("visibilitychange", function () { if (!document.hidden) { tick(); clear() } }); addEventListener("pageshow", function (e) { if (e.persisted) start() });
   start();
 })();
 </script>
+<script src="came.js" defer></script>
 </body>
 </html>
