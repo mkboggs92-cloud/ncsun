@@ -7,7 +7,7 @@
    Caesars, past "good to" or not, with Caesars' number next to ours. A model brings it with its pick: czr or czx = {ln, o, gt: good to there, past, lk}, or {ev: Caesars' page of the game} for what our feed does not
    have from Caesars (NFL tackles and sacks). UFC's is its price of the fight at the last run.
    That evening: "if the odds are close and available, go Caesar's. If it's a decent gap, put them both on there and call it out." So a bet at another book now has a real gap. NFL tackles come with Caesars' number
-   but without a link to the slip (sgo.py): ev, its page of the game, stands in for lk, or nothing. */
+   but without a link to the slip (sgo.py): ev, its page of the game, stands in for lk, or nothing. A bet listed at Caesars itself has that page as gl. [Dec 29: Mark tried it, it opens the game in the app] */
 (function () {
   "use strict";
   const F = window.NCSUN_FLAGS || {}; if (!F.tap) return;
@@ -26,6 +26,7 @@
     const own = NCSUN.lineOwn ? NCSUN.lineOwn(r) : null; if (own && own.gone) return null; return parse(own && own.u) || parse(r.ref ? r.ref.lk : r.raw && r.raw.lk) }
   // the same bet at Caesars when it was posted at another book: {l: its link, or g: its page of the game; t: the numbers, v: the verdict, bad: past "good to"}, or null
   const am = o => (o > 0 ? "+" : "\u2212") + Math.abs(o), dec = o => o > 0 ? 1 + o / 100 : 1 + 100 / -o, GAME = /^https:\/\/sportsbook\.caesars\.com\/us\/va\/bet\/[a-z]{3,20}\/[0-9a-f-]{36}\/[a-z0-9-]{3,90}$/;
+  const game = r => r && !r.r && !r.sim && !r.paper && r.status !== "live" && r.status !== "finished" && r.start && r.start.getTime() > Date.now() && GAME.test((r.raw || {}).gl || "") ? r.raw.gl : "";      // a bet at Caesars without a slip link (NFL tackles)
   let UF = null; const ufc = () => NCSUN.u.load("ufc_today.json").then(j => UF = j, () => { }); ufc(); setInterval(ufc, 60000);      // the file the UFC page has read anyway
   const fight = x => { for (const e of (UF || {}).events || []) if (e.d === x.d) for (const f of e.fights || []) for (const s of [f.a, f.b]) if (s && s.n === x.pk) return s; return null };
   function beside(r) {
@@ -54,10 +55,10 @@
   const GO = /(?: · )?<a class="go" href="([^"]+)"[^>]*>([^<]*)<\/a>/, own = r => { const m = !r.r && GO.exec(r.extra || ""), b = m && Object.values(BK).find(b => m[2].includes(b.name)); return b ? { href: m[1], say: m[2], name: b.name } : null };
   const pair = (r, a) => { const z = beside(r); return z && (z.g || z.l) ? `<i class="tp2">${a || `<i>${esc(r.bk)}</i>`}<a class="tp" href="${esc(z.g || href(z.l))}" rel="noopener" aria-label="${esc(z.g ? `Open the game in Caesars: ${r.pick}` : `Load ${r.pick} in Caesars, ${z.t}, ${z.v}`)}">Caesars</a></i>` : a };
   NCSUN.tap = { of, join, load, all, parse, beside, second, text: r => [own(r) ? r.extra.replace(GO, "") : r.extra || "", gapTxt(r)].filter(Boolean).join(" · "),
-    mini: (r, label) => { const l = of(r), g = l ? null : own(r); return pair(r, g ? `<a class="tp" href="${g.href}" rel="noopener" aria-label="${g.say}: ${esc(r.pick)}">${g.name}</a>` : l ? link(l, label || BK[l.b].name, "", `${label || BK[l.b].name}: open ${r.pick} on the bet slip`) : "") },
+    mini: (r, label) => { const l = of(r), g = l ? null : own(r); return pair(r, g ? `<a class="tp" href="${g.href}" rel="noopener" aria-label="${g.say}: ${esc(r.pick)}">${g.name}</a>` : l ? link(l, label || BK[l.b].name, "", `${label || BK[l.b].name}: open ${r.pick} on the bet slip`) : game(r) ? `<a class="tp" href="${esc(game(r))}" rel="noopener" aria-label="${esc(`Open the game in Caesars: ${r.pick}`)}">Caesars</a>` : "") },
     slip: (rs, cls) => { const l = join(rs); return l ? link(l, rs.length > 1 ? `Open this slip in ${BK[l.b].name}` : `Open it in ${BK[l.b].name}`, cls || "fill wide") : "" } };
   // in a bet's sheet, under its headline: gone by itself once the game starts
-  NCSUN.tapInto = (el, r) => { if (!el) return; const g = own(r); let h = NCSUN.tap.slip([r]) || (g ? `<a class="tp fill wide" href="${g.href}" rel="noopener">${g.say}</a>` : ""), z = second(r); h += z; if (el._h !== h) { el._h = h; el.innerHTML = h } };
+  NCSUN.tapInto = (el, r) => { if (!el) return; const g = own(r); let h = NCSUN.tap.slip([r]) || (g ? `<a class="tp fill wide" href="${g.href}" rel="noopener">${g.say}</a>` : game(r) ? `<a class="tp fill wide" href="${esc(game(r))}" rel="noopener">Open the game in Caesars</a><p class="note">Caesars takes tackles only by hand: look for tackles + assists there.</p>` : ""), z = second(r); h += z; if (el._h !== h) { el._h = h; el.innerHTML = h } };
   document.head.insertAdjacentHTML("beforeend", `<style id="tap-css">
 .czb{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;box-sizing:border-box;margin-top:9px;padding:12px 14px;border-radius:9px;color:var(--cobalt);box-shadow:inset 0 0 0 1.5px var(--cobalt);font:700 15.5px/1 var(--body);text-align:center;text-decoration:none}.czb small{font:600 13.5px/1.25 var(--body);letter-spacing:0;text-transform:none;color:var(--ink2)}.czb small b{font-weight:800}.czb:hover{background:color-mix(in srgb,var(--cobalt) 9%,transparent)}.czb:active{transform:translate(1px,1px)}.tp2{display:inline-grid;gap:8px;justify-items:stretch;font-style:normal;text-align:center}.tp2 i{font-style:normal}.tp2 .tp,.hm-px .tp2 .tp{margin:0}.hm-px .tp2{margin-top:5px}.bet .line .czb{width:auto;min-width:210px;margin:0}
 .tp{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:9px;padding:9px 11px;color:var(--cobalt);box-shadow:inset 0 0 0 1.5px var(--cobalt);font:700 13px/1 var(--body);letter-spacing:0;text-align:center;text-decoration:none;white-space:nowrap}
