@@ -68,7 +68,7 @@
   const nowET = () => { const p = {}; new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hourCycle: "h23", hour: "2-digit", minute: "2-digit" }).formatToParts(new Date()).forEach(x => p[x.type] = x.value); return `${etToday()} ${p.hour}:${p.minute}` };
   function nextAt(s) {
     const m = s.data.meta || {}, now = nowET(), up = x => x && x > now ? x : null; if (m.nextAt) return up(m.nextAt); if (s.id === "nfl") return up(extra.nflLock);
-    if (s.id === "ncaab" && !m.brk && m.date >= addDays(etToday(), -4)) { const t = etToday(); return now < `${t} 05:15` ? `${t} 05:15` : now < `${t} 21:05` ? `${t} 21:05` : `${addDays(t, 1)} 05:15` } return null }
+    if (s.id === "ncaab" && !m.brk && m.date >= addDays(etToday(), -4)) { const t = etToday(); return now < `${t} 05:15` ? `${t} 05:15` : now < `${t} 18:05` ? `${t} 18:05` : `${addDays(t, 1)} 05:15` } return null }
   const dayAt = x => { const [d, t] = x.split(" "), n = U.daysTo(d); return `${n === 0 ? "" : n === 1 ? "tomorrow " : n < 7 ? dateTxt(d).split(",")[0] + " " : dateTxt(d).replace(/^\w+, /, "") + ", "}${timeTxt(t)}` };
   const nextTxt = s => { const m = s.data.meta || {}, at = nextAt(s); return at ? `next bets ${dayAt(at)}` : s.id === "ncaab" && !m.brk ? "" : m.next || (m.emptyHead && !/^No /.test(m.emptyHead) ? m.emptyHead.toLowerCase() : "") };
 
