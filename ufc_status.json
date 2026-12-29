@@ -30,10 +30,8 @@
  },
  "grade_export": {
   "ok": true,
-  "at": "2026-12-28 09:03",
-  "note": "",
-  "age_h": 8.0,
-  "stale": false
+  "at": "2026-12-28 17:05",
+  "note": ""
  },
  "results": {
   "ok": true,
@@ -63,10 +61,8 @@
  },
  "publish": {
   "ok": true,
-  "at": "2026-12-28 12:12",
-  "note": "",
-  "age_h": 4.9,
-  "stale": false
+  "at": "2026-12-28 17:05",
+  "note": ""
  },
  "regime": {
   "ok": true,

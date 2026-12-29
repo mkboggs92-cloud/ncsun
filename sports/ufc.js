@@ -45,7 +45,9 @@
     const worst = worstOf(r), wd = toDec(worst);
     const cells = BK3.map(([k, f]) => { const o = side[f]; const ok = o != null && (wd == null || toDec(o) >= wd - 1e-9); return { k, o, ok } });
     const live = cells.filter(c => c.o != null), good = live.filter(c => c.ok).sort((a, b) => toDec(b.o) - toDec(a.o) || (b.k === r.bk) - (a.k === r.bk));
-    return { cells, best: good[0] || null, gone: live.length > 0 && !good.length, worst };
+    // [2026-12-28, Mark: "if the odds are close and available, go Caesar's. If it's a decent gap, put them both on there"] Caesars when it pays at most 3.5 cents a unit less than the best price (predict.CLOSE_EV)
+    const cz = good.find(c => c.k === "CZR"), best = cz && (r.p || .5) * (toDec(good[0].o) - toDec(cz.o)) <= 0.035 + 1e-9 ? cz : good[0];
+    return { cells, best: best || null, top: !best || best.o === good[0].o, gone: live.length > 0 && !good.length, worst };
   }
   const names2 = r => { const t = String(r.op || "").split(" vs "); return t.length === 2 ? `${short(t[0])} v ${short(t[1])}` : "" };      // a distance bet's two fighters
   const distName = r => names2(r) ? `${names2(r)} to go the distance` : r.lab || r.pk;                                                  // the emails use the same words
@@ -61,7 +63,7 @@
     const t = tierOf(r), worst = worstOf(r), bn = paper || r.r ? null : booksNow(r), ev = evOf(r);
     const gone = !!(bn && bn.gone), ex = [], go = paper || gone ? null : goBook(r, bn);
     if (!r.r && ev != null) ex.push(`Value <b style="color:var(--win)">${pctS(ev, 0)}</b>`);
-    if (bn && bn.best && (bn.best.k !== r.bk || bn.best.o !== r.o)) ex.push(`Best now <b>${linkOr(go === bn.best.k && r.lk[go], `${BOOK[bn.best.k]} ${am(bn.best.o)}`)}</b>`);
+    if (bn && bn.best && (bn.best.k !== r.bk || bn.best.o !== r.o)) ex.push(`${bn.top ? "Best now" : "Now"} <b>${linkOr(go === bn.best.k && r.lk[go], `${BOOK[bn.best.k]} ${am(bn.best.o)}`)}</b>`);
     return { d: r.d, ev: r.ev || "UFC", pick: isDist(r) ? distName(r) : r.lab || r.pk, detail: `${isProp(r) ? esc(r.op) : "vs " + esc(r.op)}${r.div ? " · " + esc(capD(r.div)) : ""}`, mk: MK[r.mk || "ML"] || r.mk, tier: TIER[t] || t,
       o: r.o, bk: BOOK[r.bk] || r.bk, stake: r.su || 1, p: r.p, m: r.m, e: null, r: r.r || null, pl: r.r ? (r.u || 0) : null, act: r.mth ? `${r.mth}${r.rnd ? " R" + r.rnd : ""}` : null, clv: isProp(r) ? null : r.clv ?? null,   // CLV on moneylines only (prop CLV starts ~-10% from the vig)
       posted: r.posted || null, paper: !!paper, id: paper ? ["ufc", "paper", r.d, r.lab || r.pk, r.mk, r.bk].join("|") : undefined, limit: gone ? `Price moved past ${am(bn.worst)} everywhere · pick stands at ${am(r.o)}` : worst != null ? `Take ${am(worst)} or better` : null, limitGone: gone, worst, extra: ex.join(" · ") + goBtn(r, go), raw: r.lk ? { ...r, lk: go === r.bk ? r.lk[go] : null, lks: r.lk, go } : r, cl: closeOf(r) };      // raw.lk: one address for the site's own bet-slip button (tap.js), which stands under the posted price
