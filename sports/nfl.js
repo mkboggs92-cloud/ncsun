@@ -24,7 +24,7 @@
   let D = {};                    // what load() read, for the page
 
   // what the book closed at next to what we took, in the fields the other sports use ("got -114, closed -122"); a moved line shows the two lines instead
-  const closeOf = r => { const c = r.cl; if (!c) return null; const same = c.o != null; return { got: same ? am(r.o) : String(r.ln), closed: same ? am(c.o) : String(c.ln), diff: r.clv ? (r.clv > 0 ? "+" : "−") + Math.abs(100 * r.clv).toFixed(1) + "%" : "" } };
+  const closeOf = r => { const c = r.cl; if (!c) return null; const same = c.o != null; return { got: same ? am(c.was ?? r.o) : String(r.ln), closed: same ? am(c.o) : String(c.ln), diff: r.clv ? (r.clv > 0 ? "+" : "−") + Math.abs(100 * r.clv).toFixed(1) + "%" : "" } };
 
   // ---------------------------------------------------------------- one row -> the record app.js uses (home, record, backtest)
   function toRec(r) {
@@ -79,13 +79,15 @@
   const PHONE = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   const appLink = u => !PHONE ? u : u.replace(/^https:\/\/(?=va\.sportsbook\.fanduel\.com\/)/, "fanduelsportsbook://").replace(/^https:\/\/sportsbook\.caesars\.com\/\?(selectionIds=[^&]+)&dl=betslip$/, "https://sportsbook.caesars.com/us/va/bet/betslip?$1");
   const goLink = (u, label, cls) => /^https:\/\/(sportsbook\.(draftkings|caesars)|va\.sportsbook\.fanduel)\.com\//.test(u || "") ? `<a class="go${cls || ""}" href="${esc(appLink(u))}" rel="noopener">${esc(label)}</a>` : "";
-  // one button per book with all of its bets of this kickoff (Mark: "could you just put them in for me"): he types the stakes and places them
+  // [Dec 28, 2026, Mark: "there should be an add all button for each sportsbook that just preloads them all"] one button per book with every bet of this kickoff that can be had there (links.py loads); he types the stakes and places them
   const loadsOf = rs => rs.some(r => !r.r && r.status !== "live" && r.status !== "finished") ? (D.T.load || []).filter(x => x.d === rs[0].d && x.kick === rs[0].raw.kick) : [];
-  const loadHTML = (L, rs) => !L.length ? "" : `<div class="nf-load">${L.map(x => goLink(x.lk, x.alt ? `Load ${x.n} Caesars bet${x.n === 1 ? "" : "s"}` : `Load ${x.n !== x.of ? x.n + " of " + x.of : x.n === 2 ? "both" : "all " + x.n} ${BOOK[x.bk] || "of its"} bets`, " wide")).join("")}<p class="note">${L.every(x => x.n === 1) ? "" : `Place them as singles, ${uTxt(rs[0].stake)} each, not as a parlay. `}Skip one if its price is worse than "good to".${L.some(x => x.alt) ? " Take each bet at one book only." : ""}${L.some(x => x.alt) && rs.some(r => r.raw.mk === "tkl" || r.raw.mk === "sack") ? ' Our feed has no tackles or sacks from Caesars; the same "good to" prices work there.' : ""}</p></div>`;
+  const loadHTML = (L, rs) => { if (!L.length) return ""; const say = x => (x.of === 1 ? "Load it" : x.n === x.of ? (x.n === 2 ? "Load both" : `Load all ${x.n}`) : `Load ${x.n} of ${x.of}`) + ` in ${BOOK[x.bk] || "the book"}`, dif = L.flatMap(x => (x.dif || []).map(y => `${esc(y.pk)} ${esc(y.sd)} ${+y.ln} at ${BOOK[x.bk]}${y.gt ? ` (good to ${odds(y.gt)})` : ""}`));
+    return `<div class="nf-load">${L.map(x => goLink(x.lk, say(x), " wide")).join("")}<p class="note">${L.every(x => x.n === 1) ? "" : `Place them as singles, ${uTxt(rs[0].stake)} each, not as a parlay. `}Skip one if its price is worse than "good to".${L.length > 1 || L.some(x => x.n < x.of) ? " Take each bet at one book only." : ""}${dif.length ? ` Another number there: ${dif.join(", ")}.` : ""}${rs.some(r => r.raw.mk === "tkl" && (r.raw.bk === "williamhill_us" || (r.raw.czx || {}).o != null)) ? " Caesars takes tackles only by hand: open the game there and look for tackles + assists." : ""}</p></div>` };
   // [Dec 28, 2026, Mark: "for any pick we should have a load in Caesar's option even if it's not the best line and just call out the gap somewhere"] the same bet at Caesars (links.py): czr clears our bar there, czx
-  // does not (past = worse than its good to). Tackles and sacks, which the feed does not have from Caesars, open its page of the game.
-  const czLine = R => { const z = R.czr || R.czx; if (!z) return ""; const a = z.lk ? goLink(z.lk, "Load in Caesars", " in") : goLink(z.ev, "Open the game there", " in");
-    return `<br>Caesars: ${!z.lk ? "not in our feed" : `${z.ln === R.ln ? "" : `<b>${esc(R.sd)} ${+z.ln}</b> at `}${odds(z.o)}, ${z.past ? `<b class="neg">past good to (${odds(z.gt)})</b>` : `good to ${odds(z.gt)}`}`}${a ? `<br>${a}` : ""}` };
+  // does not (past = worse than its good to). Tackles come with the number but without a link to the slip (sgo.py): they open Caesars' page of the game.
+  // The same evening: "if the odds are close and available, go Caesar's. If it's a decent gap, put them both on there and call it out" (book_rule.py): what still stands at another book has a real gap (gap, past).
+  const czLine = R => { const z = R.czr || R.czx; if (!z || z.o == null) return ""; const a = z.lk ? goLink(z.lk, "Load in Caesars", " in") : goLink(z.ev, "Open the game in Caesars", " in");
+    return `<br>${z.gap || z.past ? '<b class="gap">Gap:</b> Caesars has ' : "Caesars: "}${z.ln === R.ln ? "" : `<b>${esc(R.sd)} ${+z.ln}</b> at `}${odds(z.o)}, ${z.past ? `<b class="neg">past good to (${odds(z.gt)})</b>` : `good to ${odds(z.gt)}`}${a ? `<br>${a}` : ""}` };
   function betHTML(r, soft) {
     const R = r.raw, live = r.status === "live", fin = r.status === "finished", cells = cellsOf(r), why = NCSUN.whyChart(whyOf(R)), res = r.r === "W" ? "w" : r.r === "L" ? "l" : r.r ? "p" : live ? "live" : fin ? "fin" : "open";
     const right = r.r ? `<b class="${res === "w" ? "pos" : res === "l" ? "neg" : ""}">${r.r === "W" ? "Won" : r.r === "L" ? "Lost" : r.r === "P" ? "Push" : "Void"}</b><span>${esc(r.act || "")}</span><small>${u2(r.pl)}</small>`
@@ -175,7 +177,7 @@
 #nfl-card .nf-bet summary::-webkit-details-marker{display:none}
 #nfl-card .nf-bet .who,#nfl-card .nf-bet .px{display:grid;gap:2px;align-content:start}
 #nfl-card .nf-bet .who b{font:800 17px/1.25 var(--body)}#nfl-card .nf-bet .who span{font-size:15.5px;line-height:1.35}
-#nfl-card .nf-bet small{font-size:13px;line-height:1.4;color:var(--ink2)}#nfl-card .nf-bet .on{font-style:normal;font-weight:700;color:var(--coral-ink)}
+#nfl-card .nf-bet small{font-size:13px;line-height:1.4;color:var(--ink2)}#nfl-card .nf-bet .on{font-style:normal;font-weight:700;color:var(--coral-ink)}#nfl-card .nf-bet small .gap{font:inherit;font-weight:700;color:var(--coral-ink)}
 #nfl-card .nf-bet .px{text-align:right;white-space:nowrap}#nfl-card .nf-bet .px b{font:800 17px/1.25 var(--body)}#nfl-card .nf-bet .px b.mono{font:500 20px/1.06 var(--mono)}#nfl-card .nf-bet .px span{font-size:14px;line-height:1.5}
 #nfl-card a.go{display:block;justify-self:end;margin:3px 0 1px;padding:15px 14px 14px;border-radius:9px;background:var(--cobalt);color:var(--cobalt-ink);font:700 15px/1 var(--body);text-align:center;text-decoration:none}#nfl-card a.go.wide{justify-self:stretch;padding:15px 14px 14px}#nfl-card a.go.soft{background:none;color:var(--cobalt);box-shadow:inset 0 0 0 1.5px var(--cobalt)}#nfl-card .nf-bet .who small b{display:inline;font-size:inherit;font-weight:700;letter-spacing:inherit}#nfl-card .nf-load{display:grid;gap:8px;margin:0 0 12px}#nfl-card .nf-load a.go{margin:0}#nfl-card .nf-load .note{margin:0 2px;font-size:13.5px}#nfl-card a.go:active{opacity:.75}
 #nfl-card a.go.in{display:inline-block;position:relative;margin:7px 0 3px;padding:9px 12px;font-size:13.5px;background:none;color:var(--cobalt);box-shadow:inset 0 0 0 1.5px var(--cobalt)}#nfl-card a.go.in::after{content:"";position:absolute;inset:-6px}
