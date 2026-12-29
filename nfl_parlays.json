@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 23:52",
+ "updated": "2026-12-29 06:36",
  "season": 2026,
  "week": 16,
  "this_week": [
@@ -2963,7 +2963,8 @@
      "bk": "draftkings",
      "dec": 2.22,
      "ph": 0.4686,
-     "gm": "NYG @ DET"
+     "gm": "NYG @ DET",
+     "act": 7.0
     },
     {
      "pid": "00-0036998",
@@ -2977,7 +2978,8 @@
      "dec": 2.08,
      "ph": 0.5163,
      "gm": "NYG @ DET",
-     "dpick": true
+     "dpick": true,
+     "act": 10.0
     },
     {
      "pid": "00-0033294",
@@ -2991,7 +2993,8 @@
      "dec": 2.15,
      "ph": 0.4933,
      "gm": "NYG @ DET",
-     "dpick": true
+     "dpick": true,
+     "act": 1.0
     }
    ],
    "price": null,
@@ -3008,8 +3011,11 @@
    "qualifies": true,
    "posted": "2026-12-28 18:56",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "DK same-game \u00b7 NYG @ DET: Isaiah Likely U4.5 rec + Jevon Holland U5.5 tackles + assists (defense pick) + Chuck Clark U4.5 tackles + assists (defense pick) \u00b7 Needs +779 after the boost, any size. DK est. +829 before it.",
    "view": {
     "kind": "sgp",
@@ -3052,7 +3058,8 @@
      "bk": "fanduel",
      "dec": 2.12,
      "ph": 0.4686,
-     "gm": "NYG @ DET"
+     "gm": "NYG @ DET",
+     "act": 7.0
     },
     {
      "pid": "00-0039337",
@@ -3065,7 +3072,8 @@
      "bk": "fanduel",
      "dec": 1.68,
      "ph": 0.5847,
-     "gm": "NYG @ DET"
+     "gm": "NYG @ DET",
+     "act": 3.0
     },
     {
      "pid": "00-0038938",
@@ -3078,7 +3086,8 @@
      "bk": "fanduel",
      "dec": 1.88,
      "ph": 0.53,
-     "gm": "NYG @ DET"
+     "gm": "NYG @ DET",
+     "act": 45.0
     }
    ],
    "price": null,
@@ -3095,8 +3104,11 @@
    "qualifies": true,
    "posted": "2026-12-28 18:56",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "FD same-game \u00b7 NYG @ DET: Isaiah Likely U4.5 rec + Malik Nabers U6.5 rec + Jalin Hyatt U4.5 yds \u00b7 Needs +668 after the boost, any size. FD est. +517 before it (at a DraftKings-like fee).",
    "view": {
     "kind": "fd",
@@ -3140,7 +3152,8 @@
      "bk": "williamhill_us",
      "dec": 2.24,
      "ph": 0.4554,
-     "gm": "NYG @ DET"
+     "gm": "NYG @ DET",
+     "act": 3.0
     },
     {
      "pid": "00-0039065",
@@ -3153,7 +3166,8 @@
      "bk": "williamhill_us",
      "dec": 1.85,
      "ph": 0.5304,
-     "gm": "NYG @ DET"
+     "gm": "NYG @ DET",
+     "act": 25.0
     },
     {
      "pid": "00-0037240",
@@ -3166,7 +3180,8 @@
      "bk": "williamhill_us",
      "dec": 2.3,
      "ph": 0.4446,
-     "gm": "NYG @ DET"
+     "gm": "NYG @ DET",
+     "act": 6.0
     },
     {
      "pid": "00-0037240",
@@ -3179,7 +3194,8 @@
      "bk": "williamhill_us",
      "dec": 1.8,
      "ph": 0.5128,
-     "gm": "NYG @ DET"
+     "gm": "NYG @ DET",
+     "act": 94.0
     }
    ],
    "price": null,
@@ -3195,8 +3211,11 @@
    "ev50": 0.4062,
    "posted": "2026-12-28 18:56",
    "stake": 0.0,
-   "result": null,
+   "result": "L",
    "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
    "txt": "Caesars same-game \u00b7 NYG @ DET: Sam LaPorta O4.5 rec + O41.5 yds; Jameson Williams O4.5 rec + O65.5 yds \u00b7 Needs +609 after the boost, any size. Caesars est. +566 before it.",
    "view": {
     "kind": "czr",
@@ -15877,6 +15896,300 @@
     "note": "",
     "lk": ""
    }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261229T0115Z",
+   "kind": "sgp",
+   "game_id": "2026_16_NYG_DET",
+   "book": "draftkings",
+   "fill": 0,
+   "day": false,
+   "gm": "NYG @ DET",
+   "legs": [
+    {
+     "pid": "00-0037838",
+     "pk": "Isaiah Likely",
+     "team": "NYG",
+     "game_id": "2026_16_NYG_DET",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 4.5,
+     "bk": "draftkings",
+     "dec": 2.22,
+     "ph": 0.4686,
+     "gm": "NYG @ DET",
+     "act": 7.0
+    },
+    {
+     "pid": "00-0036998",
+     "pk": "Jevon Holland",
+     "team": "NYG",
+     "game_id": "2026_16_NYG_DET",
+     "mk": "tackles",
+     "sd": "under",
+     "ln": 5.5,
+     "bk": "draftkings",
+     "dec": 2.08,
+     "ph": 0.5163,
+     "gm": "NYG @ DET",
+     "dpick": true,
+     "act": 10.0
+    },
+    {
+     "pid": "00-0033294",
+     "pk": "Chuck Clark",
+     "team": "DET",
+     "game_id": "2026_16_NYG_DET",
+     "mk": "tackles",
+     "sd": "under",
+     "ln": 4.5,
+     "bk": "draftkings",
+     "dec": 2.15,
+     "ph": 0.4933,
+     "gm": "NYG @ DET",
+     "dpick": true,
+     "act": 1.0
+    }
+   ],
+   "price": null,
+   "est_price": 9.289,
+   "p_joint": 0.1194,
+   "p_indep": 0.1193,
+   "fair": 8.373,
+   "min0": 8.792,
+   "min33": 6.858,
+   "min50": 6.194,
+   "ev0": 0.1094,
+   "ev33": 0.4361,
+   "ev50": 0.6044,
+   "qualifies": true,
+   "posted": "2026-12-28 18:56",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "DK same-game \u00b7 NYG @ DET: Isaiah Likely U4.5 rec + Jevon Holland U5.5 tackles + assists (defense pick) + Chuck Clark U4.5 tackles + assists (defense pick) \u00b7 Needs +779 after the boost, any size. DK est. +829 before it.",
+   "view": {
+    "kind": "sgp",
+    "book": "DraftKings",
+    "head": "DraftKings, same game \u00b7 NYG @ DET",
+    "legs": [
+     "Isaiah Likely under 4.5 receptions",
+     "Jevon Holland under 5.5 tackles + assists",
+     "Chuck Clark under 4.5 tackles + assists"
+    ],
+    "needs": "Take +779 or better with the boost on.",
+    "hint": "",
+    "need": 779,
+    "min33": 586,
+    "min50": 519,
+    "est": null,
+    "note": "",
+    "lk": ""
+   }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261229T0115Z",
+   "kind": "fd",
+   "game_id": "2026_16_NYG_DET",
+   "book": "fanduel",
+   "fill": 1,
+   "day": false,
+   "gm": "NYG @ DET",
+   "legs": [
+    {
+     "pid": "00-0037838",
+     "pk": "Isaiah Likely",
+     "team": "NYG",
+     "game_id": "2026_16_NYG_DET",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 4.5,
+     "bk": "fanduel",
+     "dec": 2.12,
+     "ph": 0.4686,
+     "gm": "NYG @ DET",
+     "act": 7.0
+    },
+    {
+     "pid": "00-0039337",
+     "pk": "Malik Nabers",
+     "team": "NYG",
+     "game_id": "2026_16_NYG_DET",
+     "mk": "rec",
+     "sd": "under",
+     "ln": 6.5,
+     "bk": "fanduel",
+     "dec": 1.68,
+     "ph": 0.5847,
+     "gm": "NYG @ DET",
+     "act": 3.0
+    },
+    {
+     "pid": "00-0038938",
+     "pk": "Jalin Hyatt",
+     "team": "NYG",
+     "game_id": "2026_16_NYG_DET",
+     "mk": "yds",
+     "sd": "under",
+     "ln": 4.5,
+     "bk": "fanduel",
+     "dec": 1.88,
+     "ph": 0.53,
+     "gm": "NYG @ DET",
+     "act": 45.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.171,
+   "p_joint": 0.1368,
+   "p_indep": 0.1452,
+   "fair": 7.308,
+   "min0": 7.674,
+   "min33": 6.018,
+   "min50": 5.449,
+   "ev0": -0.1556,
+   "ev33": 0.0779,
+   "ev50": 0.1982,
+   "qualifies": true,
+   "posted": "2026-12-28 18:56",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "FD same-game \u00b7 NYG @ DET: Isaiah Likely U4.5 rec + Malik Nabers U6.5 rec + Jalin Hyatt U4.5 yds \u00b7 Needs +668 after the boost, any size. FD est. +517 before it (at a DraftKings-like fee).",
+   "view": {
+    "kind": "fd",
+    "book": "FanDuel",
+    "head": "FanDuel, same game \u00b7 NYG @ DET",
+    "legs": [
+     "Isaiah Likely under 4.5 receptions",
+     "Malik Nabers under 6.5 receptions",
+     "Jalin Hyatt under 4.5 receiving yards"
+    ],
+    "needs": "Take +668 or better with the boost on.",
+    "hint": "",
+    "need": 668,
+    "min33": 502,
+    "min50": 445,
+    "est": null,
+    "note": "",
+    "lk": ""
+   }
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "window": "2026_w16_20261229T0115Z",
+   "kind": "czr",
+   "game_id": "2026_16_NYG_DET",
+   "book": "williamhill_us",
+   "day": false,
+   "gm": "NYG @ DET",
+   "qualifies": true,
+   "line_src": "Caesars",
+   "legs": [
+    {
+     "pid": "00-0039065",
+     "pk": "Sam LaPorta",
+     "team": "DET",
+     "game_id": "2026_16_NYG_DET",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 4.5,
+     "bk": "williamhill_us",
+     "dec": 2.24,
+     "ph": 0.4554,
+     "gm": "NYG @ DET",
+     "act": 3.0
+    },
+    {
+     "pid": "00-0039065",
+     "pk": "Sam LaPorta",
+     "team": "DET",
+     "game_id": "2026_16_NYG_DET",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 41.5,
+     "bk": "williamhill_us",
+     "dec": 1.85,
+     "ph": 0.5304,
+     "gm": "NYG @ DET",
+     "act": 25.0
+    },
+    {
+     "pid": "00-0037240",
+     "pk": "Jameson Williams",
+     "team": "DET",
+     "game_id": "2026_16_NYG_DET",
+     "mk": "rec",
+     "sd": "over",
+     "ln": 4.5,
+     "bk": "williamhill_us",
+     "dec": 2.3,
+     "ph": 0.4446,
+     "gm": "NYG @ DET",
+     "act": 6.0
+    },
+    {
+     "pid": "00-0037240",
+     "pk": "Jameson Williams",
+     "team": "DET",
+     "game_id": "2026_16_NYG_DET",
+     "mk": "yds",
+     "sd": "over",
+     "ln": 65.5,
+     "bk": "williamhill_us",
+     "dec": 1.8,
+     "ph": 0.5128,
+     "gm": "NYG @ DET",
+     "act": 94.0
+    }
+   ],
+   "price": null,
+   "est_price": 6.665,
+   "p_joint": 0.1481,
+   "p_indep": 0.0551,
+   "fair": 6.754,
+   "min0": 7.092,
+   "min33": 5.58,
+   "min50": 5.061,
+   "ev0": -0.0132,
+   "ev33": 0.2636,
+   "ev50": 0.4062,
+   "posted": "2026-12-28 18:56",
+   "stake": 0.0,
+   "result": "L",
+   "top": 1,
+   "u1": -1.0,
+   "u33": -1.0,
+   "u50": -1.0,
+   "txt": "Caesars same-game \u00b7 NYG @ DET: Sam LaPorta O4.5 rec + O41.5 yds; Jameson Williams O4.5 rec + O65.5 yds \u00b7 Needs +609 after the boost, any size. Caesars est. +566 before it.",
+   "view": {
+    "kind": "czr",
+    "book": "Caesars",
+    "head": "Caesars, same game \u00b7 NYG @ DET",
+    "legs": [
+     "Sam LaPorta over 4.5 rec + over 41.5 yds",
+     "Jameson Williams over 4.5 rec + over 65.5 yds"
+    ],
+    "needs": "Take +609 or better with the boost on.",
+    "hint": "",
+    "need": 609,
+    "min33": 458,
+    "min50": 406,
+    "est": null,
+    "note": "",
+    "lk": ""
+   }
   }
  ],
  "record": {
@@ -15889,45 +16202,45 @@
    "u50": 13.56
   },
   "sgp": {
-   "n": 72,
+   "n": 73,
    "w": 10,
-   "l": 62,
-   "u1": -9.96,
-   "u33": 7.22,
-   "u50": 16.07
+   "l": 63,
+   "u1": -10.96,
+   "u33": 6.22,
+   "u50": 15.07
   },
   "fd": {
-   "n": 7,
+   "n": 8,
    "w": 1,
-   "l": 6,
-   "u1": -2.2,
-   "u33": -0.94,
-   "u50": -0.3
+   "l": 7,
+   "u1": -3.2,
+   "u33": -1.94,
+   "u50": -1.3
   },
   "czr": {
-   "n": 65,
+   "n": 66,
    "w": 10,
-   "l": 55,
-   "u1": -9.8,
-   "u33": 5.12,
-   "u50": 12.81
+   "l": 56,
+   "u1": -10.8,
+   "u33": 4.12,
+   "u50": 11.81
   }
  },
  "record_shown": {
   "sgp": {
    "w": 5,
-   "l": 47,
-   "u33": -10.73
+   "l": 48,
+   "u33": -11.73
   },
   "fd": {
    "w": 1,
-   "l": 4,
-   "u33": 1.06
+   "l": 5,
+   "u33": 0.06
   },
   "czr": {
    "w": 10,
-   "l": 42,
-   "u33": 18.12
+   "l": 43,
+   "u33": 17.12
   }
  },
  "note": "Optional. Bet only with a profit boost, any size, when the slip shows the stated price or better AFTER the boost. DK same-game: three legs in one game, receiving unders and up to two tackles + assists lines. FanDuel same-game: three receiving unders at FanDuel's lines. Caesars same-game: receptions over + yards over on two players, the one combination Caesars under-prices, at Caesars' own lines (DraftKings' when our feed has none: then a higher Caesars line means skip). Not part of the card or its record. Results are 1u each at estimated prices unless the real price was recorded."
