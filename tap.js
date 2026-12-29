@@ -40,12 +40,14 @@
   const gapTxt = r => { const z = beside(r); return !z ? "" : z.g && !z.n ? "no Caesars number" : !z.n ? "" : `Caesars <b>${esc(z.n)}</b>${z.bad ? ', <span class="warn">past it</span>' : ""}` };
   // several bets of one book on one slip, or null when one of them has no link or belongs to another book
   const join = rs => { const L = rs.map(of); return L.length && L.every(l => l && l.b === L[0].b) ? { b: L[0].b, x: L.flatMap(l => l.x) } : null };
-  // one button a book for books with two or more open bets: [link, how many of the book's bets have one, how many there are, the book's name]
+  // one button a book for books that can take two or more of the open bets: [link, how many it takes, how many there are, the book's name]. [Dec 28, 2026, Mark: "there should be an add all button for each sportsbook
+  // that just preloads them all"] Caesars first, with every bet that is still inside "good to" there, wherever it is listed (its link stays the same when a number moves); another book with the bets listed there
   function groups(rs) {
-    const G = new Map(); rs.forEach(r => { if (!r.r && r.start && r.start.getTime() > Date.now()) { if (!G.has(r.bk)) G.set(r.bk, []); G.get(r.bk).push(r) } });
-    return [...G.entries()].map(([bk, x]) => { const L = x.map(of).filter(Boolean); return L.length > 1 && L.every(y => y.b === L[0].b) ? [{ b: L[0].b, x: L.flatMap(y => y.x) }, L.length, x.length, bk] : null }).filter(Boolean) }
+    const A = rs.filter(r => !r.r && r.start && r.start.getTime() > Date.now()), G = new Map(), put = l => { const k = BK[l.b].name; if (!G.has(k)) G.set(k, []); G.get(k).push(l) };
+    A.forEach(r => { const l = of(r), z = l && l.b === "czr" ? null : beside(r); if (l) put(l); if (z && z.l && !z.bad) put(z.l) });
+    return [...G.entries()].filter(([, L]) => L.length > 1).sort((x, y) => (y[0] === "Caesars") - (x[0] === "Caesars") || y[1].length - x[1].length).map(([bk, L]) => [{ b: L[0].b, x: L.flatMap(y => y.x) }, L.length, A.length, bk]) }
   const many = (n, of) => `Load ${n < of ? `${n} of ${of}` : n === 2 ? "both" : "all " + n}`;
-  const load = rs => { const g = groups(rs); return g.length ? `<div class="tp-all">${g.map(([l, n, of, bk]) => link(l, `${many(n, of)} ${bk} bets`, "fill wide")).join("")}<p class="note">Place them as singles, 1 unit each, not as a parlay. The slip shows the number of that moment: skip one that is past its “good to”.</p></div>` : "" };
+  const load = rs => { const g = groups(rs); return g.length ? `<div class="tp-all">${g.map(([l, n, of, bk]) => link(l, `${many(n, of)} in ${bk}`, "fill wide")).join("")}<p class="note">Place them as singles, 1 unit each, not as a parlay${g.length > 1 ? ", and each bet at one book only" : ""}. The slip shows the number of that moment: skip one that is past its “good to”.</p></div>` : "" };
   // the same for the row of buttons under Home's list: hoops only, NFL bets are loaded by kickoff on their own page
   const all = rs => { const h = rs.filter(r => r.sport === "ncaab"), mix = h.length < rs.length ? " hoops" : ""; return groups(h).map(([l, n, of, bk]) => link(l, `${many(n, of)}${mix} in ${bk}`, "fill pill")).join("") };
   // UFC's picks bring their own link inside their text (sports/ufc.js, goLink): on Home it goes into the button, where the other bets have theirs
