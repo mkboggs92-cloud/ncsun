@@ -5,7 +5,9 @@
    Nothing is placed: he types the stake and places it. No link: once the game is on, past "good to", or when the PC had none; then everything looks as before. Switch: tap in flags.js.
    [Dec 28, 2026, Mark: "for any pick we should have a load in Caesar's option even if it's not the best line and just call out the gap somewhere"] A bet posted at another book has a second button that loads it in
    Caesars, past "good to" or not, with Caesars' number next to ours. A model brings it with its pick: czr or czx = {ln, o, gt: good to there, past, lk}, or {ev: Caesars' page of the game} for what our feed does not
-   have from Caesars (NFL tackles and sacks). UFC's is its price of the fight at the last run. */
+   have from Caesars (NFL tackles and sacks). UFC's is its price of the fight at the last run.
+   That evening: "if the odds are close and available, go Caesar's. If it's a decent gap, put them both on there and call it out." So a bet at another book now has a real gap. NFL tackles come with Caesars' number
+   but without a link to the slip (sgo.py): ev, its page of the game, stands in for lk, or nothing. */
 (function () {
   "use strict";
   const F = window.NCSUN_FLAGS || {}; if (!F.tap) return;
@@ -30,12 +32,12 @@
     if (!r || !r.bk || r.bk === "Caesars" || r.r || r.sim || r.paper || r.status === "live" || r.status === "finished" || !r.start || r.start.getTime() <= Date.now()) return null; const x = r.raw || {}; let z = x.czr || x.czx;
     if (r.sport === "ufc") { const u = (x.mk || "ML") === "ML" && x.lks && x.lks.CZR, s = u && fight(x), g = own(r); if (!u || g && g.name === "Caesars") return null; z = { lk: u, o: s ? s.czr : null }; const top = s && [["FanDuel", s.fd], ["DraftKings", s.dk]].filter(q => q[1] != null).sort((a, b) => dec(b[1]) - dec(a[1]))[0]; if (top && (top[1] !== r.o || top[0] !== r.bk)) z.vs = `${am(top[1])} at ${top[0]}`;      // the price has moved since it was posted: the best one now
       z.past = z.o != null && r.worst != null && dec(z.o) < dec(r.worst) - 1e-9 }
-    if (!z) return null; const l = parse(z.lk), w = z.gt != null ? am(z.gt) : r.worst != null ? am(r.worst) : ""; if (!l) return GAME.test(z.ev || "") ? { g: z.ev, t: "No number in our feed", v: w ? "good to " + w : "", bad: false } : null;
+    if (!z) return null; const l = parse(z.lk), w = z.gt != null ? am(z.gt) : r.worst != null ? r.sport === "ncaab" && r.worst > 60 ? String(r.worst) : am(r.worst) : "", g = !l && GAME.test(z.ev || "") ? z.ev : null; if (!l && z.o == null) return g ? { g, t: "No number in our feed", v: w ? "good to " + w : "", bad: false } : null;
     const oth = z.ln != null && x.ln != null && z.ln !== x.ln ? `${x.sd ? x.sd + " " : ""}${+z.ln}` : ""; if (z.o == null) return { l, t: "Price not in our feed", v: w ? "good to " + w : "", bad: false };
-    return { l, n: oth ? `${oth} at ${am(z.o)}` : am(z.o), t: oth ? `${oth} at ${am(z.o)}` : `${am(z.o)} vs ${z.vs || am(r.o)}`, v: z.past ? `past good to ${w}` : `still good${oth && w ? " to " + w : ""}`, bad: !!z.past } }
+    return { ...(l ? { l } : g ? { g } : {}), n: oth ? `${oth} at ${am(z.o)}` : am(z.o), t: oth ? `${oth} at ${am(z.o)}` : `${am(z.o)} vs ${z.vs || am(r.o)}`, v: z.past ? `past good to ${w}` : `still good${oth && w ? " to " + w : ""}`, bad: !!z.past } }
   // under the first button (a bet's sheet; app.js puts it on the cards of UFC and baseball): loads it in Caesars and says the gap
-  const second = r => { const z = beside(r); return z ? `<a class="czb" href="${esc(z.g || href(z.l))}" rel="noopener">${z.g ? "Open the game in Caesars" : "Load in Caesars"}<small>${esc(z.t)}${z.v ? `, <b class="${z.bad ? "neg" : z.n ? "pos" : ""}">${esc(z.v)}</b>` : ""}</small></a>` : "" };
-  const gapTxt = r => { const z = beside(r); return !z ? "" : z.g ? "no Caesars number" : !z.n ? "" : `Caesars <b>${esc(z.n)}</b>${z.bad ? ', <span class="warn">past it</span>' : ""}` };
+  const second = r => { const z = beside(r); if (z && !z.g && !z.l) return `<p class="note">Caesars: ${esc(z.t)}${z.v ? `, <b class="${z.bad ? "neg" : "pos"}">${esc(z.v)}</b>` : ""}</p>`; return z ? `<a class="czb" href="${esc(z.g || href(z.l))}" rel="noopener">${z.g ? "Open the game in Caesars" : "Load in Caesars"}<small>${esc(z.t)}${z.v ? `, <b class="${z.bad ? "neg" : z.n ? "pos" : ""}">${esc(z.v)}</b>` : ""}</small></a>` : "" };
+  const gapTxt = r => { const z = beside(r); return !z ? "" : z.g && !z.n ? "no Caesars number" : !z.n ? "" : `Caesars <b>${esc(z.n)}</b>${z.bad ? ', <span class="warn">past it</span>' : ""}` };
   // several bets of one book on one slip, or null when one of them has no link or belongs to another book
   const join = rs => { const L = rs.map(of); return L.length && L.every(l => l && l.b === L[0].b) ? { b: L[0].b, x: L.flatMap(l => l.x) } : null };
   // one button a book for books with two or more open bets: [link, how many of the book's bets have one, how many there are, the book's name]
@@ -48,7 +50,7 @@
   const all = rs => { const h = rs.filter(r => r.sport === "ncaab"), mix = h.length < rs.length ? " hoops" : ""; return groups(h).map(([l, n, of, bk]) => link(l, `${many(n, of)}${mix} in ${bk}`, "fill pill")).join("") };
   // UFC's picks bring their own link inside their text (sports/ufc.js, goLink): on Home it goes into the button, where the other bets have theirs
   const GO = /(?: · )?<a class="go" href="([^"]+)"[^>]*>([^<]*)<\/a>/, own = r => { const m = !r.r && GO.exec(r.extra || ""), b = m && Object.values(BK).find(b => m[2].includes(b.name)); return b ? { href: m[1], say: m[2], name: b.name } : null };
-  const pair = (r, a) => { const z = beside(r); return z ? `<i class="tp2">${a || `<i>${esc(r.bk)}</i>`}<a class="tp" href="${esc(z.g || href(z.l))}" rel="noopener" aria-label="${esc(z.g ? `Open the game in Caesars: ${r.pick}` : `Load ${r.pick} in Caesars, ${z.t}, ${z.v}`)}">Caesars</a></i>` : a };
+  const pair = (r, a) => { const z = beside(r); return z && (z.g || z.l) ? `<i class="tp2">${a || `<i>${esc(r.bk)}</i>`}<a class="tp" href="${esc(z.g || href(z.l))}" rel="noopener" aria-label="${esc(z.g ? `Open the game in Caesars: ${r.pick}` : `Load ${r.pick} in Caesars, ${z.t}, ${z.v}`)}">Caesars</a></i>` : a };
   NCSUN.tap = { of, join, load, all, parse, beside, second, text: r => [own(r) ? r.extra.replace(GO, "") : r.extra || "", gapTxt(r)].filter(Boolean).join(" · "),
     mini: (r, label) => { const l = of(r), g = l ? null : own(r); return pair(r, g ? `<a class="tp" href="${g.href}" rel="noopener" aria-label="${g.say}: ${esc(r.pick)}">${g.name}</a>` : l ? link(l, label || BK[l.b].name, "", `${label || BK[l.b].name}: open ${r.pick} on the bet slip`) : "") },
     slip: (rs, cls) => { const l = join(rs); return l ? link(l, rs.length > 1 ? `Open this slip in ${BK[l.b].name}` : `Open it in ${BK[l.b].name}`, cls || "fill wide") : "" } };
