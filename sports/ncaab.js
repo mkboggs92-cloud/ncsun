@@ -280,7 +280,7 @@
       </tbody></table></div>
       <p class="note">Each season was predicted only from earlier ones. The old card made about twice as many bets and earned less on each, in every row. Its rules were chosen on 2022-23 to 2025-26, so that row flatters it. With every input that was picked by looking at these seasons taken out, this card still won 57%, 56%, 61% and 59%.</p></div>
     <div class="grid2">
-      <div class="panel flat prose"><h3>What to expect</h3><p>Somewhere around 56 to 58% on the card is a fair hope, not the 60% of the backtest. Referee bets won 59% over five replayed seasons and 60% in this season's replay; 56% is a fair hope there too.</p><p>Luck is loud. A bettor who is right 57% of the time still has 100-bet stretches at 50%, and losing months. The season page is the record that counts.</p></div>
+      <div class="panel flat prose"><h3>What to expect</h3><p>Somewhere around 56 to 58% on the card is a fair hope, not the 60% of the backtest. Referee bets got pickier on December 30: about half as many, each worth more. Bets that good won 61% over five replayed seasons and 69% in this season's replay; 57% is a fair hope there.</p><p>Luck is loud. A bettor who is right 57% of the time still has 100-bet stretches at 50%, and losing months. The season page is the record that counts.</p></div>
       <div class="panel flat prose"><h3>What it doesn't bet</h3><ul>
         <li>Games where either team has played fewer than five. Everything we tried that early lost money.</li>
         <li>Two bets on one game. The card goes first; a referee bet is only made on a game it left alone.</li>
